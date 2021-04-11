@@ -1,0 +1,72 @@
+# ------------------------------------------------------------------------------
+# OPERATING SYSTEMS
+# ------------------------------------------------------------------------------
+
+### macOS/Linux/Windows ###
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+.Trash-*
+
+Thumbs.db
+[Dd]esktop.ini
+*.lnk
+
+# ------------------------------------------------------------------------------
+# EDITORS
+# ------------------------------------------------------------------------------
+
+### Vim ###
+
+# Swap
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+### JetBrains (IntelliJ, PyCharm, etc) ###
+
+.idea
+*.iml
+*.ipr
+*.iws
+/out
+
+### Sublime Text ###
+
+*.sublime-project
+*.sublime-workspace
+
+### VSCode ###
+
+.vscode/**
+!.vscode/README.md
+!.vscode/extensions.json
+!.vscode/recommended-*.json
+!.vscode/setup.sh
+
+# ------------------------------------------------------------------------------
+# PYTHON
+# ------------------------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+### VirtualEnv ###
+
+.Python
+.venv
+pyvenv.cfg
+pip-selfcheck.json
+
+# ------------------------------------------------------------------------------
+# ANSIBLE
+# ------------------------------------------------------------------------------
+
+*.retry
+.vault_password
+roles_galaxy/
