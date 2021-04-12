@@ -1,0 +1,13 @@
+stages:
+  - lint
+
+variables:
+  PYTHONUNBUFFERED: "1"
+
+Lint:
+  stage: lint
+  image: flaudisio/pre-commit:2
+  before_script:
+    - pre-commit --version
+  script:
+    - make lint
