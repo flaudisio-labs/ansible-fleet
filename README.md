@@ -4,4 +4,4 @@ Playbooks for service provisioning using Ansible.
 
 ## License
 
-Copyright © 2021 flaudisio.com. All rights reserved.
+Copyright © 2022 FCorp. All rights reserved.

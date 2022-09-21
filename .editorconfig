@@ -8,9 +8,13 @@ indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{yml,yaml]
+[*.{hcl,tf,tfvars}]
 indent_size = 2
-max_line_length = 120
+max_line_length = 80
+
+# Example: file.json, file.json.tpl
+[*.{json,yml,yaml}{,.tpl}]
+indent_size = 2
 
 [*.md]
 indent_size = 2
