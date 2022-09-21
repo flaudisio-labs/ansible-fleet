@@ -1,0 +1,7 @@
+---
+- name: Deploy Atlantis servers
+  hosts: all
+
+  roles:
+    - role: restic
+      tags: [restic]
