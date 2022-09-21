@@ -2,6 +2,32 @@
 
 Playbooks for service provisioning using Ansible.
 
+## Installation
+
+```console
+make install-ansible
+make galaxy-deps
+```
+
+## Usage
+
+1. Enable the virtualenv:
+
+    ```console
+    $ eval $( make activate )
+    $ ansible --version
+    ```
+
+2. Configure any required SSH keys and run Ansible against hosts:
+
+    ```console
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/development/example.pem
+
+    $ ansible-playbook \
+        playbooks/example.yml \
+        -i environments/development/example.ini
+    ```
+
 ## License
 
 Copyright © 2022 FCorp. All rights reserved.
