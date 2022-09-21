@@ -23,9 +23,7 @@ $ make galaxy-deps
     ```console
     $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/development/example.pem
 
-    $ ansible-playbook \
-        playbooks/example.yml \
-        -i environments/development/example.ini
+    $ ansible-playbook playbooks/example.yml -i inventories/<provider>/<env>/example.ini
     ```
 
 ## License
