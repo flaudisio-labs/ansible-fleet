@@ -5,8 +5,8 @@ Playbooks for service provisioning using Ansible.
 ## Installation
 
 ```console
-make install-ansible
-make galaxy-deps
+$ make install-ansible
+$ make galaxy-deps
 ```
 
 ## Usage
