@@ -1,0 +1,10 @@
+---
+- name: Single-shot backup tasks
+  hosts: all
+  tags:
+    - backup
+
+  tasks:
+    - name: Run wrestic backup
+      ansible.builtin.command: >
+        wrestic backup
