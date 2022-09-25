@@ -1,0 +1,14 @@
+---
+wrestic_bin_path: /usr/local/bin/wrestic
+wrestic_config_path: /etc/wrestic.env
+wrestic_excludes_path: /etc/wrestic-excludes.txt
+wrestic_log_path: /var/log/wrestic.log
+
+wrestic_hostname: ""
+wrestic_password: ""
+
+wrestic_bucket_endpoint: s3.us-west-002.backblazeb2.com
+wrestic_bucket_name: ""
+
+wrestic_bucket_access_key: ""
+wrestic_bucket_secret_key: ""
