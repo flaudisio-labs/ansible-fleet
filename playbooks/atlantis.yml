@@ -5,3 +5,5 @@
   roles:
     - role: restic
       tags: [restic]
+    - role: wrestic
+      tags: [wrestic]
