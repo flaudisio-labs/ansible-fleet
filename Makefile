@@ -47,3 +47,10 @@ activate:  ## Print the virtualenv activation command. Usage: eval $( make activ
 .PHONY: clean-virtualenv
 clean-virtualenv:  ## Remove the Ansible virtualenv
 	rm -rf '$(VENV_DIR)'
+
+.PHONY: vault-password-file
+vault-password-file: VAULT_PASSWORD_FILE := $(shell grep 'vault_password_file' ansible.cfg | tr -d ' ' | cut -d '=' -f 2)
+vault-password-file:  ## Create the Ansible Vault password file
+	doppler secrets get 'ANSIBLE_VAULT_PASSWORD' --project ansible-playbooks --config production --plain > $(VAULT_PASSWORD_FILE)
+	@echo
+	@echo "File '$(VAULT_PASSWORD_FILE)' successfully created!"

@@ -18,11 +18,16 @@ $ make galaxy-deps
     $ ansible --version
     ```
 
-2. Configure any required SSH keys and run Ansible against hosts:
+1. Create the Vault password file:
+
+    ```console
+    $ make vault-password-file
+    ```
+
+1. Configure any required SSH keys and run Ansible against hosts:
 
     ```console
     $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
-
     $ ansible all -i inventories/production/example.ini -m ping
     $ ansible-playbook playbooks/example.yml -i inventories/production/example.ini
     ```
