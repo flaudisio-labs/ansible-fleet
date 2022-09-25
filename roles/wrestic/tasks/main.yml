@@ -1,0 +1,59 @@
+---
+- name: Install script
+  ansible.builtin.copy:
+    src: wrestic.sh
+    dest: "{{ wrestic_bin_path }}"
+    owner: root
+    group: root
+    mode: 0755
+  tags: wrestic:install
+
+- name: Create main configuration
+  ansible.builtin.template:
+    src: wrestic.env.j2
+    dest: "{{ wrestic_config_path }}"
+    owner: root
+    group: root
+    mode: 0600
+  tags: wrestic:config
+
+- name: Create excludes configuration
+  ansible.builtin.template:
+    src: wrestic-excludes.txt.j2
+    dest: "{{ wrestic_excludes_path }}"
+    owner: root
+    group: root
+    mode: 0644
+  tags: wrestic:config
+
+- name: Initialize repository
+  ansible.builtin.command: >
+    wrestic init
+  register: wrestic_init
+  changed_when: >
+    'created restic repository' in wrestic_init.stdout
+  failed_when: >
+    wrestic_init.rc != 0 and 'repository master key and config already initialized' not in wrestic_init.stderr
+  check_mode: false
+  tags: wrestic:init
+
+- name: Configure cron environment variables
+  ansible.builtin.cron:
+    env: true
+    name: PATH
+    job: /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+    user: root
+    cron_file: wrestic
+    state: present
+  tags: wrestic:cron
+
+- name: Configure cron job
+  ansible.builtin.cron:
+    name: wrestic backup
+    minute: "40"
+    user: root
+    job: >
+      nice -n 12 wrestic backup >> {{ wrestic_log_path }} 2>&1
+    cron_file: wrestic
+    state: present
+  tags: wrestic:cron
