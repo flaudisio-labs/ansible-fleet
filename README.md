@@ -21,9 +21,10 @@ $ make galaxy-deps
 2. Configure any required SSH keys and run Ansible against hosts:
 
     ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/development/example.pem
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
 
-    $ ansible-playbook playbooks/example.yml -i inventories/<provider>/<env>/example.ini
+    $ ansible all -i inventories/production/example.ini -m ping
+    $ ansible-playbook playbooks/example.yml -i inventories/production/example.ini
     ```
 
 ## License
