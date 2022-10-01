@@ -30,7 +30,7 @@ install-ansible:  ## Install Ansible in a virtualenv
 
 .PHONY: galaxy-deps
 galaxy-deps:  ## Install Galaxy dependencies from requirements.yml
-	ansible-galaxy collection install --requirements-file requirements.yml --collections-path collections_external/
+	ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path collections_external/
 	@echo
 	ansible-galaxy role install --role-file requirements.yml --roles-path roles_external/
 	@echo
