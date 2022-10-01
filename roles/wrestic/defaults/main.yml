@@ -12,3 +12,19 @@ wrestic_bucket_name: ""
 
 wrestic_bucket_access_key: ""
 wrestic_bucket_secret_key: ""
+
+# Retention policy
+wrestic_keep_last: "5"
+wrestic_keep_within: "5d"
+wrestic_keep_daily: "7"
+wrestic_keep_weekly: "4"
+wrestic_keep_monthly: "12"
+wrestic_keep_yearly: "1"
+wrestic_keep_tags: []
+
+wrestic_backup_dirs:
+  - /etc
+  - /home
+  - /opt/docker
+  - /root
+  - /usr/local/bin
