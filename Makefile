@@ -1,3 +1,6 @@
+COLLECTIONS_EXTERNAL_DIR := collections_external
+ROLES_EXTERNAL_DIR := roles_external
+
 VENV_DIR := $(HOME)/.virtualenvs/fcorp-ansible-playbooks
 
 export PATH := $(VENV_DIR)/bin:$(PATH)
@@ -25,28 +28,29 @@ install-ansible:  ## Install Ansible in a virtualenv
 	@[ -d '$(VENV_DIR)' ] && echo "\nVirtualenv is ready on '$(VENV_DIR)' directory!\n" || true
 	pip install -r requirements.txt
 	@echo
-	@echo 'Done! Run "make galaxy-deps" to install Galaxy dependencies.'
+	@echo 'Done! Run "make install-galaxy-deps" to install Galaxy dependencies.'
 	@echo
 
-.PHONY: galaxy-deps
-galaxy-deps:  ## Install Galaxy dependencies from requirements.yml
-	ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path collections_external/
+.PHONY: install-galaxy-deps
+install-galaxy-deps:  ## Install Galaxy dependencies from requirements.yml
+	ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '$(COLLECTIONS_EXTERNAL_DIR)'
 	@echo
-	ansible-galaxy role install --role-file requirements.yml --roles-path roles_external/
+	ansible-galaxy role install --role-file requirements.yml --roles-path '$(ROLES_EXTERNAL_DIR)'
 	@echo
 	@echo 'Done! Run "eval $$( make activate )" to use Ansible in the current shell.'
 	@echo
 
-.PHONY: all
-all: install-ansible galaxy-deps  ## Install Ansible and Galaxy dependencies
+.PHONY: install-all
+install-all: install-ansible install-galaxy-deps  ## Install Ansible and Galaxy dependencies
 
 .PHONY: activate
 activate:  ## Print the virtualenv activation command. Usage: eval $( make activate )
 	@echo source $(VENV_DIR)/bin/activate
 
-.PHONY: clean-virtualenv
-clean-virtualenv:  ## Remove the Ansible virtualenv
+.PHONY: uninstall
+uninstall:  ## Remove the Ansible virtualenv
 	rm -rf '$(VENV_DIR)'
+	rm -rf '$(COLLECTIONS_EXTERNAL_DIR)' '$(ROLES_EXTERNAL_DIR)'
 
 .PHONY: vault-password-file
 vault-password-file: VAULT_PASSWORD_FILE := $(shell grep 'vault_password_file' ansible.cfg | tr -d ' ' | cut -d '=' -f 2)

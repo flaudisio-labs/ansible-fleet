@@ -6,7 +6,7 @@ Playbooks for service provisioning using Ansible.
 
 ```console
 $ make install-ansible
-$ make galaxy-deps
+$ make install-galaxy-deps
 ```
 
 ## Usage
@@ -31,6 +31,14 @@ $ make galaxy-deps
     $ ansible all -i environments/oracle/production/example.ini -m ping
     $ ansible-playbook playbooks/example.yml -i environments/oracle/production/example.ini
     ```
+
+## Cleanup
+
+To remove the Ansible virtualenv and downloaded collections/roles, run:
+
+```console
+$ make uninstall
+```
 
 ## License
 
