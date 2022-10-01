@@ -6,12 +6,12 @@ repos:
       - id: check-added-large-files
       - id: check-executables-have-shebangs
       - id: check-merge-conflict
+      - id: detect-private-key
       - id: end-of-file-fixer
       - id: fix-byte-order-marker
       - id: mixed-line-ending
       - id: trailing-whitespace
         args: [ --markdown-linebreak-ext=md ]
-        exclude: \.bumpversion\.cfg$
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.28.0
     hooks:
