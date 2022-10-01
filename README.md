@@ -28,8 +28,8 @@ $ make galaxy-deps
 
     ```console
     $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
-    $ ansible all -i inventories/production/example.ini -m ping
-    $ ansible-playbook playbooks/example.yml -i inventories/production/example.ini
+    $ ansible all -i environments/oracle/production/example.ini -m ping
+    $ ansible-playbook playbooks/example.yml -i environments/oracle/production/example.ini
     ```
 
 ## License
