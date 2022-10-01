@@ -50,7 +50,11 @@
 - name: Configure cron job
   ansible.builtin.cron:
     name: wrestic backup
-    minute: "40"
+    minute: "{{ wrestic_cron_minute }}"
+    hour: "{{ wrestic_cron_hour }}"
+    day: "{{ wrestic_cron_day }}"
+    month: "{{ wrestic_cron_month }}"
+    weekday: "{{ wrestic_cron_weekday }}"
     user: root
     job: >
       nice -n 12 wrestic backup >> {{ wrestic_log_path }} 2>&1

@@ -28,3 +28,9 @@ wrestic_backup_dirs:
   - /opt/docker
   - /root
   - /usr/local/bin
+
+wrestic_cron_minute: "40"
+wrestic_cron_hour: "*"
+wrestic_cron_day: "*"
+wrestic_cron_month: "*"
+wrestic_cron_weekday: "*"
