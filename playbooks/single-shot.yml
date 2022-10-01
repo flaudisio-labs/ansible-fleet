@@ -1,5 +1,5 @@
 ---
-- name: Single-shot backup tasks
+- name: Backup tasks
   hosts: all
   tags:
     - backup
@@ -8,3 +8,23 @@
     - name: Run wrestic backup
       ansible.builtin.command: >
         wrestic backup
+
+- name: System update
+  hosts: all
+  tags:
+    - system-update
+
+  tasks:
+    - name: Update all packages
+      ansible.builtin.apt:
+        name: "*"
+        state: latest
+        update_cache: true
+        cache_valid_time: 3600
+      tags: system-update:packages
+
+    - name: Remove dependencies that are no longer required
+      ansible.builtin.apt:
+        autoremove: true
+        purge: true
+      tags: system-update:autoremove
