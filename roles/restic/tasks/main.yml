@@ -23,12 +23,12 @@
 
     - name: Install binary
       shell: >
-        bzip2 --decompress --stdout /tmp/restic.bz2 > {{ restic_path }}
+        bzip2 --decompress --stdout /tmp/restic.bz2 > {{ restic_bin_path }}
       tags: restic:install
 
     - name: Ensure executable has the right permissions
       file:
-        path: "{{ restic_path }}"
+        path: "{{ restic_bin_path }}"
         state: file
         owner: root
         group: root
