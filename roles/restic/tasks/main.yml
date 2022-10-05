@@ -1,6 +1,6 @@
 ---
 - name: Check if restic {{ restic_version }} is installed
-  shell: restic version || true
+  ansible.builtin.shell: restic version || true
   register: restic_check
   changed_when: false
   tags: restic:install
@@ -11,7 +11,7 @@
     or restic_version not in restic_check.stdout_lines[0]
   block:
     - name: Download archive
-      get_url:
+      ansible.builtin.get_url:
         url: "{{ restic_dl_url }}"
         dest: /tmp/restic.bz2
         checksum: sha256:{{ restic_sha256_checksum }}
@@ -22,12 +22,12 @@
       tags: restic:install
 
     - name: Install binary
-      shell: >
+      ansible.builtin.shell: >
         bzip2 --decompress --stdout /tmp/restic.bz2 > {{ restic_bin_path }}
       tags: restic:install
 
     - name: Ensure executable has the right permissions
-      file:
+      ansible.builtin.file:
         path: "{{ restic_bin_path }}"
         state: file
         owner: root
@@ -36,7 +36,7 @@
       tags: restic:install
 
     - name: Configure Bash completion
-      command: >
+      ansible.builtin.command: >
         restic generate --bash-completion /etc/bash_completion.d/restic
       when: restic_configure_completion
       tags: restic:config
