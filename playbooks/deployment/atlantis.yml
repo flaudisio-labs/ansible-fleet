@@ -7,3 +7,7 @@
       tags: [restic]
     - role: wrestic
       tags: [wrestic]
+    - role: docker
+      tags: [docker]
+      vars:
+        docker_compose_version: v2.11.2
