@@ -38,4 +38,5 @@
     - name: Configure Bash completion
       command: >
         restic generate --bash-completion /etc/bash_completion.d/restic
+      when: restic_configure_completion
       tags: restic:config
