@@ -1,0 +1,14 @@
+---
+- name: Backup tasks
+  hosts: all
+
+  tasks:
+    - name: Run backup
+      ansible.builtin.command: >
+        wrestic backup
+      tags: backup:run
+
+    - name: Apply retention policy
+      ansible.builtin.command: >
+        wrestic forget
+      tags: backup:policy

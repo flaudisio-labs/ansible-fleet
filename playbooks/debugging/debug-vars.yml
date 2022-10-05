@@ -1,5 +1,5 @@
 ---
-- name: Debug all variables
+- name: Debug variables
   hosts: all
 
   # Inspired by https://gryzli.info/2017/12/21/ansible-debug-print-variables/
