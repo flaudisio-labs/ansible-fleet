@@ -1,0 +1,35 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ caddy_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: caddy:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ caddy_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
+  tags: caddy:config
+
+- name: Create Caddyfile
+  ansible.builtin.copy:
+    content: "{{ caddy_config }}"
+    dest: "{{ caddy_install_dir }}/Caddyfile"
+    owner: root
+    group: root
+    mode: 0644
+  notify: Restart Caddy
+  tags: caddy:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: caddy
+    project_src: "{{ caddy_install_dir }}"
+    state: present
+  tags: caddy:service

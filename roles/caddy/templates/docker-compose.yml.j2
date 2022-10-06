@@ -1,0 +1,24 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "3.7"
+
+services:
+  caddy:
+    image: {{ caddy_image_repo }}:{{ caddy_image_tag }}
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      {% for port in caddy_container_ports %}
+      - {{ port }}
+      {% endfor %}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data
+      - ./config:/config
+    networks:
+      - caddy
+
+networks:
+  caddy:
+    name: caddy
