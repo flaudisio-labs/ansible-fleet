@@ -12,3 +12,7 @@
       tags: [wrestic]
     - role: docker
       tags: [docker]
+    - role: frps
+      tags: [frps]
+    - role: caddy
+      tags: [caddy]
