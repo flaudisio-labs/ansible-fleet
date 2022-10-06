@@ -40,6 +40,23 @@ To remove the Ansible virtualenv and downloaded collections/roles, run:
 $ make uninstall
 ```
 
+## Bootstrapping new servers
+
+New servers only need the `python3` executable, but we create a virtualenv to install dependencies required by some Ansible
+modules used by this repository (e.g. `community.docker.docker_compose`). The virtualenv path is defined in both
+[`ansible.cfg`](ansible.cfg) and the [bootstrap playbook](playbooks/deployment/bootstrap.yml).
+
+To bootstrap a server, follow the steps below:
+
+1. Add the new server to an inventory file (e.g. `inventories/oracle/production/servers.ini`)
+1. Connect to the VPN
+1. Run the bootstrap playbook:
+
+    ```console
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
+    $ ansible-playbook playbooks/deployment/bootstrap.yml -i inventories/example/production/example.ini
+    ```
+
 ## License
 
 Copyright © 2022 FCorp. All rights reserved.
