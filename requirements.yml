@@ -4,6 +4,8 @@ collections:
     version: ">=5.6,<6.0"
   - name: community.aws
     version: ">=4.2,<5.0"
+  - name: community.docker
+    version: ">=3.1,<4.0"
 
 roles:
   - src: geerlingguy.docker
