@@ -1,0 +1,36 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ frps_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: frps:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ frps_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
+  tags: frps:config
+
+- name: Create the config file
+  ansible.builtin.template:
+    src: frps.ini.j2
+    dest: "{{ frps_install_dir }}/frps.ini"
+    owner: root
+    group: root
+    # TODO: find a way to use 0600 without permission errors
+    mode: 0644
+  notify: Restart frps
+  tags: frps:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: frps
+    project_src: "{{ frps_install_dir }}"
+    state: present
+  tags: frps:service

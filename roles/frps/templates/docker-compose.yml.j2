@@ -1,0 +1,26 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+services:
+  frps:
+    image: {{ frps_image_repo }}:{{ frps_version }}
+    container_name: frps
+    restart: unless-stopped
+    volumes:
+      - ./frps.ini:/etc/frps.ini:ro
+    {% if frps_network_name == "host" %}
+    network_mode: host
+    {% else %}
+    ports:
+      - "{{ frps_external_port }}:{{ frps_bind_port }}"
+    networks:
+      - {{ frps_network_name }}
+    {% endif %}
+
+{% if frps_network_name != "host" %}
+networks:
+  {{ frps_network_name }}:
+    external: true
+{% endif %}
