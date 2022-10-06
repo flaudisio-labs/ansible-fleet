@@ -1,0 +1,6 @@
+---
+- name: Restart frps
+  community.docker.docker_compose:
+    project_name: frps
+    project_src: "{{ frps_install_dir }}"
+    restarted: true
