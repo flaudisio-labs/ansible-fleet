@@ -1,0 +1,7 @@
+---
+- name: Deploy fleet
+  hosts: all
+
+  roles:
+    - role: base
+      tags: [base]
