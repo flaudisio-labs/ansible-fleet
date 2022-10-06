@@ -2,6 +2,9 @@
 - name: Deploy Atlantis servers
   hosts: all
 
+  vars:
+    docker_compose_version: v2.11.2
+
   roles:
     - role: restic
       tags: [restic]
@@ -9,5 +12,3 @@
       tags: [wrestic]
     - role: docker
       tags: [docker]
-      vars:
-        docker_compose_version: v2.11.2
