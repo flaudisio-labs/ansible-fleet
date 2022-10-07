@@ -16,3 +16,5 @@
       tags: [frps]
     - role: caddy
       tags: [caddy]
+    - role: wireguard
+      tags: [wireguard]
