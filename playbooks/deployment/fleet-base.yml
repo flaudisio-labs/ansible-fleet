@@ -1,0 +1,16 @@
+---
+- name: Deploy fleet servers
+  hosts: all
+
+  vars:
+    docker_compose_version: v2.11.2
+
+  roles:
+    - role: iptables
+      tags: [iptables]
+    - role: restic
+      tags: [restic]
+    - role: wrestic
+      tags: [wrestic]
+    - role: docker
+      tags: [docker]

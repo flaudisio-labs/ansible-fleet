@@ -1,0 +1,25 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ excalidraw_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: excalidraw:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ excalidraw_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
+  tags: excalidraw:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: excalidraw
+    project_src: "{{ excalidraw_install_dir }}"
+    state: present
+  tags: excalidraw:service
