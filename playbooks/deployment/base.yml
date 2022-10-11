@@ -1,0 +1,7 @@
+---
+- name: Base roles for all nodes
+  hosts: all
+
+  roles:
+    - role: base
+      tags: [base]
