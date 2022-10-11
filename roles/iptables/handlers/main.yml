@@ -3,13 +3,13 @@
   ansible.builtin.command: >
     netfilter-persistent flush
   listen:
-    - netfilter-persistent-flush
+    - iptables-reload-netfilter-persistent
 
 - name: Run netfilter-persistent reload
   ansible.builtin.command: >
     netfilter-persistent reload
   listen:
-    - netfilter-persistent-reload
+    - iptables-reload-netfilter-persistent
 
 - name: Populate service facts
   ansible.builtin.service_facts:
