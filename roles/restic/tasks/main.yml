@@ -1,4 +1,9 @@
 ---
+- name: Include architecture-specific variables
+  ansible.builtin.include_vars:
+    file: "{{ ansible_architecture }}.yml"
+  tags: restic:install
+
 - name: Check if restic {{ restic_version }} is installed
   ansible.builtin.shell: restic version || true
   register: restic_check

@@ -10,17 +10,17 @@ services:
     restart: unless-stopped
     volumes:
       - ./frps.ini:/etc/frps.ini:ro
-    {% if frps_network_name == "host" %}
+    {% if frps_network == "host" %}
     network_mode: host
     {% else %}
     ports:
       - "{{ frps_external_port }}:{{ frps_bind_port }}"
     networks:
-      - {{ frps_network_name }}
+      - {{ frps_network }}
     {% endif %}
 
-{% if frps_network_name != "host" %}
+{% if frps_network != "host" %}
 networks:
-  {{ frps_network_name }}:
+  {{ frps_network }}:
     external: true
 {% endif %}

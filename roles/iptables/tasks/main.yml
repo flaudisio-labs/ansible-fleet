@@ -1,0 +1,22 @@
+---
+- name: Ensure packages are installed
+  ansible.builtin.apt:
+    name:
+      - iptables-persistent
+      - netfilter-persistent
+    state: present
+  tags: iptables:packages
+
+- name: Configure rules
+  ansible.builtin.template:
+    src: rules.v4.j2
+    dest: /etc/iptables/rules.v4
+    owner: root
+    group: root
+    mode: 0644
+    validate: iptables-restore --test %s
+  notify:
+    - netfilter-persistent-flush
+    - netfilter-persistent-reload
+    - iptables-restart-docker
+  tags: iptables:config

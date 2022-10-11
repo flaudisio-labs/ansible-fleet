@@ -1,0 +1,8 @@
+---
+iptables_allow_tcp_ports: []
+
+iptables_allow_udp_ports: []
+
+# iptables_nat_rules:
+#   - -A POSTROUTING -o {{ ansible_default_ipv4.interface }} -j MASQUERADE
+iptables_nat_rules: []

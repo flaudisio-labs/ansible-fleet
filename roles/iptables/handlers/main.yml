@@ -1,0 +1,27 @@
+---
+- name: Run netfilter-persistent flush
+  ansible.builtin.command: >
+    netfilter-persistent flush
+  listen:
+    - netfilter-persistent-flush
+
+- name: Run netfilter-persistent reload
+  ansible.builtin.command: >
+    netfilter-persistent reload
+  listen:
+    - netfilter-persistent-reload
+
+- name: Populate service facts
+  ansible.builtin.service_facts:
+  listen:
+    - iptables-restart-docker
+
+# Required to make Docker recreate its iptables rules
+- name: Restart Docker service (if applicable)
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+  when: >
+    'docker' in ansible_facts.services
+  listen:
+    - iptables-restart-docker
