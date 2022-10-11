@@ -1,0 +1,22 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+services:
+  excalidraw:
+    image: {{ excalidraw_image_repo }}:{{ excalidraw_image_tag }}
+    container_name: excalidraw
+    restart: unless-stopped
+    ports:
+      - "{{ excalidraw_port }}:80"
+    {% if excalidraw_network != "" %}
+    networks:
+      - {{ excalidraw_network }}
+    {% endif %}
+
+{% if excalidraw_network != "" %}
+networks:
+  {{ excalidraw_network }}:
+    external: true
+{% endif %}
