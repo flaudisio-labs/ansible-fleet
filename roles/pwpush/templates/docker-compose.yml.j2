@@ -1,0 +1,22 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+services:
+  pwpush:
+    image: {{ pwpush_image_repo }}:{{ pwpush_image_tag }}
+    container_name: pwpush
+    restart: unless-stopped
+    ports:
+      - "{{ pwpush_port }}:5100"
+    {% if pwpush_network != "" %}
+    networks:
+      - {{ pwpush_network }}
+    {% endif %}
+
+{% if pwpush_network != "" %}
+networks:
+  {{ pwpush_network }}:
+    external: true
+{% endif %}

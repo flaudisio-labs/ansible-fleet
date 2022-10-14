@@ -8,3 +8,5 @@
   roles:
     - role: excalidraw
       tags: [excalidraw]
+    - role: pwpush
+      tags: [pwpush]
