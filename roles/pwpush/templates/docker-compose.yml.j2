@@ -10,6 +10,10 @@ services:
     restart: unless-stopped
     ports:
       - "{{ pwpush_port }}:5100"
+    environment:
+      PWP__BRAND__TITLE: "{{ pwpush_brand_title }}"
+      PWP__BRAND__TAGLINE: "{{ pwpush_brand_tagline }}"
+      PWP__BRAND__SHOW_FOOTER_MENU: "{{ pwpush_brand_show_footer_menu }}"
     {% if pwpush_network != "" %}
     networks:
       - {{ pwpush_network }}
