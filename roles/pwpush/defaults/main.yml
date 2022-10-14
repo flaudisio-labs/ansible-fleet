@@ -1,0 +1,9 @@
+---
+pwpush_image_repo: pglombardo/pwpush-ephemeral
+pwpush_image_tag: 1.17.6
+
+pwpush_install_dir: /opt/fcorp/docker-stack/pwpush
+
+pwpush_port: 19051
+
+pwpush_network: ""
