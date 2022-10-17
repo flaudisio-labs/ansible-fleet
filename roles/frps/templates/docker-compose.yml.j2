@@ -12,7 +12,9 @@ services:
       - ./frps.ini:/etc/frps.ini:ro
     {% if frps_network == "" %}
     ports:
-      - "{{ frps_external_port }}:{{ frps_bind_port }}"
+      - "{{ frps_bind_port }}:{{ frps_bind_port }}"
+      - "{{ frps_vhost_http_port }}:{{ frps_vhost_http_port }}"
+      - "{{ frps_dashboard_port }}:{{ frps_dashboard_port }}"
     {% else %}
     networks:
       - {{ frps_network }}
