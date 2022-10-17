@@ -22,7 +22,3 @@
           - docker-compose==1.*
         virtualenv: "{{ bootstrap_venv_dir }}"
         virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
-
-- name: Include the base playbook
-  ansible.builtin.import_playbook: base.yml
-  tags: [base]

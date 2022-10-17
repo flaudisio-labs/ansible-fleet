@@ -6,6 +6,8 @@
     docker_compose_version: v2.11.2
 
   roles:
+    - role: base
+      tags: [base]
     - role: restic
       tags: [restic]
     - role: wrestic
