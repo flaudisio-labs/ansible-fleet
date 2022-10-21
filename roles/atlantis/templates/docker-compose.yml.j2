@@ -1,0 +1,58 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+services:
+  atlantis:
+    image: {{ atlantis_image_repo }}:{{ atlantis_image_tag }}
+    container_name: atlantis
+    restart: unless-stopped
+    volumes:
+      - {{ atlantis_volume_base_dir }}/data/atlantis:/data/atlantis
+      - {{ atlantis_volume_base_dir }}/data/tf-plugin-cache:/data/tf-plugin-cache
+    environment:
+      # Atlantis
+      ATLANTIS_ATLANTIS_URL: {{ atlantis_url }}
+      ATLANTIS_LOG_LEVEL: {{ atlantis_log_level }}
+      ATLANTIS_WRITE_GIT_CREDS: "{{ atlantis_write_git_creds }}"
+      ATLANTIS_REPO_ALLOWLIST: "{{ atlantis_repo_allowlist }}"
+      ATLANTIS_VCS_STATUS_NAME: {{ atlantis_vcs_status_name }}
+      ATLANTIS_GITLAB_HOSTNAME: {{ atlantis_gitlab_hostname }}
+      ATLANTIS_GITLAB_USER: {{ atlantis_gitlab_user }}
+      ATLANTIS_GITLAB_TOKEN: "{{ atlantis_gitlab_token }}"
+      ATLANTIS_GITLAB_WEBHOOK_SECRET: "{{ atlantis_gitlab_webhook_secret }}"
+      ATLANTIS_AUTOMERGE: "{{ atlantis_automerge }}"
+      ATLANTIS_DISABLE_APPLY_ALL: "{{ atlantis_disable_apply_all }}"
+      ATLANTIS_DISABLE_AUTOPLAN: "{{ atlantis_disable_autoplan }}"
+      # Terraform state
+      AWS_ACCESS_KEY_ID: "{{ atlantis_aws_access_key_id }}"
+      AWS_SECRET_ACCESS_KEY: "{{ atlantis_aws_secret_access_key }}"
+      # Backblaze B2
+      B2_APPLICATION_KEY_ID: "{{ atlantis_b2_application_key_id }}"
+      B2_APPLICATION_KEY: "{{ atlantis_b2_application_key }}"
+      # Cloudflare
+      CLOUDFLARE_API_TOKEN: "{{ atlantis_cloudflare_api_token }}"
+      # DigitalOcean
+      DIGITALOCEAN_ACCESS_TOKEN: "{{ atlantis_digitalocean_access_token }}"
+      # Doppler
+      DOPPLER_TOKEN: "{{ atlantis_doppler_token }}"
+      # Oracle Cloud
+      OCI_PRIVATE_KEY: "{{ atlantis_oci_private_key | replace(' ', '') }}"
+      TF_VAR__oci_user_ocid: "{{ atlantis_oci_user_id }}"
+      TF_VAR__oci_fingerprint: "{{ atlantis_oci_fingerprint }}"
+      TF_VAR__oci_tenancy_ocid: "{{ atlantis_oci_tenancy }}"
+      TF_VAR__oci_private_key_path: /oci/api_key.pem
+    {% if atlantis_network == "" %}
+    ports:
+      - "{{ atlantis_port }}:4141"
+    {% else %}
+    networks:
+      - {{ atlantis_network }}
+    {% endif %}
+
+{% if atlantis_network != "" %}
+networks:
+  {{ atlantis_network }}:
+    external: true
+{% endif %}
