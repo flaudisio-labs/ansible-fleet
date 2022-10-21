@@ -25,6 +25,10 @@ atlantis_automerge: "true"
 atlantis_disable_apply_all: "false"
 atlantis_disable_autoplan: "false"
 
+atlantis_web_basic_auth: "false"
+atlantis_web_username: ""
+atlantis_web_password: ""
+
 # Terraform state
 atlantis_aws_access_key_id: ""
 atlantis_aws_secret_access_key: ""
