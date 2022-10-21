@@ -1,0 +1,54 @@
+---
+atlantis_image_repo: flaudisio/atlantis
+atlantis_image_tag: "0.20"
+
+atlantis_install_dir: /opt/fcorp/docker-stack/atlantis
+atlantis_volume_base_dir: /srv/fcorp/docker-stack/atlantis
+
+atlantis_port: 4141
+
+atlantis_network: ""
+
+atlantis_url: https://atlantis.example.com
+atlantis_log_level: info  # <debug|info|warn|error>
+
+atlantis_write_git_creds: "true"
+atlantis_repo_allowlist: "gitlab.com/example/my-repo"
+atlantis_vcs_status_name: atlantis
+
+atlantis_gitlab_hostname: gitlab.com
+atlantis_gitlab_user: atlantis
+atlantis_gitlab_token: ChangeMe!123
+atlantis_gitlab_webhook_secret: ChangeMe!123
+
+atlantis_automerge: "true"
+atlantis_disable_apply_all: "false"
+atlantis_disable_autoplan: "false"
+
+atlantis_web_basic_auth: "false"
+atlantis_web_username: ""
+atlantis_web_password: ""
+
+# Terraform state
+atlantis_aws_access_key_id: ""
+atlantis_aws_secret_access_key: ""
+
+# Backblaze B2
+atlantis_b2_application_key_id: ""
+atlantis_b2_application_key: ""
+
+# Cloudflare
+atlantis_cloudflare_api_token: ""
+
+# DigitalOcean
+atlantis_digitalocean_access_token: ""
+
+# Doppler
+atlantis_doppler_token: ""
+
+# Oracle Cloud
+atlantis_oci_user_id: ""
+atlantis_oci_fingerprint: ""
+atlantis_oci_tenancy: ""
+atlantis_oci_region: ""
+atlantis_oci_private_key: ""

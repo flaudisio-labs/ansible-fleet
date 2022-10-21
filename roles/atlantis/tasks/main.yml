@@ -1,0 +1,32 @@
+---
+- name: Ensure required directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - path: "{{ atlantis_install_dir }}"
+      mode: "0755"
+    - path: "{{ atlantis_volume_base_dir }}"
+      mode: "0700"
+  loop_control:
+    label: "{{ item.path }}"
+  tags: atlantis:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ atlantis_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0600
+  tags: atlantis:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: atlantis
+    project_src: "{{ atlantis_install_dir }}"
+    state: present
+  tags: atlantis:service
