@@ -17,9 +17,9 @@ services:
       ATLANTIS_LOG_LEVEL: {{ atlantis_log_level }}
       ATLANTIS_WRITE_GIT_CREDS: "{{ atlantis_write_git_creds }}"
       ATLANTIS_REPO_ALLOWLIST: "{{ atlantis_repo_allowlist }}"
-      ATLANTIS_VCS_STATUS_NAME: {{ atlantis_vcs_status_name }}
-      ATLANTIS_GITLAB_HOSTNAME: {{ atlantis_gitlab_hostname }}
-      ATLANTIS_GITLAB_USER: {{ atlantis_gitlab_user }}
+      ATLANTIS_VCS_STATUS_NAME: "{{ atlantis_vcs_status_name }}"
+      ATLANTIS_GITLAB_HOSTNAME: "{{ atlantis_gitlab_hostname }}"
+      ATLANTIS_GITLAB_USER: "{{ atlantis_gitlab_user }}"
       ATLANTIS_GITLAB_TOKEN: "{{ atlantis_gitlab_token }}"
       ATLANTIS_GITLAB_WEBHOOK_SECRET: "{{ atlantis_gitlab_webhook_secret }}"
       ATLANTIS_AUTOMERGE: "{{ atlantis_automerge }}"
