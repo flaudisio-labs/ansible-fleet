@@ -33,26 +33,8 @@ atlantis_web_basic_auth: "false"
 atlantis_web_username: ""
 atlantis_web_password: ""
 
-# Terraform state
-atlantis_aws_access_key_id: ""
-atlantis_aws_secret_access_key: ""
-
-# Backblaze B2
-atlantis_b2_application_key_id: ""
-atlantis_b2_application_key: ""
-
-# Cloudflare
-atlantis_cloudflare_api_token: ""
-
-# DigitalOcean
-atlantis_digitalocean_access_token: ""
-
-# Doppler
-atlantis_doppler_token: ""
-
-# Oracle Cloud
-atlantis_oci_user_id: ""
-atlantis_oci_fingerprint: ""
-atlantis_oci_tenancy: ""
-atlantis_oci_region: ""
-atlantis_oci_private_key: ""
+# atlantis_environment_vars:
+#   AWS_ACCESS_KEY_ID: XXXXXXXXXXXXXXXXXXXX
+#   AWS_SECRET_ACCESS_KEY: YYYYYYYYYYYYYYYYYYYYY
+#   CLOUDFLARE_API_TOKEN: ZZZZZZZZZZZZZZZZZZZZ
+atlantis_environment_vars: {}
