@@ -16,10 +16,14 @@ atlantis_write_git_creds: "true"
 atlantis_repo_allowlist: "gitlab.com/example/my-repo"
 atlantis_vcs_status_name: atlantis
 
-atlantis_gitlab_hostname: gitlab.com
-atlantis_gitlab_user: atlantis
-atlantis_gitlab_token: ChangeMe!123
-atlantis_gitlab_webhook_secret: ChangeMe!123
+atlantis_github_user: ""
+atlantis_github_token: ""
+atlantis_github_webhook_secret: ""
+
+atlantis_gitlab_hostname: ""
+atlantis_gitlab_user: ""
+atlantis_gitlab_token: ""
+atlantis_gitlab_webhook_secret: ""
 
 atlantis_automerge: "true"
 atlantis_disable_apply_all: "false"
