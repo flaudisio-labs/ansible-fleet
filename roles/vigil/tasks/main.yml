@@ -1,0 +1,41 @@
+---
+- name: Fail if 'vigil_probe_services' variable is not valid
+  ansible.builtin.fail:
+    msg: The 'vigil_probe_services' must not be an empty string.
+  when: vigil_probe_services == ""
+  tags: always
+
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ vigil_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: vigil:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ vigil_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
+  tags: vigil:config
+
+- name: Create the config file
+  ansible.builtin.template:
+    src: config.cfg.j2
+    dest: "{{ vigil_install_dir }}/config.cfg"
+    owner: root
+    group: root
+    mode: 0600
+  notify: Restart Vigil
+  tags: vigil:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: vigil
+    project_src: "{{ vigil_install_dir }}"
+    state: present
+  tags: vigil:service
