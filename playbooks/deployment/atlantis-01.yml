@@ -9,3 +9,5 @@
       tags: [restic]
     - role: wrestic
       tags: [wrestic]
+    - role: wireguard
+      tags: [wireguard]
