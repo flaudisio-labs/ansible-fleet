@@ -11,3 +11,7 @@
       tags: [wrestic]
     - role: wireguard
       tags: [wireguard]
+    - role: vigil
+      tags: [vigil]
+    - role: caddy
+      tags: [caddy]
