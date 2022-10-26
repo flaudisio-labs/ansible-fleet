@@ -1,0 +1,6 @@
+---
+- name: Restart Vigil
+  community.docker.docker_compose:
+    project_name: vigil
+    project_src: "{{ vigil_install_dir }}"
+    restarted: true
