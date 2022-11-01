@@ -14,4 +14,4 @@ frps_dashboard_port: 7500
 frps_dashboard_user: admin
 frps_dashboard_password: ChangeMe!123
 
-frps_network: ""
+frps_container_network: ""

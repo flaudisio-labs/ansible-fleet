@@ -6,7 +6,7 @@ pwpush_install_dir: /opt/fcorp/docker-stack/pwpush
 
 pwpush_port: 19051
 
-pwpush_network: ""
+pwpush_container_network: ""
 
 # Ref: https://github.com/pglombardo/PasswordPusher/blob/master/Configuration.md#rebranding
 pwpush_brand_title: Password Pusher

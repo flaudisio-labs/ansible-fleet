@@ -6,4 +6,4 @@ excalidraw_install_dir: /opt/fcorp/docker-stack/excalidraw
 
 excalidraw_port: 23080
 
-excalidraw_network: ""
+excalidraw_container_network: ""

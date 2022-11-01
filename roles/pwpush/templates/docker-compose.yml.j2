@@ -15,16 +15,16 @@ services:
       PWP__DEFAULT_LOCALE: "{{ pwpush_default_locale }}"
       PWP__LOG_LEVEL: "{{ pwpush_log_level }}"
       PWP__LOG_TO_STDOUT: "{{ pwpush_log_to_stdout | string | lower }}"
-    {% if pwpush_network == "" %}
+    {% if pwpush_container_network %}
+    networks:
+      - {{ pwpush_container_network }}
+    {% else %}
     ports:
       - "{{ pwpush_port }}:5100"
-    {% else %}
-    networks:
-      - {{ pwpush_network }}
     {% endif %}
 
-{% if pwpush_network != "" %}
+{% if pwpush_container_network %}
 networks:
-  {{ pwpush_network }}:
+  {{ pwpush_container_network }}:
     external: true
 {% endif %}
