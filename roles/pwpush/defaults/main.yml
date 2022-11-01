@@ -11,4 +11,4 @@ pwpush_network: ""
 # Ref: https://github.com/pglombardo/PasswordPusher/blob/master/Configuration.md#rebranding
 pwpush_brand_title: Password Pusher
 pwpush_brand_tagline: Go Ahead. Email Another Password.
-pwpush_brand_show_footer_menu: "true"
+pwpush_brand_show_footer_menu: true
