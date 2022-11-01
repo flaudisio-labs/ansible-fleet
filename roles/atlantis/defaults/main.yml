@@ -38,3 +38,10 @@ atlantis_web_password: ""
 #   AWS_SECRET_ACCESS_KEY: YYYYYYYYYYYYYYYYYYYYY
 #   CLOUDFLARE_API_TOKEN: ZZZZZZZZZZZZZZZZZZZZ
 atlantis_environment_vars: {}
+
+# repos.yaml configuration
+atlantis_config_branch: /^main$/
+atlantis_config_delete_source_branch_on_merge: true
+atlantis_config_apply_requirements:
+  - approved
+  - mergeable

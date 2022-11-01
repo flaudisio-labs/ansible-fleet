@@ -1,0 +1,22 @@
+---
+repos:
+  - id: /.*/
+    workflow: terragrunt
+    branch: {{ atlantis_config_branch }}
+    delete_source_branch_on_merge: {{ atlantis_config_delete_source_branch_on_merge | string | lower }}
+    apply_requirements: {{ atlantis_config_apply_requirements | to_yaml | trim }}
+
+workflows:
+  terragrunt:
+    plan:
+      steps:
+        - env:
+            name: TF_CLI_ARGS
+            value: -no-color
+        - run: terragrunt-wrapper plan -out=$PLANFILE
+    apply:
+      steps:
+        - env:
+            name: TF_CLI_ARGS
+            value: -no-color
+        - run: terragrunt-wrapper apply $PLANFILE
