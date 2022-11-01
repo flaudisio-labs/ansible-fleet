@@ -59,4 +59,4 @@ To bootstrap a server, follow the steps below:
 
 ## License
 
-Copyright © 2022 FCorp. All rights reserved.
+© 2022 FCorp
