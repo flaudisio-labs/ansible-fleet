@@ -33,16 +33,16 @@ services:
       {% for key, value in atlantis_environment_vars.items() %}
       {{ key }}: "{{ value }}"
       {% endfor %}
-    {% if atlantis_network == "" %}
+    {% if atlantis_container_network %}
+    networks:
+      - {{ atlantis_container_network }}
+    {% else %}
     ports:
       - "{{ atlantis_port }}:4141"
-    {% else %}
-    networks:
-      - {{ atlantis_network }}
     {% endif %}
 
-{% if atlantis_network != "" %}
+{% if atlantis_container_network %}
 networks:
-  {{ atlantis_network }}:
+  {{ atlantis_container_network }}:
     external: true
 {% endif %}

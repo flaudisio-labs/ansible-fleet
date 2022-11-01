@@ -10,15 +10,15 @@ services:
     restart: unless-stopped
     volumes:
       - ./config.cfg:/etc/vigil.cfg:ro
-    {% if vigil_container_network == "" %}
-    ports:
-      - "{{ vigil_port }}:{{ vigil_port }}"
-    {% else %}
+    {% if vigil_container_network %}
     networks:
       - {{ vigil_container_network }}
+    {% else %}
+    ports:
+      - "{{ vigil_port }}:{{ vigil_port }}"
     {% endif %}
 
-{% if vigil_container_network != "" %}
+{% if vigil_container_network %}
 networks:
   {{ vigil_container_network }}:
     external: true

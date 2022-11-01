@@ -7,7 +7,7 @@ atlantis_volume_base_dir: /srv/fcorp/docker-stack/atlantis
 
 atlantis_port: 4141
 
-atlantis_network: ""
+atlantis_container_network: ""
 
 atlantis_url: https://atlantis.example.com
 atlantis_log_level: info  # <debug|info|warn|error>

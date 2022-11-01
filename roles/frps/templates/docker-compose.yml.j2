@@ -10,18 +10,18 @@ services:
     restart: unless-stopped
     volumes:
       - ./frps.ini:/etc/frps.ini:ro
-    {% if frps_network == "" %}
+    {% if frps_container_network %}
+    networks:
+      - {{ frps_container_network }}
+    {% else %}
     ports:
       - "{{ frps_bind_port }}:{{ frps_bind_port }}"
       - "{{ frps_vhost_http_port }}:{{ frps_vhost_http_port }}"
       - "{{ frps_dashboard_port }}:{{ frps_dashboard_port }}"
-    {% else %}
-    networks:
-      - {{ frps_network }}
     {% endif %}
 
-{% if frps_network != "" %}
+{% if frps_container_network %}
 networks:
-  {{ frps_network }}:
+  {{ frps_container_network }}:
     external: true
 {% endif %}

@@ -26,7 +26,7 @@ install-ansible:  ## Install Ansible in a virtualenv
 		) \
 	fi
 	@[ -d '$(VENV_DIR)' ] && echo "\nVirtualenv is ready on '$(VENV_DIR)' directory!\n" || true
-	pip install -r requirements.txt
+	pip install --upgrade pip -r requirements.txt
 	@echo
 	@echo 'Done! Run "make install-galaxy-deps" to install Galaxy dependencies.'
 	@echo
