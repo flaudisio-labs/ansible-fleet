@@ -11,6 +11,7 @@ services:
     volumes:
       - {{ atlantis_volume_base_dir }}/data/atlantis:/data/atlantis
       - {{ atlantis_volume_base_dir }}/data/tf-plugin-cache:/data/tf-plugin-cache
+      - ./repos.yaml:/config/repos.yaml:ro
     environment:
       ATLANTIS_ATLANTIS_URL: {{ atlantis_url }}
       ATLANTIS_LOG_LEVEL: {{ atlantis_log_level }}
