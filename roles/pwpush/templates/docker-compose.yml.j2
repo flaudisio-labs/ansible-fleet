@@ -12,6 +12,9 @@ services:
       PWP__BRAND__TITLE: "{{ pwpush_brand_title }}"
       PWP__BRAND__TAGLINE: "{{ pwpush_brand_tagline }}"
       PWP__BRAND__SHOW_FOOTER_MENU: "{{ pwpush_brand_show_footer_menu | string | lower }}"
+      PWP__DEFAULT_LOCALE: "{{ pwpush_default_locale }}"
+      PWP__LOG_LEVEL: "{{ pwpush_log_level }}"
+      PWP__LOG_TO_STDOUT: "{{ pwpush_log_to_stdout | string | lower }}"
     {% if pwpush_network == "" %}
     ports:
       - "{{ pwpush_port }}:5100"
