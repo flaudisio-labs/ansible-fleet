@@ -1,0 +1,44 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+services:
+  transfer:
+    image: {{ transfer_image_repo }}:{{ transfer_image_tag }}
+    container_name: transfer
+    restart: unless-stopped
+    command: --provider {{ transfer_provider }} --listener :{{ transfer_port }}
+    volumes:
+      - {{ transfer_volume_base_dir }}/data:/data
+      - {{ transfer_volume_base_dir }}/temp:/temp
+    environment:
+      BASEDIR: /data
+      TEMP_PATH: /temp
+      HTTP_AUTH_USER: "{{ transfer_http_auth_user }}"
+      HTTP_AUTH_PASS: "{{ transfer_http_auth_pass }}"
+      EMAIL_CONTACT: "{{ transfer_email_contact }}"
+      PURGE_DAYS: "{{ transfer_purge_days }}"
+      PURGE_INTERVAL: "{{ transfer_purge_interval }}"
+      MAX_UPLOAD_SIZE: "{{ transfer_max_upload_size }}"
+      RATE_LIMIT: "{{ transfer_rate_limit }}"
+      {% if transfer_provider == "s3" %}
+      AWS_ACCESS_KEY: "{{ transfer_aws_access_key }}"
+      AWS_SECRET_KEY: "{{ transfer_aws_secret_key }}"
+      BUCKET: "{{ transfer_bucket }}"
+      S3_ENDPOINT: "{{ transfer_s3_endpoint }}"
+      S3_REGION: "{{ transfer_s3_region }}"
+      {% endif %}
+    {% if transfer_container_network %}
+    networks:
+      - {{ transfer_container_network }}
+    {% else %}
+    ports:
+      - "{{ transfer_port }}:{{ transfer_port }}"
+    {% endif %}
+
+{% if transfer_container_network %}
+networks:
+  {{ transfer_container_network }}:
+    external: true
+{% endif %}

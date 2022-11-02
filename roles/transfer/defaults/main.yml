@@ -1,0 +1,27 @@
+---
+transfer_image_repo: dutchcoders/transfer.sh
+transfer_image_tag: v1.4.0
+
+transfer_install_dir: /opt/fcorp/docker-stack/transfer
+transfer_volume_base_dir: /srv/fcorp/docker-stack/transfer
+
+transfer_port: 8080
+
+transfer_container_network: ""
+
+transfer_provider: local
+
+transfer_http_auth_user: ""
+transfer_http_auth_pass: ""
+transfer_email_contact: ""
+transfer_purge_days: 7
+transfer_purge_interval: 1
+transfer_max_upload_size: 104858  # 100 MiB
+transfer_rate_limit: 50
+
+# S3 config (requires 'transfer_provider: s3')
+transfer_aws_access_key: ""
+transfer_aws_secret_key: ""
+transfer_bucket: ""
+transfer_s3_endpoint: ""
+transfer_s3_region: ""

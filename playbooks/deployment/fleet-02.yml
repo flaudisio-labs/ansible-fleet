@@ -1,0 +1,10 @@
+---
+- name: Common fleet playbook
+  ansible.builtin.import_playbook: fleet-base.yml
+
+- name: Deploy fleet-02
+  hosts: fleet-02
+
+  roles:
+    - role: transfer
+      tags: [transfer]
