@@ -2,14 +2,14 @@
 
 Playbooks for service provisioning using Ansible.
 
-## Installation
-
-```console
-$ make install-ansible
-$ make install-galaxy-deps
-```
-
 ## Usage
+
+1. Install Ansible and Galaxy dependencies:
+
+    ```console
+    $ make install-ansible
+    $ make install-galaxy-deps
+    ```
 
 1. Enable the virtualenv:
 
