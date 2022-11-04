@@ -2,3 +2,4 @@
 base_packages:
   - bzip2
   - cron
+  - rsync
