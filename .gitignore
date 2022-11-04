@@ -67,7 +67,9 @@ pip-selfcheck.json
 *.retry
 .vault_password
 
-collections_external/
+collections/*
+!collections/requirements.yml
+
 roles_external/
 
 # ------------------------------------------------------------------------------
