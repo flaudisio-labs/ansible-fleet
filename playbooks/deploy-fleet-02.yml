@@ -1,0 +1,17 @@
+---
+- name: Deploy fleet-02
+  hosts: fleet-02
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: iptables
+      tags: [iptables]
+    - role: restic
+      tags: [restic]
+    - role: wrestic
+      tags: [wrestic]
+    - role: docker
+      tags: [docker]
+    - role: transfer
+      tags: [transfer]

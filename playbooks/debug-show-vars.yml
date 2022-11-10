@@ -4,27 +4,27 @@
 
   # Inspired by https://gryzli.info/2017/12/21/ansible-debug-print-variables/
   tasks:
-    - name: Show 'vars' variable
+    - name: Dump 'vars' variable
       ansible.builtin.debug:
         msg: "{{ vars | to_nice_yaml(indent=2) }}"
       tags: debug:vars
 
-    - name: Show 'environment' variable
+    - name: Dump 'environment' variable
       ansible.builtin.debug:
         msg: "{{ environment | to_nice_yaml(indent=2) }}"
       tags: debug:environment
 
-    - name: Show 'group_names' variable
+    - name: Dump 'group_names' variable
       ansible.builtin.debug:
         msg: "{{ group_names | to_nice_yaml(indent=2) }}"
       tags: debug:group_names
 
-    - name: Show 'groups' variable
+    - name: Dump 'groups' variable
       ansible.builtin.debug:
         msg: "{{ groups | to_nice_yaml(indent=2) }}"
       tags: debug:groups
 
-    - name: Show 'hostvars' variable
+    - name: Dump 'hostvars' variable
       ansible.builtin.debug:
         msg: "{{ hostvars | to_nice_yaml(indent=2) }}"
       tags: debug:hostvars
