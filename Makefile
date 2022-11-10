@@ -50,7 +50,8 @@ activate:  ## Print the virtualenv activation command. Usage: eval $( make activ
 .PHONY: uninstall
 uninstall:  ## Remove the Ansible virtualenv
 	rm -rf '$(VENV_DIR)'
-	rm -rf '$(COLLECTIONS_PATH)' '$(ROLES_PATH)'
+	rm -rf '$(ROLES_PATH)'
+	git clean -fdx -- '$(COLLECTIONS_PATH)'
 
 .PHONY: vault-password-file
 vault-password-file: VAULT_PASSWORD_FILE := $(shell grep 'vault_password_file' ansible.cfg | tr -d ' ' | cut -d '=' -f 2)
