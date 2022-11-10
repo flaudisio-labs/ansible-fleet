@@ -70,7 +70,8 @@ pip-selfcheck.json
 collections/*
 !collections/requirements.yml
 
-roles_external/
+roles/public/*
+!roles/public/README.md
 
 # ------------------------------------------------------------------------------
 # MISC
