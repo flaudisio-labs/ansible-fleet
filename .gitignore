@@ -68,6 +68,7 @@ pip-selfcheck.json
 .vault_password
 
 collections/*
+!collections/README.md
 !collections/requirements.yml
 
 roles/public/*
