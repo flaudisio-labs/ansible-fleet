@@ -2,7 +2,6 @@
 # {{ ansible_managed }}
 
 [server]
-
 log_level = "{{ vigil_log_level }}"
 inet = "0.0.0.0:{{ vigil_port }}"
 workers = {{ vigil_workers }}
@@ -54,5 +53,4 @@ reminder_backoff_limit = {{ vigil_reminder_backoff_limit }}
 {% endif %}
 
 [probe]
-
 {{ vigil_probe_services }}

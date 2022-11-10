@@ -3,3 +3,5 @@ base_packages:
   - bzip2
   - cron
   - rsync
+
+base_prune_docker_images_path: /usr/local/bin/prune-docker-images
