@@ -71,7 +71,7 @@ collections/*
 !collections/requirements.yml
 
 roles/public/*
-!roles/public/README.md
+!roles/public/.gitkeep
 
 # ------------------------------------------------------------------------------
 # MISC
