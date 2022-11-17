@@ -15,10 +15,14 @@
         update_cache: true
         cache_valid_time: 3600
 
-    - name: Create the management virtualenv
+    - name: Install dependencies in the management virtualenv
       ansible.builtin.pip:
         name:
           - docker==6.*
           - docker-compose==1.*
         virtualenv: "{{ bootstrap_venv_dir }}"
         virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
+      register: pip_output
+      changed_when:
+        - '"Requirement already satisfied: docker" not in pip_output.stdout'
+        - '"Requirement already satisfied: docker-compose" not in pip_output.stdout'
