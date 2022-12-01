@@ -16,7 +16,7 @@ lint:  ## Run lint commands
 	pre-commit run --all-files --verbose --show-diff-on-failure --color always
 
 .PHONY: install-ansible
-install-ansible:  ## Install Ansible in a virtualenv
+install-ansible:  ## Install Ansible and dependencies in a virtualenv
 	@if [ -n '$(GITLAB_CI)' ] ; then \
 		echo "NOTE: GitLab CI environment detected, skipping virtualenv creation." ; \
 	elif [ ! -d '$(VENV_DIR)' ] ; then \
@@ -52,9 +52,13 @@ uninstall:  ## Remove the Ansible virtualenv
 	rm -rf '$(VENV_DIR)'
 	git clean -fdx -- '$(COLLECTIONS_PATH)' '$(ROLES_PATH)'
 
-.PHONY: vault-password-file
-vault-password-file: VAULT_PASSWORD_FILE := $(shell grep 'vault_password_file' ansible.cfg | tr -d ' ' | cut -d '=' -f 2)
-vault-password-file:  ## Create the Ansible Vault password file
-	doppler secrets get 'ANSIBLE_VAULT_PASSWORD' --project ansible-playbooks --config production --plain > $(VAULT_PASSWORD_FILE)
+.PHONY: vault-password
+vault-password:  ## Save the Ansible Vault password to the system keyring
+	@echo "Fetching Vault password from Doppler service"
 	@echo
-	@echo "File '$(VAULT_PASSWORD_FILE)' successfully created!"
+	@# Save to a temporary file so the script is not called if the command fails
+	doppler secrets get 'ANSIBLE_VAULT_PASSWORD' --project ansible-playbooks --config production --plain > /tmp/doppler-output
+	cat /tmp/doppler-output | _bin/vault-password.sh set
+	shred -n 5 /tmp/doppler-output
+	@echo
+	@echo "Done!"

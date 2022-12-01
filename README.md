@@ -18,10 +18,10 @@ Playbooks for service provisioning using Ansible.
     $ ansible --version
     ```
 
-1. Create the Vault password file:
+1. Configure the Ansible Vault password:
 
     ```console
-    $ make vault-password-file
+    $ make vault-password
     ```
 
 1. Configure any required SSH keys and run Ansible against hosts:
