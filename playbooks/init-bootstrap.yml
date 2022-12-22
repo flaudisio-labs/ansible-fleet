@@ -23,6 +23,5 @@
         virtualenv: "{{ bootstrap_venv_dir }}"
         virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
       register: pip_output
-      changed_when:
-        - '"Requirement already satisfied: docker" not in pip_output.stdout'
-        - '"Requirement already satisfied: docker-compose" not in pip_output.stdout'
+      changed_when: >
+        (pip_output.stdout_lines | select("match", "^Requirement already satisfied") | length) != (pip_output.stdout_lines | length)
