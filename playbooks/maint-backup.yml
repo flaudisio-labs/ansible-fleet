@@ -2,13 +2,22 @@
 - name: Backup tasks
   hosts: all
 
+  vars:
+    backup_run_prune: false
+
   tasks:
     - name: Run backup
       ansible.builtin.command: >
         wrestic backup
       tags: backup:run
 
-    - name: Apply retention policy
+    - name: Run 'forget' command
       ansible.builtin.command: >
         wrestic forget
-      tags: backup:policy
+      tags: backup:forget
+
+    - name: Run 'prune' command
+      ansible.builtin.command: >
+        wrestic prune
+      when: backup_run_prune | bool
+      tags: backup:prune
