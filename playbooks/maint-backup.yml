@@ -6,7 +6,7 @@
     backup_run_prune: false
 
   tasks:
-    - name: Run backup
+    - name: Run 'backup' command
       ansible.builtin.command: >
         wrestic backup
       tags: backup:run
