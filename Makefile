@@ -1,7 +1,7 @@
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
 
-VENV_DIR := $(HOME)/.virtualenvs/fcorp-ansible-playbooks
+VENV_DIR ?= $(HOME)/.virtualenvs/fcorp-ansible-playbooks
 
 export PATH := $(VENV_DIR)/bin:$(PATH)
 
@@ -63,3 +63,7 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	shred -n 5 /tmp/doppler-output
 	@echo
 	@echo "Done!"
+
+.PHONY: build-semaphore-images
+build-semaphore-images:  ## Build and push Semaphore Docker images
+	SEMAPHORE_IMAGE_REPO="fcorpteam/semaphore" _scripts/build-semaphore-images.py
