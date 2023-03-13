@@ -58,7 +58,7 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	@echo
 	@# Save to a temporary file so the script is not called if the command fails
 	doppler secrets get 'ANSIBLE_VAULT_PASSWORD' --project ansible-playbooks --config production --plain > /tmp/doppler-output
-	cat /tmp/doppler-output | _bin/vault-password.sh set
+	cat /tmp/doppler-output | _scripts/vault-password.sh set
 	shred -n 5 /tmp/doppler-output
 	@echo
 	@echo "Done!"
