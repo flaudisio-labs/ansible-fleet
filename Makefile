@@ -1,7 +1,7 @@
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
 
-VENV_DIR := $(HOME)/.virtualenvs/fcorp-ansible-playbooks
+VENV_DIR ?= $(HOME)/.virtualenvs/fcorp-ansible-playbooks
 
 export PATH := $(VENV_DIR)/bin:$(PATH)
 
@@ -16,6 +16,7 @@ lint:  ## Run lint commands
 	pre-commit run --all-files --verbose --show-diff-on-failure --color always
 
 .PHONY: install-ansible
+install-ansible: REQUIREMENTS ?= _requirements/control-nodes.txt
 install-ansible:  ## Install Ansible and dependencies in a virtualenv
 	@if [ -n '$(GITLAB_CI)' ] ; then \
 		echo "NOTE: GitLab CI environment detected, skipping virtualenv creation." ; \
@@ -26,7 +27,7 @@ install-ansible:  ## Install Ansible and dependencies in a virtualenv
 		) \
 	fi
 	@[ -d '$(VENV_DIR)' ] && echo "\nVirtualenv is ready on '$(VENV_DIR)' directory!\n" || true
-	pip install --upgrade pip -r requirements.txt
+	pip install --upgrade pip -r '$(REQUIREMENTS)'
 	@echo
 	@echo 'Done! Run "make install-galaxy-deps" to install Galaxy dependencies.'
 	@echo
@@ -58,7 +59,11 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	@echo
 	@# Save to a temporary file so the script is not called if the command fails
 	doppler secrets get 'ANSIBLE_VAULT_PASSWORD' --project ansible-playbooks --config production --plain > /tmp/doppler-output
-	cat /tmp/doppler-output | _bin/vault-password.sh set
+	cat /tmp/doppler-output | _scripts/vault-password.sh set
 	shred -n 5 /tmp/doppler-output
 	@echo
 	@echo "Done!"
+
+.PHONY: build-semaphore-images
+build-semaphore-images:  ## Build and push Semaphore Docker images
+	SEMAPHORE_IMAGE_REPO="fcorpteam/semaphore" _scripts/build-semaphore-images.py

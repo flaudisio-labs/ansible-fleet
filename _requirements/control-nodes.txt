@@ -1,0 +1,3 @@
+# Dependencies for Ansible control nodes
+ansible-core==2.14.*
+keyring==23.*
