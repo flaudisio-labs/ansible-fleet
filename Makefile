@@ -65,5 +65,11 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	@echo "Done!"
 
 .PHONY: build-semaphore-images
-build-semaphore-images:  ## Build and push Semaphore Docker images
-	SEMAPHORE_IMAGE_REPO="fcorpteam/semaphore" _scripts/build-semaphore-images.py
+build-semaphore-images: REPO ?= fcorpteam/semaphore
+build-semaphore-images:  ## Build and push Semaphore Docker images (optional: REPO=example/semaphore)
+	SEMAPHORE_IMAGE_REPO=$(REPO) _scripts/build-images.py semaphore
+
+.PHONY: build-housekeeper-images
+build-housekeeper-images: REPO ?= fcorpteam/semaphore-housekeeper
+build-housekeeper-images:  ## Build and push Semaphore Housekeeper Docker images (optional: REPO=example/housekeeper)
+	HOUSEKEEPER_IMAGE_REPO=$(REPO) _scripts/build-images.py housekeeper
