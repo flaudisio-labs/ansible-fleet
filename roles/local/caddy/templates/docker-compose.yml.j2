@@ -18,6 +18,8 @@ services:
       - ./config:/config
     networks:
       - caddy
+    extra_hosts:
+      - "docker-host.internal:{{ ansible_default_ipv4.address }}"
 
 networks:
   caddy:
