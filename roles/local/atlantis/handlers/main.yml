@@ -3,4 +3,5 @@
   community.docker.docker_compose:
     project_name: atlantis
     project_src: "{{ atlantis_install_dir }}"
-    restarted: true
+    state: present
+    recreate: always
