@@ -8,16 +8,13 @@
     mode: 0755
   tags: transfer:install
 
-- name: Ensure data directories exist
+- name: Ensure base data directory exists
   ansible.builtin.file:
-    path: "{{ transfer_install_dir }}/{{ item }}"
+    path: "{{ transfer_volume_base_dir }}"
     state: directory
     owner: root
     group: root
     mode: 0700
-  loop:
-    - data
-    - temp
   tags: transfer:install
 
 - name: Create the Docker Compose file
