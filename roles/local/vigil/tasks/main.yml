@@ -1,7 +1,7 @@
 ---
 - name: Fail if 'vigil_probe_services' variable is not valid
   ansible.builtin.fail:
-    msg: The 'vigil_probe_services' must not be an empty string.
+    msg: The 'vigil_probe_services' variable must not be an empty string.
   when: vigil_probe_services == ""
   tags: always
 
@@ -14,15 +14,6 @@
     mode: 0755
   tags: vigil:install
 
-- name: Create the Docker Compose file
-  ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ vigil_install_dir }}/docker-compose.yml"
-    owner: root
-    group: root
-    mode: 0644
-  tags: vigil:config
-
 - name: Create the config file
   ansible.builtin.template:
     src: config.cfg.j2
@@ -31,6 +22,15 @@
     group: root
     mode: 0600
   notify: Restart Vigil
+  tags: vigil:config
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ vigil_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
   tags: vigil:config
 
 - name: Ensure container is running
