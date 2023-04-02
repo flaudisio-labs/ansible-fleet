@@ -5,7 +5,7 @@ version: "2.4"
 
 services:
   excalidraw:
-    image: {{ excalidraw_image_repo }}:{{ excalidraw_image_tag }}
+    image: {{ excalidraw_image }}
     container_name: excalidraw
     restart: unless-stopped
     {% if excalidraw_container_network %}

@@ -1,6 +1,5 @@
 ---
-excalidraw_image_repo: excalidraw/excalidraw
-excalidraw_image_tag: latest
+excalidraw_image: excalidraw/excalidraw:latest
 
 excalidraw_install_dir: /opt/fcorp/docker-stack/excalidraw
 
