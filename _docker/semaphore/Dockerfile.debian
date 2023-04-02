@@ -1,25 +1,26 @@
-FROM python:3.10-alpine
+FROM python:3.10-slim
 
 # Dependencies
 
 ARG gosu_version=1.16
 ARG tini_version=0.19.0
 
-# hadolint ignore=DL3018
+# hadolint ignore=DL3008
 RUN set -ex \
- && apk add --no-cache \
+ && apt-get update -q \
+ && apt-get install -q -y --no-install-recommends \
         ca-certificates \
         curl \
-        gcompat \
-        gettext \
+        gettext-base \
         git \
         mariadb-client \
-        openssh-client-default \
+        openssh-client \
         sshpass \
+ && rm -rf /var/lib/apt/lists/* \
  && DL_ARCH=amd64 \
  && if [ "$( arch )" = "aarch64" ] ; then DL_ARCH=arm64 ; fi \
- && curl -L -o /sbin/gosu "https://github.com/tianon/gosu/releases/download/${gosu_version}/gosu-${DL_ARCH}" \
- && curl -L -o /sbin/tini "https://github.com/krallin/tini/releases/download/v${tini_version}/tini-static-${DL_ARCH}" \
+ && curl -fL -o /sbin/gosu "https://github.com/tianon/gosu/releases/download/${gosu_version}/gosu-${DL_ARCH}" \
+ && curl -fL -o /sbin/tini "https://github.com/krallin/tini/releases/download/v${tini_version}/tini-static-${DL_ARCH}" \
  && chmod -v 755 /sbin/gosu /sbin/tini
 
 # Semaphore
@@ -30,18 +31,18 @@ ENV SEMAPHORE_USER=semaphore \
     SEMAPHORE_DB_PATH=/semaphore/db
 
 RUN set -ex \
- && addgroup -g 786 "$SEMAPHORE_USER" \
- && adduser -h "/home/$SEMAPHORE_USER" -D -u 786 -G "$SEMAPHORE_USER" "$SEMAPHORE_USER"
+ && addgroup --gid 786 "$SEMAPHORE_USER" \
+ && adduser --disabled-password --gecos '' --uid 786 --ingroup "$SEMAPHORE_USER" "$SEMAPHORE_USER"
 
 ARG semaphore_version
 
-# hadolint ignore=DL3018,DL4006
 RUN set -ex \
  && DL_ARCH=amd64 \
  && if [ "$( arch )" = "aarch64" ] ; then DL_ARCH=arm64 ; fi \
- && curl -sSL \
+ && curl -fL -o semaphore.tar.gz \
         "https://github.com/ansible-semaphore/semaphore/releases/download/v${semaphore_version}/semaphore_${semaphore_version}_linux_${DL_ARCH}.tar.gz" \
-        | tar -xvz -f - semaphore \
+ && tar -xvz -f semaphore.tar.gz semaphore \
+ && rm -f semaphore.tar.gz \
  && mv -v semaphore /usr/local/bin/semaphore \
  && chown -v root:root /usr/local/bin/semaphore \
  && chmod -v 755 /usr/local/bin/semaphore
@@ -50,17 +51,8 @@ RUN set -ex \
 
 COPY _requirements/control-nodes.txt /tmp/requirements.txt
 
-# hadolint ignore=DL3018
 RUN set -ex \
- && apk add --no-cache --virtual .build-deps \
-        gcc \
-        libffi-dev \
-        make \
-        musl-dev \
-        openssl-dev \
  && pip install --no-cache-dir -r /tmp/requirements.txt \
- && apk del --no-cache --purge .build-deps \
-    \
  && find /usr/local -depth -type d -name '__pycache__' -exec rm -rf '{}' \; \
  && rm -rf ~/.cache
 
