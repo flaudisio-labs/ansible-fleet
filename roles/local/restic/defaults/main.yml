@@ -1,5 +1,7 @@
 ---
-restic_version: 0.14.0
+restic_version: 0.15.1
+
+restic_dl_base_url: https://github.com/restic/restic/releases/download/v{{ restic_version }}/restic_{{ restic_version }}
 
 restic_bin_path: /usr/local/bin/restic
 

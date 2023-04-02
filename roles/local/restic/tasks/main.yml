@@ -17,7 +17,7 @@
   block:
     - name: Download archive
       ansible.builtin.get_url:
-        url: "{{ restic_dl_url }}"
+        url: "{{ restic_dl_full_url }}"
         dest: /tmp/restic.bz2
         checksum: sha256:{{ restic_sha256_checksum }}
         force: true

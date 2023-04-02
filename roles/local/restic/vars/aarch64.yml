@@ -1,5 +1,4 @@
 ---
-restic_dl_url: >-
-  https://github.com/restic/restic/releases/download/v{{ restic_version }}/restic_{{ restic_version }}_linux_arm64.bz2
+restic_dl_full_url: "{{ restic_dl_base_url }}_linux_arm64.bz2"
 
-restic_sha256_checksum: 24c7ca3fe6905b3a493a67237ff081ba9e11abfb27dcb73f18d0a4595926c35d
+restic_sha256_checksum: bf6e09743df6899a02f0647d899fb008932760ea872667287bbc47b42091a3b0
