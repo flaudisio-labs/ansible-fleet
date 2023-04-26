@@ -2,9 +2,15 @@
 base_packages:
   - bzip2
   - cron
+  - git
   - rsync
+  - unzip
+  - zip
+
+base_extra_packages: []
 
 base_docker_prune_script_path: /usr/local/bin/docker-prune
+
 base_docker_prune_cron_minute: "15"
 base_docker_prune_cron_hour: "*"
 base_docker_prune_cron_day: "*"
