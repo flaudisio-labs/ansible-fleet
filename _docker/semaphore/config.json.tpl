@@ -25,6 +25,7 @@
   "dialect": "${SEMAPHORE_DB_DIALECT}",
   "port": "${SEMAPHORE_PORT}",
   "interface": "${SEMAPHORE_INTERFACE}",
+  "git_client": "${SEMAPHORE_GIT_CLIENT}",
   "tmp_path": "${SEMAPHORE_TMP_PATH}",
   "cookie_hash": "${SEMAPHORE_COOKIE_HASH}",
   "cookie_encryption": "${SEMAPHORE_COOKIE_ENCRYPTION}",

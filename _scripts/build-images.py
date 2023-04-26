@@ -14,16 +14,16 @@ SEMAPHORE_IMAGE = {
     "repo": os.getenv("SEMAPHORE_IMAGE_REPO", "example/semaphore"),
     "dir": "_docker/semaphore",
     "tags": {
-        "2.8.89-alpine": {
+        "2.8.90-alpine": {
             "dockerfile": "Dockerfile.alpine",
             "args": [
-                "semaphore_version=2.8.89",
+                "semaphore_version=2.8.90",
             ]
         },
-        "2.8.89-debian": {
+        "2.8.90-debian": {
             "dockerfile": "Dockerfile.debian",
             "args": [
-                "semaphore_version=2.8.89",
+                "semaphore_version=2.8.90",
             ]
         },
     }
