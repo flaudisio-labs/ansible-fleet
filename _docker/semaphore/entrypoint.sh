@@ -55,6 +55,7 @@ generate_config_file()
     export SEMAPHORE_WEB_ROOT="${SEMAPHORE_WEB_ROOT:-"http://localhost:3000"}"
     export SEMAPHORE_PORT="${SEMAPHORE_PORT:-""}"
     export SEMAPHORE_INTERFACE="${SEMAPHORE_INTERFACE:-""}"
+    export SEMAPHORE_GIT_CLIENT="${SEMAPHORE_GIT_CLIENT:-""}"
 
     export SEMAPHORE_EMAIL_ALERT="${SEMAPHORE_EMAIL_ALERT:-"false"}"
     export SEMAPHORE_EMAIL_SECURE="${SEMAPHORE_EMAIL_SECURE:-"false"}"
