@@ -1,0 +1,39 @@
+---
+- name: Install docker-prune script
+  ansible.builtin.copy:
+    src: docker-prune.sh
+    dest: "{{ base_docker_prune_script_path }}"
+    owner: root
+    group: root
+    mode: 0755
+
+- name: Configure docker-prune cron environment variables
+  ansible.builtin.cron:
+    env: true
+    name: PATH
+    job: /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+    user: root
+    cron_file: docker-prune
+    state: present
+
+- name: Configure docker-prune cron job
+  ansible.builtin.cron:
+    name: docker-prune
+    minute: "{{ base_docker_prune_cron_minute }}"
+    hour: "{{ base_docker_prune_cron_hour }}"
+    day: "{{ base_docker_prune_cron_day }}"
+    month: "{{ base_docker_prune_cron_month }}"
+    weekday: "{{ base_docker_prune_cron_weekday }}"
+    user: root
+    job: >
+      docker-prune >> /var/log/docker-prune.log 2>&1
+    cron_file: docker-prune
+    state: present
+
+- name: Remove deprecated prune-docker-images files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/cron.d/prune-docker-images
+    - /usr/local/bin/prune-docker-images
