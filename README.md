@@ -44,7 +44,7 @@ $ make uninstall
 
 New servers only need the `python3` executable, but we create a virtualenv to install dependencies required by some Ansible
 modules used by this repository (e.g. `community.docker.docker_compose`). The virtualenv path is defined in both
-[`ansible.cfg`](ansible.cfg) and the [bootstrap playbook](playbooks/init-bootstrap.yml).
+[`ansible.cfg`](ansible.cfg) and the [bootstrap playbook](playbooks/init-ansible-venv.yml).
 
 To bootstrap a server, follow the steps below:
 
@@ -54,7 +54,7 @@ To bootstrap a server, follow the steps below:
 
     ```console
     $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
-    $ ansible-playbook playbooks/init-bootstrap.yml -i inventories/example/production/example.ini
+    $ ansible-playbook playbooks/init-ansible-venv.yml -i inventories/example/production/example.ini
     ```
 
 ## License
