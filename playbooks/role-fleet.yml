@@ -1,0 +1,15 @@
+---
+- name: Deploy fleet instances
+  hosts: fleet
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: iptables
+      tags: [iptables]
+    - role: docker
+      tags: [docker]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]
