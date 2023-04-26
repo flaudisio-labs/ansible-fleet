@@ -10,6 +10,8 @@
       tags: [base]
     - role: iptables
       tags: [iptables]
+    - role: firewall
+      tags: [firewall]
     - role: restic
       tags: [restic]
     - role: wrestic
