@@ -19,7 +19,7 @@ wrestic_keep_within: "5d"
 wrestic_keep_daily: "7"
 wrestic_keep_weekly: "4"
 wrestic_keep_monthly: "12"
-wrestic_keep_yearly: "1"
+wrestic_keep_yearly: "3"
 wrestic_keep_tags: []
 
 wrestic_backup_dirs:
