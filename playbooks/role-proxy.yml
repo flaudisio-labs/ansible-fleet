@@ -20,5 +20,5 @@
       tags: [wireguard]
     - role: docker
       tags: [docker]
-    - role: caddy
+    - role: caddy-docker
       tags: [caddy]
