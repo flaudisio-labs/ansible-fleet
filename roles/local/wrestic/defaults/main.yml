@@ -30,6 +30,8 @@ wrestic_backup_dirs:
   - /root
   - /usr/local/bin
 
+wrestic_extra_backup_dirs: []
+
 wrestic_cron_minute: "40"
 wrestic_cron_hour: "*"
 wrestic_cron_day: "*"
