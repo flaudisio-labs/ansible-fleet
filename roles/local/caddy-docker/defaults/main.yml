@@ -2,7 +2,7 @@
 caddy_docker_image_repo: caddy
 caddy_docker_image_tag: 2.6.1-alpine
 
-caddy_docker_install_dir: /opt/fcorp/docker-stack/caddy
+caddy_docker_install_dir: /opt/caddy-docker
 
 caddy_docker_container_ports:
   - "80:80"
