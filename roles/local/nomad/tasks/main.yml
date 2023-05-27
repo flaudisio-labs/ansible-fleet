@@ -51,7 +51,7 @@
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0755
+    mode: 0700
   tags: nomad:config
 
 - name: Include CNI-related tasks
