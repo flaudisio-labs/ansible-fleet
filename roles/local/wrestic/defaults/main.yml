@@ -26,7 +26,7 @@ wrestic_backup_dirs:
   - /etc
   - /home
   - /opt/docker
-  - /opt/fcorp/docker-stack
+  - /opt/*-docker
   - /root
   - /usr/local/bin
 
