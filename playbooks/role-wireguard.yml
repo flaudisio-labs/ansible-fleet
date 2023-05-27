@@ -1,9 +1,6 @@
 ---
-- name: Deploy a proxy server
+- name: Deploy WireGuard server
   hosts: all
-
-  vars:
-    docker_compose_version: v2.11.2
 
   roles:
     - role: base
@@ -18,7 +15,7 @@
       tags: [wrestic]
     - role: wireguard
       tags: [wireguard]
-    - role: docker
-      tags: [docker]
+    - role: wg-portal
+      tags: [wg-portal]
     - role: caddy
       tags: [caddy]

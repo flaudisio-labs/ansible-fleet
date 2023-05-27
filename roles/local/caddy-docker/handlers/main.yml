@@ -1,0 +1,6 @@
+---
+- name: Restart Caddy
+  community.docker.docker_compose:
+    project_name: caddy
+    project_src: "{{ caddy_docker_install_dir }}"
+    restarted: true
