@@ -4,9 +4,11 @@
 #
 ##
 
+# shellcheck disable=SC2154
+
 [[ -n "$DRY_RUN" ]] && ForgetOpts="--dry-run"
 
-: ${WRESTIC_CONFIG:="/etc/wrestic.env"}
+: "${WRESTIC_CONFIG:="/etc/wrestic.env"}"
 
 
 end_script()
@@ -43,6 +45,7 @@ load_config()
 {
     echo "==> Loading config"
 
+    # shellcheck source=/dev/null
     if ! . "$WRESTIC_CONFIG" ; then
         echo "Fatal: error loading configuration file '$WRESTIC_CONFIG'" >&2
         exit 1
@@ -55,10 +58,13 @@ run_init()
 {
     echo "==> Running init"
 
-    (
+    if ! (
         set -x
         restic init --verbose --cleanup-cache
     )
+    then
+        notify_error "Error running the 'init' command. Please check the logs."
+    fi
 
     echo "==> Init done"
 }
@@ -67,7 +73,7 @@ run_backup()
 {
     echo "==> Running backup"
 
-    (
+    if ! (
         set -x
         restic backup \
             --verbose \
@@ -76,8 +82,9 @@ run_backup()
             --exclude-file "$ExcludeFile" \
             "${BackupDirs[@]}"
     )
-
-    [[ $? -ne 0 ]] && notify_error "Error running the 'backup' command. Please check the logs."
+    then
+        notify_error "Error running the 'backup' command. Please check the logs."
+    fi
 
     echo "==> Backup done"
 }
@@ -98,8 +105,10 @@ run_forget()
 
     echo "==> Running forget"
 
-    (
+    if ! (
         set -x
+
+        # shellcheck disable=SC2086
         restic forget $ForgetOpts $prune_opt "${keep_tag_opts[@]}" \
             --verbose \
             --compact \
@@ -112,8 +121,9 @@ run_forget()
             --keep-monthly "$KeepMonthly" \
             --keep-yearly "$KeepYearly"
     )
-
-    [[ $? -ne 0 ]] && notify_error "Error running the 'forget' command. Please check the logs."
+    then
+        notify_error "Error running the 'forget' command. Please check the logs."
+    fi
 
     echo "==> Forget done"
 }
@@ -122,10 +132,13 @@ run_prune()
 {
     echo "==> Running prune"
 
-    (
+    if ! (
         set -x
         restic prune --verbose --cleanup-cache
     )
+    then
+        notify_error "Error running the 'prune' command. Please check the logs."
+    fi
 
     echo "==> Prune done"
 }
@@ -134,14 +147,30 @@ run_check()
 {
     echo "==> Running check"
 
-    (
+    if ! (
         set -x
         restic check --verbose --cleanup-cache --check-unused
     )
-
-    [[ $? -ne 0 ]] && notify_error "Error running the 'check' command. Please check the logs."
+    then
+        notify_error "Error running the 'check' command. Please check the logs."
+    fi
 
     echo "==> Check done"
+}
+
+run_snapshots()
+{
+    echo "==> Running snapshots"
+
+    if ! (
+        set -x
+        restic snapshots "$@"
+    )
+    then
+        notify_error "Error running the 'snapshots' command. Please check the logs."
+    fi
+
+    echo "==> Snapshots done"
 }
 
 main()
@@ -162,7 +191,7 @@ main()
             run_init
         ;;
 
-        backup|'')
+        backup|"")
             run_backup
         ;;
 
@@ -179,20 +208,25 @@ main()
         ;;
 
         retention-policy)
-            run_forget --prune || exit $?
+            run_forget --prune || exit
             run_check
         ;;
 
         prune-check)
-            run_prune || exit $?
+            run_prune || exit
             run_check
         ;;
 
         full-cycle)
-            run_backup || exit $?
-            run_forget || exit $?
-            run_prune || exit $?
+            run_backup || exit
+            run_forget || exit
+            run_prune || exit
             run_check
+        ;;
+
+        snapshots)
+            shift
+            run_snapshots "$@"
         ;;
 
         *)
