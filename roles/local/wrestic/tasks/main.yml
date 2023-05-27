@@ -15,6 +15,7 @@
     owner: root
     group: root
     mode: 0600
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: wrestic:config
 
 - name: Create excludes configuration
