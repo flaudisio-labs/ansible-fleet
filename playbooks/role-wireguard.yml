@@ -1,6 +1,6 @@
 ---
 - name: Deploy WireGuard server
-  hosts: all
+  hosts: wireguard
 
   roles:
     - role: base

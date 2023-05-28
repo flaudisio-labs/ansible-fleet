@@ -1,6 +1,6 @@
 ---
 - name: Deploy Atlantis servers
-  hosts: all
+  hosts: atlantis
 
   roles:
     - role: base
