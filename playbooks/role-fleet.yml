@@ -17,3 +17,6 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
+    - role: promtail
+      tags: [promtail]
+      when: not (_playbooks_skip_promtail | default(false))
