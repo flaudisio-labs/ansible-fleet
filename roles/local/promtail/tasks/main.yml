@@ -1,0 +1,59 @@
+---
+- name: Include architecture-specific variables
+  ansible.builtin.include_vars:
+    file: "{{ ansible_architecture }}.yml"
+  tags: promtail:install
+
+- name: Check if v{{ promtail_version }} is installed
+  ansible.builtin.shell: promtail -version || true
+  register: _promtail_check
+  changed_when: false
+  tags: promtail:install
+
+- name: Download and extract binary
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "{{ promtail_dl_url }}"
+    dest: /tmp
+    owner: root
+    group: root
+    mode: 0755
+  when: >
+    _promtail_check.stdout_lines | length == 0
+    or promtail_version not in _promtail_check.stdout_lines[0]
+  notify: Restart Promtail
+  tags: promtail:install
+
+- name: Move binary to the final destination
+  command: mv /tmp/{{ promtail_dl_bin }} {{ promtail_bin_path }}
+  args:
+    removes: /tmp/{{ promtail_dl_bin }}
+  when: >
+    _promtail_check.stdout_lines | length == 0
+    or promtail_version not in _promtail_check.stdout_lines[0]
+  tags: promtail:install
+
+- name: Ensure config directory exists
+  ansible.builtin.file:
+    path: "{{ promtail_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: promtail:config
+
+- name: Create config file
+  ansible.builtin.template:
+    src: config.yml.j2
+    dest: "{{ promtail_config_file }}"
+    owner: root
+    group: root
+    mode: 0600
+    validate: "promtail -config.file %s -check-syntax"
+  notify: Restart Promtail
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: promtail:config
+
+- name: Include service-related tasks
+  ansible.builtin.import_tasks: service.yml
+  tags: promtail:config
