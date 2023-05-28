@@ -1,0 +1,9 @@
+---
+- name: Reload Promtail daemon
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart Promtail
+  ansible.builtin.service:
+    name: promtail
+    state: restarted

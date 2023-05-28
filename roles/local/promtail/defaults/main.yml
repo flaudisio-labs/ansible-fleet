@@ -1,0 +1,25 @@
+---
+promtail_version: 2.8.2
+
+promtail_bin_path: /usr/local/bin/promtail
+
+promtail_config_dir: /etc/promtail
+promtail_config_file: "{{ promtail_config_dir }}/config.yml"
+promtail_service_file: /etc/systemd/system/promtail.service
+
+promtail_server_http_listen_port: 0
+promtail_server_grpc_listen_port: 0
+
+promtail_positions_filename: /tmp/positions.yaml
+
+promtail_client_urls:
+  - http://localhost:3100/loki/api/v1/push
+
+promtail_scrape_configs:
+  - job_name: system
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: var-logs
+          __path__: /var/log/*log

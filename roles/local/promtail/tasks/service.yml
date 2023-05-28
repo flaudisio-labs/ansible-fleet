@@ -1,0 +1,17 @@
+---
+- name: Create service file
+  ansible.builtin.template:
+    src: promtail.service.j2
+    dest: "{{ promtail_service_file }}"
+    owner: root
+    group: root
+    mode: 0644
+  notify:
+    - Reload Promtail daemon
+    - Restart Promtail
+
+- name: Ensure service is running
+  ansible.builtin.service:
+    name: promtail
+    state: started
+    enabled: true

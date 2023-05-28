@@ -1,0 +1,5 @@
+---
+promtail_dl_url: >-
+  https://github.com/grafana/loki/releases/download/v{{ promtail_version }}/promtail-linux-amd64.zip
+
+promtail_dl_bin: promtail-linux-amd64
