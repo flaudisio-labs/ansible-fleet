@@ -1,0 +1,15 @@
+---
+- name: Pause for the specified seconds
+  hosts: all
+  gather_facts: false
+
+  vars:
+    pause_seconds: 10
+
+  tasks:
+    - name: Run ping module
+      ansible.builtin.ping:
+
+    - name: Pause for tests
+      ansible.builtin.pause:
+        seconds: "{{ pause_seconds }}"
