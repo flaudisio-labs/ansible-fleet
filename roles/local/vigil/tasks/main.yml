@@ -22,6 +22,7 @@
     group: root
     mode: 0600
   notify: Restart Vigil
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config
 
 - name: Create the Docker Compose file
