@@ -13,5 +13,5 @@
       tags: [wireguard]
     - role: vigil
       tags: [vigil]
-    - role: caddy-docker
+    - role: caddy
       tags: [caddy]
