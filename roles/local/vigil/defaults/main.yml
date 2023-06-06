@@ -6,6 +6,7 @@ vigil_container_network: ""
 
 vigil_install_dir: /opt/vigil-docker
 
+vigil_bind_addr: 0.0.0.0
 vigil_port: 13980
 
 vigil_log_level: error

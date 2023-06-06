@@ -15,7 +15,7 @@ services:
       - {{ vigil_container_network }}
     {% else %}
     ports:
-      - "{{ vigil_port }}:{{ vigil_port }}"
+      - "{{ vigil_bind_addr }}:{{ vigil_port }}:{{ vigil_port }}"
     {% endif %}
 
 {% if vigil_container_network %}
