@@ -1,0 +1,17 @@
+---
+- name: Create service file
+  ansible.builtin.template:
+    src: vigil.service.j2
+    dest: "{{ vigil_service_file }}"
+    owner: root
+    group: root
+    mode: 0644
+  notify:
+    - Reload Vigil daemon
+    - Restart Vigil
+
+- name: Ensure service is running
+  ansible.builtin.service:
+    name: vigil
+    state: started
+    enabled: true

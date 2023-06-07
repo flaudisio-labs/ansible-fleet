@@ -1,0 +1,20 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+[Unit]
+Description=Vigil - Microservices Status Page
+Documentation=https://github.com/valeriansaliou/vigil
+Requires=network-online.target
+After=network-online.target
+
+[Service]
+User={{ vigil_user }}
+Group={{ vigil_user }}
+
+ExecStart={{ vigil_bin_path }} --config {{ vigil_config_file }}
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

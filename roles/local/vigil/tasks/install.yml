@@ -1,0 +1,46 @@
+---
+- name: Check if v{{ vigil_version }} is installed
+  ansible.builtin.stat:
+    path: "{{ vigil_install_dir }}"
+  register: _vigil_dir_check
+
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ vigil_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  when: not _vigil_dir_check.stat.exists
+
+- name: Download and extract archive
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "{{ vigil_dl_url }}"
+    dest: "{{ vigil_install_dir }}"
+    owner: root
+    group: root
+  when: not _vigil_dir_check.stat.exists
+
+- name: Ensure current symlink path exists
+  ansible.builtin.file:
+    src: "{{ vigil_install_dir }}"
+    path: "{{ vigil_current_dir }}"
+    state: link
+    owner: root
+    group: root
+  notify: Restart Vigil
+
+- name: Ensure Vigil user group exists
+  ansible.builtin.group:
+    name: "{{ vigil_user }}"
+    system: true
+    state: present
+
+- name: Ensure Vigil user exists
+  ansible.builtin.user:
+    name: "{{ vigil_user }}"
+    group: "{{ vigil_user }}"
+    system: true
+    shell: /usr/sbin/nologin
+    state: present
