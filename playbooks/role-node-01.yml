@@ -1,0 +1,19 @@
+---
+- name: Deploy node-01
+  hosts: nodes
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: firewall
+      tags: [firewall]
+    - role: restic
+      tags: [restic]
+    - role: wrestic
+      tags: [wrestic]
+    - role: wireguard
+      tags: [wireguard]
+    - role: wg-portal
+      tags: [wg-portal]
+    - role: caddy
+      tags: [caddy]
