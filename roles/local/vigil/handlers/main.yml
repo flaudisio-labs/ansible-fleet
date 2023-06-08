@@ -1,0 +1,9 @@
+---
+- name: Reload Vigil daemon
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart Vigil
+  ansible.builtin.service:
+    name: vigil
+    state: restarted

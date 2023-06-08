@@ -15,5 +15,7 @@
       tags: [wireguard]
     - role: wg-portal
       tags: [wg-portal]
+    - role: vigil
+      tags: [vigil]
     - role: caddy
       tags: [caddy]
