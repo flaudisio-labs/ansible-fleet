@@ -1,0 +1,7 @@
+---
+- name: Restart transfer.sh
+  community.docker.docker_compose:
+    project_name: transfer
+    project_src: "{{ transfer_install_dir }}"
+    state: present
+    recreate: always

@@ -22,6 +22,8 @@
     owner: root
     group: root
     mode: 0600
+  notify: Restart Atlantis
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: atlantis:config
 
 - name: Create the config file

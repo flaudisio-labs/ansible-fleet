@@ -15,6 +15,7 @@
     owner: root
     group: root
     mode: 0644
+  notify: Restart frps
   tags: frps:config
 
 - name: Create the config file

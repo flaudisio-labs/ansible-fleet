@@ -24,6 +24,8 @@
     owner: root
     group: root
     mode: 0600
+  notify: Restart transfer.sh
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: transfer:config
 
 - name: Ensure container is running
