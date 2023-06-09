@@ -5,21 +5,21 @@ version: "2.4"
 
 services:
   vigil:
-    image: {{ vigil_docker_image_repo }}:{{ vigil_docker_image_tag }}
+    image: {{ vigil_image_repo }}:{{ vigil_image_tag }}
     container_name: vigil
     restart: unless-stopped
     volumes:
       - ./config.cfg:/etc/vigil.cfg:ro
-    {% if vigil_docker_container_network %}
+    {% if vigil_container_network %}
     networks:
-      - {{ vigil_docker_container_network }}
+      - {{ vigil_container_network }}
     {% else %}
     ports:
-      - "{{ vigil_docker_bind_addr }}:{{ vigil_docker_port }}:{{ vigil_docker_port }}"
+      - "{{ vigil_bind_addr }}:{{ vigil_port }}:{{ vigil_port }}"
     {% endif %}
 
-{% if vigil_docker_container_network %}
+{% if vigil_container_network %}
 networks:
-  {{ vigil_docker_container_network }}:
+  {{ vigil_container_network }}:
     external: true
 {% endif %}
