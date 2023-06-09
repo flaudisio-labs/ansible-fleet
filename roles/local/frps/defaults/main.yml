@@ -3,7 +3,7 @@ frps_image_repo: flaudisio/frps
 
 frps_version: 0.44.0
 
-frps_install_dir: /opt/fcorp/docker-stack/frps
+frps_install_dir: /opt/frps-docker
 
 frps_bind_port: 7000
 frps_vhost_http_port: 8088

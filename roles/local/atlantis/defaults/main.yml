@@ -2,8 +2,8 @@
 atlantis_image_repo: flaudisio/atlantis
 atlantis_image_tag: "0.20"
 
-atlantis_install_dir: /opt/fcorp/docker-stack/atlantis
-atlantis_volume_base_dir: /srv/fcorp/docker-stack/atlantis
+atlantis_install_dir: /opt/atlantis-docker
+atlantis_volume_base_dir: /srv/atlantis-docker
 
 atlantis_port: 4141
 
