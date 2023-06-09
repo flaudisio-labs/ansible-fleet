@@ -2,8 +2,8 @@
 transfer_image_repo: dutchcoders/transfer.sh
 transfer_image_tag: v1.4.0
 
-transfer_install_dir: /opt/fcorp/docker-stack/transfer
-transfer_volume_base_dir: /srv/fcorp/docker-stack/transfer
+transfer_install_dir: /opt/transfer-docker
+transfer_volume_base_dir: /srv/transfer-docker
 
 transfer_port: 8080
 

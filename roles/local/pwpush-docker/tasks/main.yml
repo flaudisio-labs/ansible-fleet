@@ -1,25 +1,26 @@
 ---
 - name: Ensure installation directory exists
   ansible.builtin.file:
-    path: "{{ excalidraw_install_dir }}"
+    path: "{{ pwpush_install_dir }}"
     state: directory
     owner: root
     group: root
     mode: 0755
-  tags: excalidraw:install
+  tags: pwpush:install
 
 - name: Create the Docker Compose file
   ansible.builtin.template:
     src: docker-compose.yml.j2
-    dest: "{{ excalidraw_install_dir }}/docker-compose.yml"
+    dest: "{{ pwpush_install_dir }}/docker-compose.yml"
     owner: root
     group: root
     mode: 0644
-  tags: excalidraw:config
+  notify: Restart PwPush
+  tags: pwpush:config
 
 - name: Ensure container is running
   community.docker.docker_compose:
-    project_name: excalidraw
-    project_src: "{{ excalidraw_install_dir }}"
+    project_name: pwpush
+    project_src: "{{ pwpush_install_dir }}"
     state: present
-  tags: excalidraw:service
+  tags: pwpush:service

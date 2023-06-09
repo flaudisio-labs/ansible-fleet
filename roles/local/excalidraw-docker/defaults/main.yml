@@ -1,7 +1,7 @@
 ---
 excalidraw_image: excalidraw/excalidraw:latest
 
-excalidraw_install_dir: /opt/fcorp/docker-stack/excalidraw
+excalidraw_install_dir: /opt/excalidraw-docker
 
 excalidraw_port: 23080
 

@@ -1,0 +1,7 @@
+---
+- name: Restart Excalidraw
+  community.docker.docker_compose:
+    project_name: excalidraw
+    project_src: "{{ excalidraw_install_dir }}"
+    state: present
+    recreate: always

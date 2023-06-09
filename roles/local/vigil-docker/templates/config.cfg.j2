@@ -2,55 +2,55 @@
 # {{ ansible_managed }}
 
 [server]
-log_level = "{{ vigil_docker_log_level }}"
-inet = "0.0.0.0:{{ vigil_docker_port }}"
-workers = {{ vigil_docker_workers }}
+log_level = "{{ vigil_log_level }}"
+inet = "0.0.0.0:{{ vigil_port }}"
+workers = {{ vigil_workers }}
 
-manager_token = "{{ vigil_docker_manager_token }}"
-reporter_token = "{{ vigil_docker_reporter_token }}"
+manager_token = "{{ vigil_manager_token }}"
+reporter_token = "{{ vigil_reporter_token }}"
 
 [assets]
 path = "./res/assets/"
 
 [branding]
-page_title = "{{ vigil_docker_page_title }}"
-page_url = "{{ vigil_docker_page_url }}"
-company_name = "{{ vigil_docker_company_name }}"
-icon_color = "{{ vigil_docker_icon_color }}"
-icon_url = "{{ vigil_docker_icon_url }}"
-logo_color = "{{ vigil_docker_logo_color }}"
-logo_url = "{{ vigil_docker_logo_url }}"
-website_url = "{{ vigil_docker_website_url }}"
-support_url = "{{ vigil_docker_support_url }}"
-custom_html = "{{ vigil_docker_custom_html }}"
+page_title = "{{ vigil_page_title }}"
+page_url = "{{ vigil_page_url }}"
+company_name = "{{ vigil_company_name }}"
+icon_color = "{{ vigil_icon_color }}"
+icon_url = "{{ vigil_icon_url }}"
+logo_color = "{{ vigil_logo_color }}"
+logo_url = "{{ vigil_logo_url }}"
+website_url = "{{ vigil_website_url }}"
+support_url = "{{ vigil_support_url }}"
+custom_html = "{{ vigil_custom_html }}"
 
 [metrics]
-poll_interval = {{ vigil_docker_poll_interval }}
-poll_retry = {{ vigil_docker_poll_retry }}
-poll_http_status_healthy_above = {{ vigil_docker_poll_http_status_healthy_above }}
-poll_http_status_healthy_below = {{ vigil_docker_poll_http_status_healthy_below }}
-poll_delay_dead = {{ vigil_docker_poll_delay_dead }}
-poll_delay_sick = {{ vigil_docker_poll_delay_sick }}
-poll_parallelism = {{ vigil_docker_poll_parallelism }}
+poll_interval = {{ vigil_poll_interval }}
+poll_retry = {{ vigil_poll_retry }}
+poll_http_status_healthy_above = {{ vigil_poll_http_status_healthy_above }}
+poll_http_status_healthy_below = {{ vigil_poll_http_status_healthy_below }}
+poll_delay_dead = {{ vigil_poll_delay_dead }}
+poll_delay_sick = {{ vigil_poll_delay_sick }}
+poll_parallelism = {{ vigil_poll_parallelism }}
 
-push_delay_dead = {{ vigil_docker_push_delay_dead }}
-push_system_cpu_sick_above = {{ vigil_docker_push_system_cpu_sick_above }}
-push_system_ram_sick_above = {{ vigil_docker_push_system_ram_sick_above }}
+push_delay_dead = {{ vigil_push_delay_dead }}
+push_system_cpu_sick_above = {{ vigil_push_system_cpu_sick_above }}
+push_system_ram_sick_above = {{ vigil_push_system_ram_sick_above }}
 
-script_interval = {{ vigil_docker_script_interval }}
-script_parallelism = {{ vigil_docker_script_parallelism }}
+script_interval = {{ vigil_script_interval }}
+script_parallelism = {{ vigil_script_parallelism }}
 
-local_delay_dead = {{ vigil_docker_local_delay_dead }}
+local_delay_dead = {{ vigil_local_delay_dead }}
 
 [notify]
-startup_notification = {{ vigil_docker_startup_notification | string | lower }}
-reminder_interval = {{ vigil_docker_reminder_interval }}
-reminder_backoff_function = "{{ vigil_docker_reminder_backoff_function }}"
-reminder_backoff_limit = {{ vigil_docker_reminder_backoff_limit }}
+startup_notification = {{ vigil_startup_notification | string | lower }}
+reminder_interval = {{ vigil_reminder_interval }}
+reminder_backoff_function = "{{ vigil_reminder_backoff_function }}"
+reminder_backoff_limit = {{ vigil_reminder_backoff_limit }}
 
-{% if vigil_docker_notify_brokers != "" %}
-{{ vigil_docker_notify_brokers }}
+{% if vigil_notify_brokers != "" %}
+{{ vigil_notify_brokers }}
 {% endif %}
 
 [probe]
-{{ vigil_docker_probe_services }}
+{{ vigil_probe_services }}
