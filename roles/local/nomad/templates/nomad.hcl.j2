@@ -75,6 +75,12 @@ client {
 
   cni_path       = "{{ nomad_client_cni_path }}"
   cni_config_dir = "{{ nomad_client_cni_config_dir }}"
+
+  meta {
+    {% for k, v in nomad_client_metadata.items() %}
+    "{{ k }}" = "{{ v }}"
+    {% endfor %}
+  }
 }
 
 plugin "docker" {
