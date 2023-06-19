@@ -5,12 +5,29 @@ set -o pipefail
 
 SemaphoreConfigFile="$SEMAPHORE_CONFIG_PATH/config.json"
 
+: "${SECRETS_DIR:="/secrets"}"
 : "${SSH_LOG_LEVEL:="ERROR"}"
 
 
 msg()
 {
     echo "[entrypoint] $*" >&2
+}
+
+load_secrets()
+{
+    local file
+
+    for file in "${SECRETS_DIR}"/* ; do
+        if [[ ! -f "$file" ]] ; then
+            continue
+        fi
+
+        msg "[INFO] Loading secrets from file '$file'"
+
+        # shellcheck source=/dev/null
+        . "$file"
+    done
 }
 
 fix_directory_permissions()
@@ -114,6 +131,7 @@ configure_admin_user()
 
 case $1 in
     semaphore)
+        load_secrets
         fix_directory_permissions
         configure_ssh_client
         generate_config_file
