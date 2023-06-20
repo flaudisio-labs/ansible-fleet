@@ -73,6 +73,13 @@ client {
     retry_interval = "{{ nomad_server_join_retry_interval }}"
   }
 
+  {% for volume in nomad_client_host_volumes %}
+  host_volume "{{ volume.name }}" {
+    path      = "{{ nomad_client_host_volumes_base_dir }}/{{ volume.name }}"
+    read_only = {{ volume.read_only | default(false) | bool | string | lower }}
+  }
+  {% endfor %}
+
   cni_path       = "{{ nomad_client_cni_path }}"
   cni_config_dir = "{{ nomad_client_cni_config_dir }}"
 

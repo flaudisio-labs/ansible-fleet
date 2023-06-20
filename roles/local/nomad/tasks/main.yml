@@ -54,6 +54,20 @@
     mode: 0700
   tags: nomad:config
 
+- name: Ensure client host volume directories exist
+  ansible.builtin.file:
+    path: "{{ nomad_client_host_volumes_base_dir }}/{{ item.name }}"
+    state: directory
+    owner: "{{ item.owner | default(_nomad_user) }}"
+    group: "{{ item.group | default(_nomad_user) }}"
+    mode: 0700
+  loop: "{{ nomad_client_host_volumes }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: nomad_enable_client | bool
+  notify: Restart Nomad
+  tags: nomad:config
+
 - name: Include CNI-related tasks
   ansible.builtin.import_tasks: cni.yml
   when:
