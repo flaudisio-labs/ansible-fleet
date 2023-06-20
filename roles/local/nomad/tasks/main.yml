@@ -73,7 +73,9 @@
   when:
     - nomad_enable_client | bool
     - nomad_install_cni_plugins | bool
-  tags: nomad:cni
+  tags:
+    - nomad:config
+    - nomad:cni
 
 - name: Create config file
   ansible.builtin.template:
