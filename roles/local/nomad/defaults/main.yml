@@ -35,6 +35,17 @@ nomad_server_memory_oversubscription_enabled: true
 nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
 nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
+nomad_client_host_volumes_base_dir: /var/opt/nomad-volumes
+
+# nomad_client_host_volumes:
+#   - name: myjob-data
+#   - name: another-job-postgres-data
+#     owner: "70"
+#     group: "70"
+nomad_client_host_volumes: []
+
+nomad_client_metadata: {}
+
 nomad_plugin_docker_enable_volumes: true
 
 # CNI plugins
