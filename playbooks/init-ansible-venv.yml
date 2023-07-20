@@ -2,11 +2,11 @@
 - name: Bootstrap - Install Python
   hosts: all
   gather_facts: false
-  tags: bootstrap:python
+  tags: init:python
 
   tasks:
     - name: Install Python 3 using raw module
-      ansible.builtin.raw: apt update -q && apt install -q -y --no-install-recommends python3
+      ansible.builtin.raw: apt-get update -q && apt-get install -q -y --no-install-recommends python3
       args:
         executable: /bin/bash
       register: python_install
@@ -14,11 +14,12 @@
 
 - name: Bootstrap - Setup Ansible virtualenvs
   hosts: all
-  tags: bootstrap:venv
+  tags: init:venv
 
   vars:
     ansible_python_interpreter: /usr/bin/env python3
     management_venv_dir: /opt/ansible-host
+    reset_venv_dir: false
 
   tasks:
     - name: Install required packages
@@ -32,6 +33,12 @@
       ansible.builtin.copy:
         src: "{{ playbook_dir }}/../_requirements/managed-nodes.txt"
         dest: /tmp/managed-nodes.txt
+
+    - name: Remove virtualenv dir
+      ansible.builtin.file:
+        path: "{{ management_venv_dir }}"
+        state: absent
+      when: reset_venv_dir | bool
 
     - name: Install dependencies to the management virtualenv
       ansible.builtin.pip:
