@@ -11,7 +11,7 @@ CrontabFile="/tmp/crontab"
 
 msg()
 {
-    echo "[entrypoint] $*" >&2
+    echo "$( date +'%Y-%m-%d %T %Z' ) [entrypoint] $*" >&2
 }
 
 check_sanity()

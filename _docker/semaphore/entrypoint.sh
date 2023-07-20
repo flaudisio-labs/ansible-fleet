@@ -11,7 +11,7 @@ SemaphoreConfigFile="$SEMAPHORE_CONFIG_PATH/config.json"
 
 msg()
 {
-    echo "[entrypoint] $*" >&2
+    echo "$( date +'%Y-%m-%d %T %Z' ) [entrypoint] $*" >&2
 }
 
 load_secrets()
