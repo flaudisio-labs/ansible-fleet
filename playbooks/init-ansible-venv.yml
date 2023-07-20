@@ -19,6 +19,7 @@
   vars:
     ansible_python_interpreter: /usr/bin/env python3
     management_venv_dir: /opt/ansible-host
+    reset_venv_dir: false
 
   tasks:
     - name: Install required packages
@@ -32,6 +33,12 @@
       ansible.builtin.copy:
         src: "{{ playbook_dir }}/../_requirements/managed-nodes.txt"
         dest: /tmp/managed-nodes.txt
+
+    - name: Remove virtualenv dir
+      ansible.builtin.file:
+        path: "{{ management_venv_dir }}"
+        state: absent
+      when: reset_venv_dir | bool
 
     - name: Install dependencies to the management virtualenv
       ansible.builtin.pip:
