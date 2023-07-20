@@ -69,7 +69,7 @@
     state: directory
     owner: "{{ item.owner | default(_nomad_user) }}"
     group: "{{ item.group | default(_nomad_user) }}"
-    mode: 0700
+    mode: "{{ item.mode | default('0700') }}"
   loop: "{{ nomad_client_host_volumes }}"
   loop_control:
     label: "{{ item.name }}"
