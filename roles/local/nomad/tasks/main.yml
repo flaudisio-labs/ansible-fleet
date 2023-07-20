@@ -54,6 +54,15 @@
     mode: 0700
   tags: nomad:config
 
+- name: Ensure base directory for client host volumes exists
+  ansible.builtin.file:
+    path: "{{ nomad_client_host_volumes_base_dir }}"
+    state: directory
+    owner: "{{ _nomad_user }}"
+    group: "{{ _nomad_user }}"
+    mode: 0755
+  tags: nomad:config
+
 - name: Ensure client host volume directories exist
   ansible.builtin.file:
     path: "{{ nomad_client_host_volumes_base_dir }}/{{ item.name }}"
