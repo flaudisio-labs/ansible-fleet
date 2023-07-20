@@ -2,7 +2,7 @@
 - name: Bootstrap - Install Python
   hosts: all
   gather_facts: false
-  tags: bootstrap:python
+  tags: init:python
 
   tasks:
     - name: Install Python 3 using raw module
@@ -14,7 +14,7 @@
 
 - name: Bootstrap - Setup Ansible virtualenvs
   hosts: all
-  tags: bootstrap:venv
+  tags: init:venv
 
   vars:
     ansible_python_interpreter: /usr/bin/env python3
