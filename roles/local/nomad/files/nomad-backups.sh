@@ -6,12 +6,12 @@
 
 # shellcheck disable=SC2174
 
-: "${BACKUP_DIR:="/var/opt/nomad-backups"}"
-
 set -o pipefail
 
+: "${CONFIG_FILE:="/etc/nomad-backups.env"}"
+
 readonly ProgramName="nomad-backups"
-readonly ProgramVersion="0.1.0"
+readonly ProgramVersion="0.2.0"
 
 
 _msg()
@@ -39,7 +39,7 @@ log_debug()
     [[ -n "$DEBUG" ]] && _msg "[DEBG] $*"
 }
 
-check_env()
+check_dependencies()
 {
     local -r commads=( nomad shuf )
     local cmd
@@ -58,6 +58,21 @@ check_env()
         log_error "One or more errors were found; aborting"
         exit 3
     fi
+}
+
+load_config()
+{
+    set -o allexport
+
+    # shellcheck source=/dev/null
+    if ! . "$CONFIG_FILE" ; then
+        log_warn "Could not load config file; using default values"
+    fi
+
+    set +o allexport
+
+    # Set default values to required variables
+    : "${BACKUP_DIR:="/var/opt/nomad-backups"}"
 }
 
 create_backup_dir()
@@ -90,7 +105,8 @@ main()
 
     log_info "Running $ProgramName v$ProgramVersion"
 
-    check_env
+    check_dependencies
+    load_config
 
     if [[ "$1" == "--cron" ]] ; then
         sleep_secs="$( shuf -i 1-20 -n 1 )"
