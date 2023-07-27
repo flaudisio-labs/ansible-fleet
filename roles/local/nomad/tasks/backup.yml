@@ -15,6 +15,15 @@
     group: "{{ _nomad_user }}"
     mode: 0700
 
+- name: Create backup config file
+  ansible.builtin.template:
+    src: nomad-backups.env.j2
+    dest: "{{ nomad_backup_config_file }}"
+    owner: "{{ _nomad_user }}"
+    group: "{{ _nomad_user }}"
+    mode: 0600
+  no_log: "{{ ansible_verbosity < 3 }}"
+
 - name: Configure cron environment variables
   ansible.builtin.cron:
     env: true
