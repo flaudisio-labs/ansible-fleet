@@ -73,3 +73,6 @@ nomad_backup_cron_hour: "*"
 nomad_backup_cron_day: "*"
 nomad_backup_cron_month: "*"
 nomad_backup_cron_weekday: "*"
+
+nomad_backup_enable_retention_policy: false
+nomad_backup_keep_last: 30

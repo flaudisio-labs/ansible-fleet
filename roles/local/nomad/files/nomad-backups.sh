@@ -73,6 +73,8 @@ load_config()
 
     # Set default values to required variables
     : "${BACKUP_DIR:="/var/opt/nomad-backups"}"
+    : "${ENABLE_RETENTION_POLICY:="false"}"
+    : "${KEEP_LAST:="60"}"
 }
 
 create_backup_dir()
@@ -99,6 +101,30 @@ create_nomad_snapshot()
     log_info "Snapshot successfully created!"
 }
 
+run_retention_policy()
+{
+    if [[ ! "$ENABLE_RETENTION_POLICY" =~ ^(true|yes|1)$ ]] ; then
+        log_info "Retention policy is disabled, skipping removal of old backups"
+        return 0
+    fi
+
+    log_info "Removing old backups (keeping last $KEEP_LAST files)"
+
+    # List backup files by modification time, exclude the KEEP_LAST most recent files
+    # from the list, then remove the remaining files
+    if ! find "$BACKUP_DIR" -type f -printf '%TY-%Tm-%TdT%TT %p\n' \
+        | sort --reverse \
+        | tail -n +"$(( KEEP_LAST + 1 ))" \
+        | awk '{ print $2 }' \
+        | xargs -I '{}' rm -f -v -- '{}'
+    then
+        log_error "Error removing old backup files; see output for details"
+        return 1
+    fi
+
+    log_info "Old backup files successfully removed!"
+}
+
 main()
 {
     local sleep_secs
@@ -117,6 +143,7 @@ main()
 
     create_backup_dir
     create_nomad_snapshot
+    run_retention_policy
 
     log_info "Program finished"
 }
