@@ -27,9 +27,11 @@ Playbooks for service provisioning using Ansible.
 1. Configure any required SSH keys and run Ansible against hosts:
 
     ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oracle/production.pem
+
     $ ansible all -i inventories/oracle/production/example.ini -m ping
-    $ ansible-playbook playbooks/example.yml -i inventories/oracle/production/example.ini
+
+    $ ansible-playbook playbooks/role-example.yml -i inventories/oracle/production/example.ini
     ```
 
 ## Cleanup
@@ -42,21 +44,24 @@ $ make uninstall
 
 ## Bootstrapping new servers
 
-New servers only need the `python3` executable, but we create a virtualenv to install dependencies required by some Ansible
-modules used by this repository (e.g. `community.docker.docker_compose`). The virtualenv path is defined in both
-[`ansible.cfg`](ansible.cfg) and the [bootstrap playbook](playbooks/init-ansible-venv.yml).
+New servers need only the `python3` executable. To bootstrap them so they can be managed by Ansible, we create a Python
+virtualenv to install dependencies that may be required for some Ansible modules (e.g. `community.docker.docker_compose`).
+The virtualenv path is defined in the [`ansible.cfg`](ansible.cfg) file and the [bootstrap playbook](playbooks/maint-node-setup.yml).
 
 To bootstrap a server, follow the steps below:
 
-1. Add the new server to an inventory file (e.g. `inventories/oracle/production/servers.ini`)
+1. Add the new server to an inventory file (e.g. `inventories/oracle/production/example.ini`)
 1. Connect to the VPN
 1. Run the bootstrap playbook:
 
     ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/example.pem
-    $ ansible-playbook playbooks/init-ansible-venv.yml -i inventories/example/production/example.ini
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oracle/production.pem
+    $ # or...
+    $ # ssh-add ~/.ssh/fcorp/oracle/production.pem
+
+    $ ansible-playbook playbooks/maint-node-setup.yml -i inventories/oracle/production/example.ini
     ```
 
 ## License
 
-© 2022 FCorp
+© 2023 FCorp
