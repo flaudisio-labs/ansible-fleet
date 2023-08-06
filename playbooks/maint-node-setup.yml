@@ -1,8 +1,8 @@
 ---
-- name: Bootstrap - Install Python
+- name: Node setup - Install Python
   hosts: all
   gather_facts: false
-  tags: init:python
+  tags: setup:python
 
   tasks:
     - name: Install Python 3 using raw module
@@ -12,9 +12,9 @@
       register: python_install
       changed_when: "'0 upgraded, 0 newly installed' not in python_install.stdout"
 
-- name: Bootstrap - Setup Ansible virtualenvs
+- name: Node setup - Create Ansible virtualenv
   hosts: all
-  tags: init:venv
+  tags: setup:venv
 
   vars:
     ansible_python_interpreter: /usr/bin/env python3

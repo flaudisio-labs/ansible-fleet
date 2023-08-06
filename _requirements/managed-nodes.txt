@@ -1,4 +1,4 @@
 # Dependencies for Ansible managed nodes
 
-# For now, no extra dependencies are required. This file and the virtualenv creation are kept to make it easier for
-# future implementations.
+# No extra dependencies are required for now, however this file and the virtualenv creation
+# (by the bootstrap playbook) are kept in place to make it easier for future implementations.
