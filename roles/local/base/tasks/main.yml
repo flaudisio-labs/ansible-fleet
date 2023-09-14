@@ -8,5 +8,5 @@
   tags: base:packages
 
 - name: Include docker-prune tasks
-  import_tasks: docker-prune.yml
+  ansible.builtin.import_tasks: docker-prune.yml
   tags: base:docker-prune
