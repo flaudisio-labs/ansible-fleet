@@ -1,0 +1,9 @@
+#jinja2:lstrip_blocks: True
+// {{ ansible_managed }}
+
+{% if base_enable_automatic_updates | bool %}
+// Run 'apt-get update' automatically
+APT::Periodic::Update-Package-Lists "1";
+{% endif %}
+
+APT::Periodic::Unattended-Upgrade "{{ base_enable_automatic_updates | bool | int }}";

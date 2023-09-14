@@ -7,6 +7,10 @@
     cache_valid_time: 3600
   tags: base:packages
 
+- name: Include auto-update tasks
+  ansible.builtin.import_tasks: auto-updates.yml
+  tags: base:auto-updates
+
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
   tags: base:docker-prune

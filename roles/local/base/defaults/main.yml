@@ -9,6 +9,8 @@ base_packages:
 
 base_extra_packages: []
 
+base_enable_automatic_updates: true
+
 base_docker_prune_script_path: /usr/local/bin/docker-prune
 
 base_docker_prune_cron_minute: "15"
