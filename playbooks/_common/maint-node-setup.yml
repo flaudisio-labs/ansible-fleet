@@ -31,7 +31,7 @@
 
     - name: Copy requirements files to host
       ansible.builtin.copy:
-        src: "{{ playbook_dir }}/../_requirements/managed-nodes.txt"
+        src: "{{ playbook_dir }}/../../_requirements/managed-nodes.txt"
         dest: /tmp/managed-nodes.txt
 
     - name: Remove virtualenv dir
