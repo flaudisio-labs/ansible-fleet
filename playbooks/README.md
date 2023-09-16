@@ -1,6 +1,18 @@
 # Playbooks
 
-This directory contains the playbooks used for provisioning servers and applications.
+This directory contains the playbooks used for provisioning servers and applications. They are organized in subfolders
+according to target cloud providers. Example:
+
+```
+inventories/
+└ oracle/
+  └ production/
+    └ wireguard.ini
+
+playbooks/
+└ oracle/
+  └ role-wireguard.yml
+```
 
 ## Playbook naming system
 
