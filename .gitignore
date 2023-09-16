@@ -43,7 +43,10 @@ Thumbs.db
 ### VSCode ###
 
 .vscode/**
+!.vscode/README.md
 !.vscode/extensions.json
+!.vscode/recommended-*.json
+!.vscode/settings.json
 
 # ------------------------------------------------------------------------------
 # PYTHON
