@@ -2,8 +2,12 @@
 base_packages:
   - bzip2
   - cron
+  - file
   - git
+  - htop
+  - logrotate
   - rsync
+  - rsyslog
   - unzip
   - zip
 
