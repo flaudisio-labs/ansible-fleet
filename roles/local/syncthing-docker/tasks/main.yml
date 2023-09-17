@@ -1,0 +1,35 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ syncthing_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags: syncthing:install
+
+- name: Ensure data directories exist
+  ansible.builtin.file:
+    path: "{{ syncthing_volume_base_dir }}"
+    state: directory
+    owner: "{{ syncthing_puid }}"
+    group: "{{ syncthing_pgid }}"
+    mode: 0700
+  tags: syncthing:install
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ syncthing_install_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: 0644
+  notify: Recreate Syncthing container
+  tags: syncthing:config
+
+- name: Ensure container is running
+  community.docker.docker_compose:
+    project_name: syncthing
+    project_src: "{{ syncthing_install_dir }}"
+    state: present
+  tags: syncthing:service
