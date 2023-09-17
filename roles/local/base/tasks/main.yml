@@ -1,4 +1,10 @@
 ---
+- name: Set system hostname (if defined)
+  ansible.builtin.hostname:
+    name: "{{ base_hostname }}"
+  when: base_hostname != ""
+  tags: base:hostname
+
 - name: Install selected packages
   ansible.builtin.apt:
     name: "{{ (base_packages + base_extra_packages) | unique | difference(base_remove_packages + base_remove_extra_packages) }}"
