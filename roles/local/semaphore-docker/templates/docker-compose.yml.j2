@@ -1,0 +1,95 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "2.4"
+
+x-credentials:
+  {% if semaphore_postgres_db_container_enabled | bool %}
+  - &db_host postgres:5432
+  {% else %}
+  - &db_host {{ semaphore_postgres_db_host }}:{{ semaphore_postgres_db_port }}
+  {% endif %}
+  {% if semaphore_credentials_ssm_enabled | bool %}
+  - &db_name {{ lookup('amazon.aws.aws_ssm', semaphore_postgres_db_name, region=semaphore_credentials_ssm_region) }}
+  - &db_user {{ lookup('amazon.aws.aws_ssm', semaphore_postgres_db_user, region=semaphore_credentials_ssm_region) }}
+  - &db_pass {{ lookup('amazon.aws.aws_ssm', semaphore_postgres_db_pass, region=semaphore_credentials_ssm_region) }}
+  - &cookie_hash {{ lookup('amazon.aws.aws_ssm', semaphore_cookie_hash, region=semaphore_credentials_ssm_region) }}
+  - &cookie_encryption {{ lookup('amazon.aws.aws_ssm', semaphore_cookie_encryption, region=semaphore_credentials_ssm_region) }}
+  - &access_key_encryption {{ lookup('amazon.aws.aws_ssm', semaphore_access_key_encryption, region=semaphore_credentials_ssm_region) }}
+  - &admin_user {{ lookup('amazon.aws.aws_ssm', semaphore_admin_username, region=semaphore_credentials_ssm_region) }}
+  - &admin_pass {{ lookup('amazon.aws.aws_ssm', semaphore_admin_password, region=semaphore_credentials_ssm_region) }}
+  {% else %}
+  - &db_name {{ semaphore_postgres_db_name }}
+  - &db_user {{ semaphore_postgres_db_user }}
+  - &db_pass {{ semaphore_postgres_db_pass }}
+  - &cookie_hash {{ semaphore_cookie_hash }}
+  - &cookie_encryption {{ semaphore_cookie_encryption }}
+  - &access_key_encryption {{ semaphore_access_key_encryption }}
+  - &admin_user {{ semaphore_admin_username }}
+  - &admin_pass {{ semaphore_admin_password }}
+  {% endif %}
+
+services:
+  semaphore:
+    image: {{ semaphore_image_repo }}:{{ semaphore_image_tag }}
+    restart: unless-stopped
+    container_name: semaphore-app
+    ports:
+      - {{ semaphore_port }}:3000
+    volumes:
+      - {{ semaphore_volume_base_dir }}/semaphore-etc:/semaphore/etc
+      - {{ semaphore_volume_base_dir }}/semaphore-tmp:/semaphore/tmp
+    environment:
+      SEMAPHORE_DB_DIALECT: postgres
+      SEMAPHORE_DB_HOST: *db_host
+      SEMAPHORE_DB: *db_name
+      SEMAPHORE_DB_USER: *db_user
+      SEMAPHORE_DB_PASS: *db_pass
+      SEMAPHORE_COOKIE_HASH: *cookie_hash
+      SEMAPHORE_COOKIE_ENCRYPTION: *cookie_encryption
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION: *access_key_encryption
+      SEMAPHORE_ADMIN: *admin_user
+      SEMAPHORE_ADMIN_PASSWORD: *admin_pass
+      SEMAPHORE_ADMIN_NAME: "{{ semaphore_admin_name }}"
+      SEMAPHORE_ADMIN_EMAIL: "{{ semaphore_admin_email }}"
+      SEMAPHORE_WEB_ROOT: "{{ semaphore_web_root }}"
+      SEMAPHORE_CONCURRENCY_MODE: "{{ semaphore_concurrency_mode }}"
+      SEMAPHORE_MAX_PARALLEL_TASKS: "{{ semaphore_max_parallel_tasks }}"
+    {% if semaphore_postgres_db_container_enabled | bool %}
+    depends_on:
+      - postgres
+    {% endif %}
+
+  {% if semaphore_postgres_db_container_enabled | bool %}
+  postgres:
+    image: postgres:14-alpine
+    restart: unless-stopped
+    container_name: semaphore-postgres
+    volumes:
+      - {{ semaphore_volume_base_dir }}/postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DATABASE: *db_name
+      POSTGRES_USER: *db_user
+      POSTGRES_PASSWORD: *db_pass
+  {% endif %}
+
+  {% if semaphore_postgres_s3_backup_enabled | bool %}
+  postgres-s3-backup:
+    image: {{ semaphore_postgres_s3_backup_image }}
+    restart: unless-stopped
+    container_name: semaphore-postgres-s3-backup
+    environment:
+      POSTGRES_HOST: *db_host
+      POSTGRES_DATABASE: *db_name
+      POSTGRES_USER: *db_user
+      POSTGRES_PASSWORD: *db_pass
+      SCHEDULE: "{{ semaphore_postgres_s3_backup_schedule }}"
+      S3_ENDPOINT: "{{ semaphore_postgres_s3_backup_s3_endpoint }}"
+      S3_REGION: "{{ semaphore_postgres_s3_backup_region }}"
+      S3_BUCKET: "{{ semaphore_postgres_s3_backup_bucket }}"
+      {% if semaphore_postgres_s3_backup_prefix != "" %}
+      S3_PREFIX: "{{ semaphore_postgres_s3_backup_prefix }}"
+      {% endif %}
+      S3_ACCESS_KEY_ID: "{{ semaphore_postgres_s3_backup_access_key_id }}"
+      S3_SECRET_ACCESS_KEY: "{{ semaphore_postgres_s3_backup_secret_access_key }}"
+  {% endif %}
