@@ -1,0 +1,7 @@
+---
+- name: Deploy node-02
+  hosts: node-02
+
+  roles:
+    - role: base
+      tags: [base]
