@@ -28,6 +28,17 @@
   ansible.builtin.import_tasks: auto-updates.yml
   tags: base:auto-updates
 
+- name: Configure systemd-logind
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/logind.conf
+    regexp: "^(# *)?{{ item | ansible.builtin.split('=') | first }} *="
+    line: "{{ item }}"
+    state: present
+  notify: Restart systemd-logind
+  loop: "{{ base_logind_parameters }}"
+  when: base_configure_logind | bool
+  tags: base:logind
+
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
   tags: base:docker-prune
