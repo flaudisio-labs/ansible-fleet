@@ -1,0 +1,6 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+{% for user in base_sudo_users %}
+{{ user }} ALL=(ALL) NOPASSWD:ALL
+{% endfor %}

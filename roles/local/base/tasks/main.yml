@@ -14,6 +14,16 @@
     purge: true
   tags: base:packages
 
+- name: Configure sudoers
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: /etc/sudoers.d/95-ansible-users
+    owner: root
+    group: root
+    mode: 0440
+    validate: "visudo --check --file %s"
+  tags: base:sudoers
+
 - name: Include auto-update tasks
   ansible.builtin.import_tasks: auto-updates.yml
   tags: base:auto-updates
