@@ -1,0 +1,11 @@
+---
+syncthing_image_repo: syncthing/syncthing
+syncthing_image_tag: "1.24"
+
+syncthing_container_name: syncthing
+
+syncthing_install_dir: /opt/syncthing-docker
+syncthing_volume_base_dir: /var/opt/syncthing-docker
+
+syncthing_puid: "1505"
+syncthing_pgid: "1505"

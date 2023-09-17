@@ -1,0 +1,16 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "3"
+
+services:
+  syncthing:
+    image: {{ syncthing_image_repo }}:{{ syncthing_image_tag }}
+    container_name: {{ syncthing_container_name }}
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - {{ syncthing_volume_base_dir }}/data:/var/syncthing
+    environment:
+      PUID: "{{ syncthing_puid }}"
+      PGID: "{{ syncthing_pgid }}"

@@ -1,15 +1,31 @@
 ---
+base_hostname: ""
+
 base_packages:
   - bzip2
   - cron
+  - file
   - git
+  - htop
+  - logrotate
   - rsync
+  - rsyslog
   - unzip
   - zip
 
 base_extra_packages: []
 
+base_remove_packages:
+  - motd-news-config
+
+base_remove_extra_packages: []
+
+base_sudo_users: []
+
 base_enable_automatic_updates: true
+
+base_configure_logind: false
+base_logind_parameters: []
 
 base_docker_prune_script_path: /usr/local/bin/docker-prune
 

@@ -1,0 +1,7 @@
+---
+- name: Recreate Syncthing container
+  community.docker.docker_compose:
+    project_name: syncthing
+    project_src: "{{ syncthing_install_dir }}"
+    state: present
+    recreate: always

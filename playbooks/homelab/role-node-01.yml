@@ -1,0 +1,13 @@
+---
+- name: Deploy node-01
+  hosts: node-01
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: docker
+      tags: [docker]
+    - role: syncthing-docker
+      tags: [syncthing]
+    - role: semaphore-docker
+      tags: [semaphore]
