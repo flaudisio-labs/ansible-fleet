@@ -1,10 +1,17 @@
 ---
-- name: Install packages
+- name: Install selected packages
   ansible.builtin.apt:
-    name: "{{ base_packages + base_extra_packages }}"
+    name: "{{ (base_packages + base_extra_packages) | unique | difference(base_remove_packages + base_remove_extra_packages) }}"
     state: present
     update_cache: true
     cache_valid_time: 3600
+  tags: base:packages
+
+- name: Remove selected packages
+  ansible.builtin.apt:
+    name: "{{ (base_remove_packages + base_remove_extra_packages) | unique }}"
+    state: absent
+    purge: true
   tags: base:packages
 
 - name: Include auto-update tasks

@@ -13,6 +13,11 @@ base_packages:
 
 base_extra_packages: []
 
+base_remove_packages:
+  - motd-news-config
+
+base_remove_extra_packages: []
+
 base_enable_automatic_updates: true
 
 base_docker_prune_script_path: /usr/local/bin/docker-prune
