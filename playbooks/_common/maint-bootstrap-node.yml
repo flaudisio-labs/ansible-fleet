@@ -1,8 +1,8 @@
 ---
-- name: Node setup - Install Python
+- name: Bootstrap node - Install Python
   hosts: all
   gather_facts: false
-  tags: setup:python
+  tags: bootstrap:python
 
   tasks:
     - name: Install Python 3 using raw module
@@ -12,14 +12,14 @@
       register: python_install
       changed_when: "'0 upgraded, 0 newly installed' not in python_install.stdout"
 
-- name: Node setup - Create Ansible virtualenv
+- name: Bootstrap node - Create Ansible virtualenv
   hosts: all
-  tags: setup:venv
+  tags: bootstrap:venv
 
   vars:
     ansible_python_interpreter: /usr/bin/env python3
-    management_venv_dir: /opt/ansible-host
-    reset_venv_dir: false
+    bootstrap_venv_dir: /opt/ansible-host
+    bootstrap_reset_venv: false
 
   tasks:
     - name: Install required packages
@@ -36,15 +36,15 @@
 
     - name: Remove virtualenv dir
       ansible.builtin.file:
-        path: "{{ management_venv_dir }}"
+        path: "{{ bootstrap_venv_dir }}"
         state: absent
-      when: reset_venv_dir | bool
+      when: bootstrap_reset_venv | bool
 
     - name: Install dependencies to the management virtualenv
       ansible.builtin.pip:
         requirements: /tmp/managed-nodes.txt
-        virtualenv: "{{ management_venv_dir }}"
-        virtualenv_command: python3 -m venv --upgrade "{{ management_venv_dir }}"
+        virtualenv: "{{ bootstrap_venv_dir }}"
+        virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
       register: pip_output
       changed_when: >
         (pip_output.stdout_lines | select("match", "^Requirement already satisfied") | length) != (pip_output.stdout_lines | length)
