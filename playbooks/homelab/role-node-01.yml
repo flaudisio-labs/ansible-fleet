@@ -17,3 +17,5 @@
       tags: [syncthing]
     - role: semaphore-docker
       tags: [semaphore]
+    - role: kvm
+      tags: [kvm]
