@@ -7,3 +7,7 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: restic
+      tags: [restic]
+    - role: wrestic
+      tags: [wrestic]
