@@ -1,0 +1,29 @@
+---
+netplan_manage_config: false
+
+netplan_apply_timeout: 60
+
+netplan_enable_try_mode: true
+netplan_try_timeout: 60
+
+netplan_config_dir: /etc/netplan
+netplan_config_file: "{{ netplan_config_dir }}/99-ansible-managed.yaml"
+
+netplan_remove_existing_config: false
+
+netplan_version: 2
+
+# Ref: https://netplan.readthedocs.io/en/latest/netplan-yaml
+# netplan_configuration: |
+#   ethernets:
+#     eth0:
+#       dhcp4: true
+#       dhcp6: true
+#   wifis:
+#     wlan0:
+#       dhcp4: true
+#       dhcp6: true
+#       access-points:
+#         "Example SSID":
+#           password: "abcd1234-"
+netplan_configuration: ""
