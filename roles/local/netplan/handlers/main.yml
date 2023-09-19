@@ -1,0 +1,58 @@
+---
+- name: Run netplan generate
+  ansible.builtin.command: >
+    netplan generate
+  listen: Apply Netplan config
+
+- name: Show instructions before applying
+  ansible.builtin.debug:
+    msg: |
+      ATTENTION: running 'netplan apply'
+
+      The next task will wait up to {{ netplan_apply_timeout }} seconds before failing. If it fails, you
+      probably lost connection to the host.
+
+      {% if ansible_check_mode %}
+      NOTE: check mode detected. No changes have been applied to the host.
+      {% endif %}
+  listen: Apply Netplan config
+  when:
+    - not (netplan_enable_try_mode | bool)
+
+- name: Run netplan apply
+  ansible.builtin.command: >
+    netplan apply
+  async: "{{ netplan_apply_timeout }}"
+  poll: 5
+  listen: Apply Netplan config
+  when:
+    - not (netplan_enable_try_mode | bool)
+    - not ansible_check_mode
+
+- name: Show try mode instructions
+  ansible.builtin.debug:
+    msg: |
+      ATTENTION: running 'netplan try' instead of 'netplan apply'
+
+      You have {{ netplan_try_timeout }} SECONDS to test node connectivity, then Netplan will revert to
+      the previous configuration.
+
+      Disable 'netplan_enable_try_mode' variable to 'false' in order to actually
+      apply the configuration.
+
+      {% if ansible_check_mode %}
+      NOTE: check mode detected. No changes have been applied to the host.
+      {% endif %}
+  listen: Apply Netplan config
+  when:
+    - netplan_enable_try_mode | bool
+
+- name: Run netplan try
+  ansible.builtin.command: >
+    netplan try --timeout '{{ netplan_try_timeout }}'
+  async: "{{ netplan_try_timeout }}"
+  poll: "{{ netplan_try_timeout }}"
+  listen: Apply Netplan config
+  when:
+    - netplan_enable_try_mode | bool
+    - not ansible_check_mode

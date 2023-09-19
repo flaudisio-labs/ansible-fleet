@@ -1,0 +1,38 @@
+---
+- name: Find existing configuration files
+  ansible.builtin.find:
+    paths: "{{ netplan_config_dir }}"
+    patterns: "*.yml,*.yaml"
+  register: _netplan_existing_configs
+  when:
+    - netplan_remove_existing_config | bool
+  tags: netplan:config
+
+- name: Remove existing configuration files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop: "{{ _netplan_existing_configs['files'] | map(attribute='path') }}"
+  when:
+    - not ansible_check_mode
+    - netplan_remove_existing_config | bool
+    - netplan_configuration != ""
+    - item != netplan_config_file
+  notify: Apply Netplan config
+  tags: netplan:config
+
+- name: Create config file
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: "{{ netplan_config_file }}"
+    owner: root
+    group: root
+    mode: 0600
+  when: netplan_configuration != ""
+  notify: Apply Netplan config
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: netplan:config
+
+- name: Make sure configuration is applied
+  ansible.builtin.meta: flush_handlers
+  tags: netplan:config
