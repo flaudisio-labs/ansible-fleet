@@ -35,7 +35,7 @@
     'created restic repository' in wrestic_init.stdout
   failed_when: >
     wrestic_init.rc != 0 and 'repository master key and config already initialized' not in wrestic_init.stderr
-  check_mode: false
+  when: not ansible_check_mode
   tags: wrestic:init
 
 - name: Configure cron environment variables
