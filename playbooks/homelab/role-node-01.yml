@@ -19,3 +19,5 @@
       tags: [semaphore]
     - role: kvm
       tags: [kvm]
+    - role: caddy
+      tags: [caddy]
