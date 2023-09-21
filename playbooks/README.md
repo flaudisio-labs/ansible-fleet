@@ -27,5 +27,8 @@ Playbook filenames **must** use one of the predefined prefixes below.
 
 ## Related links
 
-- Inspired by: <https://wiki.rockylinux.org/team/infrastructure/awx_scm_guidelines/#playbook-naming-system>
-- See also: <https://github.com/rocky-linux/infrastructure/tree/main/ansible/playbooks>
+Inspiration:
+
+- https://wiki.rockylinux.org/team/infrastructure/awx_scm_guidelines/#playbook-naming-system
+- https://git.resf.org/infrastructure/ansible-ops-management
+- https://github.com/rocky-linux/infrastructure/tree/main/ansible/playbooks
