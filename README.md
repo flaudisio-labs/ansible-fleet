@@ -46,7 +46,7 @@ $ make uninstall
 
 New servers need only the `python3` executable. To bootstrap them so they can be managed by Ansible, we create a Python
 virtualenv to install dependencies that may be required for some Ansible modules (e.g. `community.docker.docker_compose`).
-The virtualenv path is defined in the [`ansible.cfg`](ansible.cfg) file and the [bootstrap playbook](playbooks/_common/maint-node-setup.yml).
+The virtualenv path is defined in the [`ansible.cfg`](ansible.cfg) file and the [bootstrap playbook](playbooks/_common/maint-bootstrap-node.yml).
 
 To bootstrap a server, follow the steps below:
 
@@ -59,7 +59,7 @@ To bootstrap a server, follow the steps below:
     $ # or...
     $ # ssh-add ~/.ssh/fcorp/oracle/production.pem
 
-    $ ansible-playbook playbooks/_common/maint-node-setup.yml -i inventories/oracle/production/example.ini
+    $ ansible-playbook playbooks/_common/maint-bootstrap-node.yml -i inventories/oracle/production/example.ini
     ```
 
 ## License
