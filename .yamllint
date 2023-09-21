@@ -19,7 +19,7 @@ rules:
   line-length:
     max: 140
     ignore: |
-      roles/*/defaults/**
+      roles/*/*/defaults/**
   truthy:
     allowed-values: ["true", "false", "yes", "no"]
     check-keys: true
