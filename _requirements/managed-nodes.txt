@@ -4,4 +4,4 @@ docker-compose>=1.7.0,<2.0.0
 
 # Avoid error 'AttributeError: cython_sources' during pip install
 # TODO: remove when https://github.com/yaml/pyyaml/issues/601 is fixed
-PyYAML==5.3.* # Avoid error
+PyYAML==5.3.*
