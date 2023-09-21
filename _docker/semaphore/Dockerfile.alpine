@@ -61,7 +61,8 @@ RUN set -ex \
  && pip install --no-cache-dir -r /tmp/requirements.txt \
  && apk del --no-cache --purge .build-deps \
  && find /usr/local -depth -type d -name '__pycache__' -exec rm -rf '{}' \; \
- && rm -rf ~/.cache
+ && rm -rf ~/.cache \
+ && rm -v /tmp/requirements.txt
 
 # Image setup
 
