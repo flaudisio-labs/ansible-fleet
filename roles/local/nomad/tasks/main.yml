@@ -97,7 +97,6 @@
     mode: 0600
     validate: "nomad config validate %s"
   notify: Restart Nomad
-  no_log: "{{ ansible_verbosity < 3 }}"
   tags: nomad:config
 
 - name: Include service-related tasks
