@@ -29,7 +29,9 @@
 - name: Define nomad_user var according to the node type
   ansible.builtin.set_fact:
     _nomad_user: "{{ (nomad_enable_client | bool) | ternary('root', nomad_user) }}"
-  tags: nomad:config
+  tags:
+    - nomad:config
+    - nomad:backup
 
 - name: Include user-related tasks
   ansible.builtin.import_tasks: user.yml
