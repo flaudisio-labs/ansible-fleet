@@ -19,9 +19,10 @@ set -e
 set -o pipefail
 
 ScriptName="$( basename "$0" )"
+readonly ScriptName
 
-KeyringService="fcorp-ansible-playbooks"
-KeyringUsername="vault-password"
+readonly KeyringService="fcorp-ansible-playbooks"
+readonly KeyringUsername="vault-password"
 
 : "${DEBUG:=""}"
 
