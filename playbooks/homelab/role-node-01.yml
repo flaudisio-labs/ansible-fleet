@@ -15,6 +15,8 @@
       tags: [wrestic]
     - role: docker
       tags: [docker]
+    - role: cloudflared-docker
+      tags: [cloudflared]
     - role: syncthing-docker
       tags: [syncthing]
     - role: semaphore-docker
