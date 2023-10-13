@@ -37,7 +37,8 @@
 - name: Install client utilities
   ansible.builtin.apt:
     name:
-      # 'mkisofs' is required by the 'libvirt_cloudinit_disk' Terraform resource
+      - cloud-image-utils
+      # 'mkisofs' required by 'libvirt_cloudinit_disk' Terraform resource
       # Ref: https://registry.terraform.io/providers/dmacvicar/libvirt/latest/docs/resources/cloudinit
       - genisoimage
     state: present
@@ -91,7 +92,7 @@
   changed_when: false
   tags: kvm:images
 
-- name: Wait for download jobs to complete
+- name: Wait download jobs finish
   async_status:
     jid: "{{ item.ansible_job_id }}"
   loop: "{{ _kvm_images_get.results }}"
