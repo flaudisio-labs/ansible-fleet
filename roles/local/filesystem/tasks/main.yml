@@ -1,0 +1,74 @@
+---
+- name: Make sure required variables are defined
+  ansible.builtin.assert:
+    that:
+      - filesystem_device != ""
+      - filesystem_partition != ""
+      - filesystem_mountpoint != ""
+    fail_msg: |
+      The following variables must be defined:
+      - filesystem_device
+      - filesystem_partition
+      - filesystem_mountpoint
+    success_msg: All required variables are properly defined
+  tags:
+    - filesystem:partition
+    - filesystem:fs
+    - filesystem:mount
+
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - parted
+      - dosfstools
+      - e2fsprogs
+      - xfsprogs
+    state: present
+  tags:
+    - filesystem:partition
+    - filesystem:fs
+
+- name: Create partition on device
+  community.general.parted:
+    device: "{{ filesystem_device }}"
+    number: "{{ filesystem_partition | replace(filesystem_device, '') }}"
+    state: present
+  when:
+    - filesystem_device != ""
+    - not (ansible_mounts | selectattr("device", "==", filesystem_partition))
+  tags: filesystem:partition
+
+- name: Create filesystem on partition
+  community.general.filesystem:
+    dev: "{{ filesystem_partition }}"
+    fstype: "{{ filesystem_fstype }}"
+    force: false
+    state: present
+  tags: filesystem:fs
+
+- name: Create mountpoint directory
+  ansible.builtin.file:
+    path: "{{ filesystem_mountpoint }}"
+    state: directory
+    owner: "{{ filesystem_owner }}"
+    group: "{{ filesystem_group }}"
+    mode: "{{ filesystem_mode }}"
+  tags: filesystem:mount
+
+- name: Fetch device UUID
+  ansible.builtin.command: >
+    blkid -s UUID -o value '{{ filesystem_partition }}'
+  changed_when: false
+  register: _filesystem_blkid
+  tags: filesystem:mount
+
+- name: Mount partition
+  ansible.posix.mount:
+    path: "{{ filesystem_mountpoint }}"
+    src: UUID={{ _filesystem_blkid.stdout }}
+    fstype: "{{ filesystem_fstype }}"
+    opts: defaults
+    boot: true
+    state: mounted
+  when: _filesystem_blkid.stdout != ""
+  tags: filesystem:mount
