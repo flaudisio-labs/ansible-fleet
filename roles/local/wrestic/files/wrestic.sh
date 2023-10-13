@@ -43,7 +43,7 @@ check_sanity()
 
 load_config()
 {
-    echo "==> Loading config"
+    echo "==> Loading config file '$WRESTIC_CONFIG'"
 
     # shellcheck source=/dev/null
     if ! . "$WRESTIC_CONFIG" ; then
@@ -71,6 +71,11 @@ run_init()
 
 run_backup()
 {
+    if [[ -n "$SkipFile" && -f "$SkipFile" ]] ; then
+        echo "==> Skip file '$SkipFile' found, skipping backup!"
+        return 0
+    fi
+
     echo "==> Running backup"
 
     if ! (
