@@ -5,6 +5,8 @@
   roles:
     - role: base
       tags: [base]
+    - role: filesystem
+      tags: [filesystem]
     - role: netplan
       tags: [netplan]
     - role: restic
