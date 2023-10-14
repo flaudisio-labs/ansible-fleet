@@ -1,7 +1,7 @@
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
 
-VENV_DIR ?= $(HOME)/.virtualenvs/fcorp-ansible-playbooks
+VENV_DIR ?= $(HOME)/.venvs/fcorp-ansible-playbooks
 
 export PATH := $(VENV_DIR)/bin:$(PATH)
 

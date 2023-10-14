@@ -1,0 +1,11 @@
+#jinja2:lstrip_blocks: True
+# {{ ansible_managed }}
+
+version: "3.7"
+
+services:
+  cloudflared:
+    image: {{ cloudflared_image_repo }}:{{ cloudflared_image_tag }}
+    command: tunnel --no-autoupdate run --token "{{ cloudflared_token }}"
+    container_name: cloudflared
+    restart: on-failure:5
