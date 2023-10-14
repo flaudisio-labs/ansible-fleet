@@ -1,6 +1,7 @@
 ---
 - name: System update
   hosts: all
+  serial: "{{ run_serial | default(1) }}"
 
   tasks:
     - name: Upgrade all packages
