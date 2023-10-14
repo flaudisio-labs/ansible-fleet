@@ -1,5 +1,5 @@
 ---
-caddy_version: 2.6.4
+caddy_version: 2.7.5
 
 caddy_config: |
   :80 {
