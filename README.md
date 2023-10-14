@@ -21,6 +21,8 @@ Playbooks for service provisioning using Ansible.
 1. Configure the Ansible Vault password:
 
     ```console
+    $ doppler login
+
     $ make vault-password
     ```
 
