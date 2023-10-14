@@ -56,7 +56,7 @@ main()
             _debug "Getting password"
 
             if ! keyring get "$KeyringService" "$KeyringUsername" ; then
-                _msg "The Vault password was not found on keyring or could not be fetched from it"
+                _msg "Error: Vault password was not found on keyring or could not be fetched from it"
                 exit 1
             fi
         ;;
