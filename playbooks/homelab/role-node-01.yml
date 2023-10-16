@@ -9,6 +9,12 @@
       tags: [filesystem]
     - role: netplan
       tags: [netplan]
+    - role: firewall
+      tags: [firewall]
+    - role: wireguard
+      tags: [wireguard]
+    - role: wg-portal
+      tags: [wg-portal]
     - role: restic
       tags: [restic]
     - role: wrestic
