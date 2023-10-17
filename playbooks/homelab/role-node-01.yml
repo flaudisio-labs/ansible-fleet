@@ -5,10 +5,10 @@
   roles:
     - role: base
       tags: [base]
-    - role: filesystem
-      tags: [filesystem]
     - role: netplan
       tags: [netplan]
+    - role: filesystem
+      tags: [filesystem]
     - role: firewall
       tags: [firewall]
     - role: wireguard
