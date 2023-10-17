@@ -1,5 +1,5 @@
 ---
-consul_version: 1.15.2
+consul_version: 1.16.2
 
 consul_bin_path: /usr/local/bin/consul
 
