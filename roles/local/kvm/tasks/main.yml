@@ -67,9 +67,9 @@
   ansible.builtin.file:
     path: "{{ kvm_images_download_dir }}"
     state: directory
-    owner: root
-    group: root
-    mode: 0755
+    owner: "{{ kvm_images_download_owner }}"
+    group: "{{ kvm_images_download_group }}"
+    mode: "{{ kvm_images_download_mode }}"
   tags: kvm:images
 
 - name: Run async jobs to download images
@@ -77,9 +77,9 @@
     url: "{{ item.url }}"
     dest: "{{ kvm_images_download_dir }}/{{ item.dest }}"
     checksum: sha256:{{ item.sha256 }}
-    owner: root
-    group: root
-    mode: 0644
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.group | default('root') }}"
+    mode: "{{ item.mode | default('0644') }}"
   loop: "{{ kvm_images_download_files }}"
   loop_control:
     label: "{{ item.url }}"

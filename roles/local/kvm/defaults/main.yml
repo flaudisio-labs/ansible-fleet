@@ -7,6 +7,9 @@ kvm_install_client_utilities: false
 kvm_users: []
 
 kvm_images_download_dir: /var/opt/homelab/kvm/images
+kvm_images_download_owner: root
+kvm_images_download_group: root
+kvm_images_download_mode: "0755"
 
 # kvm_images_download_files:
 #   - url: https://cloud-images.ubuntu.com/jammy/20230914/jammy-server-cloudimg-amd64.img
@@ -15,4 +18,6 @@ kvm_images_download_dir: /var/opt/homelab/kvm/images
 #   - url: https://cloud-images.ubuntu.com/mantic/20230920/mantic-server-cloudimg-amd64.img
 #     dest: ubuntu-server-23.10-20230920.img
 #     sha256: 7d28776ec28e489ff942a6d6bfbb52f9bee875a9b68da60b83e437c56184dd07
+#     owner: ubuntu  # Optional
+#     group: ubuntu  # Optional
 kvm_images_download_files: []
