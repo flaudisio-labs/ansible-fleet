@@ -1,6 +1,4 @@
 ---
-netplan_manage_config: false
-
 netplan_apply_timeout: 60
 
 netplan_enable_try_mode: true
