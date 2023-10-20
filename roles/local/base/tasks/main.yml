@@ -20,6 +20,10 @@
     purge: true
   tags: base:packages
 
+- name: Include hosts file tasks
+  ansible.builtin.import_tasks: hosts-file.yml
+  tags: base:hosts
+
 - name: Configure sudoers
   ansible.builtin.template:
     src: sudoers.j2

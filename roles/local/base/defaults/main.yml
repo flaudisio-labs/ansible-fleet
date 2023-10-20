@@ -20,6 +20,16 @@ base_remove_packages:
 
 base_remove_extra_packages: []
 
+# base_hosts_config: |
+#   10.0.0.1   foo.example.com
+#   10.0.2.20  another.example.com  another
+base_hosts_config: "# No default configuration"
+
+# base_hosts_file_remove:
+#   - ^192\.168
+#   - host\.example\.com
+base_hosts_file_remove: []
+
 base_sudo_users: []
 
 base_enable_automatic_updates: true
