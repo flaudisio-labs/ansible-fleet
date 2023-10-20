@@ -37,13 +37,13 @@
         src: "{{ playbook_dir }}/../../_requirements/managed-nodes.txt"
         dest: /tmp/managed-nodes.txt
 
-    - name: Remove virtualenv dir
+    - name: Remove virtualenv directory
       ansible.builtin.file:
         path: "{{ bootstrap_venv_dir }}"
         state: absent
       when: bootstrap_reset_venv | bool
 
-    - name: Install dependencies to the management virtualenv
+    - name: Create virtualenv and install dependencies
       ansible.builtin.pip:
         requirements: /tmp/managed-nodes.txt
         virtualenv: "{{ bootstrap_venv_dir }}"
