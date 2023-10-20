@@ -6,7 +6,9 @@
 
   tasks:
     - name: Install Python 3 using raw module
-      ansible.builtin.raw: apt-get update -q && apt-get install -q -y --no-install-recommends python3
+      ansible.builtin.raw: >
+        apt-get update -q &&
+        apt-get install -q -y --no-install-recommends python3
       args:
         executable: /bin/bash
       register: python_install
