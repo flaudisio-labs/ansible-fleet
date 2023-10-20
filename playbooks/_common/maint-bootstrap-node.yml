@@ -47,6 +47,6 @@
         requirements: /tmp/managed-nodes.txt
         virtualenv: "{{ bootstrap_venv_dir }}"
         virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
-      register: pip_output
+      register: _pip_install
       changed_when: >
-        (pip_output.stdout_lines | select("match", "^Requirement already satisfied") | length) != (pip_output.stdout_lines | length)
+        "Successfully installed" in _pip_install.stdout
