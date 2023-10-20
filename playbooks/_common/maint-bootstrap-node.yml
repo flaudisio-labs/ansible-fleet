@@ -47,6 +47,7 @@
         requirements: /tmp/managed-nodes.txt
         virtualenv: "{{ bootstrap_venv_dir }}"
         virtualenv_command: python3 -m venv --upgrade "{{ bootstrap_venv_dir }}"
+        extra_args: --require-virtualenv --disable-pip-version-check
       register: _pip_install
       changed_when: >
         "Successfully installed" in _pip_install.stdout
