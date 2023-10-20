@@ -16,6 +16,7 @@
 
 - name: Bootstrap node - Create Ansible virtualenv
   hosts: all
+  gather_facts: false
   tags: bootstrap:venv
 
   vars:
