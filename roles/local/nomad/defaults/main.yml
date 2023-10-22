@@ -60,6 +60,8 @@ nomad_cni_plugins_current_dir: /opt/cni/current
 
 # Backups
 
+nomad_enable_backup: true
+
 nomad_backup_script_path: /usr/local/bin/nomad-backups
 nomad_backup_config_file: /etc/nomad-backups.env
 nomad_backup_log_file: /var/log/nomad-backups.log

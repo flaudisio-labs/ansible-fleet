@@ -105,6 +105,9 @@
 
 - name: Include backup-related tasks
   ansible.builtin.import_tasks: backup.yml
+  when:
+    - nomad_enable_server | bool
+    - nomad_enable_backup | bool
   tags:
     - nomad:config
     - nomad:backup
