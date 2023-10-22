@@ -1,0 +1,11 @@
+---
+- name: Deploy Nomad servers - nomad-01
+  hosts: nomad_01_servers
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]

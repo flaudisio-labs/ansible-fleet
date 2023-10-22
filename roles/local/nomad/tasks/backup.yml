@@ -24,6 +24,15 @@
     mode: 0600
   no_log: "{{ ansible_verbosity < 3 }}"
 
+- name: Ensure backup log file exists
+  ansible.builtin.copy:
+    content: ""
+    dest: "{{ nomad_backup_log_file }}"
+    owner: "{{ _nomad_user }}"
+    group: "{{ _nomad_user }}"
+    mode: 0644
+    force: false
+
 - name: Configure cron environment variables
   ansible.builtin.cron:
     env: true
@@ -43,6 +52,6 @@
     weekday: "{{ nomad_backup_cron_weekday }}"
     user: "{{ _nomad_user }}"
     job: >
-      nomad-backups --cron >> {{ nomad_backup_log_path }} 2>&1
+      nomad-backups --cron >> {{ nomad_backup_log_file }} 2>&1
     cron_file: nomad-backups
     state: present
