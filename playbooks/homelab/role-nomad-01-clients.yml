@@ -1,0 +1,13 @@
+---
+- name: Deploy Nomad clients - nomad-01
+  hosts: nomad_01_clients
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: docker
+      tags: [docker]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]
