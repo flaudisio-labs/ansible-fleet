@@ -54,23 +54,25 @@ _run()
 _run_with_retry()
 {
     local -r max_retries=2
-    local retry_count=0
+    local run_count=0
 
     # Retry up to $max_retries times to be more resilient in case of intermittent errors (e.g. network timeouts)
-    while [[ $retry_count -le $max_retries ]] ; do
+    while true ; do
         if _run --no-exit "$@" ; then
-            # Command was successful, exit function
+            # Command ran successfully, exit function
             return 0
         fi
 
-        (( retry_count++ ))
+        (( run_count++ ))
 
-        _msg "Warning: error running command; retrying (${retry_count}/${max_retries})"
+        if [[ $run_count -gt $max_retries ]] ; then
+            _msg "Unrecoverable error running command; exiting"
+            exit 1
+        fi
+
+        _msg "Retrying... (${run_count}/${max_retries})"
         sleep 2
     done
-
-    _msg "Unrecoverable error running command; exiting"
-    exit 1
 }
 
 _check_files_exist()
