@@ -1,0 +1,9 @@
+---
+- name: Deploy labtests
+  hosts: labtests
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: restic
+      tags: [restic]
