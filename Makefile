@@ -1,3 +1,5 @@
+RELEASES_SSH_BASE := ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases
+
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
 
@@ -77,3 +79,7 @@ build-semaphore-images:  ## Build and push Semaphore Docker images (optional: RE
 build-housekeeper-images: REPO ?= fcorpteam/semaphore-housekeeper
 build-housekeeper-images:  ## Build and push Semaphore Housekeeper Docker images (optional: REPO=example/housekeeper)
 	HOUSEKEEPER_IMAGE_REPO=$(REPO) _scripts/build-images.py housekeeper
+
+.PHONY: release
+release:  ## Upload artifacts
+	rsync -avhP --chmod=D755,F644 ./_scripts/ansible-runner.sh $(RELEASES_SSH_BASE)/ansible-runner/current.sh
