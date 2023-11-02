@@ -1,0 +1,7 @@
+---
+- name: Packer build tasks
+  hosts: packer_build
+
+  roles:
+    - role: base
+      tags: [base]
