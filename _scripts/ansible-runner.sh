@@ -104,10 +104,10 @@ setup_logging()
 {
     [[ -n "$DISABLE_OUTPUT_REDIRECT" ]] && return 0
 
-    # Send the log output from this script to log file, syslog, and the console
-    # Ref: https://alestic.com/2010/12/ec2-user-data-output/
-    exec > >( tee -a "$LogFile" | logger -t "$ProgramName" -s 2> /dev/console ) 2>&1
-    echo "Notice: redirecting all script output to $LogFile"
+    # Send the script output to stdout and the log file
+    # Ref: https://unix.stackexchange.com/a/145654
+    exec > >( tee -a -i "$LogFile" ) 2>&1
+    _msg "Notice: redirecting script output to $LogFile"
 }
 
 load_config()
