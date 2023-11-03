@@ -1,0 +1,11 @@
+---
+ansible_runner_version: current
+ansible_runner_url: http://releases.prd.lab.flaudisio.cloud/ansible-runner/{{ ansible_runner_version }}.sh
+
+ansible_runner_cron_name: ansible-runner
+
+ansible_runner_cron_minute: "*/30"
+ansible_runner_cron_hour: "*"
+ansible_runner_cron_day: "*"
+ansible_runner_cron_month: "*"
+ansible_runner_cron_weekday: "*"
