@@ -25,6 +25,7 @@ readonly KeyringService="fcorp-ansible-playbooks"
 readonly KeyringUsername="vault-password"
 
 : "${DEBUG:=""}"
+: "${VAULT_PASSWORD_BACKEND:="keyring"}"
 
 
 _msg()
@@ -39,7 +40,7 @@ _debug()
     fi
 }
 
-main()
+get_password_from_keyring()
 {
     local password
 
@@ -66,6 +67,24 @@ main()
         ;;
         *)
             echo "Error: unknown option: $1" >&2
+            exit 2
+        ;;
+    esac
+}
+
+main()
+{
+    case "$VAULT_PASSWORD_BACKEND" in
+        keyring)
+            get_password_from_keyring "$@"
+        ;;
+
+        none)
+            _msg "Note: skipping Vault password"
+        ;;
+
+        *)
+            _msg "Error: unrecognized VAULT_PASSWORD_BACKEND: '$VAULT_PASSWORD_BACKEND'"
             exit 2
         ;;
     esac

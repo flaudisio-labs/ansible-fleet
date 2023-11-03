@@ -1,0 +1,11 @@
+---
+- name: Deploy labtests
+  hosts: labtests
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: restic
+      tags: [restic]
+    - role: ansible-runner
+      tags: [ansible-runner]

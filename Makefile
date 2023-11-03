@@ -1,3 +1,8 @@
+DEFAULT_BRANCH := main
+
+RELEASES_SSH_BASE := ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases
+RELEASES_REPO_URL := $(RELEASES_SSH_BASE)/git/ansible-playbooks.git
+
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
 
@@ -64,6 +69,10 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	@echo
 	@echo "Done!"
 
+.PHONY: local-bootstrap
+local-bootstrap:  ## Run the bootstrap playbook against the local machine
+	ansible-playbook --verbose --become --connection 'local' --inventory 'localhost,' playbooks/_common/maint-bootstrap-node.yml
+
 .PHONY: build-semaphore-images
 build-semaphore-images: REPO ?= fcorpteam/semaphore
 build-semaphore-images:  ## Build and push Semaphore Docker images (optional: REPO=example/semaphore)
@@ -73,3 +82,11 @@ build-semaphore-images:  ## Build and push Semaphore Docker images (optional: RE
 build-housekeeper-images: REPO ?= fcorpteam/semaphore-housekeeper
 build-housekeeper-images:  ## Build and push Semaphore Housekeeper Docker images (optional: REPO=example/housekeeper)
 	HOUSEKEEPER_IMAGE_REPO=$(REPO) _scripts/build-images.py housekeeper
+
+.PHONY: release
+release:  ## Update Git repositories, mirrors and upload artifacts
+	git push --follow-tags origin $(DEFAULT_BRANCH)
+	@echo
+	git push --mirror $(RELEASES_REPO_URL)
+	@echo
+	rsync -avhP --chmod=D755,F644 ./_scripts/ansible-runner.sh $(RELEASES_SSH_BASE)/ansible-runner/current.sh
