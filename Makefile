@@ -1,4 +1,7 @@
+DEFAULT_BRANCH := main
+
 RELEASES_SSH_BASE := ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases
+RELEASES_REPO_URL := $(RELEASES_SSH_BASE)/git/ansible-playbooks.git
 
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
@@ -81,5 +84,9 @@ build-housekeeper-images:  ## Build and push Semaphore Housekeeper Docker images
 	HOUSEKEEPER_IMAGE_REPO=$(REPO) _scripts/build-images.py housekeeper
 
 .PHONY: release
-release:  ## Upload artifacts
+release:  ## Update Git repositories, mirrors and upload artifacts
+	git push --follow-tags origin $(DEFAULT_BRANCH)
+	@echo
+	git push --mirror $(RELEASES_REPO_URL)
+	@echo
 	rsync -avhP --chmod=D755,F644 ./_scripts/ansible-runner.sh $(RELEASES_SSH_BASE)/ansible-runner/current.sh
