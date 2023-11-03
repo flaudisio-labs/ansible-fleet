@@ -150,6 +150,7 @@ save_config()
     _msg "--> Saving config file"
 
     cat <<EOF > "$ConfigFile"
+REPO_VERSION='${REPO_VERSION}'
 PROVIDER='${PROVIDER}'
 ENVIRONMENT='${ENVIRONMENT}'
 SERVICE='${SERVICE}'
