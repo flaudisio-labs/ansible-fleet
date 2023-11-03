@@ -16,12 +16,17 @@ readonly AnsibleRepoUrl="http://releases.prd.lab.flaudisio.cloud/git/ansible-pla
 readonly AnsibleRepoDir="/opt/ansible-playbooks"
 readonly AnsibleVenvDir="/opt/ansible-control"
 
-readonly ConfigFile="/etc/ansible-runner.conf"
+readonly ConfigDir="/etc/ansible-runner"
+readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
 readonly LogFile="/var/log/ansible-runner.log"
 
 # Initialize environment variables
 : "${REPO_VERSION:="main"}"
 : "${DISABLE_OUTPUT_REDIRECT:=""}"
+: "${VAULT_PASSWORD:=""}"
+: "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
+
+export ANSIBLE_VAULT_PASSWORD_FILE
 
 
 _msg()
@@ -140,6 +145,34 @@ check_required_vars()
     [[ -z "$ROLE" ]] && ROLE="$SERVICE"
 
     return 0
+}
+
+create_config_dir()
+{
+    _msg "--> Creating config dir"
+
+    _run install -v -d -m 755 -o root -g root "$ConfigDir"
+}
+
+create_vault_password_file()
+{
+    _msg "--> Configuring Vault password"
+
+    if [[ -z "$VAULT_PASSWORD" ]] ; then
+        _msg "Error: you must set the VAULT_PASSWORD variable"
+        exit 2
+    fi
+
+    vault_password_dir="$( dirname "$ANSIBLE_VAULT_PASSWORD_FILE" )"
+
+    if [[ ! -d "$vault_password_dir" ]] ; then
+        _run install -v -d -m 700 -o root -g root "$vault_password_dir"
+    fi
+
+    echo "$VAULT_PASSWORD" > "$ANSIBLE_VAULT_PASSWORD_FILE"
+
+    _run chown -v root:root "$ANSIBLE_VAULT_PASSWORD_FILE"
+    _run chmod -v 600 "$ANSIBLE_VAULT_PASSWORD_FILE"
 }
 
 install_system_deps()
@@ -265,10 +298,24 @@ main()
     _msg "Starting ${ProgramName} v${ProgramVersion} at $( date --utc )"
 
     case $1 in
+        --packer-build)
+            _msg "--> Running in 'packer build' mode"
+
+            check_required_vars
+            create_config_dir
+            create_vault_password_file
+            install_system_deps
+
+            update_ansible_repo
+            install_or_update_ansible
+            run_ansible --bootstrap
+        ;;
+
         --user-data)
             _msg "--> Note: running in user data mode"
 
             check_required_vars
+            create_config_dir
             save_config
             install_system_deps
             update_ansible_repo
@@ -287,7 +334,7 @@ main()
         ;;
 
         *)
-            _msg "Usage: $ProgramName <--user-data|--cron>"
+            _msg "Usage: $ProgramName <--user-data|--cron|--packer-build>"
             exit 2
         ;;
     esac
