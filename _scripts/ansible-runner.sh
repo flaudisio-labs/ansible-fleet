@@ -27,6 +27,7 @@ readonly LogFile="/var/log/ansible-runner.log"
 : "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
 
 export ANSIBLE_VAULT_PASSWORD_FILE
+export DEBIAN_FRONTEND="noninteractive"
 
 
 _msg()
@@ -110,15 +111,6 @@ setup_logging()
     _msg "Notice: redirecting script output to $LogFile"
 }
 
-load_config()
-{
-    # shellcheck disable=SC1090
-    if ! source "$ConfigFile" ; then
-        _msg "Error: could not read config file '$ConfigFile'; aborting"
-        exit 1
-    fi
-}
-
 check_required_vars()
 {
     local -r var_names=(
@@ -153,6 +145,29 @@ create_config_dir()
     _run install -v -d -m 755 -o root -g root "$ConfigDir"
 }
 
+save_config()
+{
+    _msg "--> Saving config file"
+
+    cat <<EOF > "$ConfigFile"
+PROVIDER='${PROVIDER}'
+ENVIRONMENT='${ENVIRONMENT}'
+SERVICE='${SERVICE}'
+NODE_NAME='${NODE_NAME}'
+EOF
+}
+
+load_config()
+{
+    _msg "--> Loading config file"
+
+    # shellcheck disable=SC1090
+    if ! source "$ConfigFile" ; then
+        _msg "Error: could not read config file '$ConfigFile'; aborting"
+        exit 1
+    fi
+}
+
 create_vault_password_file()
 {
     _msg "--> Configuring Vault password"
@@ -178,8 +193,12 @@ install_system_deps()
 {
     _msg "--> Installing system dependencies"
 
-    DEBIAN_FRONTEND=noninteractive _run apt-get update -q
-    DEBIAN_FRONTEND=noninteractive _run apt-get install -q -y --no-install-recommends python3 python3-venv git make
+    _run apt-get update --quiet
+    _run apt-get install --quiet --yes --no-install-recommends \
+        python3 \
+        python3-venv \
+        git \
+        make
 }
 
 update_ansible_repo()
@@ -190,7 +209,7 @@ update_ansible_repo()
     local head_commit
 
     if [[ ! -d "$AnsibleRepoDir" ]] ; then
-        _msg "--> Cloning Playbooks repository"
+        _msg "--> Cloning Playbooks repository (version: $REPO_VERSION)"
 
         _run git clone --quiet "$AnsibleRepoUrl" "$AnsibleRepoDir"
         _run git -C "$AnsibleRepoDir" checkout "$REPO_VERSION"
@@ -212,7 +231,7 @@ update_ansible_repo()
         return 0
     fi
 
-    _msg "--> Updating repository"
+    _msg "--> Updating repository (version: $REPO_VERSION)"
 
     _run git -C "$AnsibleRepoDir" checkout --force "$REPO_VERSION"
     _run git -C "$AnsibleRepoDir" reset --hard "$remote_branch"
@@ -252,6 +271,8 @@ run_ansible()
         fi
     fi
 
+    _msg "--> Using node name '$ansible_node_name'"
+
     _msg "--> Setting Ansible command options"
 
     local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" )
@@ -266,7 +287,7 @@ run_ansible()
     _run ansible --version
 
     if [[ "$1" == "--bootstrap" ]] ; then
-        _msg "--> Running bootstrap"
+        _msg "--> Running local bootstrap"
 
         _run_with_retry make local-bootstrap
     fi
@@ -280,23 +301,11 @@ run_ansible()
     _msg "--> Ansible playbooks successfully run!"
 }
 
-save_config()
-{
-    _msg "--> Saving config file"
-
-    cat <<EOF > "$ConfigFile"
-PROVIDER='${PROVIDER}'
-ENVIRONMENT='${ENVIRONMENT}'
-SERVICE='${SERVICE}'
-NODE_NAME='${NODE_NAME}'
-EOF
-}
-
 main()
 {
     _msg "Starting ${ProgramName} v${ProgramVersion} at $( date --utc )"
 
-    case $1 in
+    case "$1" in
         --packer-build)
             _msg "--> Running in 'packer build' mode"
 
@@ -311,22 +320,24 @@ main()
         ;;
 
         --user-data)
-            _msg "--> Note: running in user data mode"
+            _msg "--> Running in user data mode"
 
             check_required_vars
             create_config_dir
             save_config
             install_system_deps
+
             update_ansible_repo
             install_or_update_ansible
             run_ansible --bootstrap
         ;;
 
         --cron)
-            _msg "--> Note: running in cron mode"
+            _msg "--> Running in cron mode"
 
             load_config
             check_required_vars
+
             update_ansible_repo
             install_or_update_ansible
             run_ansible
