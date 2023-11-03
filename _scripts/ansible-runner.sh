@@ -229,14 +229,14 @@ install_or_update_ansible()
     _msg "--> Installing/updating Ansible and playbook dependencies"
 
     _run_with_retry make -C "$AnsibleRepoDir" install-all VENV_DIR="$AnsibleVenvDir"
-
-    # NOTE: the venv dir must be added to the *end* of PATH so the Python binaries
-    # in the control and managed virtualenvs are NOT symlinked to the venv binary
-    _run export PATH="${PATH}:${AnsibleVenvDir}/bin"
 }
 
 run_ansible()
 {
+    # NOTE: the venv dir must be added to the *end* of PATH so the Python binaries
+    # in the control and managed virtualenvs are NOT symlinked to the venv binary
+    _run export PATH="${PATH}:${AnsibleVenvDir}/bin"
+
     # Example: inventories/homelab/production/nomad-01.ini
     local -r inventory_file="inventories/${PROVIDER}/${ENVIRONMENT}/${SERVICE}.ini"
     local -r playbook_file="playbooks/${PROVIDER}/role-${SERVICE}.yml"
