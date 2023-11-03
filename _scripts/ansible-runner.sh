@@ -125,7 +125,6 @@ check_required_vars()
         PROVIDER
         ENVIRONMENT
         SERVICE
-        NODE_NAME
     )
     local var_name
     local error=0
