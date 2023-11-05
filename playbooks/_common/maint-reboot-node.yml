@@ -1,0 +1,33 @@
+---
+- name: Reboot nodes
+  hosts: all
+  gather_facts: false
+  serial: "{{ run_serial | default(1) }}"
+
+  vars:
+    reboot_timeout: 600
+
+  vars_prompt:
+    - name: confirm_reboot
+      prompt: Reboot nodes (y/n)?
+      default: "n"
+      private: false
+
+  tasks:
+    - name: Show instructions
+      local_action:
+        module: ansible.builtin.debug
+        msg: |
+          ATTENTION: rebooting nodes
+
+          Ansible will wait up to {{ reboot_timeout }} seconds for each machine
+          to reboot and respond to a test command.
+
+          If it fails, you probably lost connection to the host.
+      when: (confirm_reboot | lower) in ["y", "yes"]
+      run_once: true
+
+    - name: Reboot node
+      ansible.builtin.reboot:
+        reboot_timeout: "{{ reboot_timeout }}"
+      when: confirm_reboot in ["yes", "y"]
