@@ -57,8 +57,7 @@
     month: "{{ wrestic_cron_month }}"
     weekday: "{{ wrestic_cron_weekday }}"
     user: root
-    job: >
-      nice -n 12 wrestic backup >> {{ wrestic_log_path }} 2>&1
+    job: nice -n 12 wrestic backup >> {{ wrestic_log_path }} 2>&1
     cron_file: wrestic
     state: present
   tags: wrestic:cron
