@@ -41,7 +41,7 @@ Playbooks for service provisioning using Ansible.
 To remove the Ansible virtualenv and downloaded collections/roles, run:
 
 ```console
-$ make uninstall
+$ make clean
 ```
 
 ## Bootstrapping new servers

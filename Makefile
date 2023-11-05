@@ -53,8 +53,8 @@ install-all: install-ansible install-galaxy-deps  ## Install Ansible and Galaxy 
 activate:  ## Print the virtualenv activation command. Usage: eval $( make activate )
 	@echo source $(VENV_DIR)/bin/activate
 
-.PHONY: uninstall
-uninstall:  ## Remove the Ansible virtualenv
+.PHONY: clean
+clean:  ## Remove all Ansible artifacts (virtualenv and external collections and roles)
 	rm -rf '$(VENV_DIR)'
 	git clean -fdx -- '$(COLLECTIONS_PATH)' '$(ROLES_PATH)'
 
