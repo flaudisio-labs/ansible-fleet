@@ -12,6 +12,7 @@ User={{ vigil_user }}
 Group={{ vigil_user }}
 
 ExecStart={{ vigil_bin_path }} --config {{ vigil_config_file }}
+EnvironmentFile={{ vigil_env_file }}
 
 Restart=on-failure
 RestartSec=10

@@ -1,5 +1,5 @@
 ---
-vigil_version: 1.25.1
+vigil_version: 1.26.3
 
 vigil_dl_url: https://github.com/valeriansaliou/vigil/releases/download/v{{ vigil_version }}/v{{ vigil_version }}-x86_64.tar.gz
 
@@ -11,6 +11,7 @@ vigil_bin_path: "{{ vigil_working_dir }}/vigil"
 
 vigil_config_dir: /etc/vigil
 vigil_config_file: "{{ vigil_config_dir }}/config.cfg"
+vigil_env_file: "{{ vigil_config_dir }}/vigil.env"
 
 vigil_service_file: /etc/systemd/system/vigil.service
 

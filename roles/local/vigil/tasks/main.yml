@@ -18,6 +18,16 @@
     dest: "{{ vigil_config_file }}"
     owner: "{{ vigil_user }}"
     group: "{{ vigil_user }}"
+    mode: 0644
+  notify: Restart Vigil
+  tags: vigil:config
+
+- name: Create environment file
+  ansible.builtin.template:
+    src: vigil.env.j2
+    dest: "{{ vigil_env_file }}"
+    owner: root
+    group: root
     mode: 0600
   notify: Restart Vigil
   no_log: "{{ ansible_verbosity < 3 }}"

@@ -6,8 +6,8 @@ log_level = "{{ vigil_log_level }}"
 inet = "{{ vigil_bind_addr }}:{{ vigil_port }}"
 workers = {{ vigil_workers }}
 
-manager_token = "{{ vigil_manager_token }}"
-reporter_token = "{{ vigil_reporter_token }}"
+manager_token = "${VIGIL_MANAGER_TOKEN}"
+reporter_token = "${VIGIL_REPORTER_TOKEN}"
 
 [assets]
 path = "{{ vigil_working_dir }}/res/assets/"
