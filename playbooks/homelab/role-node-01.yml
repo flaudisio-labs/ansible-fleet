@@ -21,5 +21,7 @@
       tags: [wrestic]
     - role: kvm
       tags: [kvm]
+    - role: utils
+      tags: [utils]
     - role: caddy
       tags: [caddy]
