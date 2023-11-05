@@ -307,6 +307,15 @@ main()
     _msg "Starting ${ProgramName} v${ProgramVersion} at $( date --utc )"
 
     case "$1" in
+        --init)
+            _msg "--> Running in config initialization mode"
+
+            check_required_vars
+            create_config_dir
+            create_vault_password_file
+            save_config
+        ;;
+
         --packer-build)
             _msg "--> Running in 'packer build' mode"
 
@@ -345,7 +354,7 @@ main()
         ;;
 
         *)
-            _msg "Usage: $ProgramName <--user-data|--cron|--packer-build>"
+            _msg "Usage: $ProgramName [--init|--packer-build|--user-data|--cron]"
             exit 2
         ;;
     esac
