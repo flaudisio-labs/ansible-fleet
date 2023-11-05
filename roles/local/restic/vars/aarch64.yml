@@ -1,4 +1,4 @@
 ---
 restic_dl_full_url: "{{ restic_dl_base_url }}_linux_arm64.bz2"
 
-restic_sha256_checksum: 1f9d03503d8756311b7904e99aee3460f1ace427aad88f6dcba6a97a9c5a8171
+restic_sha256_checksum: efdd75eb5c12af6fec4189aa57dc777035a87dd57204daa52293901199569157
