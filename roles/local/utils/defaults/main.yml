@@ -1,0 +1,31 @@
+---
+# utils_create_folders:
+#   - /var/some/folder
+#   - path: /var/another/folder
+#     owner: ubuntu
+#     group: ubuntu
+#     mode: 0700
+utils_create_folders: []
+
+# utils_git_bare_repos:
+#   - /var/git/foo.git
+#   - path: /var/git/bar.git
+#     owner: ubuntu
+#     group: ubuntu
+utils_git_bare_repos: []
+
+utils_downloads_base_dir: /var/opt/downloads
+utils_downloads_owner: root
+utils_downloads_group: root
+utils_downloads_mode: "0755"
+
+# utils_downloads_files:
+#   - url: https://cloud-images.ubuntu.com/jammy/20230914/jammy-server-cloudimg-amd64.img
+#     dest: ubuntu-server-22.04-20230914.img
+#     sha256: b3c31422c3b9aa1cb97fb5974e2229cb9cc8cac0ea33fda122ce3c01147d70d3
+#   - url: https://cloud-images.ubuntu.com/mantic/20230920/mantic-server-cloudimg-amd64.img
+#     dest: ubuntu-server-23.10-20230920.img
+#     sha256: 7d28776ec28e489ff942a6d6bfbb52f9bee875a9b68da60b83e437c56184dd07
+#     owner: ubuntu  # Optional
+#     group: ubuntu  # Optional
+utils_downloads_files: []

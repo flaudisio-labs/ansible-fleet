@@ -1,0 +1,7 @@
+#!/bin/sh
+# {{ ansible_managed }}
+#
+# Hook script to prepare the repository for use over dumb transports
+# (e.g. a standard HTTP server).
+
+exec git update-server-info
