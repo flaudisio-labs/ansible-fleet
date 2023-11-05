@@ -24,6 +24,17 @@
     mode: 0700
   tags: wg-portal:install
 
+- name: Create environment file
+  ansible.builtin.template:
+    src: wg-portal.env.j2
+    dest: "{{ wg_portal_env_file }}"
+    owner: root
+    group: root
+    mode: 0600
+  notify: Restart wg-portal
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: wg-portal:config
+
 - name: Create service file
   ansible.builtin.template:
     src: wg-portal.service.j2
@@ -37,17 +48,6 @@
   tags:
     - wg-portal:install
     - wg-portal:config
-
-- name: Create environment file
-  ansible.builtin.template:
-    src: wg-portal.env.j2
-    dest: "{{ wg_portal_env_file }}"
-    owner: root
-    group: root
-    mode: 0600
-  no_log: "{{ ansible_verbosity < 3 }}"
-  notify: Restart wg-portal
-  tags: wg-portal:config
 
 - name: Ensure service is running
   ansible.builtin.service:
