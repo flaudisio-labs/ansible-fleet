@@ -46,23 +46,14 @@ $ make clean
 
 ## Bootstrapping new servers
 
-New servers need only the `python3` executable. To bootstrap them so they can be managed by Ansible, we create a Python
-virtualenv to install dependencies that may be required for some Ansible modules (e.g. `community.docker.docker_compose`).
-The virtualenv path is defined in the [`ansible.cfg`](ansible.cfg) file and the [bootstrap playbook](playbooks/_common/maint-bootstrap-node.yml).
+New servers need only the `python3` executable. For continuous configuration, the [ansible-runner script](_scripts/ansible-runner.sh)
+should be configured on nodes by using one or more of the following methods:
 
-To bootstrap a server, follow the steps below:
-
-1. Add the new server to an inventory file (e.g. `inventories/oracle/production/example.ini`)
-1. Connect to the VPN
-1. Run the bootstrap playbook:
-
-    ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oracle/production.pem
-    $ # or...
-    $ # ssh-add ~/.ssh/fcorp/oracle/production.pem
-
-    $ ansible-playbook playbooks/_common/maint-bootstrap-node.yml -i inventories/oracle/production/example.ini
-    ```
+1. [Packer](_docs/ansible-runner-examples/packer-build.sh) - see the [Golden Images](https://github.com/fcorp-team/golden-images)
+   repository
+1. [User data](_docs/ansible-runner-examples/user-data.sh) - see the [Terraform Catalog](https://github.com/fcorp-team/terraform-service-catalog)
+   repository
+1. [Ansible role](roles/local/ansible-runner)
 
 ## License
 
