@@ -276,7 +276,7 @@ run_ansible()
 
     _msg "--> Setting Ansible command options"
 
-    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" )
+    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" --diff )
 
     _run pushd "$AnsibleRepoDir"
 
