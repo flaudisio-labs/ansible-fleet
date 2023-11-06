@@ -1,6 +1,8 @@
 ---
 base_hostname: ""
 
+base_timezone: Etc/UTC
+
 base_packages:
   - bzip2
   - cron

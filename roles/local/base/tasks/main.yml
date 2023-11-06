@@ -5,6 +5,12 @@
   when: base_hostname != ""
   tags: base:hostname
 
+- name: Set system timezone
+  community.general.timezone:
+    name: "{{ base_timezone }}"
+  notify: Restart cron
+  tags: base:timezone
+
 - name: Install selected packages
   ansible.builtin.apt:
     name: "{{ (base_packages + base_extra_packages) | unique | difference(base_remove_packages + base_remove_extra_packages) }}"
