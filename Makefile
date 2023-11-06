@@ -69,10 +69,6 @@ vault-password:  ## Save the Ansible Vault password to the system keyring
 	@echo
 	@echo "Done!"
 
-.PHONY: local-bootstrap
-local-bootstrap:  ## Run the bootstrap playbook against the local machine
-	ansible-playbook --verbose --become --connection 'local' --inventory 'localhost,' playbooks/_common/maint-bootstrap-node.yml
-
 .PHONY: build-semaphore-images
 build-semaphore-images: REPO ?= fcorpteam/semaphore
 build-semaphore-images:  ## Build and push Semaphore Docker images (optional: REPO=example/semaphore)

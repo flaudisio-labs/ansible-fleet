@@ -287,12 +287,6 @@ run_ansible()
     # Output Ansible version to help on troubleshooting
     _run ansible --version
 
-    if [[ "$1" == "--bootstrap" ]] ; then
-        _msg "--> Running local bootstrap"
-
-        _run_with_retry make local-bootstrap
-    fi
-
     _msg "--> Running node playbooks"
 
     _run_with_retry ansible-playbook "$playbook_file" "${ansible_opts[@]}"
@@ -326,7 +320,7 @@ main()
 
             update_ansible_repo
             install_or_update_ansible
-            run_ansible --bootstrap
+            run_ansible
         ;;
 
         --user-data)
@@ -339,7 +333,7 @@ main()
 
             update_ansible_repo
             install_or_update_ansible
-            run_ansible --bootstrap
+            run_ansible
         ;;
 
         --cron)
