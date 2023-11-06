@@ -300,7 +300,7 @@ main()
 {
     local sleep_secs
 
-    _msg "Starting ${ProgramName} v${ProgramVersion} at $( date --utc )"
+    _msg "Starting ${ProgramName} v${ProgramVersion} at $( date )"
 
     case "$1" in
         --init)
@@ -358,7 +358,7 @@ main()
         ;;
     esac
 
-    _msg "Program finished at $( date --utc )"
+    _msg "Program finished at $( date )"
 }
 
 # Start logging as soon as possible
