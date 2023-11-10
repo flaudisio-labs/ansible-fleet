@@ -1,16 +1,8 @@
 ---
-- name: Create downloads base directory
-  ansible.builtin.file:
-    path: "{{ utils_downloads_base_dir }}"
-    state: directory
-    owner: "{{ utils_downloads_owner }}"
-    group: "{{ utils_downloads_group }}"
-    mode: "{{ utils_downloads_mode }}"
-
 - name: Run async jobs to download images
   ansible.builtin.get_url:
     url: "{{ item.url }}"
-    dest: "{{ utils_downloads_base_dir }}/{{ item.dest }}"
+    dest: "{{ item.dest }}"
     checksum: sha256:{{ item.sha256 }}
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
