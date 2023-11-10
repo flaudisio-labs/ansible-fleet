@@ -220,6 +220,9 @@ update_ansible_repo()
 
     _msg "--> Fetching Playbooks repository"
 
+    # Make sure repository still works if URL is changed
+    _run git -C "$AnsibleRepoDir" remote set-url origin "$AnsibleRepoUrl"
+
     _run git -C "$AnsibleRepoDir" fetch --all --prune --quiet
 
     _msg "--> Checking current commit"
