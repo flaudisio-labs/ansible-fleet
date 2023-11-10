@@ -1,7 +1,7 @@
 DEFAULT_BRANCH := main
 
 RELEASES_SSH_BASE := ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases
-RELEASES_REPO_URL := $(RELEASES_SSH_BASE)/git/ansible-playbooks.git
+RELEASES_REPO_URL := ubuntu@git.prd.lab.flaudisio.cloud:/storage/git/ansible-playbooks.git
 
 COLLECTIONS_PATH := collections
 ROLES_PATH := roles/public
