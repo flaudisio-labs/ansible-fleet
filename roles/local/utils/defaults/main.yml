@@ -7,12 +7,12 @@
 #     mode: 0700
 utils_create_folders: []
 
-# utils_git_bare_repos:
+# utils_git_init_bare_repos:
 #   - /var/git/foo.git
 #   - path: /var/git/bar.git
 #     owner: ubuntu
 #     group: ubuntu
-utils_git_bare_repos: []
+utils_git_init_bare_repos: []
 
 # utils_downloads_files:
 #   - url: https://cloud-images.ubuntu.com/jammy/20230914/jammy-server-cloudimg-amd64.img
