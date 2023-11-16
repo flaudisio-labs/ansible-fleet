@@ -1,0 +1,61 @@
+---
+# ------------------------------------------------------------------------------
+# firewall
+# ------------------------------------------------------------------------------
+
+firewall_allowed_tcp_ports:
+  - 22
+  - 80
+  - 443
+
+firewall_allowed_udp_ports:
+  - "{{ wireguard_port }}"
+
+firewall_additional_rules:
+  - iptables -t nat -A POSTROUTING -o {{ ansible_default_ipv4.interface }} -j MASQUERADE
+
+# ------------------------------------------------------------------------------
+# wrestic
+# ------------------------------------------------------------------------------
+
+wrestic_password: "{{ vault_wrestic_password }}"
+
+wrestic_bucket_access_key: 0020REDACTED
+wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
+
+# ------------------------------------------------------------------------------
+# wireguard
+# ------------------------------------------------------------------------------
+
+wireguard_address: 10.5.0.1/24
+
+# ------------------------------------------------------------------------------
+# wg-portal
+# ------------------------------------------------------------------------------
+
+wg_portal_listening_address: 127.0.0.1:8123
+wg_portal_external_url: https://vpn-oci.corp.flaudisio.com
+wg_portal_website_title: FCorp VPN - OCI
+wg_portal_company_name: FCorp
+
+wg_portal_admin_username: flaudisio@flaudisio.com
+wg_portal_admin_password: "{{ vault_wg_portal_admin_password }}"
+
+wg_portal_email_enabled: true
+wg_portal_email_from: FCorp VPN <vpn@prd.oci.flaudisio.cloud>
+wg_portal_email_host: smtp.email.sa-saopaulo-1.oci.oraclecloud.com
+wg_portal_email_port: 587
+wg_portal_email_encryption: starttls
+wg_portal_email_cert_validation: true
+
+wg_portal_email_username: "{{ vault_wg_portal_email_username }}"
+wg_portal_email_password: "{{ vault_wg_portal_email_password }}"
+
+# ------------------------------------------------------------------------------
+# caddy
+# ------------------------------------------------------------------------------
+
+caddy_config: |
+  {{ wg_portal_external_url }} {
+    reverse_proxy {{ wg_portal_listening_address }}
+  }

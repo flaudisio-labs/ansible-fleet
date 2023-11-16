@@ -1,0 +1,9 @@
+---
+nomad_client_host_volumes:
+  - name: pastebin-app-data  # paste.flaudisio.com
+  - name: semaphore-postgres-data
+    owner: "70"  # postgres user on Alpine image
+    group: "70"
+  - name: semaphore-tmp-dir
+    owner: "786"  # Semaphore user & group
+    group: "786"

@@ -5,12 +5,12 @@ according to target cloud providers. Example:
 
 ```
 inventories/
-└ oracle/
+└ oci/
   └ production/
     └ wireguard.ini
 
 playbooks/
-└ oracle/
+└ oci/
   └ role-wireguard.yml
 ```
 
