@@ -29,11 +29,11 @@ Playbooks for service provisioning using Ansible.
 1. Configure any required SSH keys and run Ansible against hosts:
 
     ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oracle/production.pem
+    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oci/production.pem
 
-    $ ansible all -i inventories/oracle/production/example.ini -m ping
+    $ ansible all -i inventories/oci/production/example.ini -m ping
 
-    $ ansible-playbook playbooks/oracle/role-example.yml -i inventories/oracle/production/example.ini
+    $ ansible-playbook playbooks/oci/role-example.yml -i inventories/oci/production/example.ini
     ```
 
 ## Cleanup

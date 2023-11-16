@@ -1,0 +1,82 @@
+---
+# ------------------------------------------------------------------------------
+# wrestic
+# ------------------------------------------------------------------------------
+
+wrestic_password: "{{ vault_wrestic_password }}"
+
+wrestic_bucket_access_key: 0020REDACTED
+wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
+
+wrestic_extra_backup_dirs:
+  - "{{ nomad_data_dir }}/server/keystore"
+  - "{{ nomad_backup_dir }}"
+
+# ------------------------------------------------------------------------------
+# consul
+# ------------------------------------------------------------------------------
+
+consul_version: 1.15.2
+
+consul_node_type: server
+
+consul_server_ui_enabled: true
+
+consul_server_bootstrap_expect: 3
+
+consul_retry_join_hosts: "{{ hostvars.values() | map(attribute='ansible_host') }}"
+
+# Avoid errors with multiple private IPs (e.g. when Docker is installed)
+consul_bind_addr: "{{ ansible_default_ipv4.address }}"
+
+consul_gossip_key: "{{ vault_consul_gossip_key }}"
+
+# ------------------------------------------------------------------------------
+# nomad
+# ------------------------------------------------------------------------------
+
+nomad_version: 1.5.6
+
+nomad_region: sp1
+nomad_datacenter: dc1
+
+nomad_enable_server: true
+nomad_enable_client: true
+
+nomad_ui_enabled: true
+
+nomad_use_consul: true
+
+nomad_bootstrap_expect: 3
+
+nomad_install_cni_plugins: true
+
+nomad_backup_token: "{{ vault_nomad_backup_token }}"
+nomad_backup_cron_minute: "{{ wrestic_cron_minute }}"
+nomad_backup_cron_hour: "{{ wrestic_cron_hour }}"
+nomad_backup_enable_retention_policy: true
+nomad_backup_keep_last: 120  # 12 backups per day (every 2 hours) * 7 days
+
+# ------------------------------------------------------------------------------
+# promtail
+# ------------------------------------------------------------------------------
+
+promtail_client_urls: "{{ vault_promtail_client_urls }}"
+
+promtail_scrape_configs:
+  - job_name: system
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: var-logs
+          hostname: "{{ ansible_hostname }}"
+          __path__: /var/log/*log
+          __path_exclude__: /var/log/cloud-init-output.log
+      - targets:
+          - localhost
+        labels:
+          job: nomad-allocs
+          hostname: "{{ ansible_hostname }}"
+          __path__: /var/opt/nomad/alloc/*/alloc/logs/*.std*
+          __path_exclude__: /var/opt/nomad/alloc/*/alloc/logs/*.fifo
