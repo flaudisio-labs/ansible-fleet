@@ -19,6 +19,7 @@
     NODE_NAME: "{{ ansible_runner_node_name }}"
     EXTRA_PLAYBOOKS: "{{ ansible_runner_extra_playbooks }}"
   when: ansible_runner_init_config | bool
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: ansible-runner:init
 
 - name: Configure cron environment variables
