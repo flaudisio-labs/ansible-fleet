@@ -12,7 +12,7 @@
   when:
     - (item.dest | dirname) != ""
 
-- name: Run async jobs to download images
+- name: Run async jobs to download files
   ansible.builtin.get_url:
     url: "{{ item.url }}"
     dest: "{{ item.dest }}"

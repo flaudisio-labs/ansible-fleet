@@ -11,10 +11,10 @@
     label: "{{ item.path | default(item) }}"
   tags: utils:create-folders
 
-- name: Include Git repos tasks
+- name: Include tasks for Git repos
   ansible.builtin.import_tasks: git-repos.yml
   tags: utils:git-repos
 
-- name: Include downloads tasks
+- name: Include tasks for downloads
   ansible.builtin.import_tasks: downloads.yml
   tags: utils:downloads
