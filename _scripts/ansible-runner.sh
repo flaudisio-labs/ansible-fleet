@@ -25,6 +25,7 @@ readonly LogFile="/var/log/ansible-runner.log"
 : "${DISABLE_OUTPUT_REDIRECT:=""}"
 : "${VAULT_PASSWORD:=""}"
 : "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
+: "${EXTRA_PLAYBOOKS:=""}"
 
 export ANSIBLE_VAULT_PASSWORD_FILE
 export DEBIAN_FRONTEND="noninteractive"
@@ -155,6 +156,7 @@ PROVIDER='${PROVIDER}'
 ENVIRONMENT='${ENVIRONMENT}'
 SERVICE='${SERVICE}'
 NODE_NAME='${NODE_NAME}'
+EXTRA_PLAYBOOKS='${EXTRA_PLAYBOOKS}'
 EOF
 }
 
@@ -290,9 +292,22 @@ run_ansible()
     # Output Ansible version to help on troubleshooting
     _run ansible --version
 
-    _msg "--> Running node playbooks"
+    _msg "--> Running node default playbook"
 
     _run_with_retry ansible-playbook "$playbook_file" "${ansible_opts[@]}"
+
+    local extra_playbooks=()
+    local extra_playbook
+
+    IFS=',' read -r -a extra_playbooks <<< "$EXTRA_PLAYBOOKS"
+
+    _msg "--> Number of extra playbooks: ${#extra_playbooks[@]}"
+
+    for extra_playbook in "${extra_playbooks[@]}" ; do
+        _msg "--> Running playbook '$extra_playbook'"
+
+        _run_with_retry ansible-playbook "playbooks/${extra_playbook}" "${ansible_opts[@]}"
+    done
 
     _run popd
 
