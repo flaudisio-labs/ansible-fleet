@@ -10,7 +10,7 @@
     ansible_runner_environment: production
     ansible_runner_service: app-01-servers  # i.e. 'playbooks/homelab/role-app-01-servers.yml'
     ansible_runner_node_name: "{{ inventory_hostname }}"  # e.g. 'app-01-server-01'
-    ansible_runner_extra_playbooks: _common/maint-system-update.yml
+    ansible_runner_extra_playbooks: _common/maint-system-update.yml,_common/maint-backup.yml
 
   roles:
     - role: base
