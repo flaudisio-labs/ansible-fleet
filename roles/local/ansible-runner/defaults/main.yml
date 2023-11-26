@@ -11,7 +11,7 @@ ansible_runner_provider: homelab
 ansible_runner_environment: ""
 ansible_runner_service: ""
 ansible_runner_node_name: ""
-ansible_runner_extra_playbooks: _common/maint-system-update.yml
+ansible_runner_run_list: service
 
 ansible_runner_cron_name: ansible-runner
 

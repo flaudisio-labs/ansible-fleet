@@ -17,7 +17,7 @@
     ENVIRONMENT: "{{ ansible_runner_environment }}"
     SERVICE: "{{ ansible_runner_service }}"
     NODE_NAME: "{{ ansible_runner_node_name }}"
-    EXTRA_PLAYBOOKS: "{{ ansible_runner_extra_playbooks }}"
+    RUN_LIST: "{{ ansible_runner_run_list }}"
   when: ansible_runner_init_config | bool
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: ansible-runner:init

@@ -9,6 +9,7 @@
 
 set -o pipefail
 
+# Script configuration
 readonly ProgramName="ansible-runner"
 readonly ProgramVersion="0.2.0"
 
@@ -18,15 +19,19 @@ readonly AnsibleVenvDir="/opt/ansible-control"
 
 readonly ConfigDir="/etc/ansible-runner"
 readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
+readonly UpdateFile="${ConfigDir}/update-ansible"
 readonly LogFile="/var/log/ansible-runner.log"
 
-# Initialize environment variables
+# Script environment variables
 : "${REPO_VERSION:="main"}"
 : "${DISABLE_OUTPUT_REDIRECT:=""}"
 : "${VAULT_PASSWORD:=""}"
-: "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
-: "${EXTRA_PLAYBOOKS:=""}"
+: "${RUN_LIST:="service"}"
 
+# Ansible environment variables
+: "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
+
+# Setup
 export ANSIBLE_VAULT_PASSWORD_FILE
 export DEBIAN_FRONTEND="noninteractive"
 
@@ -97,11 +102,6 @@ _check_files_exist()
     return $error
 }
 
-_get_node_name()
-{
-    hostname -s
-}
-
 setup_logging()
 {
     [[ -n "$DISABLE_OUTPUT_REDIRECT" ]] && return 0
@@ -156,7 +156,7 @@ PROVIDER='${PROVIDER}'
 ENVIRONMENT='${ENVIRONMENT}'
 SERVICE='${SERVICE}'
 NODE_NAME='${NODE_NAME}'
-EXTRA_PLAYBOOKS='${EXTRA_PLAYBOOKS}'
+RUN_LIST='${RUN_LIST}'
 EOF
 }
 
@@ -251,9 +251,28 @@ update_ansible_repo()
 
 install_or_update_ansible()
 {
+    if [[ -d "$AnsibleVenvDir" && ! -f "$UpdateFile" ]] ; then
+        _msg "--> Magic file '$UpdateFile' does not exist, skipping Ansible update"
+        return 0
+    fi
+
     _msg "--> Installing/updating Ansible and playbook dependencies"
 
     _run_with_retry make -C "$AnsibleRepoDir" install-all VENV_DIR="$AnsibleVenvDir"
+
+    _msg "--> Ansible successfully updated, removing magic file"
+
+    _run rm -fv -- "$UpdateFile"
+}
+
+_get_node_name()
+{
+    if [[ -z "$NODE_NAME" ]] ; then
+        hostname -s
+        return $?
+    fi
+
+    echo "$NODE_NAME"
 }
 
 run_ansible()
@@ -264,49 +283,48 @@ run_ansible()
 
     # Example: inventories/homelab/production/nomad-01.ini
     local -r inventory_file="inventories/${PROVIDER}/${ENVIRONMENT}/${SERVICE}.ini"
-    local -r playbook_file="playbooks/${PROVIDER}/role-${SERVICE}.yml"
+    local -r playbook_dir="playbooks"
 
-    local ansible_node_name="${NODE_NAME}"
-
-    if [[ -z "$ansible_node_name" ]] ; then
-        _msg "--> Getting node name (to use in Ansible --limit option)"
-
-        if ! ansible_node_name="$( _get_node_name )" ; then
-            _msg "--> Could not get node name; aborting to avoid wrong Ansible execution"
-            exit 1
-        fi
-    fi
-
-    _msg "--> Using node name '$ansible_node_name'"
-
-    _msg "--> Setting Ansible command options"
-
-    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" --diff )
+    _msg "--> Entering Ansible repo directory"
 
     _run pushd "$AnsibleRepoDir"
 
-    _msg "--> Checking if inventory and playbook files exist"
+    _msg "--> Checking if required files exist"
 
-    _check_files_exist "$inventory_file" "$playbook_file" || exit 1
+    _check_files_exist "$inventory_file" || exit 1
 
-    # Output Ansible version to help on troubleshooting
+    _msg "--> Setting up Ansible options"
+
+    local ansible_node_name
+
+    if ! ansible_node_name="$( _get_node_name )" ; then
+        _msg "--> Could not get node name; aborting to avoid wrong Ansible execution"
+        exit 1
+    fi
+
+    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" --diff )
+
+    _msg "--> Checking Ansible version"
+
     _run ansible --version
 
-    _msg "--> Running node default playbook"
+    _msg "--> Setting up node run list"
 
-    _run_with_retry ansible-playbook "$playbook_file" "${ansible_opts[@]}"
+    local playbooks=()
+    local playbook_file
 
-    local extra_playbooks=()
-    local extra_playbook
+    IFS=',' read -r -a playbooks <<< "$RUN_LIST"
 
-    IFS=',' read -r -a extra_playbooks <<< "$EXTRA_PLAYBOOKS"
+    _msg "--> Node playbooks: ${playbooks[*]}"
 
-    _msg "--> Number of extra playbooks: ${#extra_playbooks[@]}"
+    for playbook_file in "${playbooks[@]}" ; do
+        if [[ "$playbook_file" == "service" ]] ; then
+            playbook_file="${PROVIDER}/role-${SERVICE}.yml"
+        fi
 
-    for extra_playbook in "${extra_playbooks[@]}" ; do
-        _msg "--> Running playbook '$extra_playbook'"
+        _msg "--> Running playbook '$playbook_file'"
 
-        _run_with_retry ansible-playbook "playbooks/${extra_playbook}" "${ansible_opts[@]}"
+        _run_with_retry ansible-playbook "${playbook_dir}/${playbook_file}" "${ansible_opts[@]}"
     done
 
     _run popd
