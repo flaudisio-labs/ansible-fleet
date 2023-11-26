@@ -15,7 +15,7 @@ readonly ProgramVersion="0.2.0"
 
 readonly AnsibleRepoUrl="http://git.prd.lab.flaudisio.cloud/ansible-playbooks.git"
 readonly AnsibleRepoDir="/opt/ansible-playbooks"
-readonly AnsibleVenvDir="/opt/ansible-control"
+readonly AnsibleVenvDir="/opt/ansible"
 
 readonly ConfigDir="/etc/ansible-runner"
 readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
