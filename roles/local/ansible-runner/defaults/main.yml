@@ -4,14 +4,13 @@ ansible_runner_url: http://releases.prd.lab.flaudisio.cloud/ansible-runner/{{ an
 
 ansible_runner_init_config: false
 
-ansible_runner_vault_password: ""
-
-ansible_runner_repo_version: main
-ansible_runner_provider: homelab
-ansible_runner_environment: ""
-ansible_runner_service: ""
-ansible_runner_node_name: ""
-ansible_runner_run_list: "%service%"
+ansible_runner_init_vault_password: ""
+ansible_runner_init_repo_version: main
+ansible_runner_init_provider: homelab
+ansible_runner_init_environment: ""
+ansible_runner_init_service: ""
+ansible_runner_init_node_name: ""
+ansible_runner_init_run_list: "%service%"
 
 ansible_runner_cron_name: ansible-runner
 

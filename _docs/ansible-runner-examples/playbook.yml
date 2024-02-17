@@ -1,21 +1,17 @@
 ---
-- name: Deploy application servers - app-01
-  hosts: app_01_servers
+- name: Initialize ansible-runner configuration
+  hosts: app_01_clients
 
   vars:
     ansible_runner_init_config: true
-    ansible_runner_vault_password: ChangeMe!123
-    ansible_runner_repo_version: main
-    ansible_runner_provider: homelab
-    ansible_runner_environment: production
-    ansible_runner_service: app-01-servers  # i.e. 'playbooks/homelab/role-app-01-servers.yml'
-    ansible_runner_node_name: "{{ inventory_hostname }}"  # e.g. 'app-01-server-01'
-    ansible_runner_extra_playbooks: _common/maint-system-update.yml,_common/maint-backup.yml
+    ansible_runner_init_vault_password: ChangeMe!123
+    ansible_runner_init_repo_version: main
+    ansible_runner_init_provider: homelab
+    ansible_runner_init_environment: production
+    ansible_runner_init_service: app-01-clients  # i.e. 'playbooks/homelab/role-app-01-clients.yml'
+    ansible_runner_init_node_name: "{{ inventory_hostname }}"  # e.g. 'app-01-client-01'
+    ansible_runner_init_run_list: "%service%,_common/maint-system-update.yml"
 
   roles:
-    - role: base
-      tags: [base]
     - role: ansible-runner
       tags: [ansible-runner]
-    - role: app-server
-      tags: [app-server]

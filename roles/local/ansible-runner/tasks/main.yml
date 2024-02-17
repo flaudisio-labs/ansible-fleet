@@ -11,13 +11,13 @@
 - name: Run initialization
   ansible.builtin.command: ansible-runner --init
   environment:
-    VAULT_PASSWORD: "{{ ansible_runner_vault_password }}"
-    REPO_VERSION: "{{ ansible_runner_repo_version }}"
-    PROVIDER: "{{ ansible_runner_provider }}"
-    ENVIRONMENT: "{{ ansible_runner_environment }}"
-    SERVICE: "{{ ansible_runner_service }}"
-    NODE_NAME: "{{ ansible_runner_node_name }}"
-    RUN_LIST: "{{ ansible_runner_run_list }}"
+    VAULT_PASSWORD: "{{ ansible_runner_init_vault_password }}"
+    REPO_VERSION: "{{ ansible_runner_init_repo_version }}"
+    PROVIDER: "{{ ansible_runner_init_provider }}"
+    ENVIRONMENT: "{{ ansible_runner_init_environment }}"
+    SERVICE: "{{ ansible_runner_init_service }}"
+    NODE_NAME: "{{ ansible_runner_init_node_name }}"
+    RUN_LIST: "{{ ansible_runner_init_run_list }}"
   when: ansible_runner_init_config | bool
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: ansible-runner:init
