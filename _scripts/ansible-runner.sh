@@ -26,7 +26,7 @@ readonly LogFile="/var/log/ansible-runner.log"
 : "${REPO_VERSION:="main"}"
 : "${DISABLE_OUTPUT_REDIRECT:=""}"
 : "${VAULT_PASSWORD:=""}"
-: "${RUN_LIST:="service"}"
+: "${RUN_LIST:="%service%"}"
 
 # Ansible environment variables
 : "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
@@ -317,7 +317,7 @@ run_ansible()
     _msg "--> Node playbooks: ${playbooks[*]}"
 
     for playbook_file in "${playbooks[@]}" ; do
-        if [[ "$playbook_file" == "service" ]] ; then
+        if [[ "$playbook_file" == "%service%" ]] ; then
             playbook_file="${PROVIDER}/role-${SERVICE}.yml"
         fi
 
