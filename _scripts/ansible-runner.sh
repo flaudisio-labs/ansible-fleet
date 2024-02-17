@@ -37,12 +37,12 @@ export ANSIBLE_VAULT_PASSWORD_FILE
 export DEBIAN_FRONTEND="noninteractive"
 
 
-_msg()
+function _msg()
 {
     echo -e "$*" >&2
 }
 
-_run()
+function _run()
 {
     _msg "+ $*"
 
@@ -64,7 +64,7 @@ _run()
     return 1
 }
 
-_run_with_retry()
+function _run_with_retry()
 {
     local -r max_retries=2
     local run_count=0
@@ -88,7 +88,7 @@ _run_with_retry()
     done
 }
 
-_check_files_exist()
+function _check_files_exist()
 {
     local file
     local error=0
@@ -103,7 +103,7 @@ _check_files_exist()
     return $error
 }
 
-setup_logging()
+function setup_logging()
 {
     [[ -n "$DISABLE_OUTPUT_REDIRECT" ]] && return 0
 
@@ -113,7 +113,7 @@ setup_logging()
     _msg "Notice: redirecting script output to $LogFile"
 }
 
-check_required_vars()
+function check_required_vars()
 {
     local -r var_names=(
         PROVIDER
@@ -140,14 +140,14 @@ check_required_vars()
     return 0
 }
 
-create_config_dir()
+function create_config_dir()
 {
     _msg "--> Creating config dir"
 
     _run install -v -d -m 755 -o root -g root "$ConfigDir"
 }
 
-save_config()
+function save_config()
 {
     _msg "--> Saving config file"
 
@@ -161,7 +161,7 @@ RUN_LIST='${RUN_LIST}'
 EOF
 }
 
-load_config()
+function load_config()
 {
     _msg "--> Loading config file"
 
@@ -172,7 +172,7 @@ load_config()
     fi
 }
 
-create_vault_password_file()
+function create_vault_password_file()
 {
     _msg "--> Configuring Vault password"
 
@@ -193,7 +193,7 @@ create_vault_password_file()
     _run chmod -v 600 "$ANSIBLE_VAULT_PASSWORD_FILE"
 }
 
-install_system_deps()
+function install_system_deps()
 {
     _msg "--> Installing system dependencies"
 
@@ -205,7 +205,7 @@ install_system_deps()
         make
 }
 
-update_ansible_repo()
+function update_ansible_repo()
 {
     local -r remote_branch="origin/$REPO_VERSION"
     local -r status_file="/var/tmp/${ProgramName}.checksum"
@@ -249,7 +249,7 @@ update_ansible_repo()
     echo "$head_commit" > "$status_file"
 }
 
-install_or_update_ansible()
+function install_or_update_ansible()
 {
     if [[ -d "$AnsibleVenvDir" && ! -f "$UpdateFile" ]] ; then
         _msg "--> Magic file '$UpdateFile' does not exist, skipping Ansible update"
@@ -265,7 +265,7 @@ install_or_update_ansible()
     _run rm -fv -- "$UpdateFile"
 }
 
-_get_node_name()
+function _get_node_name()
 {
     if [[ -z "$NODE_NAME" ]] ; then
         hostname -s
@@ -275,7 +275,7 @@ _get_node_name()
     echo "$NODE_NAME"
 }
 
-run_ansible()
+function run_ansible()
 {
     # NOTE: the venv dir must be added to the *end* of PATH so the Python binaries
     # in the control and managed virtualenvs are NOT symlinked to the venv binary
@@ -332,7 +332,7 @@ run_ansible()
     _msg "--> Ansible playbooks successfully run!"
 }
 
-main()
+function main()
 {
     local sleep_secs
 
