@@ -20,6 +20,7 @@ readonly AnsibleVenvDir="/opt/ansible"
 readonly ConfigDir="/etc/ansible-runner"
 readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
 readonly UpdateFile="${ConfigDir}/update-ansible"
+readonly SkipRunFile="${ConfigDir}/skip-run"
 readonly LogFile="/var/log/ansible-runner.log"
 
 # Script environment variables
@@ -374,6 +375,11 @@ main()
         ;;
 
         --cron)
+            if [[ -f "$SkipRunFile" ]] ; then
+                _msg "--> File '$SkipRunFile' exists; skipping run"
+                exit 0
+            fi
+
             sleep_secs="$( shuf -i 1-20 -n 1 )"
 
             _msg "--> Running in cron mode - sleeping for $sleep_secs seconds"
