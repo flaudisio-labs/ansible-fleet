@@ -17,6 +17,12 @@ Double-check the related documentation and upgrade paths:
 
 ## Upgrade servers
 
+Disable `ansible-runner` executions:
+
+```console
+$ ansible all -i inventories/homelab/production/nomad-01-servers.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
+```
+
 Change version of servers in `inventories/homelab/production/group_vars/nomad_01_servers/main.yml`:
 
 ```yaml
@@ -75,12 +81,21 @@ consul_version: 1.17.3
 For each client node, run a similar process of servers:
 
 ```console
+$ ansible all -i inventories/homelab/production/nomad-01-clients.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
+
 $ ansible-playbook -i inventories/homelab/production/nomad-01-clients.ini playbooks/homelab/role-nomad-01-clients.yml -t consul --diff -l nomad-01-client-01
 
 $ ansible all -i inventories/homelab/production/nomad-01-servers.ini -m shell -a 'consul members ; echo .'
 ```
 
 ## Post-upgrade steps
+
+Re-enable `ansible-runner`:
+
+```console
+$ ansible all -i inventories/homelab/production/nomad-01-servers.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
+$ ansible all -i inventories/homelab/production/nomad-01-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
+```
 
 Update the [.tool-versions file](https://github.com/fcorp-team/nomad-config-live/blob/main/.tool-versions) accordingly in
 Nomad Configuration Live repository.
