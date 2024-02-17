@@ -31,7 +31,7 @@
     - utils_downloads_files | length > 0
   changed_when: false
 
-- name: Wait download jobs finish
+- name: Wait for download jobs to finish
   async_status:
     jid: "{{ item.ansible_job_id }}"
   loop: "{{ _utils_downloads_get.results }}"
