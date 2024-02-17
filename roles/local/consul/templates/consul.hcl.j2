@@ -35,6 +35,7 @@ retry_interval = "{{ consul_retry_join_retry_interval }}"
 
 server = true
 bootstrap_expect = {{ consul_server_bootstrap_expect }}
+server_rejoin_age_max = "{{ consul_server_rejoin_age_max }}"
 
 raft_protocol = 3
 

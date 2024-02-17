@@ -32,6 +32,7 @@ consul_node_name: ""
 consul_node_type: server
 
 consul_server_bootstrap_expect: 1
+consul_server_rejoin_age_max: 168h
 
 consul_server_ui_enabled: false
 
