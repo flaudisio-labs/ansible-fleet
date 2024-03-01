@@ -53,6 +53,12 @@ install-all: install-ansible install-galaxy-deps  ## Install Ansible and Galaxy 
 venv-activate:  ## Print the virtualenv activation command. Usage: eval $( make venv-activate )
 	@echo source $(VENV_DIR)/bin/activate
 
+.PHONY: show-env
+show-env:  ## Print information about the environment
+	ansible --version
+	ansible-galaxy collection list
+	ansible-galaxy role list
+
 .PHONY: clean
 clean:  ## Remove all Ansible artifacts (virtualenv and external collections and roles)
 	rm -rf '$(VENV_DIR)'
