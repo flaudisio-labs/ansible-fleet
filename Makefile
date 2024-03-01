@@ -60,8 +60,8 @@ show-env:  ## Print information about the environment
 	ansible-galaxy role list
 
 .PHONY: clean
-clean:  ## Remove all Ansible artifacts (virtualenv and external collections and roles)
-	rm -rf '$(VENV_DIR)'
+clean:  ## Remove Ansible installation artifacts (virtualenv, external collections, external roles, etc)
+	rm -rf -- '$(VENV_DIR)'
 	git clean -fdx -- '$(COLLECTIONS_PATH)' '$(ROLES_PATH)'
 
 .PHONY: vault-password
