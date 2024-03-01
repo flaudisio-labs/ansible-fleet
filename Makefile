@@ -43,14 +43,14 @@ install-galaxy-deps:  ## Install Galaxy dependencies from requirements.yml
 	@echo
 	ansible-galaxy role install --role-file roles/requirements.yml --roles-path '$(ROLES_PATH)'
 	@echo
-	@echo 'Done! Run "eval $$( make activate )" to use Ansible in the current shell.'
+	@echo 'Done! Run "eval $$( make venv-activate )" to use Ansible in the current shell.'
 	@echo
 
 .PHONY: install-all
 install-all: install-ansible install-galaxy-deps  ## Install Ansible and Galaxy dependencies
 
-.PHONY: activate
-activate:  ## Print the virtualenv activation command. Usage: eval $( make activate )
+.PHONY: venv-activate
+venv-activate:  ## Print the virtualenv activation command. Usage: eval $( make venv-activate )
 	@echo source $(VENV_DIR)/bin/activate
 
 .PHONY: clean
