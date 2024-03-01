@@ -258,7 +258,7 @@ function install_or_update_ansible()
 
     _msg "--> Installing/updating Ansible and playbook dependencies"
 
-    _run_with_retry make -C "$AnsibleRepoDir" install-all VENV_DIR="$AnsibleVenvDir"
+    _run_with_retry make -C "$AnsibleRepoDir" install VENV_DIR="$AnsibleVenvDir"
 
     _msg "--> Ansible successfully updated, removing magic file"
 

@@ -20,34 +20,31 @@ help:  ## Show available commands
 lint:  ## Run lint commands
 	pre-commit run --all-files --verbose --show-diff-on-failure --color always
 
-.PHONY: install-ansible
-install-ansible: REQUIREMENTS ?= _requirements/control-nodes.txt
-install-ansible:  ## Install Ansible and dependencies in a virtualenv
-	@if [ -n '$(GITLAB_CI)' ] ; then \
-		echo "NOTE: GitLab CI environment detected, skipping virtualenv creation." ; \
-	elif [ ! -d '$(VENV_DIR)' ] ; then \
+.PHONY: install
+install: install/ansible install/galaxy  ## Run all installation tasks
+
+.PHONY: install/ansible
+install/ansible:  ## Install Ansible and dependencies in a virtualenv
+	@if [ ! -d '$(VENV_DIR)' ] ; then \
 		( \
 			set -x ; \
 			python3 -m venv --clear --upgrade-deps '$(VENV_DIR)' ; \
 		) \
 	fi
 	@[ -d '$(VENV_DIR)' ] && echo "\nVirtualenv is ready on '$(VENV_DIR)' directory!\n" || true
-	pip install --upgrade pip -r '$(REQUIREMENTS)'
+	pip install --upgrade pip -r _requirements/control-nodes.txt
 	@echo
-	@echo 'Done! Run "make install-galaxy-deps" to install Galaxy dependencies.'
+	@echo 'Done! Run "make install/galaxy" to install Galaxy dependencies.'
 	@echo
 
-.PHONY: install-galaxy-deps
-install-galaxy-deps:  ## Install Galaxy dependencies from requirements.yml
+.PHONY: install/galaxy
+install/galaxy:  ## Install Galaxy dependencies from requirements files
 	ansible-galaxy collection install --upgrade --requirements-file collections/requirements.yml --collections-path '$(COLLECTIONS_PATH)'
 	@echo
 	ansible-galaxy role install --role-file roles/requirements.yml --roles-path '$(ROLES_PATH)'
 	@echo
 	@echo 'Done! Run "eval $$( make venv-activate )" to use Ansible in the current shell.'
 	@echo
-
-.PHONY: install-all
-install-all: install-ansible install-galaxy-deps  ## Install Ansible and Galaxy dependencies
 
 .PHONY: venv-activate
 venv-activate:  ## Print the virtualenv activation command. Usage: eval $( make venv-activate )

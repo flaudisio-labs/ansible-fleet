@@ -7,15 +7,14 @@ Playbooks for service provisioning using Ansible.
 1. Install Ansible and Galaxy dependencies:
 
     ```console
-    $ make install-ansible
-    $ make install-galaxy-deps
+    $ make install
     ```
 
 1. Enable the virtualenv:
 
     ```console
-    $ eval $( make activate )
-    $ ansible --version
+    $ eval $( venv-activate )
+    $ make show-env
     ```
 
 1. Configure the Ansible Vault password:
