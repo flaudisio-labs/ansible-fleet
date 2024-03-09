@@ -334,8 +334,6 @@ function run_ansible()
 
 function main()
 {
-    local sleep_secs
-
     _msg "Starting ${ProgramName} v${ProgramVersion} at $( date )"
 
     case "$1" in
@@ -380,10 +378,7 @@ function main()
                 exit 0
             fi
 
-            sleep_secs="$( shuf -i 1-20 -n 1 )"
-
-            _msg "--> Running in cron mode - sleeping for $sleep_secs seconds"
-            sleep "$sleep_secs"
+            _msg "--> Running in cron mode"
 
             load_config
             check_required_vars

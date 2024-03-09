@@ -1,0 +1,10 @@
+[Unit]
+Description="Run Ansible Runner regularly"
+
+[Timer]
+OnCalendar={{ ansible_runner_timer_calendar }}
+RandomizedDelaySec=4m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
