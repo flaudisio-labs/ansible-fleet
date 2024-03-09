@@ -2,7 +2,7 @@
 - name: Install script
   ansible.builtin.get_url:
     url: "{{ ansible_runner_url }}"
-    dest: /usr/local/bin/ansible-runner
+    dest: "{{ ansible_runner_bin_path }}"
     owner: root
     group: root
     mode: 0755
@@ -22,26 +22,36 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: ansible-runner:init
 
-- name: Configure cron environment variables
-  ansible.builtin.cron:
-    env: true
-    name: PATH
-    job: /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-    user: root
-    cron_file: "{{ ansible_runner_cron_name }}"
-    state: present
-  tags: ansible-runner:cron
+- name: Ensure legacy cron job is absent
+  ansible.builtin.file:
+    path: /etc/cron.d/ansible-runner
+    state: absent
+  tags: ansible-runner:timer
 
-- name: Configure ansible-runner cron job
-  ansible.builtin.cron:
-    name: "{{ ansible_runner_cron_name }}"
-    minute: "{{ ansible_runner_cron_minute }}"
-    hour: "{{ ansible_runner_cron_hour }}"
-    day: "{{ ansible_runner_cron_day }}"
-    month: "{{ ansible_runner_cron_month }}"
-    weekday: "{{ ansible_runner_cron_weekday }}"
-    user: root
-    job: ansible-runner --cron
-    cron_file: "{{ ansible_runner_cron_name }}"
-    state: present
-  tags: ansible-runner:cron
+- name: Create systemd configuration
+  ansible.builtin.template:
+    src: systemd/{{ item }}.j2
+    dest: /etc/systemd/system/{{ ansible_runner_timer_name }}.{{ item }}
+    owner: root
+    group: root
+    mode: 0644
+  loop:
+    - service
+    - timer
+  notify: Reload systemd for ansible-runner
+  tags: ansible-runner:timer
+
+- name: Ensure systemd configuration is enabled
+  ansible.builtin.systemd_service:
+    name: "{{ ansible_runner_timer_name }}.{{ item }}"
+    enabled: true
+  loop:
+    - service
+    - timer
+  tags: ansible-runner:timer
+
+- name: Ensure systemd timer is started
+  ansible.builtin.systemd_service:
+    name: "{{ ansible_runner_timer_name }}.timer"
+    state: started
+  tags: ansible-runner:timer

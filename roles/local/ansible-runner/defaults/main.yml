@@ -2,6 +2,9 @@
 ansible_runner_version: current
 ansible_runner_url: http://releases.prd.lab.flaudisio.cloud/ansible-runner/{{ ansible_runner_version }}.sh
 
+ansible_runner_bin_path: /usr/local/bin/ansible-runner
+ansible_runner_log_file: /var/log/ansible-runner.log
+
 ansible_runner_init_config: false
 
 ansible_runner_init_vault_password: ""
@@ -12,10 +15,5 @@ ansible_runner_init_service: ""
 ansible_runner_init_node_name: ""
 ansible_runner_init_run_list: "%service%"
 
-ansible_runner_cron_name: ansible-runner
-
-ansible_runner_cron_minute: "*/30"
-ansible_runner_cron_hour: "*"
-ansible_runner_cron_day: "*"
-ansible_runner_cron_month: "*"
-ansible_runner_cron_weekday: "*"
+ansible_runner_timer_name: ansible-runner
+ansible_runner_timer_calendar: "*:0/30"
