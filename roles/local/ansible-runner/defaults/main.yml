@@ -3,7 +3,6 @@ ansible_runner_version: current
 ansible_runner_url: http://releases.prd.lab.flaudisio.cloud/ansible-runner/{{ ansible_runner_version }}.sh
 
 ansible_runner_bin_path: /usr/local/bin/ansible-runner
-ansible_runner_log_file: /var/log/ansible-runner.log
 
 ansible_runner_init_config: false
 
