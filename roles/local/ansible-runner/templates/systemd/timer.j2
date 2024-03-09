@@ -3,7 +3,7 @@ Description="Run Ansible Runner regularly"
 
 [Timer]
 OnCalendar={{ ansible_runner_timer_calendar }}
-RandomizedDelaySec=4m
+RandomizedDelaySec={{ ansible_runner_timer_random_delay }}
 Persistent=true
 
 [Install]
