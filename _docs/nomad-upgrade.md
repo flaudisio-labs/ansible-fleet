@@ -41,7 +41,7 @@ nomad-01-server-03.mga1  89776ad3-2fd7-52b2-087a-0315f81a4b09  192.168.1.113:464
 ...omitted
 ```
 
-The leader agent **must be leaved for last**. In this example, it's the `nomad-01-server-01.mga1` node.
+The leader agent **must be left last**. In this example, it's the `nomad-01-server-01.mga1` node.
 
 For each node:
 

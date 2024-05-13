@@ -42,7 +42,7 @@ nomad-01-server-03  03db1d15-4647-09af-e2cb-44649f902427  192.168.1.113:8300  fo
 ...omitted
 ```
 
-The leader agent **must be leaved for last**. In this example, it's the `nomad-01-server-02` node.
+The leader agent **must be left last**. In this example, it's the `nomad-01-server-02` node.
 
 For each node:
 
