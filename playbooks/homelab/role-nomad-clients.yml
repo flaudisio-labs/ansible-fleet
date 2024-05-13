@@ -1,6 +1,6 @@
 ---
-- name: Deploy Nomad clients - nomad-01
-  hosts: nomad_01_clients
+- name: Deploy Nomad clients
+  hosts: nomad_clients
 
   roles:
     - role: base
