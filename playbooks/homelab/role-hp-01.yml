@@ -7,3 +7,9 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: docker
+      tags: [docker]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]
