@@ -1,0 +1,17 @@
+---
+- name: Deploy hp-01
+  hosts: hp-01
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: netplan
+      tags: [netplan]
+    - role: utils
+      tags: [utils]
+    - role: docker
+      tags: [docker]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]
