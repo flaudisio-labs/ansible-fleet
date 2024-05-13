@@ -7,6 +7,8 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: utils
+      tags: [utils]
     - role: docker
       tags: [docker]
     - role: consul
