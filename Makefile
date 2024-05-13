@@ -3,7 +3,7 @@ DEFAULT_BRANCH := main
 RELEASES_SSH_BASE := ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases
 RELEASES_REPO_URL := ubuntu@git.prd.lab.flaudisio.cloud:/storage/git/ansible-playbooks.git
 
-COLLECTIONS_PATH := collections
+COLLECTIONS_PATH := collections/public
 ROLES_PATH := roles/public
 
 VENV_DIR ?= $(HOME)/.venvs/fcorp-ansible-playbooks

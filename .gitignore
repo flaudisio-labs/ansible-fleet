@@ -70,9 +70,8 @@ pip-selfcheck.json
 *.retry
 .vault_password
 
-collections/*
-!collections/README.md
-!collections/requirements.yml
+collections/public/*
+!collections/public/.gitkeep
 
 roles/public/*
 !roles/public/.gitkeep

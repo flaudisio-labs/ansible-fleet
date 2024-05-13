@@ -1,6 +1,6 @@
 ---
-- name: Deploy Nomad servers - nomad-01
-  hosts: nomad_01_servers
+- name: Deploy Nomad servers
+  hosts: nomad_servers
 
   roles:
     - role: base
