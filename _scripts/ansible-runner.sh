@@ -19,7 +19,7 @@ readonly AnsibleVenvDir="/opt/ansible"
 
 readonly ConfigDir="/etc/ansible-runner"
 readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
-readonly UpdateFile="${ConfigDir}/update-ansible"
+readonly ForceUpdateFile="${ConfigDir}/force-ansible-update"
 readonly SkipRunFile="${ConfigDir}/skip-run"
 readonly LogFile="/var/log/ansible-runner.log"
 
@@ -251,8 +251,8 @@ function update_ansible_repo()
 
 function install_or_update_ansible()
 {
-    if [[ -d "$AnsibleVenvDir" && ! -f "$UpdateFile" ]] ; then
-        _msg "--> Magic file '$UpdateFile' does not exist, skipping Ansible update"
+    if [[ -d "$AnsibleVenvDir" && ! -f "$ForceUpdateFile" ]] ; then
+        _msg "--> An Ansible virtualenv has been found and file '$ForceUpdateFile' does not exist, skipping Ansible update"
         return 0
     fi
 
@@ -260,9 +260,11 @@ function install_or_update_ansible()
 
     _run_with_retry make -C "$AnsibleRepoDir" install VENV_DIR="$AnsibleVenvDir"
 
-    _msg "--> Ansible successfully updated, removing magic file"
+    if [[ -f "$ForceUpdateFile" ]] ; then
+        _msg "--> Ansible successfully installed/updated, ensuring force update file does not exist"
 
-    _run rm -fv -- "$UpdateFile"
+        _run rm -v -- "$ForceUpdateFile"
+    fi
 }
 
 function _get_node_name()
