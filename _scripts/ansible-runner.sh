@@ -351,6 +351,11 @@ function main()
         --packer-build)
             _msg "--> Running in 'packer build' mode"
 
+            PROVIDER="homelab"
+            ENVIRONMENT="production"
+            SERVICE="packer-build"
+            NODE_NAME="localhost"
+
             check_required_vars
             create_config_dir
             create_vault_password_file
