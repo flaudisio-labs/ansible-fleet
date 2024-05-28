@@ -3,7 +3,7 @@ base_hostname: ""
 
 base_timezone: Etc/UTC
 
-base_packages:
+base_apt_packages:
   - bzip2
   - cron
   - file
@@ -16,12 +16,12 @@ base_packages:
   - unzip
   - zip
 
-base_extra_packages: []
+base_apt_extra_packages: []
 
-base_remove_packages:
+base_apt_remove_packages:
   - motd-news-config
 
-base_remove_extra_packages: []
+base_apt_remove_extra_packages: []
 
 # base_hosts_config: |
 #   10.0.0.1   foo.example.com

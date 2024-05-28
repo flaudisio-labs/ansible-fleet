@@ -1,0 +1,17 @@
+---
+- name: Install selected packages
+  ansible.builtin.apt:
+    name: "{{
+      (base_apt_packages + base_apt_extra_packages)
+      | unique
+      | difference(base_apt_remove_packages + base_apt_remove_extra_packages)
+    }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Remove selected packages
+  ansible.builtin.apt:
+    name: "{{ (base_apt_remove_packages + base_apt_remove_extra_packages) | unique }}"
+    state: absent
+    purge: true
