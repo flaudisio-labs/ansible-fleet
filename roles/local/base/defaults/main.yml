@@ -1,7 +1,7 @@
 ---
 base_hostname: ""
 
-base_timezone: Etc/UTC
+base_timezone: America/Sao_Paulo
 
 base_apt_packages:
   - bzip2
