@@ -49,6 +49,7 @@ nomad_client_host_volumes: []
 nomad_client_metadata: {}
 
 nomad_plugin_docker_enable_volumes: true
+nomad_plugin_docker_allow_privileged: false
 
 # CNI plugins
 
