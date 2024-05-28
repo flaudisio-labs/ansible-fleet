@@ -60,6 +60,10 @@ server {
 client {
   enabled = true
 
+  {% if nomad_node_pool != "" %}
+  node_pool = "{{ nomad_node_pool }}"
+  {% endif %}
+
   server_join {
     {% if not nomad_use_consul | bool %}
     retry_join = [
