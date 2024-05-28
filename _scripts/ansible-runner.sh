@@ -197,12 +197,23 @@ function install_system_deps()
 {
     _msg "--> Installing system dependencies"
 
-    _run apt-get update --quiet
-    _run apt-get install --quiet --yes --no-install-recommends \
-        python3 \
-        python3-venv \
-        git \
-        make
+    if grep -q -E -i 'ubuntu|debian' /etc/os-release ; then
+        _run apt-get update --quiet
+        _run apt-get install --quiet --yes --no-install-recommends \
+            python3 \
+            python3-venv \
+            git \
+            jq \
+            make
+    elif grep -q -E -i 'amazon|rocky' /etc/os-release ; then
+        _run dnf install --assumeyes \
+            git \
+            jq \
+            make
+    else
+        _msg "Error: unsupported distribution; aborting"
+        exit 1
+    fi
 }
 
 function update_ansible_repo()
