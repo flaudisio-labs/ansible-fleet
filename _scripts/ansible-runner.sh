@@ -304,7 +304,10 @@ function run_ansible()
 
     _msg "--> Checking if required files exist"
 
-    _check_files_exist "$inventory_file" || exit 1
+    if ! _check_files_exist "$inventory_file" ; then
+        _msg "--> One or more required files do not exist; aborting"
+        exit 1
+    fi
 
     _msg "--> Setting up Ansible options"
 
