@@ -100,6 +100,14 @@ plugin "docker" {
       enabled = {{ nomad_plugin_docker_enable_volumes | bool | string | lower }}
     }
 
+    # Ref: https://developer.hashicorp.com/nomad/docs/drivers/docker#extra_labels
+    extra_labels = [
+      "node_*",
+      "namespace",
+      "job_*",
+      "task_*",
+    ]
+
     allow_privileged = {{ nomad_plugin_docker_allow_privileged | bool | string | lower }}
   }
 }
