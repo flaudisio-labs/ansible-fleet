@@ -5,8 +5,6 @@
   roles:
     - role: base
       tags: [base]
-    - role: ansible-runner
-      tags: [ansible-runner]
     - role: docker
       tags: [docker]
     - role: consul

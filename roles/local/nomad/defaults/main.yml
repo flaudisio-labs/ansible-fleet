@@ -17,12 +17,13 @@ nomad_use_consul: false
 nomad_consul_address: 127.0.0.1:8500
 
 nomad_node_name: ""
+
 nomad_enable_server: false
 nomad_enable_client: false
 
-nomad_bootstrap_expect: 1
-
 nomad_ui_enabled: false
+
+nomad_bootstrap_expect: 1
 
 nomad_server_join_hosts:
   - 127.0.0.1
