@@ -5,8 +5,6 @@
   roles:
     - role: base
       tags: [base]
-    - role: ansible-runner
-      tags: [ansible-runner]
     - role: consul
       tags: [consul]
     - role: nomad
