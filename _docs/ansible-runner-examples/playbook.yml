@@ -1,6 +1,6 @@
 ---
 - name: Initialize ansible-runner configuration
-  hosts: app_01_clients
+  hosts: app_servers
 
   vars:
     ansible_runner_init_config: true
@@ -8,8 +8,8 @@
     ansible_runner_init_repo_version: main
     ansible_runner_init_provider: homelab
     ansible_runner_init_environment: production
-    ansible_runner_init_service: app-01-clients  # i.e. 'playbooks/homelab/role-app-01-clients.yml'
-    ansible_runner_init_node_name: "{{ inventory_hostname }}"  # e.g. 'app-01-client-01'
+    ansible_runner_init_service: app-servers  # i.e. 'playbooks/homelab/app-servers.yml'
+    ansible_runner_init_node_name: "{{ inventory_hostname }}"  # e.g. 'app-server-01'
     ansible_runner_init_run_list: "%service%,_common/maint-system-update.yml"
 
   roles:

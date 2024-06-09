@@ -32,7 +32,7 @@ Playbooks for service provisioning using Ansible.
 
     $ ansible all -i inventories/oci/production/example.ini -m ping
 
-    $ ansible-playbook playbooks/oci/role-example.yml -i inventories/oci/production/example.ini
+    $ ansible-playbook -i inventories/oci/production/example.ini playbooks/oci/example.yml
     ```
 
 ## Cleanup
