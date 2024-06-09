@@ -33,7 +33,7 @@ Double-check if all raft peers are OK and find out the leader:
 ```console
 $ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'nomad operator raft list-peers ; echo .'
 nomad-server-01 | CHANGED | rc=0 >>
-Node                     ID                                    Address             State     Voter  RaftProtocol
+Node                  ID                                    Address             State     Voter  RaftProtocol
 nomad-server-01.mga1  a7662334-4afb-fa72-542a-eb66b7efc069  192.168.1.111:4647  leader    true   3
 nomad-server-02.mga1  df014f6a-43c3-ac91-cf68-4239f2718f5a  192.168.1.112:4647  follower  true   3
 nomad-server-03.mga1  89776ad3-2fd7-52b2-087a-0315f81a4b09  192.168.1.113:4647  follower  true   3

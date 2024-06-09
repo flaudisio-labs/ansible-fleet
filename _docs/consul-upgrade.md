@@ -34,7 +34,7 @@ Double-check if all raft peers are OK and find out the leader:
 ```console
 $ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
 nomad-server-02 | CHANGED | rc=0 >>
-Node                ID                                    Address             State     Voter  RaftProtocol  Commit Index  Trails Leader By
+Node             ID                                    Address             State     Voter  RaftProtocol  Commit Index  Trails Leader By
 nomad-server-01  91084e82-a25d-17e1-6175-2f9d8d9d2e73  192.168.1.111:8300  follower  true   3             582384        0 commits
 nomad-server-02  efeb9bbf-54bc-6021-653a-b0f37b3740fb  192.168.1.112:8300  leader    true   3             582384        -
 nomad-server-03  03db1d15-4647-09af-e2cb-44649f902427  192.168.1.113:8300  follower  true   3             582384        0 commits
