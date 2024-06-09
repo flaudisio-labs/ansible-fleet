@@ -1,7 +1,7 @@
 # Playbooks
 
 This directory contains the playbooks used for provisioning servers and applications. They are organized in subfolders
-according to target cloud providers. Example:
+according to the targets' cloud providers. Example:
 
 ```
 inventories/
@@ -11,19 +11,18 @@ inventories/
 
 playbooks/
 └ oci/
-  └ role-wireguard.yml
+  └ wireguard.yml
 ```
 
 ## Playbook naming system
 
-Playbook filenames use one of the predefined prefixes below:
+Playbook filenames may use one of the predefined prefixes below:
 
 | Prefix | Description |
 |--------|-------------|
 | `adhoc-*` | One-off playbooks that can be used on the CLI or in Semaphore. These are typically for basic tasks. |
 | `maint-*` | Playbooks for maintenance tasks (e.g. Ansible setup and system updates). |
 | `debug-*` | Playbooks for debugging tasks (e.g. variable dumping). |
-| `role-*` | Playbooks for provisioning full services and/or stacks. |
 
 ## Related links
 
