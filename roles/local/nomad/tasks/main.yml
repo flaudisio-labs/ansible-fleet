@@ -17,6 +17,8 @@
     remote_src: true
     src: "{{ nomad_dl_url }}"
     dest: "{{ nomad_bin_path | dirname }}"
+    include:
+      - nomad  # Extract only the binary
     owner: root
     group: root
     mode: 0755
