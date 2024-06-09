@@ -1,5 +1,16 @@
 ---
 # ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
+base_apt_extra_packages:
+  # Required by Nomad 1.7+ for virtual CPU Fingerprinting
+  # Ref:
+  # - https://developer.hashicorp.com/nomad/docs/concepts/cpu#virtual-cpu-fingerprinting
+  # - https://github.com/hashicorp/nomad/issues/19343
+  - dmidecode
+
+# ------------------------------------------------------------------------------
 # wrestic
 # ------------------------------------------------------------------------------
 
