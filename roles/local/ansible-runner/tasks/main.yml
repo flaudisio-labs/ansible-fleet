@@ -28,7 +28,7 @@
     state: absent
   tags: ansible-runner:timer
 
-- name: Create systemd configuration
+- name: Create systemd service and timer
   ansible.builtin.template:
     src: systemd/{{ item }}.j2
     dest: /etc/systemd/system/{{ ansible_runner_timer_name }}.{{ item }}
@@ -41,7 +41,7 @@
   notify: Reload systemd for ansible-runner
   tags: ansible-runner:timer
 
-- name: Ensure systemd configuration is enabled
+- name: Ensure systemd service and timer is enabled
   ansible.builtin.systemd_service:
     name: "{{ ansible_runner_timer_name }}.{{ item }}"
     enabled: true
