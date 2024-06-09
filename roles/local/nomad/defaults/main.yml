@@ -1,5 +1,5 @@
 ---
-nomad_version: 1.7.5
+nomad_version: 1.8.0
 
 nomad_bin_path: /usr/local/bin/nomad
 
