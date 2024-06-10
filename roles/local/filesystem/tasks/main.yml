@@ -42,7 +42,7 @@
   community.general.filesystem:
     dev: "{{ filesystem_partition }}"
     fstype: "{{ filesystem_fstype }}"
-    force: false
+    force: "{{ filesystem_force_create_partition | bool }}"
     state: present
   tags: filesystem:fs
 

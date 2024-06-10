@@ -2,6 +2,8 @@
 filesystem_device: ""  # /dev/sdb
 filesystem_partition: ""  # /dev/sdb1
 filesystem_fstype: ext4
+filesystem_force_create_partition: false
+
 filesystem_mountpoint: ""  # /mnt
 filesystem_owner: root
 filesystem_group: root
