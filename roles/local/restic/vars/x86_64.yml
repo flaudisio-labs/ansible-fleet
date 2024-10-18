@@ -1,4 +1,0 @@
----
-restic_dl_full_url: "{{ restic_dl_base_url }}_linux_amd64.bz2"
-
-restic_sha256_checksum: 3d4d43c169a9e28ea76303b1e8b810f0dcede7478555fdaa8959971ad499e324

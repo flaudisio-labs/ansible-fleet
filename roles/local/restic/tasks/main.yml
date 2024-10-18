@@ -1,47 +1,51 @@
 ---
-- name: Include architecture-specific variables
-  ansible.builtin.include_vars:
-    file: "{{ ansible_architecture }}.yml"
-  tags: restic:install
-
-- name: Check if restic {{ restic_version }} is installed
-  ansible.builtin.shell: restic version || true
-  register: restic_check
+- name: Check if version {{ restic_version }} is installed
+  ansible.builtin.shell: >
+    {{ restic_bin_path }} version || true
+  register: _check_version
   changed_when: false
-  tags: restic:install
 
 - name: Run installation tasks
-  when: >
-    restic_check.stdout_lines | length == 0
-    or restic_version not in restic_check.stdout_lines[0]
+  when:
+    - '("restic " + restic_version + " compiled") not in _check_version.stdout'
   block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-restic-
+      register: _temp_dir
+
+    - name: Set helper variables
+      ansible.builtin.set_fact:
+        _archive_local_file: "{{ _temp_dir.path }}/{{ restic_archive_url | basename }}"
+
     - name: Download archive
       ansible.builtin.get_url:
-        url: "{{ restic_dl_full_url }}"
-        dest: /tmp/restic.bz2
-        checksum: sha256:{{ restic_sha256_checksum }}
-        force: true
-        owner: root
-        group: root
-        mode: 0644
-      tags: restic:install
+        url: "{{ restic_archive_url }}"
+        dest: "{{ _archive_local_file }}"
+        checksum: sha256:{{ restic_sha256sums_url }}
 
-    - name: Install binary
+    # The 'unarchive' module does not handle .bz2 files that do not contain a .tar archive
+    # Ref: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/unarchive_module.html#notes
+    - name: Extract binary from the archive
       ansible.builtin.shell: >
-        bzip2 --decompress --stdout /tmp/restic.bz2 > {{ restic_bin_path }}
-      tags: restic:install
+        bzip2 --decompress --stdout '{{ _archive_local_file }}' > '{{ restic_bin_path }}'
 
-    - name: Ensure executable has the right permissions
+    - name: Ensure binary file has the correct permissions
       ansible.builtin.file:
         path: "{{ restic_bin_path }}"
         state: file
         owner: root
         group: root
-        mode: 0755
-      tags: restic:install
+        mode: "0755"
 
-    - name: Configure Bash completion
-      ansible.builtin.command: >
-        restic generate --bash-completion /etc/bash_completion.d/restic
-      when: restic_configure_completion
-      tags: restic:config
+    - name: Remove temporary directory
+      ansible.builtin.file:
+        path: "{{ _temp_dir.path }}"
+        state: absent
+
+- name: Configure Bash completion
+  ansible.builtin.command: >
+    {{ restic_bin_path }} generate --bash-completion /etc/bash_completion.d/restic
+  changed_when: false
+  when: restic_configure_bash_completion | bool
