@@ -90,7 +90,7 @@ function _run_with_retry()
 function check_required_vars()
 {
     local -r var_names=(
-        PROVIDER
+        INVENTORY
         ENVIRONMENT
         SERVICE
     )
@@ -127,7 +127,7 @@ function save_config()
 
     cat <<EOF > "$ConfigFile"
 REPO_VERSION='${REPO_VERSION}'
-PROVIDER='${PROVIDER}'
+INVENTORY='${INVENTORY}'
 ENVIRONMENT='${ENVIRONMENT}'
 SERVICE='${SERVICE}'
 NODE_NAME='${NODE_NAME}'
@@ -268,9 +268,10 @@ function run_ansible()
     # in the control and managed virtualenvs are NOT symlinked to the venv binary
     _run export PATH="${PATH}:${AnsibleVenvDir}/bin"
 
-    # Example: inventories/homelab/production/nomad-01.ini
-    local -r inventory_file="inventories/${PROVIDER}/${ENVIRONMENT}/${SERVICE}.ini"
+    # Example: inventories/homelab/production/example.ini
+    local -r inventory_file="inventories/${INVENTORY}/${ENVIRONMENT}/${SERVICE}.ini"
     local -r playbook_dir="playbooks"
+    local ansible_limit
 
     _msg "--> Entering Ansible repo directory"
 
@@ -283,14 +284,12 @@ function run_ansible()
 
     _msg "--> Setting up Ansible options"
 
-    local ansible_node_name
-
-    if ! ansible_node_name="$( _get_node_name )" ; then
+    if ! ansible_limit="$( _get_node_name )" ; then
         _msg "--> Could not get node name; aborting to avoid wrong Ansible execution"
         exit 1
     fi
 
-    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_node_name" --diff )
+    local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_limit" --diff )
 
     _msg "--> Checking Ansible version"
 
@@ -307,7 +306,7 @@ function run_ansible()
 
     for playbook_file in "${playbooks[@]}" ; do
         if [[ "$playbook_file" == "%service%" ]] ; then
-            playbook_file="${PROVIDER}/role-${SERVICE}.yml"
+            playbook_file="${INVENTORY}/${SERVICE}.yml"
         fi
 
         _msg "--> Running playbook '$playbook_file'"
@@ -337,8 +336,8 @@ function main()
         --packer-build)
             _msg "--> Running in 'packer build' mode"
 
-            PROVIDER="homelab"
             ENVIRONMENT="production"
+            INVENTORY="homelab"
             SERVICE="packer-build"
             NODE_NAME="localhost"
 
