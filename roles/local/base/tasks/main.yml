@@ -36,6 +36,7 @@
     owner: root
     group: root
     mode: "0440"
+    lstrip_blocks: true
     validate: visudo --check --file %s
   tags: base:sudoers
 

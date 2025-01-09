@@ -49,6 +49,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
     validate: promtail -config.file %s -check-syntax
   notify: Restart Promtail
   no_log: "{{ ansible_verbosity < 3 }}"

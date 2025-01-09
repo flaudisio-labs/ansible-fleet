@@ -21,6 +21,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
   notify: Restart Vigil
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config
@@ -32,6 +33,7 @@
     owner: root
     group: root
     mode: "0644"
+    lstrip_blocks: true
   notify: Restart Vigil
   tags: vigil:config
 

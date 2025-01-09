@@ -24,6 +24,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
   notify: Recreate Semaphore containers
   # no_log: "{{ ansible_verbosity < 3 }}"
   tags: semaphore:config

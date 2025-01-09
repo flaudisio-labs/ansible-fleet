@@ -28,6 +28,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
   when: netplan_configuration != ""
   notify: Apply Netplan config
   no_log: "{{ ansible_verbosity < 3 }}"

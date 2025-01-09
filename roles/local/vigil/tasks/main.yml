@@ -19,6 +19,7 @@
     owner: "{{ vigil_user }}"
     group: "{{ vigil_user }}"
     mode: "0644"
+    lstrip_blocks: true
   notify: Restart Vigil
   tags: vigil:config
 

@@ -31,6 +31,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
   notify: Restart wg-portal
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: wg-portal:config
