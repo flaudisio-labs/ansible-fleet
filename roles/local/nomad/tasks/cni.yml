@@ -31,6 +31,12 @@
     group: root
   notify: Restart Nomad
 
+- name: Ensure the br_netfilter module is loaded
+  community.general.modprobe:
+    name: br_netfilter
+    state: present
+    persistent: present
+
 - name: Configure sysctl parameters
   ansible.posix.sysctl:
     name: "{{ item }}"
