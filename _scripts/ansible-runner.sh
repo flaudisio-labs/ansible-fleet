@@ -87,21 +87,6 @@ function _run_with_retry()
     done
 }
 
-function _check_files_exist()
-{
-    local file
-    local error=0
-
-    for file in "$@" ; do
-        if [[ ! -f "$file" ]] ; then
-            _msg "Error: file '$file' not found"
-            error=1
-        fi
-    done
-
-    return $error
-}
-
 function check_required_vars()
 {
     local -r var_names=(
@@ -291,10 +276,8 @@ function run_ansible()
 
     _run pushd "$AnsibleRepoDir"
 
-    _msg "--> Checking if required files exist"
-
-    if ! _check_files_exist "$inventory_file" ; then
-        _msg "--> One or more required files do not exist; aborting"
+    if [[ ! -f "$inventory_file" ]] ; then
+        _msg "--> Error: inventory file '$inventory_file' does not exist; aborting"
         exit 1
     fi
 
