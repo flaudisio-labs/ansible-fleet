@@ -1,7 +1,6 @@
 ---
-- name: Set system hostname (if defined)
-  ansible.builtin.hostname:
-    name: "{{ base_hostname }}"
+- name: Include hostname tasks
+  ansible.builtin.import_tasks: hostname.yml
   when: base_hostname != ""
   tags: base:hostname
 

@@ -1,0 +1,11 @@
+---
+- name: Set system hostname (if defined)
+  ansible.builtin.hostname:
+    name: "{{ base_hostname.split('.')[0] }}"
+
+- name: Set hostname in /etc/hosts
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: "^{{ ansible_facts.default_ipv4.address }}"
+    line: "{{ ansible_facts.default_ipv4.address }} {{ base_hostname }} {{ base_hostname.split('.')[0] }}"
+    state: present
