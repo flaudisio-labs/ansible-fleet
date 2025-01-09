@@ -1,32 +1,38 @@
 ---
 - name: Check if v{{ promtail_version }} is installed
   ansible.builtin.shell: promtail -version || true
-  register: _promtail_check
+  register: _check_version
   changed_when: false
   tags: promtail:install
 
-- name: Download and extract binary
-  ansible.builtin.unarchive:
-    remote_src: true
-    src: "{{ promtail_dl_url }}"
-    dest: /tmp
-    owner: root
-    group: root
-    mode: 0755
-  when: >
-    _promtail_check.stdout_lines | length == 0
-    or promtail_version not in _promtail_check.stdout_lines[0]
-  notify: Restart Promtail
+- name: Download and install
+  when:
+    - '("promtail, version " + promtail_version + " ") not in _check_version.stdout'
   tags: promtail:install
+  block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-promtail-
+      register: _temp_dir
 
-- name: Move binary to the final destination
-  command: mv /tmp/{{ promtail_dl_bin }} {{ promtail_bin_path }}
-  args:
-    removes: /tmp/{{ promtail_dl_bin }}
-  when: >
-    _promtail_check.stdout_lines | length == 0
-    or promtail_version not in _promtail_check.stdout_lines[0]
-  tags: promtail:install
+    - name: Download and extract binary
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ promtail_dl_url }}"
+        dest: "{{ _temp_dir.path }}"
+        include:
+          - "{{ promtail_dl_bin }}"  # Extract only the binary
+        owner: root
+        group: root
+        mode: "0755"
+      notify: Restart Promtail
+
+    - name: Move downloaded binary to the final destination
+      ansible.builtin.command: >
+        mv {{ _temp_dir.path }}/{{ promtail_dl_bin }} {{ promtail_bin_path }}
+      args:
+        removes: "{{ _temp_dir.path }}/{{ promtail_dl_bin }}"
 
 - name: Ensure config directory exists
   ansible.builtin.file:
@@ -52,4 +58,4 @@
 
 - name: Include service-related tasks
   ansible.builtin.import_tasks: service.yml
-  tags: promtail:config
+  tags: promtail:service
