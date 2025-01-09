@@ -1,4 +1,5 @@
 ---
-- name: Reload systemd for ansible-runner
+- name: Reload systemd
   ansible.builtin.systemd:
     daemon_reload: true
+  listen: ansible-runner - reload systemd

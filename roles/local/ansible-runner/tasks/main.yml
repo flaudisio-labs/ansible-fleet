@@ -38,10 +38,10 @@
   loop:
     - service
     - timer
-  notify: Reload systemd for ansible-runner
+  notify: ansible-runner - reload systemd
   tags: ansible-runner:timer
 
-- name: Ensure systemd service and timer is enabled
+- name: Ensure systemd service and timer are enabled
   ansible.builtin.systemd_service:
     name: "{{ ansible_runner_timer_name }}.{{ item }}"
     enabled: true
