@@ -30,8 +30,9 @@
     validate: "visudo --check --file %s"
   tags: base:sudoers
 
-- name: Include auto-update tasks
-  ansible.builtin.import_tasks: auto-updates.yml
+- name: Include APT auto-update tasks
+  ansible.builtin.import_tasks: apt-auto-updates.yml
+  when: ansible_facts.pkg_mgr == "apt"
   tags: base:auto-updates
 
 - name: Configure systemd-logind
