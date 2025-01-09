@@ -32,16 +32,16 @@ install/ansible:  ## Install Ansible and dependencies in a virtualenv
 		) \
 	fi
 	@[ -d '$(VENV_DIR)' ] && echo "\nVirtualenv is ready on '$(VENV_DIR)' directory!\n" || true
-	pip install --upgrade pip -r _requirements/control-nodes.txt
+	pip install --upgrade pip -r requirements.txt
 	@echo
 	@echo 'Done! Run "make install/galaxy" to install Galaxy dependencies.'
 	@echo
 
 .PHONY: install/galaxy
 install/galaxy:  ## Install Galaxy dependencies from requirements files
-	ansible-galaxy collection install --upgrade --requirements-file collections/requirements.yml --collections-path '$(COLLECTIONS_PATH)'
+	ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '$(COLLECTIONS_PATH)'
 	@echo
-	ansible-galaxy role install --role-file roles/requirements.yml --roles-path '$(ROLES_PATH)'
+	ansible-galaxy role install --role-file requirements.yml --roles-path '$(ROLES_PATH)'
 	@echo
 	@echo 'Done! Run "eval $$( make venv-activate )" to use Ansible in the current shell.'
 	@echo
