@@ -25,7 +25,7 @@
     label: "{{ item.url }}"
   async: 6000
   poll: 0
-  register: _utils_downloads_get
+  register: _utils_get_url
   when:
     - not ansible_check_mode
     - utils_downloads_files | length > 0
@@ -34,11 +34,11 @@
 - name: Wait for download jobs to finish
   async_status:
     jid: "{{ item.ansible_job_id }}"
-  loop: "{{ _utils_downloads_get.results }}"
+  loop: "{{ _utils_get_url.results }}"
   loop_control:
     label: "{{ item.item.dest }}"
-  register: _utils_downloads_get_result
-  until: _utils_downloads_get_result.finished
+  register: _utils_get_url_result
+  until: _utils_get_url_result.finished
   retries: 1200  # 6000/5 = 1200
   delay: 5
   when:

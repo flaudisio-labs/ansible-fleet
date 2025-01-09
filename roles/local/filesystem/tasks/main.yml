@@ -59,16 +59,16 @@
   ansible.builtin.command: >
     blkid -s UUID -o value '{{ filesystem_partition }}'
   changed_when: false
-  register: _filesystem_blkid
+  register: _blkid_cmd
   tags: filesystem:mount
 
 - name: Mount partition
   ansible.posix.mount:
     path: "{{ filesystem_mountpoint }}"
-    src: UUID={{ _filesystem_blkid.stdout }}
+    src: UUID={{ _blkid_cmd.stdout }}
     fstype: "{{ filesystem_fstype }}"
     opts: defaults
     boot: true
     state: mounted
-  when: _filesystem_blkid.stdout != ""
+  when: _blkid_cmd.stdout != ""
   tags: filesystem:mount

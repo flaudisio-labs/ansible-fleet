@@ -2,14 +2,13 @@
 - name: Check if private key exists
   ansible.builtin.stat:
     path: "{{ wireguard_private_key_file }}"
-  register: wireguard_key_check
+  register: _wg_private_key_check
 
 - name: Generate key pair
   ansible.builtin.shell: >
     wg genkey | tee '{{ wireguard_private_key_file }}' | wg pubkey > '{{ wireguard_public_key_file }}'
-  register: wireguard_genkey
   changed_when: false
-  when: not wireguard_key_check.stat.exists
+  when: not _wg_private_key_check.stat.exists
 
 - name: Ensure correct key file permissions
   ansible.builtin.file:
@@ -24,12 +23,12 @@
 - name: Load private key file contents
   ansible.builtin.slurp:
     src: "{{ wireguard_private_key_file }}"
-  register: wireguard_private_key_b64
+  register: _wg_private_key_slurp
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Set private key variable
   ansible.builtin.set_fact:
-    wireguard_private_key: "{{ wireguard_private_key_b64.content | b64decode | trim }}"
+    _wg_private_key_plain: "{{ _wg_private_key_slurp.content | b64decode | trim }}"
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Create configuration file

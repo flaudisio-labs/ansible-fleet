@@ -3,7 +3,7 @@
   ansible.builtin.find:
     paths: "{{ netplan_config_dir }}"
     patterns: "*.yml,*.yaml"
-  register: _netplan_existing_configs
+  register: _found_config_files
   when:
     - netplan_remove_existing_config | bool
   tags: netplan:config
@@ -12,7 +12,7 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: absent
-  loop: "{{ _netplan_existing_configs['files'] | map(attribute='path') }}"
+  loop: "{{ _found_config_files.files | map(attribute='path') }}"
   when:
     - not ansible_check_mode
     - netplan_remove_existing_config | bool

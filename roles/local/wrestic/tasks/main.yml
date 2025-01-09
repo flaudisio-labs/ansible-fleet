@@ -32,11 +32,11 @@
 - name: Initialize repository
   ansible.builtin.command: >
     wrestic init
-  register: wrestic_init
+  register: _wrestic_init
   changed_when: >
-    'created restic repository' in wrestic_init.stdout
+    'created restic repository' in _wrestic_init.stdout
   failed_when: >
-    wrestic_init.rc != 0 and 'repository master key and config already initialized' not in wrestic_init.stderr
+    _wrestic_init.rc != 0 and 'repository master key and config already initialized' not in _wrestic_init.stderr
   when: not ansible_check_mode
   tags: wrestic:init
 

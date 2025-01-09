@@ -1,7 +1,7 @@
 ---
-- name: Check if v{{ caddy_version }} is installed
+- name: Check if version {{ caddy_version }} is installed
   ansible.builtin.shell: dpkg-query --showformat='${Version}' --show caddy || true
-  register: caddy_check
+  register: _dpkg_query
   changed_when: false
   tags: caddy:install
 
@@ -9,7 +9,7 @@
   ansible.builtin.apt:
     deb: "{{ caddy_package_url }}"
     state: present
-  when: caddy_check.stdout != caddy_version
+  when: _dpkg_query.stdout != caddy_version
   tags: caddy:install
 
 - name: Configure Caddyfile

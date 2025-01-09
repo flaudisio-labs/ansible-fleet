@@ -1,7 +1,7 @@
 ---
-- name: Check if Consul {{ consul_version }} is installed
+- name: Check if version {{ consul_version }} is installed
   ansible.builtin.shell: consul version || true
-  register: _consul_check
+  register: _check_version
   changed_when: false
   tags: consul:install
 
@@ -15,9 +15,8 @@
     owner: root
     group: root
     mode: "0755"
-  when: >
-    _consul_check.stdout_lines | length == 0
-    or consul_version not in _consul_check.stdout_lines[0]
+  when:
+    - '("Consul v" + consul_version) not in _check_version.stdout'
   notify: Restart Consul
   tags: consul:install
 

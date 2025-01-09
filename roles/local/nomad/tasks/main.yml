@@ -8,7 +8,7 @@
 
 - name: Check if Nomad {{ nomad_version }} is installed
   ansible.builtin.shell: nomad version || true
-  register: _nomad_check_install
+  register: _check_version
   changed_when: false
   tags: nomad:install
 
@@ -22,9 +22,8 @@
     owner: root
     group: root
     mode: "0755"
-  when: >
-    _nomad_check_install.stdout_lines | length == 0
-    or nomad_version not in _nomad_check_install.stdout_lines[0]
+  when:
+    - '("Nomad v" + nomad_version) not in _check_version.stdout'
   notify: Restart Nomad
   tags: nomad:install
 
