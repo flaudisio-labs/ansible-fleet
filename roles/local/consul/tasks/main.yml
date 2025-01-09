@@ -1,9 +1,4 @@
 ---
-- name: Include architecture-specific variables
-  ansible.builtin.include_vars:
-    file: "{{ ansible_architecture }}.yml"
-  tags: consul:install
-
 - name: Check if Consul {{ consul_version }} is installed
   ansible.builtin.shell: consul version || true
   register: _consul_check
