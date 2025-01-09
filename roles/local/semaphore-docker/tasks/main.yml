@@ -26,7 +26,7 @@
     mode: "0600"
     lstrip_blocks: true
   notify: Recreate Semaphore containers
-  # no_log: "{{ ansible_verbosity < 3 }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: semaphore:config
 
 - name: Ensure containers are running
