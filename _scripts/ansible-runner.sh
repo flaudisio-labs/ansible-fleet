@@ -21,7 +21,6 @@ readonly ConfigDir="/etc/ansible-runner"
 readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
 readonly ForceUpdateFile="${ConfigDir}/force-ansible-update"
 readonly SkipRunFile="${ConfigDir}/skip-run"
-readonly LogFile="/var/log/ansible-runner.log"
 
 # Script environment variables
 : "${REPO_VERSION:="main"}"
@@ -101,16 +100,6 @@ function _check_files_exist()
     done
 
     return $error
-}
-
-function setup_logging()
-{
-    [[ -n "$DISABLE_OUTPUT_REDIRECT" ]] && return 0
-
-    # Send the script output to stdout and the log file
-    # Ref: https://unix.stackexchange.com/a/145654
-    exec > >( tee -a -i "$LogFile" ) 2>&1
-    _msg "Notice: redirecting script output to $LogFile"
 }
 
 function check_required_vars()
@@ -417,8 +406,5 @@ function main()
 
     _msg "Program finished at $( date )"
 }
-
-# Start logging as soon as possible
-setup_logging
 
 main "$@"
