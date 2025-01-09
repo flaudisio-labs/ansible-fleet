@@ -282,18 +282,12 @@ function run_ansible()
         exit 1
     fi
 
-    _msg "--> Setting up Ansible options"
-
     if ! ansible_limit="$( _get_node_name )" ; then
         _msg "--> Could not get node name; aborting to avoid wrong Ansible execution"
         exit 1
     fi
 
     local -r ansible_opts=( --connection "local" --inventory "$inventory_file" --limit "$ansible_limit" --diff )
-
-    _msg "--> Checking Ansible version"
-
-    _run ansible --version
 
     _msg "--> Setting up node run list"
 
