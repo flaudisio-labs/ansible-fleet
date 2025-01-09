@@ -1,9 +1,4 @@
 ---
-- name: Include architecture-specific variables
-  ansible.builtin.include_vars:
-    file: "{{ ansible_architecture }}.yml"
-  tags: promtail:install
-
 - name: Check if v{{ promtail_version }} is installed
   ansible.builtin.shell: promtail -version || true
   register: _promtail_check
