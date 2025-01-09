@@ -49,7 +49,7 @@
     owner: root
     group: root
     mode: "0600"
-    validate: "promtail -config.file %s -check-syntax"
+    validate: promtail -config.file %s -check-syntax
   notify: Restart Promtail
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: promtail:config

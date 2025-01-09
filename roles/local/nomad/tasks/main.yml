@@ -97,7 +97,7 @@
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
     mode: "0600"
-    validate: "nomad config validate %s"
+    validate: nomad config validate %s
   notify: Restart Nomad
   tags: nomad:config
 

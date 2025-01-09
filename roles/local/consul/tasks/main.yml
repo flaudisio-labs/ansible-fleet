@@ -77,7 +77,7 @@
     owner: "{{ consul_user }}"
     group: "{{ consul_user }}"
     mode: "0600"
-    validate: "consul validate -config-format=hcl %s"
+    validate: consul validate -config-format=hcl %s
   notify: Restart Consul
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: consul:config
