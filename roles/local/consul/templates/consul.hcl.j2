@@ -10,6 +10,8 @@ domain = "{{ consul_domain }}"
 data_dir = "{{ consul_data_dir }}"
 log_level = "{{ consul_log_level }}"
 
+disable_update_check = true
+
 {% if consul_node_name != "" %}
 node_name = "{{ consul_node_name }}"
 {% endif %}
