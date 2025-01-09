@@ -2,7 +2,7 @@
 - name: Install server binary
   ansible.builtin.get_url:
     url: "{{ wg_portal_dl_url }}"
-    dest: "{{ wg_portal_server_bin_path }}"
+    dest: "{{ wg_portal_bin_path }}"
     force: true
     owner: root
     group: root
