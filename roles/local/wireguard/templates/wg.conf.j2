@@ -7,10 +7,10 @@ ListenPort = {{ wireguard_port }}
 PrivateKey = {{ _wg_private_key_plain }}
 
 {% if wireguard_configure_iptables %}
-PostUp = iptables -t nat -I POSTROUTING -o {{ ansible_default_ipv4.interface }} -j MASQUERADE || true
+PostUp = iptables -t nat -I POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE || true
 PostUp = iptables -A FORWARD -i %i -j ACCEPT || true
 PostUp = iptables -A FORWARD -o %i -j ACCEPT || true
-PreDown = iptables -t nat -D POSTROUTING -o {{ ansible_default_ipv4.interface }} -j MASQUERADE || true
+PreDown = iptables -t nat -D POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE || true
 PreDown = iptables -D FORWARD -i %i -j ACCEPT || true
 PreDown = iptables -D FORWARD -o %i -j ACCEPT || true
 {% endif %}
