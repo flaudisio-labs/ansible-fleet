@@ -102,6 +102,8 @@
 - name: Include backup-related tasks
   ansible.builtin.import_tasks: backup.yml
   when:
+    # TODO: add cron support to Alpine
+    - ansible_facts.distribution != "Alpine"
     - nomad_enable_server | bool
     - nomad_enable_backup | bool
   tags:
