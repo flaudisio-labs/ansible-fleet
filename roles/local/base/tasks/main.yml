@@ -11,7 +11,12 @@
   notify: Restart cron
   tags: base:timezone
 
-- name: Import Ubuntu-related tasks
+- name: Import tasks for Alpine packages
+  ansible.builtin.import_tasks: packages-Alpine.yml
+  when: ansible_facts.distribution == "Alpine"
+  tags: base:packages
+
+- name: Import tasks for Ubuntu packages
   ansible.builtin.import_tasks: packages-Ubuntu.yml
   when: ansible_facts.distribution == "Ubuntu"
   tags: base:packages
@@ -43,7 +48,9 @@
     state: present
   notify: Restart systemd-logind
   loop: "{{ base_logind_parameters }}"
-  when: base_configure_logind | bool
+  when:
+    - ansible_facts.service_mgr == "systemd"
+    - base_configure_logind | bool
   tags: base:logind
 
 - name: Include systemd-resolved tasks
@@ -55,4 +62,6 @@
 
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
+  # TODO: add cron support to Alpine
+  when: ansible_facts.distribution != "Alpine"
   tags: base:docker-prune
