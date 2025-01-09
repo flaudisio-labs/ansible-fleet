@@ -1,11 +1,4 @@
 ---
-- name: Include architecture-specific variables
-  ansible.builtin.include_vars:
-    file: "{{ ansible_architecture }}.yml"
-  tags:
-    - nomad:install
-    - nomad:cni
-
 - name: Check if Nomad {{ nomad_version }} is installed
   ansible.builtin.shell: nomad version || true
   register: _check_version
