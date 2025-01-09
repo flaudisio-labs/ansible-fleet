@@ -69,5 +69,5 @@
     dest: /usr/local/bin/kvm-import-volume
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: kvm:import-volume

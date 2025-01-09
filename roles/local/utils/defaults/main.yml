@@ -4,7 +4,7 @@
 #   - path: /var/another/folder
 #     owner: ubuntu
 #     group: ubuntu
-#     mode: 0700
+#     mode: "0700"
 utils_create_folders: []
 
 # utils_git_init_bare_repos:

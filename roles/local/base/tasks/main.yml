@@ -26,7 +26,7 @@
     dest: /etc/sudoers.d/95-ansible-users
     owner: root
     group: root
-    mode: 0440
+    mode: "0440"
     validate: "visudo --check --file %s"
   tags: base:sudoers
 

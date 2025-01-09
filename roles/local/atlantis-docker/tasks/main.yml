@@ -21,7 +21,7 @@
     dest: "{{ atlantis_install_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
   notify: Restart Atlantis
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: atlantis:config
@@ -32,7 +32,7 @@
     dest: "{{ atlantis_install_dir }}/repos.yaml"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   notify: Restart Atlantis
   tags: atlantis:config
 

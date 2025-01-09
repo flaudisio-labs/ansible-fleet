@@ -19,7 +19,7 @@
       - consul  # Extract only the binary
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   when: >
     _consul_check.stdout_lines | length == 0
     or consul_version not in _consul_check.stdout_lines[0]
@@ -48,7 +48,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: consul:config
 
 - name: Ensure data directory exists
@@ -57,7 +57,7 @@
     state: directory
     owner: "{{ consul_user }}"
     group: "{{ consul_user }}"
-    mode: 0700
+    mode: "0700"
   tags: consul:config
 
 - name: Include TLS-related tasks
@@ -76,7 +76,7 @@
     dest: "{{ consul_config_file }}"
     owner: "{{ consul_user }}"
     group: "{{ consul_user }}"
-    mode: 0600
+    mode: "0600"
     validate: "consul validate -config-format=hcl %s"
   notify: Restart Consul
   no_log: "{{ ansible_verbosity < 3 }}"

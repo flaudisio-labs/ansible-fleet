@@ -5,7 +5,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: pwpush:install
 
 - name: Create the Docker Compose file
@@ -14,7 +14,7 @@
     dest: "{{ pwpush_install_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   notify: Restart PwPush
   tags: pwpush:config
 

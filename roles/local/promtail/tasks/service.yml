@@ -5,7 +5,7 @@
     dest: "{{ promtail_service_file }}"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   notify:
     - Reload Promtail daemon
     - Restart Promtail

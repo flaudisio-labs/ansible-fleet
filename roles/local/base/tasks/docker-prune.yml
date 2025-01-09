@@ -5,7 +5,7 @@
     dest: "{{ base_docker_prune_script_path }}"
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
 
 - name: Configure docker-prune cron environment variables
   ansible.builtin.cron:

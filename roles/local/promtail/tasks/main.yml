@@ -39,7 +39,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: promtail:config
 
 - name: Create config file
@@ -48,7 +48,7 @@
     dest: "{{ promtail_config_file }}"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
     validate: "promtail -config.file %s -check-syntax"
   notify: Restart Promtail
   no_log: "{{ ansible_verbosity < 3 }}"

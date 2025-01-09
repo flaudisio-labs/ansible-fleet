@@ -5,7 +5,7 @@
     dest: "{{ ansible_runner_bin_path }}"
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: ansible-runner:install
 
 - name: Run initialization
@@ -34,7 +34,7 @@
     dest: /etc/systemd/system/{{ ansible_runner_timer_name }}.{{ item }}
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   loop:
     - service
     - timer

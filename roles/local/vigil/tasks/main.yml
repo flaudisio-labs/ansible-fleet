@@ -9,7 +9,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: vigil:config
 
 - name: Create config file
@@ -18,7 +18,7 @@
     dest: "{{ vigil_config_file }}"
     owner: "{{ vigil_user }}"
     group: "{{ vigil_user }}"
-    mode: 0644
+    mode: "0644"
   notify: Restart Vigil
   tags: vigil:config
 
@@ -28,7 +28,7 @@
     dest: "{{ vigil_env_file }}"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
   notify: Restart Vigil
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config

@@ -10,7 +10,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   when: not _vigil_dir_check.stat.exists
 
 - name: Download and extract archive

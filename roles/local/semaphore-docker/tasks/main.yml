@@ -5,7 +5,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: semaphore:install
 
 - name: Ensure base data directory exists
@@ -14,7 +14,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0700
+    mode: "0700"
   tags: semaphore:install
 
 - name: Create the Docker Compose file
@@ -23,7 +23,7 @@
     dest: "{{ semaphore_install_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
   notify: Recreate Semaphore containers
   # no_log: "{{ ansible_verbosity < 3 }}"
   tags: semaphore:config

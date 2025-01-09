@@ -11,7 +11,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: vigil:install
 
 - name: Create the config file
@@ -20,7 +20,7 @@
     dest: "{{ vigil_install_dir }}/config.cfg"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
   notify: Restart Vigil
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config
@@ -31,7 +31,7 @@
     dest: "{{ vigil_install_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   notify: Restart Vigil
   tags: vigil:config
 

@@ -21,7 +21,7 @@
       - nomad  # Extract only the binary
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   when: >
     _nomad_check_install.stdout_lines | length == 0
     or nomad_version not in _nomad_check_install.stdout_lines[0]
@@ -46,7 +46,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: nomad:config
 
 - name: Ensure data directory exists
@@ -55,7 +55,7 @@
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0700
+    mode: "0700"
   tags: nomad:config
 
 - name: Ensure base directory for client host volumes exists
@@ -64,7 +64,7 @@
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0755
+    mode: "0755"
   tags: nomad:config
 
 - name: Ensure client host volume directories exist
@@ -96,7 +96,7 @@
     dest: "{{ nomad_config_file }}"
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0600
+    mode: "0600"
     validate: "nomad config validate %s"
   notify: Restart Nomad
   tags: nomad:config

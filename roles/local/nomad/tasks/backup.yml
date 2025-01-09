@@ -5,7 +5,7 @@
     dest: "{{ nomad_backup_script_path }}"
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
 
 - name: Ensure backup directory exists
   ansible.builtin.file:
@@ -13,7 +13,7 @@
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0700
+    mode: "0700"
 
 - name: Create backup config file
   ansible.builtin.template:
@@ -21,7 +21,7 @@
     dest: "{{ nomad_backup_config_file }}"
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0600
+    mode: "0600"
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Ensure backup log file exists
@@ -30,7 +30,7 @@
     dest: "{{ nomad_backup_log_file }}"
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
-    mode: 0644
+    mode: "0644"
     force: false
 
 - name: Configure cron environment variables

@@ -5,7 +5,7 @@
     dest: "{{ consul_service_file }}"
     owner: root
     group: root
-    mode: "644"
+    mode: "0644"
   notify:
     - Reload Consul daemon
     - Restart Consul
@@ -21,10 +21,10 @@
   loop:
     - src: openrc/consul.confd.j2
       dest: /etc/conf.d/consul
-      mode: "644"
+      mode: "0644"
     - src: openrc/consul.initd.j2
       dest: /etc/init.d/consul
-      mode: "755"
+      mode: "0755"
   notify:
     - Restart Consul
   when: ansible_service_mgr == "openrc"

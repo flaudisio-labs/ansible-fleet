@@ -14,7 +14,7 @@
     dest: "{{ item.path | default(item) }}/hooks/post-update"
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
-    mode: 0755
+    mode: "0755"
   loop: "{{ utils_git_init_bare_repos }}"
   loop_control:
     label: "{{ item.path | default(item) }}/hooks/post-update"

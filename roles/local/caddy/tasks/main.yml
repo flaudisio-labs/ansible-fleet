@@ -23,7 +23,7 @@
     dest: /etc/caddy/Caddyfile
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
     validate: "caddy validate --adapter caddyfile --config %s"
   notify: Restart Caddy
   tags: caddy:config

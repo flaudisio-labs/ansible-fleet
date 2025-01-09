@@ -5,7 +5,7 @@
     state: directory
     owner: root
     group: root
-    mode: 0755
+    mode: "0755"
   tags: cloudflared:install
 
 - name: Create the Docker Compose file
@@ -14,7 +14,7 @@
     dest: "{{ cloudflared_install_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
   notify: Restart cloudflared
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: cloudflared:config
