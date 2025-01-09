@@ -46,6 +46,13 @@
   when: base_configure_logind | bool
   tags: base:logind
 
+- name: Include systemd-resolved tasks
+  ansible.builtin.import_tasks: systemd-resolved.yml
+  when:
+    - ansible_facts.service_mgr == "systemd"
+    - base_disable_systemd_resolved | bool
+  tags: base:systemd-resolved
+
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
   tags: base:docker-prune

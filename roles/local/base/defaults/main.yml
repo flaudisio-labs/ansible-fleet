@@ -40,6 +40,9 @@ base_enable_automatic_updates: true
 base_configure_logind: false
 base_logind_parameters: []
 
+base_systemd_resolved_config_dir: /etc/systemd/resolved.conf.d
+base_disable_systemd_resolved: false
+
 base_docker_prune_script_path: /usr/local/bin/docker-prune
 
 base_docker_prune_cron_minute: "15"
