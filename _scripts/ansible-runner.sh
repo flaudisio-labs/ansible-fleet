@@ -246,7 +246,7 @@ function install_or_update_ansible()
     _run_with_retry make -C "$AnsibleRepoDir" install VENV_DIR="$AnsibleVenvDir"
 
     if [[ -f "$ForceUpdateFile" ]] ; then
-        _msg "--> Ansible successfully installed/updated, ensuring force update file does not exist"
+        _msg "--> Ansible successfully installed/updated, removing force update file"
 
         _run rm -v -- "$ForceUpdateFile"
     fi
@@ -264,7 +264,7 @@ function _get_node_name()
 
 function run_ansible()
 {
-    # NOTE: the venv dir must be added to the *end* of PATH so the Python binaries
+    # NOTE: the virtualenv directory must be added to the *end* of PATH so Python binaries
     # in the control and managed virtualenvs are NOT symlinked to the venv binary
     _run export PATH="${PATH}:${AnsibleVenvDir}/bin"
 
