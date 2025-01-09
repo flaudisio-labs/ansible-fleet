@@ -178,6 +178,21 @@ run_snapshots()
     echo "==> Snapshots done"
 }
 
+run_mount()
+{
+    echo "==> Running mount"
+
+    if ! (
+        set -x
+        restic mount "$@"
+    )
+    then
+        notify_error "Error running the 'mount' command. Please check the logs."
+    fi
+
+    echo "==> mount done"
+}
+
 main()
 {
     echo "--------------------------------------------------------------------"
@@ -232,6 +247,11 @@ main()
         snapshots)
             shift
             run_snapshots "$@"
+        ;;
+
+        mount)
+            shift
+            run_mount "$@"
         ;;
 
         *)
