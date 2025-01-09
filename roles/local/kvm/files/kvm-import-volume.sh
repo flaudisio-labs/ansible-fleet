@@ -7,12 +7,12 @@
 set -o pipefail
 
 
-_msg()
+function _msg()
 {
     echo -e "$*" >&2
 }
 
-_run()
+function _run()
 {
     _msg "+ $*"
 
@@ -22,7 +22,7 @@ _run()
     exit 1
 }
 
-main()
+function main()
 {
     if [[ -z "$1" || -z "$2" ]] ; then
         _msg "Usage: $0 <pool> <file>"
