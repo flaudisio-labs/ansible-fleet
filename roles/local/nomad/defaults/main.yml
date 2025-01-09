@@ -59,7 +59,7 @@ nomad_plugin_docker_allow_privileged: false
 
 # CNI plugins
 
-nomad_install_cni_plugins: false
+nomad_install_cni_plugins: true
 
 nomad_cni_plugins_version: 1.3.0
 
