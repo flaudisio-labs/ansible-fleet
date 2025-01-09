@@ -6,7 +6,7 @@ RELEASES_REPO_URL := ubuntu@git.prd.lab.flaudisio.cloud:/storage/git/ansible-pla
 COLLECTIONS_PATH := collections/public
 ROLES_PATH := roles/public
 
-VENV_DIR ?= $(HOME)/.venvs/fcorp-ansible-playbooks
+VENV_DIR ?= $(HOME)/.virtualenvs/fcorp-ansible-playbooks
 
 export PATH := $(VENV_DIR)/bin:$(PATH)
 
@@ -16,9 +16,9 @@ help:  ## Show available commands
 	@echo
 	@sed -n -E -e 's|^([A-Za-z0-9/_-]+):.+## (.+)|\1@\2|p' $(MAKEFILE_LIST) | column -s '@' -t
 
-.PHONY: lint
-lint:  ## Run lint commands
-	pre-commit run --all-files --verbose --show-diff-on-failure --color always
+.PHONY: pre-commit
+pre-commit:  ## Run pre-commit (optional: HOOK=example)
+	pre-commit run --all-files --verbose --show-diff-on-failure --color always $(HOOK)
 
 .PHONY: install
 install: install/ansible install/galaxy  ## Run all installation tasks
