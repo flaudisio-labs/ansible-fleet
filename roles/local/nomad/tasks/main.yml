@@ -57,6 +57,7 @@
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
     mode: "0755"
+  when: nomad_enable_client | bool
   tags: nomad:config
 
 - name: Ensure client host volume directories exist
