@@ -13,7 +13,7 @@
 
 - name: Import Ubuntu-related tasks
   ansible.builtin.import_tasks: packages-Ubuntu.yml
-  when: ansible_distribution == "Ubuntu"
+  when: ansible_facts.distribution == "Ubuntu"
   tags: base:packages
 
 - name: Include hosts file tasks

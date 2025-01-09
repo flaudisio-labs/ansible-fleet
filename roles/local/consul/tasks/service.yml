@@ -9,7 +9,7 @@
   notify:
     - Reload Consul daemon
     - Restart Consul
-  when: ansible_service_mgr == "systemd"
+  when: ansible_facts.service_mgr == "systemd"
 
 - name: Create service files (OpenRC)
   ansible.builtin.template:
@@ -27,7 +27,7 @@
       mode: "0755"
   notify:
     - Restart Consul
-  when: ansible_service_mgr == "openrc"
+  when: ansible_facts.service_mgr == "openrc"
 
 - name: Ensure service is running
   ansible.builtin.service:

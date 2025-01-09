@@ -22,7 +22,7 @@ vigil_port: 8787
 
 vigil_log_level: info
 
-vigil_workers: "{{ ansible_processor_nproc }}"
+vigil_workers: "{{ ansible_facts.processor_nproc }}"
 
 vigil_manager_token: ChangeMe!123
 vigil_reporter_token: ChangeMe!123
