@@ -4,10 +4,13 @@
   gather_facts: false
   serial: "{{ run_serial | default(1) }}"
 
+  vars:
+    packages: "*"
+
   tasks:
-    - name: Upgrade all packages
+    - name: Update packages
       ansible.builtin.apt:
-        name: "*"
+        name: "{{ packages.split(',') }}"
         state: latest
         update_cache: true
         cache_valid_time: 3600
