@@ -30,7 +30,7 @@
   tags: semaphore:config
 
 - name: Ensure containers are running
-  community.docker.docker_compose:
+  community.docker.docker_compose_v2:
     project_name: semaphore
     project_src: "{{ semaphore_install_dir }}"
     state: present

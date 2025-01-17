@@ -28,8 +28,8 @@
   notify: Restart Caddy
   tags: caddy:config
 
-- name: Ensure container is running
-  community.docker.docker_compose:
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
     project_name: caddy
     project_src: "{{ caddy_install_dir }}"
     state: present

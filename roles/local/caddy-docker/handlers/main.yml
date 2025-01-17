@@ -1,6 +1,6 @@
 ---
 - name: Restart Caddy
-  community.docker.docker_compose:
+  community.docker.docker_compose_v2:
     project_name: caddy
     project_src: "{{ caddy_install_dir }}"
     state: present

@@ -1,6 +1,6 @@
 ---
 - name: Restart PwPush
-  community.docker.docker_compose:
+  community.docker.docker_compose_v2:
     project_name: pwpush
     project_src: "{{ pwpush_install_dir }}"
     state: present

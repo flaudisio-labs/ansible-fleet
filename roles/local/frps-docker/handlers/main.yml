@@ -1,6 +1,6 @@
 ---
 - name: Restart frps
-  community.docker.docker_compose:
+  community.docker.docker_compose_v2:
     project_name: frps
     project_src: "{{ frps_install_dir }}"
     state: present

@@ -27,8 +27,8 @@
   notify: Recreate Syncthing container
   tags: syncthing:config
 
-- name: Ensure container is running
-  community.docker.docker_compose:
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
     project_name: syncthing
     project_src: "{{ syncthing_install_dir }}"
     state: present

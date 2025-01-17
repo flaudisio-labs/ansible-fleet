@@ -29,8 +29,8 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: transfer:config
 
-- name: Ensure container is running
-  community.docker.docker_compose:
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
     project_name: transfer
     project_src: "{{ transfer_install_dir }}"
     state: present

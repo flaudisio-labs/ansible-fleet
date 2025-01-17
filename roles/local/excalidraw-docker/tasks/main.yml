@@ -19,8 +19,8 @@
   notify: Restart Excalidraw
   tags: excalidraw:config
 
-- name: Ensure container is running
-  community.docker.docker_compose:
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
     project_name: excalidraw
     project_src: "{{ excalidraw_install_dir }}"
     state: present
