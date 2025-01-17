@@ -1,5 +1,5 @@
 ---
-- name: Restart Caddy
+- name: Recreate Caddy containers
   community.docker.docker_compose_v2:
     project_name: caddy
     project_src: "{{ caddy_install_dir }}"

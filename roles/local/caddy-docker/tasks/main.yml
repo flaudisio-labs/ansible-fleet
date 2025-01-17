@@ -25,7 +25,7 @@
     owner: root
     group: root
     mode: "0644"
-  notify: Restart Caddy
+  notify: Recreate Caddy containers
   tags: caddy:config
 
 - name: Ensure containers are running
