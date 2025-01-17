@@ -6,6 +6,8 @@ collections:
     version: ">=6.1,<7.0"
   - name: community.crypto
     version: ">=2.11,<3.0"
+  - name: community.docker
+    version: ">=4.3,<5.0"
 
 roles:
   - src: geerlingguy.docker
