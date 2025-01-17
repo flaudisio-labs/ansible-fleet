@@ -15,7 +15,7 @@
     owner: root
     group: root
     mode: "0644"
-  notify: Restart Caddy
+    lstrip_blocks: true
   tags: caddy:config
 
 - name: Create Caddyfile
