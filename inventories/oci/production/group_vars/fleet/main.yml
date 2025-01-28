@@ -38,7 +38,7 @@ consul_server_bootstrap_expect: 3
 consul_retry_join_hosts: "{{ hostvars.values() | map(attribute='ansible_host') }}"
 
 # Avoid errors with multiple private IPs (e.g. when Docker is installed)
-consul_bind_addr: "{{ ansible_default_ipv4.address }}"
+consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
 
 consul_gossip_key: "{{ vault_consul_gossip_key }}"
 
@@ -81,13 +81,13 @@ promtail_scrape_configs:
           - localhost
         labels:
           job: var-logs
-          hostname: "{{ ansible_hostname }}"
+          hostname: "{{ ansible_facts.hostname }}"
           __path__: /var/log/*log
           __path_exclude__: /var/log/cloud-init-output.log
       - targets:
           - localhost
         labels:
           job: nomad-allocs
-          hostname: "{{ ansible_hostname }}"
+          hostname: "{{ ansible_facts.hostname }}"
           __path__: /var/opt/nomad/alloc/*/alloc/logs/*.std*
           __path_exclude__: /var/opt/nomad/alloc/*/alloc/logs/*.fifo
