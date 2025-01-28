@@ -1,8 +1,6 @@
 // {{ ansible_managed }}
+// Ref: see script '/usr/lib/apt/apt.systemd.daily'
 
-{% if base_enable_automatic_updates | bool %}
-// Run 'apt-get update' automatically
-APT::Periodic::Update-Package-Lists "1";
-{% endif %}
+APT::Periodic::Update-Package-Lists "{{ base_enable_automatic_updates | bool | int }}";
 
 APT::Periodic::Unattended-Upgrade "{{ base_enable_automatic_updates | bool | int }}";
