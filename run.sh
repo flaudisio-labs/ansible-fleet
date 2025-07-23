@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 if ! command -v ansible > /dev/null ; then
-    eval "$( make venv-activate )"
+    eval "$( mise run venv-activate )"
 fi
 
 set -e

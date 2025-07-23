@@ -6,41 +6,41 @@ Playbooks for service provisioning using Ansible.
 
 1. Install Ansible and Galaxy dependencies:
 
-    ```console
-    $ make install
+    ```bash
+    mise run install
     ```
 
 1. Enable the virtualenv:
 
-    ```console
-    $ eval $( venv-activate )
-    $ make show-env
+    ```bash
+    eval $( mise run venv-activate )
+    mise run show-env
     ```
 
 1. Configure the Ansible Vault password:
 
-    ```console
-    $ doppler login
+    ```bash
+    doppler login
 
-    $ make vault-password
+    mise run vault-password
     ```
 
 1. Configure any required SSH keys and run Ansible against hosts:
 
-    ```console
-    $ export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oci/production.pem
+    ```bash
+    export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oci/production.pem
 
-    $ ansible all -i inventories/oci/production/example.ini -m ping
+    ansible all -i inventories/oci/production/example.ini -m ping
 
-    $ ansible-playbook -i inventories/oci/production/example.ini playbooks/oci/example.yml
+    ansible-playbook -i inventories/oci/production/example.ini playbooks/oci/example.yml
     ```
 
 ## Cleanup
 
 To remove the Ansible virtualenv and downloaded collections/roles, run:
 
-```console
-$ make clean
+```bash
+mise run clean
 ```
 
 ## Bootstrapping new servers
