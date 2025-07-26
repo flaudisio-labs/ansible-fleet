@@ -35,7 +35,7 @@ consul_server_ui_enabled: true
 
 consul_server_bootstrap_expect: 3
 
-consul_retry_join_hosts: "{{ hostvars.values() | map(attribute='ansible_host') }}"
+consul_retry_join_hosts: "{{ groups['all'] | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) }}"
 
 # Avoid errors with multiple private IPs (e.g. when Docker is installed)
 consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
