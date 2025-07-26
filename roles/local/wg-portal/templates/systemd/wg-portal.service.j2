@@ -15,7 +15,7 @@ RestartSec=10
 
 WorkingDirectory={{ wg_portal_working_dir }}
 ExecStart={{ wg_portal_bin_path }}
-EnvironmentFile={{ wg_portal_env_file }}
+Environment=WG_PORTAL_CONFIG={{ wg_portal_config_file }}
 
 [Install]
 WantedBy=multi-user.target

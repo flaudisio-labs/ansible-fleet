@@ -33,29 +33,29 @@ wireguard_address: 10.5.0.1/24
 # wg-portal
 # ------------------------------------------------------------------------------
 
-wg_portal_listening_address: 127.0.0.1:8123
-wg_portal_external_url: https://vpn-oci.corp.flaudisio.com
-wg_portal_website_title: FCorp VPN - OCI
-wg_portal_company_name: FCorp
+wg_portal_web_listening_address: 127.0.0.1:8123
+wg_portal_web_external_url: https://vpn-oci.corp.flaudisio.com
+wg_portal_web_site_company_name: FCorp
+wg_portal_web_site_title: FCorp VPN - OCI
 
-wg_portal_admin_username: flaudisio@flaudisio.com
-wg_portal_admin_password: "{{ vault_wg_portal_admin_password }}"
+wg_portal_core_admin_user: flaudisio@flaudisio.com
+wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
 
-wg_portal_email_enabled: true
-wg_portal_email_from: FCorp VPN <vpn@prd.oci.flaudisio.cloud>
-wg_portal_email_host: smtp.email.sa-saopaulo-1.oci.oraclecloud.com
-wg_portal_email_port: 587
-wg_portal_email_encryption: starttls
-wg_portal_email_cert_validation: true
+wg_portal_mail_enabled: true
+wg_portal_mail_from: FCorp VPN <vpn@prd.oci.flaudisio.cloud>
+wg_portal_mail_host: smtp.email.sa-saopaulo-1.oci.oraclecloud.com
+wg_portal_mail_port: 587
+wg_portal_mail_encryption: starttls
+wg_portal_mail_cert_validation: true
 
-wg_portal_email_username: "{{ vault_wg_portal_email_username }}"
-wg_portal_email_password: "{{ vault_wg_portal_email_password }}"
+wg_portal_mail_username: "{{ vault_wg_portal_mail_username }}"
+wg_portal_mail_password: "{{ vault_wg_portal_mail_password }}"
 
 # ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
 caddy_config: |
-  {{ wg_portal_external_url }} {
-    reverse_proxy {{ wg_portal_listening_address }}
+  {{ wg_portal_web_external_url }} {
+    reverse_proxy {{ wg_portal_web_listening_address }}
   }

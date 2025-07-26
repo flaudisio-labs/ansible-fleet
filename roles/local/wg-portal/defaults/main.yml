@@ -1,48 +1,70 @@
 ---
-wg_portal_version: 1.0.19
+wg_portal_version: 2.0.3
 
 wg_portal_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
-wg_portal_dl_url: https://github.com/h44z/wg-portal/releases/download/v{{ wg_portal_version }}/wg-portal-{{ wg_portal_dl_arch }}
+wg_portal_dl_url: https://github.com/h44z/wg-portal/releases/download/v{{ wg_portal_version }}/wg-portal_linux_{{ wg_portal_dl_arch }}
 
 wg_portal_bin_path: /usr/local/bin/wg-portal
 
 wg_portal_working_dir: /var/opt/wg-portal
 
-wg_portal_env_file: /etc/wg-portal.env
+wg_portal_config_dir: /etc/wg-portal
+wg_portal_config_file: "{{ wg_portal_config_dir }}/config.yaml"
 wg_portal_service_file: /etc/systemd/system/wg-portal.service
 
-# WireGuard Settings
-wg_portal_wg_devices: wg0
-wg_portal_wg_default_device: wg0
-wg_portal_wg_config_path: /etc/wireguard
+# Config: core
+wg_portal_core_admin_user: admin@example.com
+wg_portal_core_admin_password: ChangeMe!123
+wg_portal_core_admin_api_token: ""
+wg_portal_core_editable_keys: true
+wg_portal_core_create_default_peer: false
+wg_portal_core_create_default_peer_on_creation: false
+wg_portal_core_re_enable_peer_after_user_enable: true
+wg_portal_core_delete_peer_after_user_deleted: false
+wg_portal_core_self_provisioning_allowed: false
+wg_portal_core_import_existing: true
+wg_portal_core_restore_state: true
 
-# Core Settings
-wg_portal_listening_address: 0.0.0.0:8123
-wg_portal_external_url: http://wg-portal.example.com:8123
-wg_portal_website_title: WireGuard Portal
-wg_portal_company_name: Example
+wg_portal_core_admin_credentials_ssm_enabled: false
+wg_portal_core_admin_credentials_ssm_region: us-east-1
+wg_portal_core_admin_user_ssm_parameter: /wireguard/wg-portal-admin-user
+wg_portal_core_admin_password_ssm_parameter: /wireguard/wg-portal-admin-password
+wg_portal_core_admin_api_token_ssm_parameter: /wireguard/wg-portal-admin-api-token
 
-wg_portal_admin_username: admin@example.com
-wg_portal_admin_password: ChangeMe!123
+# Config: database
+wg_portal_database_debug: false
+wg_portal_database_slow_query_threshold: "0"
+wg_portal_database_type: sqlite
+wg_portal_database_dsn: "{{ wg_portal_working_dir }}/data/sqlite.db"
+wg_portal_database_encryption_passphrase: ""
 
-wg_portal_admin_credentials_ssm_enabled: false
-wg_portal_admin_credentials_ssm_region: us-east-1
-wg_portal_admin_username_ssm_parameter: /wireguard/wg-portal-admin-username
-wg_portal_admin_password_ssm_parameter: /wireguard/wg-portal-admin-password
+# Config: web
+wg_portal_web_listening_address: :8888
+wg_portal_web_external_url: http://localhost:8888
+wg_portal_web_site_company_name: WireGuard Portal
+wg_portal_web_site_title: WireGuard Portal
+wg_portal_web_session_identifier: wgPortalSession
+wg_portal_web_session_secret: ChangeMe!123
+wg_portal_web_csrf_secret: ChangeMe!123
+wg_portal_web_request_logging: false
+wg_portal_web_expose_host_info: false
+wg_portal_web_cert_file: ""
+wg_portal_web_key_File: ""
 
-# Mail Settings
-wg_portal_email_enabled: false
-wg_portal_email_from: WireGuard Portal <vpn@example.com>
-wg_portal_email_host: smtp.example.com
-wg_portal_email_port: 587
-wg_portal_email_encryption: starttls
-wg_portal_email_cert_validation: true
+# Config: mail
+wg_portal_mail_enabled: false
+wg_portal_mail_host: smtp.example.com
+wg_portal_mail_port: 587
+wg_portal_mail_encryption: starttls
+wg_portal_mail_cert_validation: true
+wg_portal_mail_username: ""
+wg_portal_mail_password: ""
+wg_portal_mail_auth_type: plain
+wg_portal_mail_from: WireGuard Portal <vpn@example.com>
+wg_portal_mail_link_only: false
 
-wg_portal_email_username: smtpuser
-wg_portal_email_password: ChangeMe!123
-
-wg_portal_email_credentials_ssm_enabled: false
-wg_portal_email_credentials_ssm_region: us-east-1
-wg_portal_email_username_ssm_parameter: /wireguard/wg-portal-email-username
-wg_portal_email_password_ssm_parameter: /wireguard/wg-portal-email-password
+wg_portal_mail_credentials_ssm_enabled: false
+wg_portal_mail_credentials_ssm_region: us-east-1
+wg_portal_mail_username_ssm_parameter: /wireguard/wg-portal-email-username
+wg_portal_mail_password_ssm_parameter: /wireguard/wg-portal-email-password

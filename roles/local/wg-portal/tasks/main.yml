@@ -10,19 +10,22 @@
   notify: Restart wg-portal
   tags: wg-portal:install
 
-- name: Ensure working directory exists
+- name: Ensure required directories exist
   ansible.builtin.file:
-    path: "{{ wg_portal_working_dir }}"
+    path: "{{ item }}"
     state: directory
     owner: root
     group: root
     mode: "0700"
+  loop:
+    - "{{ wg_portal_config_dir }}"
+    - "{{ wg_portal_working_dir }}"
   tags: wg-portal:install
 
-- name: Create environment file
+- name: Create configuration file
   ansible.builtin.template:
-    src: wg-portal.env.j2
-    dest: "{{ wg_portal_env_file }}"
+    src: etc/config.yaml.j2
+    dest: "{{ wg_portal_config_file }}"
     owner: root
     group: root
     mode: "0600"
@@ -31,9 +34,15 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: wg-portal:config
 
+- name: Ensure legacy environment file is absent
+  ansible.builtin.file:
+    path: /etc/wg-portal.env
+    state: absent
+  tags: wg-portal:config
+
 - name: Create service file
   ansible.builtin.template:
-    src: wg-portal.service.j2
+    src: systemd/wg-portal.service.j2
     dest: "{{ wg_portal_service_file }}"
     owner: root
     group: root
