@@ -1,0 +1,13 @@
+---
+- name: Deploy dell-01
+  hosts: dell-01
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: netplan
+      tags: [netplan]
+    - role: filesystem
+      tags: [filesystem]
+    - role: docker
+      tags: [docker]
