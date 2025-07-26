@@ -1,5 +1,5 @@
 ---
-nomad_version: 1.8.0
+nomad_version: 1.10.3
 
 nomad_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
