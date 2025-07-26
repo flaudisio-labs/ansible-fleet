@@ -19,20 +19,20 @@ Double-check the related documentation and upgrade paths:
 
 Disable `ansible-runner` executions:
 
-```console
-$ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
+```bash
+ansible all -i inventories/example/nomad-servers.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
 ```
 
-Change version of servers in `inventories/homelab/production/group_vars/nomad_servers/main.yml`:
+Change version of servers in `inventories/example/group_vars/nomad_servers/main.yml`:
 
 ```yaml
-consul_version: 1.17.3
+consul_version: 1.21.3
 ```
 
 Double-check if all raft peers are OK and find out the leader:
 
 ```console
-$ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
+$ ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
 nomad-server-02 | CHANGED | rc=0 >>
 Node             ID                                    Address             State     Voter  RaftProtocol  Commit Index  Trails Leader By
 nomad-server-01  91084e82-a25d-17e1-6175-2f9d8d9d2e73  192.168.1.111:8300  follower  true   3             582384        0 commits
@@ -48,53 +48,53 @@ For each node:
 
 1. Upgrade the Consul binary and restart the service:
 
-    ```console
-    $ ansible-playbook -i inventories/homelab/production/nomad-servers.ini playbooks/homelab/nomad-servers.yml -t consul --diff -l nomad-server-03
+    ```bash
+    ansible-playbook -i inventories/example/nomad-servers.ini playbooks/nomad-servers.yml -t consul --diff -l nomad-server-03
     ```
 
 1. Check if the node is in sync with the cluster:
 
-    ```console
-    $ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul info | grep -E "commit_index|last_log_index" ; echo .'
+    ```bash
+    ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul info | grep -E "commit_index|last_log_index" ; echo .'
     ```
 
 1. Check if all cluster members are OK:
 
-    ```console
-    $ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul members ; echo .'
+    ```bash
+    ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul members ; echo .'
     ```
 
 1. Check if raft status is OK:
 
-    ```console
-    $ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
+    ```bash
+    ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
     ```
 
 ## Upgrade clients
 
-Change version of clients in `inventories/homelab/production/group_vars/nomad_clients/main.yml`:
+Change version of clients in `inventories/example/group_vars/nomad_clients/main.yml`:
 
 ```yaml
-consul_version: 1.17.3
+consul_version: 1.21.3
 ```
 
 For each client node, run a similar process of servers:
 
-```console
-$ ansible all -i inventories/homelab/production/nomad-clients.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
+```bash
+ansible all -i inventories/example/nomad-clients.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
 
-$ ansible-playbook -i inventories/homelab/production/nomad-clients.ini playbooks/homelab/nomad-clients.yml -t consul --diff -l nomad-client-01
+ansible-playbook -i inventories/example/nomad-clients.ini playbooks/nomad-clients.yml -t consul --diff -l nomad-client-01
 
-$ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'consul members ; echo .'
+ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul members ; echo .'
 ```
 
 ## Post-upgrade steps
 
 Re-enable `ansible-runner`:
 
-```console
-$ ansible all -i inventories/homelab/production/nomad-servers.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
-$ ansible all -i inventories/homelab/production/nomad-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
+```bash
+ansible all -i inventories/example/nomad-servers.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
+ansible all -i inventories/example/nomad-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
 ```
 
 Update the [.tool-versions file](https://github.com/fcorp-team/nomad-config-live/blob/main/.tool-versions) accordingly in
