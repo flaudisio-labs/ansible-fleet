@@ -1,5 +1,6 @@
 {
   "search.exclude": {
-    "**/ansible_collections": true
+    "**/ansible_collections": true,
+    "**/roles/public": true
   }
 }

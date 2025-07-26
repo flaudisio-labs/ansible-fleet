@@ -2,7 +2,6 @@
 extends: default
 
 ignore: |
-  .gitlab-ci.yml
   vault.yml
 
 rules:
