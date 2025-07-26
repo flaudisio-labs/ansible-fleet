@@ -27,7 +27,7 @@ wrestic_extra_backup_dirs:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 1.18.2
+consul_version: 1.21.3
 
 consul_node_type: server
 
@@ -46,7 +46,7 @@ consul_gossip_key: "{{ vault_consul_gossip_key }}"
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 1.8.0
+nomad_version: 1.10.3
 
 nomad_region: sp1
 nomad_datacenter: dc1
