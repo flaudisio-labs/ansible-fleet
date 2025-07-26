@@ -1,0 +1,94 @@
+# {{ ansible_managed }}
+# Ref: https://wgportal.org/latest/documentation/configuration/overview/
+
+core:
+  {% if wg_portal_core_admin_credentials_ssm_enabled | bool %}
+  admin_user: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_user_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
+  admin_password: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_password_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
+  admin_api_token: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_api_token_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
+  {% else %}
+  admin_user: "{{ wg_portal_core_admin_user }}"
+  admin_password: "{{ wg_portal_core_admin_password }}"
+  admin_api_token: "{{ wg_portal_core_admin_api_token }}"
+  {% endif %}
+  editable_keys: {{ wg_portal_core_editable_keys | bool | string | lower }}
+  create_default_peer: {{ wg_portal_core_create_default_peer | bool | string | lower }}
+  create_default_peer_on_creation: {{ wg_portal_core_create_default_peer_on_creation | bool | string | lower }}
+  re_enable_peer_after_user_enable: {{ wg_portal_core_re_enable_peer_after_user_enable | bool | string | lower }}
+  delete_peer_after_user_deleted: {{ wg_portal_core_delete_peer_after_user_deleted | bool | string | lower }}
+  self_provisioning_allowed: {{ wg_portal_core_self_provisioning_allowed | bool | string | lower }}
+  import_existing: {{ wg_portal_core_import_existing | bool | string | lower }}
+  restore_state: {{ wg_portal_core_restore_state | bool | string | lower }}
+
+advanced:
+  log_level: info
+  log_pretty: false
+  log_json: false
+  start_listen_port: 51820
+  start_cidr_v4: 10.11.12.0/24
+  start_cidr_v6: fdfd:d3ad:c0de:1234::0/64
+  use_ip_v6: true
+  config_storage_path: ""
+  expiry_check_interval: 15m
+  rule_prio_offset: 20000
+  route_table_offset: 20000
+  api_admin_only: true
+
+database:
+  debug: {{ wg_portal_database_debug | bool | string | lower }}
+  slow_query_threshold: "{{ wg_portal_database_slow_query_threshold }}"
+  type: {{ wg_portal_database_type }}
+  dsn: {{ wg_portal_database_dsn }}
+  encryption_passphrase: "{{ wg_portal_database_encryption_passphrase }}"
+
+statistics:
+  use_ping_checks: true
+  ping_check_workers: 10
+  ping_unprivileged: false
+  ping_check_interval: 1m
+  data_collection_interval: 1m
+  collect_interface_data: true
+  collect_peer_data: true
+  collect_audit_data: true
+  listening_address: :8787
+
+{% if wg_portal_mail_enabled | bool %}
+mail:
+  host: {{ wg_portal_mail_host }}
+  port: {{ wg_portal_mail_port }}
+  encryption: {{ wg_portal_mail_encryption }}
+  cert_validation: {{ wg_portal_mail_cert_validation | bool | string | lower }}
+  {% if wg_portal_mail_credentials_ssm_enabled | bool %}
+  username: "{{ lookup('amazon.aws.aws_ssm', wg_portal_mail_username_ssm_parameter, region=wg_portal_mail_credentials_ssm_region) }}"
+  password: "{{ lookup('amazon.aws.aws_ssm', wg_portal_mail_password_ssm_parameter, region=wg_portal_mail_credentials_ssm_region) }}"
+  {% else %}
+  username: "{{ wg_portal_mail_username }}"
+  password: "{{ wg_portal_mail_password }}"
+  {% endif %}
+  auth_type: {{ wg_portal_mail_auth_type }}
+  from: {{ wg_portal_mail_from }}
+  link_only: {{ wg_portal_mail_link_only | bool | string | lower }}
+{% endif %}
+
+# auth:
+#   oidc: []
+#   oauth: []
+#   ldap: []
+
+web:
+  listening_address: {{ wg_portal_web_listening_address }}
+  external_url: {{ wg_portal_web_external_url }}
+  site_company_name: {{ wg_portal_web_site_company_name }}
+  site_title: {{ wg_portal_web_site_title }}
+  session_identifier: {{ wg_portal_web_session_identifier }}
+  session_secret: {{ wg_portal_web_session_secret }}
+  csrf_secret: {{ wg_portal_web_csrf_secret }}
+  request_logging: {{ wg_portal_web_request_logging | bool | string | lower }}
+  expose_host_info: {{ wg_portal_web_expose_host_info | bool | string | lower }}
+  cert_file: "{{ wg_portal_web_cert_file }}"
+  key_File: "{{ wg_portal_web_key_File }}"
+
+# webhook:
+#   url: ""
+#   authentication: ""
+#   timeout: 10s
