@@ -11,6 +11,6 @@ collections:
 
 roles:
   - src: geerlingguy.docker
-    version: 6.2.0
+    version: 7.4.7
   - src: geerlingguy.firewall
-    version: 2.5.1
+    version: 2.7.0
