@@ -9,7 +9,7 @@
       tags: [netplan]
     - role: utils
       tags: [utils]
-    - role: docker
+    - role: geerlingguy.docker
       tags: [docker]
     - role: consul
       tags: [consul]

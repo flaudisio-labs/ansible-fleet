@@ -7,7 +7,7 @@
       tags: [base]
     - role: iptables
       tags: [iptables]
-    - role: firewall
+    - role: geerlingguy.firewall
       tags: [firewall]
     - role: restic
       tags: [restic]

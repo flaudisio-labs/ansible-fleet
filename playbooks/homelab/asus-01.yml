@@ -9,7 +9,7 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
-    - role: firewall
+    - role: geerlingguy.firewall
       tags: [firewall]
     - role: wireguard
       tags: [wireguard]

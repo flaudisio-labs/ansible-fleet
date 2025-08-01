@@ -9,5 +9,5 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
-    - role: docker
+    - role: geerlingguy.docker
       tags: [docker]

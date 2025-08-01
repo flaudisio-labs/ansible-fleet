@@ -11,7 +11,7 @@
       tags: [restic]
     - role: wrestic
       tags: [wrestic]
-    - role: docker
+    - role: geerlingguy.docker
       tags: [docker]
     - role: consul
       tags: [consul]
