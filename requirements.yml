@@ -14,3 +14,5 @@ roles:
     version: 7.4.7
   - src: geerlingguy.firewall
     version: 2.7.0
+  - src: geerlingguy.nfs
+    version: 2.1.0

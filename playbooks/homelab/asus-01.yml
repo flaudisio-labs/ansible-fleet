@@ -11,6 +11,8 @@
       tags: [filesystem]
     - role: geerlingguy.firewall
       tags: [firewall]
+    - role: geerlingguy.nfs
+      tags: [nfs]
     - role: wireguard
       tags: [wireguard]
     - role: wg-portal
