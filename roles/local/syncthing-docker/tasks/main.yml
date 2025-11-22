@@ -8,23 +8,23 @@
     mode: "0755"
   tags: syncthing:install
 
-- name: Ensure data directories exist
+- name: Ensure data directory exists
   ansible.builtin.file:
-    path: "{{ syncthing_volume_base_dir }}"
+    path: "{{ syncthing_data_dir }}"
     state: directory
-    owner: "{{ syncthing_puid }}"
-    group: "{{ syncthing_pgid }}"
-    mode: "0700"
+    owner: "{{ syncthing_uid }}"
+    group: "{{ syncthing_gid }}"
+    mode: "0750"
   tags: syncthing:install
 
 - name: Create the Docker Compose file
   ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ syncthing_install_dir }}/docker-compose.yml"
+    src: compose.yml.j2
+    dest: "{{ syncthing_install_dir }}/compose.yml"
     owner: root
     group: root
     mode: "0644"
-  notify: Recreate Syncthing container
+    lstrip_blocks: true
   tags: syncthing:config
 
 - name: Ensure containers are running
