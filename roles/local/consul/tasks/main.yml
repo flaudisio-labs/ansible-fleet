@@ -16,7 +16,7 @@
     group: root
     mode: "0755"
   when:
-    - '("Consul v" + consul_version) not in _check_version.stdout'
+    - "('Consul v' ~ consul_version) not in _check_version.stdout"
   notify: Restart Consul
   tags: consul:install
 

@@ -16,7 +16,7 @@
     group: root
     mode: "0755"
   when:
-    - '("Nomad v" + nomad_version) not in _check_version.stdout'
+    - "('Nomad v' ~ nomad_version) not in _check_version.stdout"
   notify: Restart Nomad
   tags: nomad:install
 

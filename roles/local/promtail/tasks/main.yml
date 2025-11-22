@@ -7,7 +7,7 @@
 
 - name: Download and install
   when:
-    - '("promtail, version " + promtail_version + " ") not in _check_version.stdout'
+    - "('promtail, version ' ~ promtail_version ~ ' ') not in _check_version.stdout"
   tags: promtail:install
   block:
     - name: Create temporary directory
