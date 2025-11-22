@@ -26,12 +26,6 @@ wg_portal_core_self_provisioning_allowed: false
 wg_portal_core_import_existing: true
 wg_portal_core_restore_state: true
 
-wg_portal_core_admin_credentials_ssm_enabled: false
-wg_portal_core_admin_credentials_ssm_region: us-east-1
-wg_portal_core_admin_user_ssm_parameter: /wireguard/wg-portal-admin-user
-wg_portal_core_admin_password_ssm_parameter: /wireguard/wg-portal-admin-password
-wg_portal_core_admin_api_token_ssm_parameter: /wireguard/wg-portal-admin-api-token
-
 # Config: database
 wg_portal_database_debug: false
 wg_portal_database_slow_query_threshold: "0"
@@ -63,8 +57,3 @@ wg_portal_mail_password: ""
 wg_portal_mail_auth_type: plain
 wg_portal_mail_from: WireGuard Portal <vpn@example.com>
 wg_portal_mail_link_only: false
-
-wg_portal_mail_credentials_ssm_enabled: false
-wg_portal_mail_credentials_ssm_region: us-east-1
-wg_portal_mail_username_ssm_parameter: /wireguard/wg-portal-email-username
-wg_portal_mail_password_ssm_parameter: /wireguard/wg-portal-email-password

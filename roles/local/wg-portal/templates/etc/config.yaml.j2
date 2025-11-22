@@ -2,15 +2,9 @@
 # Ref: https://wgportal.org/latest/documentation/configuration/overview/
 
 core:
-  {% if wg_portal_core_admin_credentials_ssm_enabled | bool %}
-  admin_user: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_user_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
-  admin_password: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_password_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
-  admin_api_token: "{{ lookup('amazon.aws.aws_ssm', wg_portal_core_admin_api_token_ssm_parameter, region=wg_portal_core_admin_credentials_ssm_region) }}"
-  {% else %}
   admin_user: "{{ wg_portal_core_admin_user }}"
   admin_password: "{{ wg_portal_core_admin_password }}"
   admin_api_token: "{{ wg_portal_core_admin_api_token }}"
-  {% endif %}
   editable_keys: {{ wg_portal_core_editable_keys | bool | string | lower }}
   create_default_peer: {{ wg_portal_core_create_default_peer | bool | string | lower }}
   create_default_peer_on_creation: {{ wg_portal_core_create_default_peer_on_creation | bool | string | lower }}
@@ -58,13 +52,8 @@ mail:
   port: {{ wg_portal_mail_port }}
   encryption: {{ wg_portal_mail_encryption }}
   cert_validation: {{ wg_portal_mail_cert_validation | bool | string | lower }}
-  {% if wg_portal_mail_credentials_ssm_enabled | bool %}
-  username: "{{ lookup('amazon.aws.aws_ssm', wg_portal_mail_username_ssm_parameter, region=wg_portal_mail_credentials_ssm_region) }}"
-  password: "{{ lookup('amazon.aws.aws_ssm', wg_portal_mail_password_ssm_parameter, region=wg_portal_mail_credentials_ssm_region) }}"
-  {% else %}
   username: "{{ wg_portal_mail_username }}"
   password: "{{ wg_portal_mail_password }}"
-  {% endif %}
   auth_type: {{ wg_portal_mail_auth_type }}
   from: {{ wg_portal_mail_from }}
   link_only: {{ wg_portal_mail_link_only | bool | string | lower }}
