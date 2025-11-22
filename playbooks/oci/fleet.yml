@@ -1,6 +1,7 @@
 ---
 - name: Deploy fleet instances
   hosts: fleet
+  serial: "{{ run_serial | default(omit) }}"
 
   roles:
     - role: base
