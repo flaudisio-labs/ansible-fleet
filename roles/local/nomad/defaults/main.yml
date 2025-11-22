@@ -1,5 +1,5 @@
 ---
-nomad_version: 1.10.3
+nomad_version: 1.11.0
 
 nomad_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
@@ -61,7 +61,7 @@ nomad_plugin_docker_allow_privileged: false
 
 nomad_install_cni_plugins: true
 
-nomad_cni_plugins_version: 1.6.2
+nomad_cni_plugins_version: 1.8.0
 
 nomad_cni_plugins_dl_url: >-
   https://github.com/containernetworking/plugins/releases/download/v{{ nomad_cni_plugins_version }}/cni-plugins-linux-{{ nomad_dl_arch }}-v{{ nomad_cni_plugins_version }}.tgz
