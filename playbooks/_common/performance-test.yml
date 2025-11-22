@@ -1,0 +1,29 @@
+---
+- name: Performance tests
+  hosts: all
+  # gather_facts: false
+  # serial: "{{ run_serial | default(1) }}"
+
+  tasks:
+    - name: Stat single file
+      ansible.builtin.stat:
+        path: /etc/resolv.conf
+      register: test_stat_single
+      tags: stat:single
+
+    - name: Stat single file
+      ansible.builtin.stat:
+        path: /etc/passwd
+      register: test_stat_single
+      tags: stat:single
+
+    - name: Stat loop
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /etc/sudo.conf
+        - /etc/timezone
+        - /var/lib/apt/lists
+        - /var/log/wtmp
+      register: test_stat_loop
+      tags: stat:loop

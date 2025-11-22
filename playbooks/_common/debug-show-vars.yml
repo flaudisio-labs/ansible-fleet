@@ -31,7 +31,7 @@
 
     - name: Dump 'ansible_host' attribute from hostvars
       ansible.builtin.debug:
-        msg: "{{ hostvars.values() | map(attribute='ansible_host') }}"
-        # Does NOT work when using '--limit' because it's a gathered fact
-        # msg: "{{ groups['all'] | map('extract', hostvars, ['ansible_default_ipv4', 'address']) }}"
+        # msg: "{{ hostvars.values() | map(attribute='ansible_host') }}"
+        # IMPORTANT: does NOT work when using '--limit' because it's a gathered fact
+        msg: "{{ groups['all'] | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) }}"
       tags: debug:ansible-host
