@@ -1,5 +1,6 @@
 [tools]
 doppler = "3"
+python = "3.13"
 shellcheck = "0.10"
 
 [vars]

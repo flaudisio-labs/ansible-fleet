@@ -1,4 +1,8 @@
-# Dependencies for Ansible control nodes
-ansible-core>2.15,<2.17
-keyring==23.*
-requests>=2.29
+# Base dependencies
+ansible-core==2.17.*
+
+# Required to fetch the Ansible Vault password from keyring
+keyring==25.*
+
+# Required by the 'fcorp.infra' local collection
+requests>=2.29,<3
