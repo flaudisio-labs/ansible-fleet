@@ -19,11 +19,13 @@
       tags: [restic]
     - role: wrestic
       tags: [wrestic]
-    - role: kvm
-      tags: [kvm]
+    - role: resticprofile
+      tags: [resticprofile]
     - role: utils
       tags: [utils]
     - role: geerlingguy.nfs
       tags: [nfs]
+    - role: kvm
+      tags: [kvm]
     - role: caddy
       tags: [caddy]
