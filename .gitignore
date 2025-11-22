@@ -458,6 +458,11 @@ $RECYCLE.BIN/
 # CUSTOM
 # ------------------------------------------------------------------------------
 
+### Experiments and temporary files ###
+
+/_experiments
+/_temp
+
 ### Ansible ###
 
 .vault_password
