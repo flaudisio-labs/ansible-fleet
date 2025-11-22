@@ -1,0 +1,15 @@
+# {{ ansible_managed }}
+
+services:
+  server:
+    image: {{ restic_server_image_repo }}:{{ restic_server_image_tag }}
+    restart: unless-stopped
+    container_name: restic-server
+    user: {{ restic_server_uid }}:{{ restic_server_gid }}
+    ports:
+      - "{{ restic_server_port }}:8000"
+    volumes:
+      - {{ restic_server_htpasswd_file }}:/config/htpasswd:ro
+      - {{ restic_server_data_dir }}:/data
+    environment:
+      PASSWORD_FILE: /config/htpasswd

@@ -1,0 +1,7 @@
+---
+- name: Restart container
+  community.docker.docker_compose_v2:
+    project_name: restic-server
+    project_src: "{{ restic_server_install_dir }}"
+    state: restarted
+  listen: restic-server - restart container

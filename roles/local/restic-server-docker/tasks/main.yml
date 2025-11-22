@@ -1,0 +1,46 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ restic_server_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  tags: restic-server:install
+
+- name: Ensure data directory exists
+  ansible.builtin.file:
+    path: "{{ restic_server_data_dir }}"
+    state: directory
+    owner: "{{ restic_server_uid }}"
+    group: "{{ restic_server_gid }}"
+    mode: "0700"
+  tags: restic-server:install
+
+- name: Create the htpasswd file
+  ansible.builtin.template:
+    src: htpasswd.j2
+    dest: "{{ restic_server_htpasswd_file }}"
+    owner: root
+    group: "{{ restic_server_gid }}"
+    mode: "0640"
+  # no_log: "{{ ansible_verbosity < 3 }}"
+  notify: restic-server - restart container
+  tags: restic-server:config
+
+- name: Create the Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ restic_server_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  tags: restic-server:config
+
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
+    project_name: restic-server
+    project_src: "{{ restic_server_install_dir }}"
+    state: present
+  tags: restic-server:service
