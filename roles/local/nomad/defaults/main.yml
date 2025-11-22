@@ -38,6 +38,18 @@ nomad_server_join_retry_interval: 15s
 
 nomad_server_memory_oversubscription_enabled: true
 
+# Garbage collection
+nomad_server_acl_token_gc_threshold: 1h
+nomad_server_batch_eval_gc_threshold: 24h
+nomad_server_csi_plugin_gc_threshold: 1h
+nomad_server_csi_volume_claim_gc_interval: 5m
+nomad_server_csi_volume_claim_gc_threshold: 1h
+nomad_server_deployment_gc_threshold: 1h
+nomad_server_eval_gc_threshold: 1h
+nomad_server_job_gc_interval: 5m
+nomad_server_job_gc_threshold: 4h
+nomad_server_node_gc_threshold: 24h
+
 nomad_node_pool: ""
 
 nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
