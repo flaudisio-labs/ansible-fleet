@@ -1,7 +1,5 @@
 # {{ ansible_managed }}
 
-version: "2.4"
-
 x-credentials:
   {% if semaphore_postgres_db_container_enabled | bool %}
   - &db_host postgres:5432

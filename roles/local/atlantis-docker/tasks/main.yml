@@ -15,26 +15,25 @@
     label: "{{ item.path }}"
   tags: atlantis:install
 
-- name: Create the Docker Compose file
-  ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ atlantis_install_dir }}/docker-compose.yml"
-    owner: root
-    group: root
-    mode: "0600"
-    lstrip_blocks: true
-  notify: Restart Atlantis
-  no_log: "{{ ansible_verbosity < 3 }}"
-  tags: atlantis:config
-
-- name: Create the config file
+- name: Create config file
   ansible.builtin.template:
     src: repos.yaml.j2
     dest: "{{ atlantis_install_dir }}/repos.yaml"
     owner: root
     group: root
     mode: "0644"
-  notify: Restart Atlantis
+  notify: atlantis - restart container
+  tags: atlantis:config
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ atlantis_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0600"
+    lstrip_blocks: true
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: atlantis:config
 
 - name: Ensure containers are running

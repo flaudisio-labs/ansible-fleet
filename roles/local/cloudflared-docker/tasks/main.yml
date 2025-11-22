@@ -8,14 +8,14 @@
     mode: "0755"
   tags: cloudflared:install
 
-- name: Create the Docker Compose file
+- name: Create Docker Compose file
   ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ cloudflared_install_dir }}/docker-compose.yml"
+    src: compose.yml.j2
+    dest: "{{ cloudflared_install_dir }}/compose.yml"
     owner: root
     group: root
     mode: "0600"
-  notify: Restart cloudflared
+    lstrip_blocks: true
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: cloudflared:config
 

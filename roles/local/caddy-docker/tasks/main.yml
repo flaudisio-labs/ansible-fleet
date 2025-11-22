@@ -8,16 +8,6 @@
     mode: "0755"
   tags: caddy:install
 
-- name: Create the Docker Compose file
-  ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ caddy_install_dir }}/docker-compose.yml"
-    owner: root
-    group: root
-    mode: "0644"
-    lstrip_blocks: true
-  tags: caddy:config
-
 - name: Create Caddyfile
   ansible.builtin.copy:
     content: "{{ caddy_config }}"
@@ -25,7 +15,17 @@
     owner: root
     group: root
     mode: "0644"
-  notify: Recreate Caddy containers
+  notify: caddy - restart container
+  tags: caddy:config
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ caddy_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
   tags: caddy:config
 
 - name: Ensure containers are running

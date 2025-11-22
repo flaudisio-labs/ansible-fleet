@@ -17,15 +17,14 @@
     mode: "0700"
   tags: transfer:install
 
-- name: Create the Docker Compose file
+- name: Create Docker Compose file
   ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ transfer_install_dir }}/docker-compose.yml"
+    src: compose.yml.j2
+    dest: "{{ transfer_install_dir }}/compose.yml"
     owner: root
     group: root
     mode: "0600"
     lstrip_blocks: true
-  notify: Restart transfer.sh
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: transfer:config
 

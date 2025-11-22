@@ -1,12 +1,10 @@
 # {{ ansible_managed }}
 
-version: "2.4"
-
 services:
   atlantis:
     image: {{ atlantis_image_repo }}:{{ atlantis_image_tag }}
-    container_name: atlantis
     restart: unless-stopped
+    container_name: atlantis
     volumes:
       - {{ atlantis_volume_base_dir }}/data/atlantis:/data/atlantis
       - {{ atlantis_volume_base_dir }}/data/tf-plugin-cache:/data/tf-plugin-cache

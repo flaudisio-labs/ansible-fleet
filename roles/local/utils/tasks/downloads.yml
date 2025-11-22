@@ -3,7 +3,8 @@
   ansible.builtin.file:
     path: "{{ item.dest | dirname }}"
     state: directory
-    owner: "{{ item.owner | default(omit) }}"  # Omit to keep current permissions, if exiting
+    # Omit to keep current permissions, if existing
+    owner: "{{ item.owner | default(omit) }}"
     group: "{{ item.group | default(omit) }}"
     mode: "0755"
   loop: "{{ utils_downloads_files }}"

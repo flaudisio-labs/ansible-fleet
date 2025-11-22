@@ -1,12 +1,10 @@
 # {{ ansible_managed }}
 
-version: "2.4"
-
 services:
   excalidraw:
     image: {{ excalidraw_image }}
-    container_name: excalidraw
     restart: unless-stopped
+    container_name: excalidraw
     {% if excalidraw_container_network %}
     networks:
       - {{ excalidraw_container_network }}

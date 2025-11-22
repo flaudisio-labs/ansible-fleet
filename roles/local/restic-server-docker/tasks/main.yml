@@ -17,18 +17,18 @@
     mode: "0700"
   tags: restic-server:install
 
-- name: Create the htpasswd file
+- name: Create htpasswd file
   ansible.builtin.template:
     src: htpasswd.j2
     dest: "{{ restic_server_htpasswd_file }}"
     owner: root
     group: "{{ restic_server_gid }}"
     mode: "0640"
-  # no_log: "{{ ansible_verbosity < 3 }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
   notify: restic-server - restart container
   tags: restic-server:config
 
-- name: Create the Docker Compose file
+- name: Create Docker Compose file
   ansible.builtin.template:
     src: compose.yml.j2
     dest: "{{ restic_server_install_dir }}/compose.yml"
