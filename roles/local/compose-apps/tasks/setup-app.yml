@@ -1,0 +1,55 @@
+---
+- name: Set configuration variables
+  ansible.builtin.set_fact:
+    _project_install_dir: "{{ compose_apps_install_dir }}/{{ _app_spec.name }}"
+    _project_name: "{{ _app_spec.name }}"
+    _project_template_file: "{{ _app_spec.template_file }}"
+    _project_extra_dirs: "{{ _app_spec.extra_dirs | default([]) }}"
+    _project_extra_templates: "{{ _app_spec.extra_templates | default([]) }}"
+
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ _project_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Ensure extra directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.group | default('root') }}"
+    mode: "{{ item.mode | default('0755') }}"
+  loop: "{{ _project_extra_dirs }}"
+
+- name: Ensure extra templates exist
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest | default(_project_install_dir ~ '/' ~ (item.src | basename | replace('.j2', ''))) }}"
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.group | default('root') }}"
+    mode: "{{ item.mode | default('0644') }}"
+  # no_log: "{{ ansible_verbosity < 3 }}"
+  notify: "{{ item.restart | default(true) | bool | ternary('compose-apps - restart container', omit) }}"
+  loop: "{{ _project_extra_templates }}"
+  vars:
+    app: "{{ _app_spec }}"
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: "{{ _project_template_file.src }}"
+    dest: "{{ _project_install_dir }}/compose.yml"
+    owner: "{{ _project_template_file.owner | default('root') }}"
+    group: "{{ _project_template_file.group | default('root') }}"
+    mode: "{{ _project_template_file.mode | default('0644') }}"
+    lstrip_blocks: true
+  vars:
+    app: "{{ _app_spec }}"
+
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
+    project_name: "{{ _project_name }}"
+    project_src: "{{ _project_install_dir }}"
+    state: present
