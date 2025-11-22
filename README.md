@@ -1,8 +1,14 @@
 # Ansible Playbooks
 
-Playbooks for service provisioning using Ansible.
+Playbooks for provisioning servers using Ansible.
 
 ## Usage
+
+1. Install required tools using [mise-en-place](https://mise.jdx.dev/getting-started.html):
+
+    ```bash
+    mise install
+    ```
 
 1. Install Ansible and Galaxy dependencies:
 
