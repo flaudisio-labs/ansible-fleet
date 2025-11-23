@@ -3,11 +3,25 @@
   ansible.builtin.set_fact:
     _project_install_dir: "{{ compose_apps_install_dir }}/{{ _app_spec.name }}"
     _project_name: "{{ _app_spec.name }}"
-    _project_template_file: "{{ _app_spec.template_file }}"
+    _project_source_dir: "{{ _app_spec.source_dir }}"
+    _project_template_file_src: "{{ _app_spec.template_file.src | default(_app_spec.source_dir ~ '/compose.yml.j2') }}"
+    _project_template_file_config: "{{ _app_spec.template_file | default({}) }}"
     _project_extra_dirs: "{{ _app_spec.extra_dirs | default([]) }}"
     _project_extra_templates: "{{ _app_spec.extra_templates | default([]) }}"
 
-- name: Ensure installation directory exists
+- name: "{{ _project_name }} - Lookup source Compose template file"
+  ansible.builtin.set_fact:
+    _found_file: "{{ lookup('ansible.builtin.first_found', _project_template_file_src, skip=True) | first | default('') }}"
+
+- name: "{{ _project_name }} - Ensure source Compose template file exists"
+  ansible.builtin.assert:
+    that:
+      - _found_file != ""
+    fail_msg: |
+      Compose template file '{{ _project_template_file_src }}' does not exist or is not readable.
+    success_msg: Compose template file exists
+
+- name: "{{ _project_name }} - Ensure installation directory exists"
   ansible.builtin.file:
     path: "{{ _project_install_dir }}"
     state: directory
@@ -15,41 +29,45 @@
     group: root
     mode: "0755"
 
-- name: Ensure extra directories exist
+- name: "{{ _project_name }} - Ensure extra directories exist"
   ansible.builtin.file:
-    path: "{{ item.path }}"
+    path: "{{ item.path | default(item) }}"
     state: directory
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
     mode: "{{ item.mode | default('0755') }}"
   loop: "{{ _project_extra_dirs }}"
 
-- name: Ensure extra templates exist
+- name: "{{ _project_name }} - Ensure extra template files exist"
   ansible.builtin.template:
-    src: "{{ item.src }}"
-    dest: "{{ item.dest | default(_project_install_dir ~ '/' ~ (item.src | basename | replace('.j2', ''))) }}"
+    src: "{{ _project_source_dir ~ '/' ~ item.src }}"
+    dest: "{{ _project_install_dir ~ '/' ~ (item.dest | default(item.src | replace('.j2', ''))) }}"
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
     mode: "{{ item.mode | default('0644') }}"
-  # no_log: "{{ ansible_verbosity < 3 }}"
-  notify: "{{ item.restart | default(true) | bool | ternary('compose-apps - restart container', omit) }}"
+  no_log: "{{ item.sensitive | default(false) | bool }}"
+  notify: "{{ item.restart | default(true) | bool | ternary('compose-apps - restart containers', omit) }}"
   loop: "{{ _project_extra_templates }}"
   vars:
     app: "{{ _app_spec }}"
 
-- name: Create Docker Compose file
+- name: "{{ _project_name }} - Create Docker Compose file"
   ansible.builtin.template:
-    src: "{{ _project_template_file.src }}"
+    src: "{{ _project_template_file_src }}"
     dest: "{{ _project_install_dir }}/compose.yml"
-    owner: "{{ _project_template_file.owner | default('root') }}"
-    group: "{{ _project_template_file.group | default('root') }}"
-    mode: "{{ _project_template_file.mode | default('0644') }}"
+    owner: "{{ _project_template_file_config.owner | default('root') }}"
+    group: "{{ _project_template_file_config.group | default('root') }}"
+    mode: "{{ _project_template_file_config.mode | default('0644') }}"
     lstrip_blocks: true
   vars:
     app: "{{ _app_spec }}"
 
-- name: Ensure containers are running
+- name: "{{ _project_name }} - Ensure containers are running"
   community.docker.docker_compose_v2:
     project_name: "{{ _project_name }}"
     project_src: "{{ _project_install_dir }}"
     state: present
+  when: not ansible_check_mode
+
+- name: "{{ _project_name }} - Flush handlers to perform pending container restarts"
+  ansible.builtin.meta: flush_handlers
