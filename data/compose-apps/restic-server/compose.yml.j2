@@ -1,0 +1,12 @@
+services:
+  server:
+    image: {{ app.config.image_repo }}:{{ app.config.image_tag }}
+    restart: unless-stopped
+    user: {{ app.config.uid }}:{{ app.config.gid }}
+    ports:
+      - "{{ app.config.port }}:8000"
+    volumes:
+      - {{ app.config.htpasswd_file }}:/config/htpasswd:ro
+      - {{ app.config.data_dir }}:/data
+    environment:
+      PASSWORD_FILE: /config/htpasswd

@@ -11,3 +11,5 @@
       tags: [filesystem]
     - role: geerlingguy.docker
       tags: [docker]
+    - role: compose-apps
+      tags: [compose-apps]
