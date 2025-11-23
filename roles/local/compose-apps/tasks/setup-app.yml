@@ -45,6 +45,7 @@
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
     mode: "{{ item.mode | default('0644') }}"
+    lstrip_blocks: true
   no_log: "{{ item.sensitive | default(false) | bool }}"
   notify: "{{ item.restart | default(true) | bool | ternary('compose-apps - restart containers', omit) }}"
   loop: "{{ _project_extra_templates }}"
