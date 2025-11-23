@@ -60,6 +60,7 @@
     group: "{{ _project_template_file_config.group | default('root') }}"
     mode: "{{ _project_template_file_config.mode | default('0644') }}"
     lstrip_blocks: true
+  no_log: "{{ _project_template_file_config.sensitive | default(false) | bool }}"
   vars:
     app: "{{ _app_spec }}"
 
