@@ -1,0 +1,13 @@
+services:
+  syncthing:
+    image: {{ app.config.image_repo }}:{{ app.config.image_tag }}
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - {{ app.config.data_dir }}:/var/syncthing
+      {% for volume in app.config.extra_volumes | default([]) %}
+      - {{ volume }}
+      {% endfor %}
+    environment:
+      PUID: "{{ app.config.uid }}"
+      PGID: "{{ app.config.gid }}"
