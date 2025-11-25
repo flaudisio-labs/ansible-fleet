@@ -50,6 +50,14 @@ base_hosts_config: "# No default configuration"
 #   - host\.example\.com
 base_hosts_file_remove: []
 
+base_bashrc_system_config: |
+  HISTCONTROL=ignoredups:ignorespace
+  HISTSIZE=8000
+  HISTFILESIZE=16000
+  HISTTIMEFORMAT="[%d/%m/%y %T] "
+
+base_bashrc_user_prune_regexp: "^(HISTCONTROL|HISTSIZE|HISTFILESIZE|HISTTIMEFORMAT)"
+
 base_sudo_users: []
 
 base_enable_automatic_updates: true

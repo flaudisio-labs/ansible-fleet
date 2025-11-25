@@ -8,6 +8,11 @@
   ansible.builtin.import_tasks: hosts-file.yml
   tags: base:hosts
 
+- name: Include bashrc tasks
+  ansible.builtin.import_tasks: bashrc.yml
+  when: ansible_facts.distribution != "Alpine"
+  tags: base:bashrc
+
 - name: Set system timezone
   community.general.timezone:
     name: "{{ base_timezone }}"

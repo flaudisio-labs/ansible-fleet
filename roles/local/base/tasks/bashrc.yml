@@ -1,0 +1,28 @@
+---
+- name: Configure system-wide bashrc
+  ansible.builtin.blockinfile:
+    path: /etc/bash.bashrc
+    marker: "### {mark} Ansible - baseline ###"
+    block: "{{ base_bashrc_system_config }}"
+    backup: false
+    state: present
+
+- name: Find user-level bashrc files
+  ansible.builtin.find:
+    paths:
+      - /home
+      - /root
+    patterns: .bashrc
+    hidden: true
+    recurse: true
+    depth: 2
+  register: _base_bashrc_found
+  when: base_bashrc_user_prune_regexp != ""
+
+- name: Prune configuration in user-level bashrc files
+  ansible.builtin.lineinfile:
+    path: "{{ item }}"
+    regexp: "{{ base_bashrc_user_prune_regexp }}"
+    state: absent
+  loop: "{{ _base_bashrc_found.files | map(attribute='path') }}"
+  when: base_bashrc_user_prune_regexp != ""
