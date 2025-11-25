@@ -8,16 +8,16 @@
   ansible.builtin.import_tasks: hosts-file.yml
   tags: base:hosts
 
-- name: Include bashrc tasks
-  ansible.builtin.import_tasks: bashrc.yml
-  when: ansible_facts.distribution != "Alpine"
-  tags: base:bashrc
-
 - name: Set system timezone
   community.general.timezone:
     name: "{{ base_timezone }}"
   notify: Restart cron
   tags: base:timezone
+
+- name: Include bashrc tasks
+  ansible.builtin.import_tasks: bashrc.yml
+  when: ansible_facts.distribution != "Alpine"
+  tags: base:bashrc
 
 - name: Include tasks for Alpine packages
   ansible.builtin.import_tasks: packages-Alpine.yml
@@ -32,7 +32,7 @@
 - name: Include APT auto-update tasks
   ansible.builtin.import_tasks: apt-auto-updates.yml
   when: ansible_facts.pkg_mgr == "apt"
-  tags: base:auto-updates
+  tags: base:apt-auto-updates
 
 - name: Configure sudoers
   ansible.builtin.template:
