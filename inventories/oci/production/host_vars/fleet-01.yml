@@ -1,5 +1,6 @@
 ---
 nomad_client_host_volumes:
+  - name: gotify-app-data  # gotify.flaudisio.com
   - name: pastebin-app-data  # paste.flaudisio.com
   - name: semaphore-postgres-data
     owner: "70"  # postgres user on Alpine image
