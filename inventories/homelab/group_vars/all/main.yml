@@ -1,0 +1,61 @@
+---
+# ------------------------------------------------------------------------------
+# Ansible
+# ------------------------------------------------------------------------------
+
+ansible_user: ubuntu
+ansible_become: true
+
+# ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_repo_root: "{{ lookup('ansible.builtin.pipe', 'git rev-parse --show-toplevel') }}"
+__rp_templates_dir: "{{ __rp_repo_root }}/config/resticprofile/templates"
+
+__rp_hostname: "{{ ansible_facts.hostname.split('.')[0] }}"
+
+__rp_backblaze_bucket: fcorp-backups-homelab
+__rp_backblaze_endpoint: s3.us-west-002.backblazeb2.com
+__rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
+
+resticprofile_symlink_name: rp
+
+resticprofile_config_templates:
+  - "{{ __rp_templates_dir }}/excludes.txt.j2"
+  - src: "{{ __rp_templates_dir }}/secrets.env.j2"
+    sensitive: true
+  - src: "{{ __rp_templates_dir }}/profiles.yaml.j2"
+    sensitive: true
+
+resticprofile_enable_schedules:
+  - default
+
+# ------------------------------------------------------------------------------
+# wrestic
+# ------------------------------------------------------------------------------
+
+wrestic_password: "{{ vault_wrestic_password }}"
+
+wrestic_bucket_access_key: 0020REDACTED
+wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
+
+wrestic_bucket_endpoint: s3.us-west-002.backblazeb2.com
+wrestic_bucket_name: fcorp-backups-homelab
+wrestic_keep_last: "6"
+wrestic_cron_minute: "15"
+wrestic_cron_hour: "*/2"
+
+# ------------------------------------------------------------------------------
+# docker
+# ------------------------------------------------------------------------------
+
+docker_install_compose_plugin: false
+docker_install_compose: false
+
+# ------------------------------------------------------------------------------
+# consul
+# ------------------------------------------------------------------------------
+
+consul_datacenter: lab1

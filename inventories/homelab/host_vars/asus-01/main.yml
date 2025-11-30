@@ -1,0 +1,397 @@
+---
+# ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
+base_hostname: asus-01
+
+base_sudo_users:
+  - ubuntu
+
+base_configure_logind: true
+
+base_logind_parameters:
+  - HandleLidSwitch=lock
+
+# ------------------------------------------------------------------------------
+# netplan
+# ------------------------------------------------------------------------------
+
+# Note: Netplan does not support try mode when configuring bridges
+netplan_enable_try_mode: false
+netplan_try_timeout: 10
+
+netplan_remove_existing_config: true
+
+# Note: setting 'optional: true' in interfaces that are part of a bridge may cause
+# the 'systemd-networkd-wait-online' service to fail
+netplan_configuration: |
+  renderer: networkd
+  ethernets:
+    enp2s0:
+      dhcp4: false
+      dhcp6: false
+  wifis:
+    wlp3s0:
+      dhcp4: true
+      dhcp6: true
+      access-points:
+        "{{ vault_netplan_wifi_ssid }}":
+          password: "{{ vault_netplan_wifi_password }}"
+  bridges:
+    kvmbr0:
+      macaddress: ba:8e:04:12:43:89
+      interfaces:
+        - enp2s0
+      dhcp4: true
+      dhcp6: true
+      parameters:
+        stp: true
+        forward-delay: 4
+
+# ------------------------------------------------------------------------------
+# filesystem
+# ------------------------------------------------------------------------------
+
+filesystem_device: /dev/sdb
+filesystem_partition: /dev/sdb1
+filesystem_fstype: ext4
+filesystem_mountpoint: /storage
+filesystem_owner: root
+filesystem_group: root
+filesystem_mode: "0755"
+
+# ------------------------------------------------------------------------------
+# firewall
+# ------------------------------------------------------------------------------
+
+# Avoid removing rules managed by libvirt on changes
+firewall_flush_rules_and_chains: false
+
+firewall_allowed_tcp_ports:
+  - 22
+  - 80
+  - 443
+  - 2049  # NFS
+  - 8055  # WireGuard Portal
+  - 8787  # ???
+  - 10443  # Caddy
+
+firewall_allowed_udp_ports:
+  - "{{ wireguard_port }}"
+  - "62880"  # TODO: site-to-site VPN tests
+
+firewall_additional_rules:
+  - iptables -t nat -A POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE
+
+# ------------------------------------------------------------------------------
+# wireguard
+# ------------------------------------------------------------------------------
+
+wireguard_address: 10.252.10.1/24
+
+# ------------------------------------------------------------------------------
+# wg-portal
+# ------------------------------------------------------------------------------
+
+wg_portal_web_listening_address: 127.0.0.1:8123
+wg_portal_web_external_url: http://vpn.home.flaudisio.cloud:8055
+wg_portal_web_site_company_name: FCorp
+wg_portal_web_site_title: FCorp VPN - Homelab
+
+wg_portal_core_admin_user: flaudisio@flaudisio.com
+wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
+
+# ------------------------------------------------------------------------------
+# utils
+# ------------------------------------------------------------------------------
+
+__downloads_base_dir: "{{ filesystem_mountpoint }}/downloads"
+__git_base_dir: "{{ filesystem_mountpoint }}/git"
+__infra_api_base_dir: "{{ filesystem_mountpoint }}/infra-api"
+__releases_base_dir: "{{ filesystem_mountpoint }}/releases"
+__syncthing_dir: "{{ filesystem_mountpoint }}/syncthing"
+
+__tf_provider_mirror_dir: "{{ filesystem_mountpoint }}/tf-provider-mirror"
+
+__chef_dl_dir: "{{ __downloads_base_dir }}/chef"
+__cinc_dl_dir: "{{ __downloads_base_dir }}/cinc"
+__kvm_dl_dir: "{{ __releases_base_dir }}/kvm-images"
+
+utils_create_folders:
+  # Note: the same UID/GID below must be configured in the Syncthing container
+  - path: "{{ __syncthing_dir }}"
+    owner: "1500"
+    group: "1500"
+  - path: "{{ __chef_dl_dir }}"
+  - path: "{{ __cinc_dl_dir }}"
+  - path: "{{ __infra_api_base_dir }}"
+    owner: ubuntu
+    group: ubuntu
+  - path: "{{ __git_base_dir }}"
+    owner: ubuntu
+    group: ubuntu
+  - path: "{{ __kvm_dl_dir }}"
+    owner: ubuntu
+    group: ubuntu
+  - path: "{{ __releases_base_dir }}/ansible-runner"
+    owner: ubuntu
+    group: ubuntu
+  - path: "{{ __releases_base_dir }}/ansible-playbook"
+    owner: ubuntu
+    group: ubuntu
+  - path: "{{ __tf_provider_mirror_dir }}"
+    owner: ubuntu
+    group: ubuntu
+
+utils_git_init_bare_repos:
+  - path: "{{ __git_base_dir }}/ansible-playbooks.git"
+    owner: ubuntu
+    group: ubuntu
+
+utils_downloads_files:
+  # Cloud images
+  # - https://cloud-images.ubuntu.com/jammy/
+  # - https://cloud-images.ubuntu.com/noble/
+  # - https://wiki.rockylinux.org/rocky/image/#about-cloud-images
+  # - https://alpinelinux.org/cloud/
+  - url: https://cloud-images.ubuntu.com/jammy/20250702/jammy-server-cloudimg-amd64.img
+    dest: "{{ __kvm_dl_dir }}/ubuntu/jammy/20250702/jammy-server-cloudimg-amd64.img"
+    sha256: 80232fb756d0ba69d3ff4b0f717362d7cb24f55a5f1b4f63e9e09c7f6bed99d2
+  - url: https://cloud-images.ubuntu.com/noble/20250704/noble-server-cloudimg-amd64.img
+    dest: "{{ __kvm_dl_dir }}/ubuntu/noble/20250704/noble-server-cloudimg-amd64.img"
+    sha256: f1652d29d497fb7c623433705c9fca6525d1311b11294a0f495eed55c7639d1f
+  - url: https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-GenericCloud-Base-9.6-20250531.0.x86_64.qcow2
+    dest: "{{ __kvm_dl_dir }}/rocky/Rocky-9-GenericCloud-Base-9.6-20250531.0.x86_64.qcow2"
+    sha256: 2c72815bb83cadccbede4704780e9b52033722db8a45c3fb02130aa380690a3d
+  - url: https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/cloud/nocloud_alpine-3.22.1-x86_64-bios-cloudinit-r0.qcow2
+    dest: "{{ __kvm_dl_dir }}/alpine/nocloud_alpine-3.22.1-x86_64-bios-cloudinit-r0.qcow2"
+    sha256: ada37d5c6dc47451dd9c6800229e5d085e9fa8a2d9c097cdcdb7237dd8f62f07
+
+  # Chef Workstation
+  # - curl -sSL 'https://omnitruck.chef.io/stable/chef-workstation/packages'
+  - url: https://packages.chef.io/files/stable/chef-workstation/24.6.1066/el/9/chef-workstation-24.6.1066-1.el9.x86_64.rpm
+    dest: "{{ __chef_dl_dir }}/chef-workstation/24.6.1066/el/9/chef-workstation-24.6.1066-1.el9.x86_64.rpm"
+    sha256: bb44c42045497497e8ea89b4e13cadafa986a1531b45451b4f92c30a60b9f870
+  - url: https://packages.chef.io/files/stable/chef-workstation/24.6.1066/mac_os_x/12/chef-workstation-24.6.1066-1.x86_64.dmg
+    dest: "{{ __chef_dl_dir }}/chef-workstation/24.6.1066/mac_os_x/12/chef-workstation-24.6.1066-1.x86_64.dmg"
+    sha256: 6f9922c33f70c3aef038f1bbdd950235726bf38f103b5f31f615d9af45d949db
+  - url: https://packages.chef.io/files/stable/chef-workstation/24.6.1066/mac_os_x/12/chef-workstation-24.6.1066-1.arm64.dmg
+    dest: "{{ __chef_dl_dir }}/chef-workstation/24.6.1066/mac_os_x/12/chef-workstation-24.6.1066-1.arm64.dmg"
+    sha256: bb63f4ba1f147dcf51cfbd4a6189f5f2a5c183e6d8823d050bf814a15e039893
+  - url: https://packages.chef.io/files/stable/chef-workstation/24.6.1066/ubuntu/22.04/chef-workstation_24.6.1066-1_amd64.deb
+    dest: "{{ __chef_dl_dir }}/chef-workstation/24.6.1066/ubuntu/22.04/chef-workstation_24.6.1066-1_amd64.deb"
+    sha256: 81d1ec330dccc2ddf09beb927498d17cecadff73792666f33cca25dc991ecdf1
+
+  # Chef Client 18
+  # - curl -sSL 'https://omnitruck.chef.io/stable/chef/packages?v=18'
+  - url: https://packages.chef.io/files/stable/chef/18.5.0/amazon/2023/chef-18.5.0-1.amazon2023.aarch64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/18.5.0/amazon/2023/chef-18.5.0-1.amazon2023.aarch64.rpm"
+    sha256: bff219e0d5b5f6fb3c400cf3db3096c97b553e0f36cd07992882e414da49d9c2
+  - url: https://packages.chef.io/files/stable/chef/18.5.0/amazon/2023/chef-18.5.0-1.amazon2023.x86_64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/18.5.0/amazon/2023/chef-18.5.0-1.amazon2023.x86_64.rpm"
+    sha256: b6f00f89471eb0598cc8ad2b837084a46a0f27dc88934d05240b038c31320230
+  - url: https://packages.chef.io/files/stable/chef/18.5.0/el/9/chef-18.5.0-1.el9.aarch64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/18.5.0/el/9/chef-18.5.0-1.el9.aarch64.rpm"
+    sha256: a08f1a5d47af831c05ce253661fa0c68fb678cc17721e2888154c659b1acd0b5
+  - url: https://packages.chef.io/files/stable/chef/18.5.0/rocky/9/chef-18.5.0-1.rocky9.x86_64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/18.5.0/rocky/9/chef-18.5.0-1.rocky9.x86_64.rpm"
+    sha256: 52c3f98548e02f2eca17b8f3793931b56afc04df100fa1886ce51a2bd44da098
+
+  # Chef Client 17
+  # - curl -sSL 'https://omnitruck.chef.io/stable/chef/packages?v=17'
+  - url: https://packages.chef.io/files/stable/chef/17.10.122/el/8/chef-17.10.122-1.el8.aarch64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/17.10.122/el/8/chef-17.10.122-1.el8.aarch64.rpm"
+    sha256: 308d955db1204dcb56d47dc1eb94b9d753432aef489d728d5e177b17ac5a0ce5
+  - url: https://packages.chef.io/files/stable/chef/17.10.122/el/8/chef-17.10.122-1.el8.x86_64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/17.10.122/el/8/chef-17.10.122-1.el8.x86_64.rpm"
+    sha256: 70289ef4fd836a48bdee903d3dc417ff5d1c37fc8dac8c12b4f914e541a567d2
+  - url: https://packages.chef.io/files/stable/chef/17.10.122/rocky/9/chef-17.10.122-1.rocky9.x86_64.rpm
+    dest: "{{ __chef_dl_dir }}/chef/17.10.122/rocky/9/chef-17.10.122-1.rocky9.x86_64.rpm"
+    sha256: 1666e1bf8cb6eb5e28f658f0207f64b4dfe40f87f61fffaafe67e44186bd1a3f
+
+  # Cinc Workstation
+  # - http://downloads.cinc.sh/files/stable/cinc-workstation/
+  # - curl -sSL 'https://omnitruck.cinc.sh/stable/cinc-workstation/packages'
+  - url: https://packages.cinc.sh/files/stable/cinc-workstation/24.6.1066/el/9/cinc-workstation-24.6.1066-1.el9.x86_64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc-workstation/24.6.1066/el/9/cinc-workstation-24.6.1066-1.el9.x86_64.rpm"
+    sha256: cf3cf545246afdd85275b55dbe6396e9552b97965640015dedcaeb7f8cf9746e
+  - url: https://packages.cinc.sh/files/stable/cinc-workstation/24.6.1066/mac_os_x/12/cinc-workstation-24.6.1066-1.x86_64.dmg
+    dest: "{{ __cinc_dl_dir }}/cinc-workstation/24.6.1066/mac_os_x/12/cinc-workstation-24.6.1066-1.x86_64.dmg"
+    sha256: 560e08048d10b78d02ec44a6e478a8c0acf082df274f644394211d6a47519974
+  - url: https://packages.cinc.sh/files/stable/cinc-workstation/24.6.1066/ubuntu/22.04/cinc-workstation_24.6.1066-1_amd64.deb
+    dest: "{{ __cinc_dl_dir }}/cinc-workstation/24.6.1066/ubuntu/22.04/cinc-workstation_24.6.1066-1_amd64.deb"
+    sha256: 5c2239461a7072d3f6b5084768623bf3a08a9a3aeff089ff1094506becd8ed31
+  - url: https://packages.cinc.sh/files/stable/cinc-workstation/24.6.1066/ubuntu/24.04/cinc-workstation_24.6.1066-1_amd64.deb
+    dest: "{{ __cinc_dl_dir }}/cinc-workstation/24.6.1066/ubuntu/24.04/cinc-workstation_24.6.1066-1_amd64.deb"
+    sha256: 90d6a05f66a286f231cce35f4b5676d6c3a80d04554644b3bf64c98d9106fd55
+
+  # Cinc Client 18
+  # - http://downloads.cinc.sh/files/stable/cinc/
+  # - curl -sSL 'https://omnitruck.cinc.sh/stable/cinc/packages?v=18'
+  - url: https://packages.cinc.sh/files/stable/cinc/18.5.0/amazon/2023/cinc-18.5.0-1.amazon2023.aarch64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/18.5.0/amazon/2023/cinc-18.5.0-1.amazon2023.aarch64.rpm"
+    sha256: be30787d5713e9c8a93d892f6d47962626bbc5ec64787f0fb5a3e7a305f58010
+  - url: https://packages.cinc.sh/files/stable/cinc/18.5.0/amazon/2023/cinc-18.5.0-1.amazon2023.x86_64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/18.5.0/amazon/2023/cinc-18.5.0-1.amazon2023.x86_64.rpm"
+    sha256: 01605880d33ffad9d608246a40e4412e0f842afb0fb7b21c7411eacda919b269
+  - url: https://packages.cinc.sh/files/stable/cinc/18.5.0/rocky/9/cinc-18.5.0-1.rocky9.aarch64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/18.5.0/rocky/9/cinc-18.5.0-1.rocky9.aarch64.rpm"
+    sha256: 8602ed053894f9059d2a45a814d8b07357252949f643bb388cc3d8aa1efd85b8
+  - url: https://packages.cinc.sh/files/stable/cinc/18.5.0/rocky/9/cinc-18.5.0-1.rocky9.x86_64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/18.5.0/rocky/9/cinc-18.5.0-1.rocky9.x86_64.rpm"
+    sha256: c88dbe3dc2c39ea79ef0b9a6d8116368c29a318a340fdee791019947381085ce
+
+  # Cinc Client 17
+  # - http://downloads.cinc.sh/files/stable/cinc/
+  # - curl -sSL 'https://omnitruck.cinc.sh/stable/cinc/packages?v=17'
+  - url: https://packages.cinc.sh/files/stable/cinc/17.10.122/el/9/cinc-17.10.122-1.el9.aarch64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/17.10.122/el/9/cinc-17.10.122-1.el9.aarch64.rpm"
+    sha256: f39f07fe71403c58aeead5834a1ee6ccac426b8ec6f2ec03aefa8cb7d4aae0f5
+  - url: https://packages.cinc.sh/files/stable/cinc/17.10.122/amazon/2023/cinc-17.10.122-1.amazon2023.x86_64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/17.10.122/amazon/2023/cinc-17.10.122-1.amazon2023.x86_64.rpm"
+    sha256: 041a2a375048a5125a645bc85d4d7a4ddbaf56f289952e16ea64c95af3339eb2
+  - url: https://packages.cinc.sh/files/stable/cinc/17.10.122/rocky/9/cinc-17.10.122-1.rocky9.aarch64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/17.10.122/rocky/9/cinc-17.10.122-1.rocky9.aarch64.rpm"
+    sha256: 01a44a6300bf67b6e61732e88ba62bf3fc2f50f728e3cc432dd5a8334aed951f
+  - url: https://packages.cinc.sh/files/stable/cinc/17.10.122/rocky/9/cinc-17.10.122-1.rocky9.x86_64.rpm
+    dest: "{{ __cinc_dl_dir }}/cinc/17.10.122/rocky/9/cinc-17.10.122-1.rocky9.x86_64.rpm"
+    sha256: 5cac482e620dbffee4fbfb5041443bed78b84fad7c86fd09ef150cc5914bb3df
+
+# ------------------------------------------------------------------------------
+# nfs
+# ------------------------------------------------------------------------------
+
+nfs_exports:
+  - "{{ __syncthing_dir }}  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+
+# ------------------------------------------------------------------------------
+# kvm
+# ------------------------------------------------------------------------------
+
+kvm_install_server_packages: true
+kvm_install_virt_manager: false
+kvm_install_client_utilities: false
+
+kvm_users:
+  - ubuntu
+
+# ------------------------------------------------------------------------------
+# caddy
+# ------------------------------------------------------------------------------
+
+# yamllint disable rule:line-length
+caddy_config: |
+  # WireGuard Portal
+  {{ wg_portal_web_external_url }}
+  {
+    reverse_proxy {{ wg_portal_web_listening_address }}
+  }
+
+  # Infra API
+  http://infra-api.home.flaudisio.cloud
+  {
+    root * {{ __infra_api_base_dir }}
+    try_files {path} {path}/ {path}.json
+    file_server browse
+  }
+
+  # Downloads
+  http://downloads.home.flaudisio.cloud
+  {
+    root * {{ __downloads_base_dir }}
+    file_server browse
+  }
+
+  # Git
+  http://git.home.flaudisio.cloud
+  {
+    root * {{ __git_base_dir }}
+    file_server browse
+  }
+
+  # Releases
+  http://releases.home.flaudisio.cloud
+  {
+    root * {{ __releases_base_dir }}
+    file_server browse
+  }
+
+  # Jellyfin
+  https://play.flaudisio.com:10443
+  {
+    # TEMP: Lego certicates obtained from acme-oci bucket on Oracle Cloud
+    tls /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/bundle.crt /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/_.flaudisio.com.key
+
+    reverse_proxy http://192.168.15.102:8096
+  }
+
+  # Immich
+  https://photos.flaudisio.com:10443
+  {
+    # TEMP: Lego certicates obtained from acme-oci bucket on Oracle Cloud
+    tls /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/bundle.crt /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/_.flaudisio.com.key
+
+    reverse_proxy http://192.168.15.77:2283
+  }
+
+  # TEMP: Docker Registry mirror (for tests only)
+  https://registry-mirror-docker-hub.flaudisio.com
+  {
+    # TEMP: Lego certicates obtained from acme-oci bucket on Oracle Cloud
+    tls /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/bundle.crt /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/_.flaudisio.com.key
+
+    reverse_proxy http://192.168.15.121:10500
+  }
+
+  # TEMP: Docker Registry mirror (for tests only)
+  https://registry-mirror-gitlab.flaudisio.com
+  {
+    # TEMP: Lego certicates obtained from acme-oci bucket on Oracle Cloud
+    tls /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/bundle.crt /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/_.flaudisio.com.key
+
+    reverse_proxy http://192.168.15.121:10501
+  }
+
+  # TEMP: Terraform provider mirror (for tests only)
+  # See local directory '~/tmp/tf-tests/private-registry'
+  https://tf-provider-mirror.services.flaudisio.cloud
+  {
+    # TEMP: Lego certicates obtained from acme-oci bucket on Oracle Cloud
+    tls /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/bundle.crt /etc/fcorp-certs/fcorp-letsencrypt-v2.0-production/production/certificates/_.flaudisio.com.key
+
+    root * {{ __tf_provider_mirror_dir }}
+    file_server browse
+  }
+
+  # Consul Cluster
+  http://consul.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      to 192.168.15.131:8500 # nomad-server-01
+
+      health_uri /v1/status/peers
+    }
+  }
+
+  # Nomad Cluster
+  http://nomad.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      to 192.168.15.131:4646 # nomad-server-01
+
+      health_uri /v1/status/peers
+    }
+  }
+
+  # Services
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      to 192.168.15.141:8080 # nomad-client-01
+      to 192.168.15.102:8080 # hp-01
+    }
+  }
+# yamllint enable rule:line-length

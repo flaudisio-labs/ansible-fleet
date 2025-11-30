@@ -1,0 +1,52 @@
+---
+# ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
+base_hostname: "{{ inventory_hostname }}"
+
+base_apt_extra_packages:
+  # Required by Nomad 1.7+ for virtual CPU Fingerprinting
+  # Ref:
+  # - https://developer.hashicorp.com/nomad/docs/concepts/cpu#virtual-cpu-fingerprinting
+  # - https://github.com/hashicorp/nomad/issues/19343
+  - dmidecode
+
+base_apt_remove_extra_packages:
+  - command-not-found
+
+# ------------------------------------------------------------------------------
+# consul
+# ------------------------------------------------------------------------------
+
+consul_version: 1.21.3
+
+consul_node_type: client
+consul_client_addr: 127.0.0.1
+
+# Avoid errors with multiple private IPs (e.g. when Docker is installed)
+consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
+
+consul_gossip_key: "{{ vault_consul_gossip_key }}"
+
+consul_retry_join_hosts:
+  # TODO: dynamically find out Consul server IPs
+  - 192.168.15.131
+
+# ------------------------------------------------------------------------------
+# nomad
+# ------------------------------------------------------------------------------
+
+nomad_version: 1.10.3
+
+nomad_region: mga1
+nomad_datacenter: lab1
+
+nomad_enable_server: false
+nomad_enable_client: true
+
+nomad_use_consul: true
+
+nomad_install_cni_plugins: true
+
+nomad_plugin_docker_allow_privileged: true

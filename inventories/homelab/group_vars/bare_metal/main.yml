@@ -1,0 +1,20 @@
+---
+base_apt_extra_packages:
+  - bash-completion
+  - bind9-dnsutils
+  - bsdextrautils
+  - ethtool
+  - iotop
+  - iptraf-ng
+  - iputils-ping
+  - iputils-tracepath
+  - lm-sensors
+  - lshw
+  - lsof
+  - mtr-tiny
+  - netcat-openbsd
+  - psmisc
+  - time
+  - tmux
+  - tree
+  - vim
