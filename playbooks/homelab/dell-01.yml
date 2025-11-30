@@ -9,6 +9,10 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
+    - role: restic
+      tags: [restic]
+    - role: resticprofile
+      tags: [resticprofile]
     - role: geerlingguy.docker
       tags: [docker]
     - role: compose-apps

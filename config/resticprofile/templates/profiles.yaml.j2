@@ -1,0 +1,78 @@
+---
+# {{ ansible_managed }}
+version: "1"
+
+global:
+  priority: low
+  ionice: true
+  ionice-class: 2
+  ionice-level: 6
+  restic-lock-retry-after: 1m
+  restic-stale-lock-age: 12h
+  schedule-defaults:
+    ignore-on-battery-less-than: 30
+    permission: system
+    after-network-online: true
+    lock-wait: 15m
+    log: {{ resticprofile_log_dir  }}/{{ '{{ .Profile.Name }}' }}.log
+
+.base:
+  lock: /tmp/resticprofile.{{ '{{ .Profile.Name }}' }}.lock
+  force-inactive-lock: true
+  verbose: true
+  cache-dir: /var/cache/restic
+  host: {{ __rp_hostname }}
+  initialize: true
+  env-file:
+    - secrets.env
+  backup:
+    exclude-caches: true
+    exclude-file:
+      - excludes.txt
+    source:
+      - /etc
+      - /home
+      - /opt/compose-apps
+      - /opt/*-docker
+      - /root
+      - /usr/local/bin
+    send-after-fail:
+      method: POST
+      # TODO: find a way to get the bot token from secret file
+      url: https://api.telegram.org/bot{{ vault_rp_telegram_bot_id }}:{{ vault_rp_telegram_bot_token }}/sendMessage
+      body: >-
+        {
+          "chat_id": "{{ vault_rp_telegram_chat_id }}",
+          "text": "resticprofile on {{ __rp_hostname }}: ${ERROR}\n\n${ERROR_STDERR}"
+        }
+      headers:
+        - name: Content-Type
+          value: application/json
+  forget: &forget
+    group-by: host
+    path: false
+    prune: true
+    keep-last: 6
+    keep-within: 5d
+    keep-daily: 15
+    keep-weekly: 8
+    keep-monthly: 36
+    keep-yearly: 10
+  retention:
+    # Retention-specific
+    before-backup: false
+    after-backup: false
+    # Reuse 'forget' config
+    <<: *forget
+
+default:
+  inherit: backblaze
+
+backblaze:
+  inherit: .base
+  repository: s3:{{ __rp_backblaze_endpoint }}/{{ __rp_backblaze_bucket }}/{{ __rp_hostname }}
+  backup:
+    # Tip: systemd-analyze calendar --iterations 3 '<schedule>'
+    schedule: "*:30"
+  forget:
+    schedule: "Tue *-*-* 15:45:00"
