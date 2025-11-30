@@ -1,6 +1,6 @@
 ---
 ansible_runner_version: current
-ansible_runner_url: http://releases.prd.lab.flaudisio.cloud/ansible-runner/{{ ansible_runner_version }}.sh
+ansible_runner_url: http://releases.home.flaudisio.cloud/ansible-runner/{{ ansible_runner_version }}.sh
 
 ansible_runner_bin_path: /usr/local/bin/ansible-runner
 

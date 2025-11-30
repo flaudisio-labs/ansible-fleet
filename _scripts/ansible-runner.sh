@@ -13,7 +13,7 @@ set -o pipefail
 readonly ProgramName="ansible-runner"
 readonly ProgramVersion="0.4.0"
 
-readonly AnsibleRepoUrl="http://git.prd.lab.flaudisio.cloud/ansible-playbooks.git"
+readonly AnsibleRepoUrl="http://git.home.flaudisio.cloud/ansible-playbooks.git"
 readonly AnsibleRepoDir="/opt/ansible-playbooks"
 readonly AnsibleVenvDir="/opt/ansible"
 

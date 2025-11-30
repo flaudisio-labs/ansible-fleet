@@ -14,5 +14,5 @@ export NODE_NAME="localhost"
 
 export REPO_VERSION="main"
 
-curl -m 5 --retry 2 -fL "http://releases.prd.lab.flaudisio.cloud/ansible-runner/current.sh" \
+curl -m 5 --retry 2 -fL "http://releases.home.flaudisio.cloud/ansible-runner/current.sh" \
     | sudo -E -H bash -s -- --packer-build

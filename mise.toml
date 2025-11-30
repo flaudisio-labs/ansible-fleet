@@ -7,8 +7,8 @@ shellcheck = "0.11"
 COLLECTIONS_PATH = "collections/public"
 ROLES_PATH = "roles/public"
 VENV_DIR = "{{ env.HOME }}/.virtualenvs/fcorp-ansible-playbooks"
-RELEASES_SSH_BASE = "ubuntu@releases.prd.lab.flaudisio.cloud:/storage/releases"
-RELEASES_REPO_URL = "ubuntu@git.prd.lab.flaudisio.cloud:/storage/git/ansible-playbooks.git"
+RELEASES_SSH_BASE = "ubuntu@releases.home.flaudisio.cloud:/storage/releases"
+RELEASES_REPO_URL = "ubuntu@git.home.flaudisio.cloud:/storage/git/ansible-playbooks.git"
 
 [env]
 PATH = "{{ vars.VENV_DIR }}/bin:{{ env.PATH }}"
