@@ -131,3 +131,13 @@ compose_apps_projects:
       data_dir: "{{ filesystem_mountpoint }}/syncthing/data"
       uid: "1000"
       gid: "1000"
+
+# ------------------------------------------------------------------------------
+# caddy
+# ------------------------------------------------------------------------------
+
+# yamllint disable rule:line-length
+caddy_config: |
+  :80 {
+    respond "It works!"
+  }
