@@ -37,6 +37,8 @@
     group: "{{ item.group | default('root') }}"
     mode: "{{ item.mode | default('0755') }}"
   loop: "{{ _app_extra_dirs }}"
+  loop_control:
+    label: "{{ item.path | default(item) }}"
 
 - name: "{{ _app_name }} - Ensure extra template files exist"
   ansible.builtin.template:
@@ -46,9 +48,11 @@
     group: "{{ item.group | default('root') }}"
     mode: "{{ item.mode | default('0644') }}"
     lstrip_blocks: true
-  no_log: "{{ item.sensitive | default(false) | bool }}"
-  notify: "{{ item.restart | default(true) | bool | ternary('compose-apps - restart containers', omit) }}"
+  no_log: "{{ item.sensitive | default(false) }}"
+  notify: "{{ item.restart | default(true) | ternary('compose-apps - restart containers', omit) }}"
   loop: "{{ _app_extra_templates }}"
+  loop_control:
+    label: "{{ item.src }}"
   vars:
     app: "{{ _app_spec }}"
 
@@ -60,7 +64,7 @@
     group: "{{ _app_template_file_config.group | default('root') }}"
     mode: "{{ _app_template_file_config.mode | default('0644') }}"
     lstrip_blocks: true
-  no_log: "{{ _app_template_file_config.sensitive | default(false) | bool }}"
+  no_log: "{{ _app_template_file_config.sensitive | default(false) }}"
   vars:
     app: "{{ _app_spec }}"
 

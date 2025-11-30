@@ -7,3 +7,4 @@
   loop: "{{ compose_apps_projects }}"
   loop_control:
     loop_var: _app_spec
+    label: "{{ _app_spec.name }}"
