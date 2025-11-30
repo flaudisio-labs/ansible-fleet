@@ -18,11 +18,11 @@
     owner: root
     group: root
     mode: "0644"
-  notify: Restart systemd-resolved
+  notify: base - restart systemd-resolved
 
 - name: Create resolv.conf symlink
   ansible.builtin.file:
     src: /run/systemd/resolve/stub-resolv.conf
     dest: /etc/resolv.conf
     state: link
-  notify: Restart systemd-resolved
+  notify: base - restart systemd-resolved

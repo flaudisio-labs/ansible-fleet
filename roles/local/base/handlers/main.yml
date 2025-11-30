@@ -3,13 +3,16 @@
   ansible.builtin.service:
     name: cron
     state: restarted
+  listen: base - restart cron
 
 - name: Restart systemd-logind
   ansible.builtin.service:
     name: systemd-logind
     state: restarted
+  listen: base - restart systemd-logind
 
 - name: Restart systemd-resolved
   ansible.builtin.service:
     name: systemd-resolved
     state: restarted
+  listen: base - restart systemd-resolved
