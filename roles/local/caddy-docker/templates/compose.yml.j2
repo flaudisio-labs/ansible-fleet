@@ -11,8 +11,8 @@ services:
       {% endfor %}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./data:/data
       - ./config:/config
+      - ./data:/data
     networks:
       - caddy
     extra_hosts:
