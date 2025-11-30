@@ -458,14 +458,11 @@ $RECYCLE.BIN/
 # CUSTOM
 # ------------------------------------------------------------------------------
 
-### Experiments and temporary files ###
-
-/_experiments
-/_temp
-
 ### Ansible ###
 
 .vault_password
+# vault.yml
+# *.vault.yml
 
 collections/public/*
 !collections/public/.gitkeep
@@ -478,6 +475,11 @@ logs/*
 
 # Custom configs
 config.yml
+
+### Experiments and temporary files ###
+
+/_experiments
+/_temp
 
 ### Misc ###
 

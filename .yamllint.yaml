@@ -3,6 +3,7 @@ extends: default
 
 ignore: |
   vault.yml
+  *.vault.yml
 
 rules:
   braces:
