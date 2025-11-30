@@ -2,7 +2,7 @@ services:
   cloudflared:
     image: {{ app.config.image_repo }}:{{ app.config.image_tag }}
     command: tunnel --no-autoupdate run
-    restart: on-failure:3
+    restart: unless-stopped
     environment:
       # Ref: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/#token
       TUNNEL_TOKEN: ${TUNNEL_TOKEN}
