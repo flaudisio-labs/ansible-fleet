@@ -1,0 +1,15 @@
+---
+adguard_home_version: 0.107.71
+
+adguard_home_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
+
+adguard_home_dl_url: >-
+  https://github.com/AdguardTeam/AdGuardHome/releases/download/v{{ adguard_home_version }}/AdGuardHome_linux_{{ adguard_home_dl_arch }}.tar.gz
+
+adguard_home_bin_path: /usr/local/bin/AdGuardHome
+
+adguard_home_data_dir: /var/opt/AdGuardHome
+adguard_home_config_dir: "{{ adguard_home_data_dir }}/config"
+adguard_home_work_dir: "{{ adguard_home_data_dir }}/work"
+
+adguard_home_disable_systemd_resolved: false

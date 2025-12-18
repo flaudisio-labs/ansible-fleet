@@ -1,0 +1,12 @@
+---
+- name: Restart systemd-resolved
+  ansible.builtin.service:
+    name: systemd-resolved
+    state: restarted
+  listen: adguard-home - restart systemd-resolved
+
+- name: Restart AdGuard Home
+  ansible.builtin.service:
+    name: AdGuardHome
+    state: restarted
+  listen: adguard-home - restart service
