@@ -1,0 +1,31 @@
+---
+- name: Create systemd-resolved config directory
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Create systemd-resolved config file
+  ansible.builtin.copy:
+    content: |
+      # Managed by Ansible
+      [Resolve]
+      DNS=127.0.0.1
+      DNSStubListener=no
+    dest: /etc/systemd/resolved.conf.d/disabled-by-adguard-home.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: adguard-home - restart systemd-resolved
+
+- name: Create resolv.conf symlink
+  ansible.builtin.file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+  notify: adguard-home - restart systemd-resolved
+
+- name: Flush handlers to ensure systemd-resolved is disabled
+  ansible.builtin.meta: flush_handlers
