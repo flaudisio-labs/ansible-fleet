@@ -9,6 +9,8 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
+    - role: adguard-home
+      tags: [adguard-home]
     - role: restic
       tags: [restic]
     - role: resticprofile
