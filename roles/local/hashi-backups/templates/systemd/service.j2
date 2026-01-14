@@ -1,0 +1,14 @@
+# {{ ansible_managed  }}
+
+[Unit]
+Description="Run consul-backups script"
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Nice=12
+EnvironmentFile={{ hashi_backups_config_file }}
+ExecStart={{ hashi_backups_script_path }} --random-sleep
+StandardOutput=append:{{ hashi_backups_log_file }}
+StandardError=append:{{ hashi_backups_log_file }}

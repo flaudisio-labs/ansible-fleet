@@ -1,0 +1,13 @@
+# {{ ansible_managed }}
+
+{{ hashi_backups_log_dir }}/*.log {
+  daily
+  create 0644 root root
+  rotate 14
+  missingok
+  compress
+  delaycompress
+  notifempty
+  nomail
+  sharedscripts
+}
