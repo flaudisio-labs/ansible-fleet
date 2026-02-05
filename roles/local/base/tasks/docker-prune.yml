@@ -13,8 +13,9 @@
     name: PATH
     job: /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
     user: root
-    cron_file: docker-prune
+    cron_file: "{{ base_docker_prune_cron_name }}"
     state: present
+  when: base_enable_docker_prune | bool
 
 - name: Configure docker-prune cron job
   ansible.builtin.cron:
@@ -27,8 +28,15 @@
     user: root
     job: >
       docker-prune >> /var/log/docker-prune.log 2>&1
-    cron_file: docker-prune
+    cron_file: "{{ base_docker_prune_cron_name }}"
     state: present
+  when: base_enable_docker_prune | bool
+
+- name: Remove docker-prune cron job
+  ansible.builtin.file:
+    path: /etc/cron.d/{{ base_docker_prune_cron_name }}
+    state: absent
+  when: not (base_enable_docker_prune | bool)
 
 - name: Remove deprecated prune-docker-images files
   ansible.builtin.file:
