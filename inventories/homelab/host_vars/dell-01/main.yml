@@ -74,6 +74,14 @@ wg_portal_core_admin_user: flaudisio.tolentino
 wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
 
 # ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_extra_backup_dirs:
+  - "{{ hashi_backups_data_dir }}"
+  - "{{ adguard_home_data_dir }}/conf"
+
+# ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
 
