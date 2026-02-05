@@ -11,7 +11,7 @@
     src: "{{ consul_dl_url }}"
     dest: "{{ consul_bin_path | dirname }}"
     include:
-      - consul  # Extract only the binary
+      - consul
     owner: root
     group: root
     mode: "0755"

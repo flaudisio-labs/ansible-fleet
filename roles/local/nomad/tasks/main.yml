@@ -11,7 +11,7 @@
     src: "{{ nomad_dl_url }}"
     dest: "{{ nomad_bin_path | dirname }}"
     include:
-      - nomad  # Extract only the binary
+      - nomad
     owner: root
     group: root
     mode: "0755"
