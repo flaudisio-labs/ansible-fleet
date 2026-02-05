@@ -29,6 +29,12 @@ retry_join = [
 retry_max      = {{ consul_retry_join_retry_max }}
 retry_interval = "{{ consul_retry_join_retry_interval }}"
 
+acl = {
+  enabled                  = {{ consul_acl_enabled | bool | string | lower }}
+  default_policy           = "deny"
+  enable_token_persistence = true
+}
+
 {% if consul_node_type == "server" %}
 # ------------------------------------------------------------------------------
 # SERVER-ONLY CONFIGURATION
