@@ -8,6 +8,7 @@ base_apt_extra_packages:
   - iptraf-ng
   - iputils-ping
   - iputils-tracepath
+  - jq
   - lm-sensors
   - lshw
   - lsof
