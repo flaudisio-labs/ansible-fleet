@@ -94,6 +94,7 @@
     lstrip_blocks: true
     validate: nomad config validate %s
   notify: nomad - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: nomad:config
 
 - name: Include service-related tasks

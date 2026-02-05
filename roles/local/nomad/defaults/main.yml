@@ -18,10 +18,19 @@ nomad_service_file: /etc/systemd/system/nomad.service
 nomad_region: global
 nomad_datacenter: dc1
 
-nomad_use_consul: false
-nomad_consul_address: 127.0.0.1:8500
-
 nomad_node_name: ""
+
+# Consul
+nomad_use_consul: false
+
+# Ref: https://developer.hashicorp.com/nomad/docs/configuration/consul#default
+nomad_consul_address: 127.0.0.1:8500
+nomad_consul_token: ""
+nomad_consul_server_service_name: nomad
+nomad_consul_client_service_name: nomad-client
+nomad_consul_auto_advertise: true
+nomad_consul_server_auto_join: true
+nomad_consul_client_auto_join: true
 
 nomad_enable_server: false
 nomad_enable_client: false

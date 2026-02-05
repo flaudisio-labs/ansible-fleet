@@ -22,7 +22,13 @@ name = "{{ nomad_node_name }}"
 
 {% if nomad_use_consul | bool %}
 consul {
-  address = "{{ nomad_consul_address }}"
+  address             = "{{ nomad_consul_address }}"
+  token               = "{{ nomad_consul_token }}"
+  server_service_name = "{{ nomad_consul_server_service_name }}"
+  client_service_name = "{{ nomad_consul_client_service_name }}"
+  auto_advertise      = {{ nomad_consul_auto_advertise | bool | string | lower }}
+  server_auto_join    = {{ nomad_consul_server_auto_join | bool | string | lower }}
+  client_auto_join    = {{ nomad_consul_client_auto_join | bool | string | lower }}
 }
 {% endif %}
 
