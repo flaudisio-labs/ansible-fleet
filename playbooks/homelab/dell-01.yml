@@ -21,5 +21,7 @@
       tags: [docker]
     - role: consul
       tags: [consul]
+    - role: nomad
+      tags: [nomad]
     - role: caddy
       tags: [caddy]
