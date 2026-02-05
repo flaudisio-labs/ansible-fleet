@@ -58,6 +58,22 @@ adguard_home_disable_systemd_resolved: true
 adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
 
 # ------------------------------------------------------------------------------
+# wg-portal
+# ------------------------------------------------------------------------------
+
+wg_portal_version: 2.1.2
+
+wg_portal_install_wireguard: true
+
+wg_portal_web_listening_address: 127.0.0.1:8123
+wg_portal_web_external_url: http://vpn.home.flaudisio.cloud
+wg_portal_web_site_company_name: Flaudísio Labs
+wg_portal_web_site_title: Flaudísio Labs VPN - Homelab
+
+wg_portal_core_admin_user: flaudisio.tolentino
+wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
+
+# ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
 
@@ -73,6 +89,8 @@ docker_users:
 
 # yamllint disable rule:line-length
 caddy_config: |
-  :80 {
-    respond "It works!"
+  # WireGuard Portal
+  {{ wg_portal_web_external_url }}
+  {
+    reverse_proxy {{ wg_portal_web_listening_address }}
   }

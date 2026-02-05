@@ -11,6 +11,8 @@
       tags: [filesystem]
     - role: adguard-home
       tags: [adguard-home]
+    - role: wg-portal
+      tags: [wg-portal]
     - role: restic
       tags: [restic]
     - role: resticprofile
