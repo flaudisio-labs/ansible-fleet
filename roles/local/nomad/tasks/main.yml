@@ -52,7 +52,7 @@
 
 - name: Ensure base directory for client host volumes exists
   ansible.builtin.file:
-    path: "{{ nomad_client_host_volumes_base_dir }}"
+    path: "{{ nomad_client_host_volumes_dir }}"
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
@@ -63,7 +63,7 @@
 
 - name: Ensure client host volume directories exist
   ansible.builtin.file:
-    path: "{{ nomad_client_host_volumes_base_dir }}/{{ item.name }}"
+    path: "{{ nomad_client_host_volumes_dir }}/{{ item.name }}"
     state: directory
     owner: "{{ item.owner | default(_nomad_user) }}"
     group: "{{ item.group | default(_nomad_user) }}"

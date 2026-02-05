@@ -64,7 +64,7 @@ nomad_node_pool: ""
 nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
 nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
-nomad_client_host_volumes_base_dir: /var/opt/nomad-volumes
+nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 
 # nomad_client_host_volumes:
 #   - name: myjob-data
