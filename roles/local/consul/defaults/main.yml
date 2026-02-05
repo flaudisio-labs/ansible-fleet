@@ -13,7 +13,7 @@ consul_user: consul
 consul_config_dir: /etc/consul.d
 consul_config_file: "{{ consul_config_dir }}/consul.hcl"
 consul_certs_dir: "{{ consul_config_dir }}/certs"
-consul_data_dir: /var/opt/consul
+consul_data_dir: /var/opt/consul/data
 consul_service_file: /etc/systemd/system/consul.service
 
 consul_datacenter: dc1
