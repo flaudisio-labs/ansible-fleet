@@ -63,9 +63,6 @@ nomad_server_node_gc_threshold: 24h
 
 nomad_node_pool: ""
 
-nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
-nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
-
 nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 
 # nomad_client_host_volumes:
@@ -74,6 +71,9 @@ nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 #     owner: "70"
 #     group: "70"
 nomad_client_host_volumes: []
+
+nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
+nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
 nomad_client_metadata: {}
 
@@ -84,7 +84,7 @@ nomad_plugin_docker_allow_privileged: false
 
 nomad_install_cni_plugins: true
 
-nomad_cni_plugins_version: 1.8.0
+nomad_cni_plugins_version: 1.9.0
 
 nomad_cni_plugins_dl_url: >-
   https://github.com/containernetworking/plugins/releases/download/v{{ nomad_cni_plugins_version }}/cni-plugins-linux-{{ nomad_dl_arch }}-v{{ nomad_cni_plugins_version }}.tgz
