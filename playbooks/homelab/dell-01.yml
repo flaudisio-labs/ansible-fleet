@@ -17,7 +17,5 @@
       tags: [resticprofile]
     - role: geerlingguy.docker
       tags: [docker]
-    - role: compose-apps
-      tags: [compose-apps]
     - role: caddy
       tags: [caddy]
