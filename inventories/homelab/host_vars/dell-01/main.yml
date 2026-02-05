@@ -178,3 +178,14 @@ caddy_config: |
       health_uri /v1/status/peers
     }
   }
+
+  http://n8n.flaudisio.com,
+  http://n8n.home.flaudisio.cloud
+  {
+    reverse_proxy http://127.0.0.1:5678
+  }
+
+  http://torrent.home.flaudisio.cloud
+  {
+    reverse_proxy http://127.0.0.1:9091 # Transmission
+  }
