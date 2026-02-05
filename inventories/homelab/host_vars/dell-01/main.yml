@@ -55,6 +55,8 @@ filesystem_mode: "0755"
 
 adguard_home_disable_systemd_resolved: true
 
+adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
+
 # ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
