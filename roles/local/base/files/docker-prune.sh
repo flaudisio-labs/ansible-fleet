@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-_msg()
+function _msg()
 {
     echo -e "[$( date --utc +'%Y-%m-%d %H:%M:%S' )] $*" >&2
 }
 
-main()
+function main()
 {
     if ! command -v docker > /dev/null ; then
         _msg "Command 'docker' not found; exiting"
