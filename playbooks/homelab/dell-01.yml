@@ -19,5 +19,7 @@
       tags: [resticprofile]
     - role: geerlingguy.docker
       tags: [docker]
+    - role: consul
+      tags: [consul]
     - role: caddy
       tags: [caddy]

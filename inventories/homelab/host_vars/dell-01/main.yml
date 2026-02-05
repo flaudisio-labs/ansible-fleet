@@ -84,6 +84,31 @@ docker_users:
   - ubuntu
 
 # ------------------------------------------------------------------------------
+# consul
+# ------------------------------------------------------------------------------
+
+consul_version: 1.22.3
+
+consul_datacenter: dc1
+
+# Avoid errors with multiple private IPs (e.g. when Docker is installed)
+consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
+
+consul_server_bootstrap_expect: 1
+
+consul_retry_join_hosts:
+  - "{{ consul_bind_addr }}"
+
+consul_gossip_key: "{{ vault_consul_gossip_key }}"
+
+consul_acl_enabled: true
+
+consul_node_type: server
+consul_server_ui_enabled: true
+
+consul_server_rejoin_age_max: 4320h
+
+# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
@@ -93,4 +118,14 @@ caddy_config: |
   {{ wg_portal_web_external_url }}
   {
     reverse_proxy {{ wg_portal_web_listening_address }}
+  }
+
+  # Consul
+  http://consul.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      to {{ ansible_facts.default_ipv4.address }}:8500 # nomad-server-01
+
+      health_uri /v1/status/peers
+    }
   }
