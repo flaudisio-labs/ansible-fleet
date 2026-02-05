@@ -1,5 +1,5 @@
 ---
-nomad_version: 1.11.0
+nomad_version: 1.11.1
 
 nomad_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
@@ -12,21 +12,32 @@ nomad_user: nomad
 
 nomad_config_dir: /etc/nomad.d
 nomad_config_file: "{{ nomad_config_dir }}/nomad.hcl"
-nomad_data_dir: /var/opt/nomad
+nomad_data_dir: /var/opt/nomad/data
 nomad_service_file: /etc/systemd/system/nomad.service
 
 nomad_region: global
 nomad_datacenter: dc1
 
-nomad_use_consul: false
-nomad_consul_address: 127.0.0.1:8500
-
 nomad_node_name: ""
+
+# Consul
+nomad_use_consul: false
+
+# Ref: https://developer.hashicorp.com/nomad/docs/configuration/consul#default
+nomad_consul_address: 127.0.0.1:8500
+nomad_consul_token: ""
+nomad_consul_server_service_name: nomad
+nomad_consul_client_service_name: nomad-client
+nomad_consul_auto_advertise: true
+nomad_consul_server_auto_join: true
+nomad_consul_client_auto_join: true
+
+nomad_acl_enabled: false
 
 nomad_enable_server: false
 nomad_enable_client: false
 
-nomad_ui_enabled: false
+nomad_ui_enabled: true
 
 nomad_bootstrap_expect: 1
 
@@ -52,10 +63,7 @@ nomad_server_node_gc_threshold: 24h
 
 nomad_node_pool: ""
 
-nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
-nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
-
-nomad_client_host_volumes_base_dir: /var/opt/nomad-volumes
+nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 
 # nomad_client_host_volumes:
 #   - name: myjob-data
@@ -63,6 +71,9 @@ nomad_client_host_volumes_base_dir: /var/opt/nomad-volumes
 #     owner: "70"
 #     group: "70"
 nomad_client_host_volumes: []
+
+nomad_client_cni_path: "{{ nomad_cni_plugins_current_dir }}/bin"
+nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
 nomad_client_metadata: {}
 
@@ -73,7 +84,7 @@ nomad_plugin_docker_allow_privileged: false
 
 nomad_install_cni_plugins: true
 
-nomad_cni_plugins_version: 1.8.0
+nomad_cni_plugins_version: 1.9.0
 
 nomad_cni_plugins_dl_url: >-
   https://github.com/containernetworking/plugins/releases/download/v{{ nomad_cni_plugins_version }}/cni-plugins-linux-{{ nomad_dl_arch }}-v{{ nomad_cni_plugins_version }}.tgz

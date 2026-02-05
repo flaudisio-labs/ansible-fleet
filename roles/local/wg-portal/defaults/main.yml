@@ -1,5 +1,5 @@
 ---
-wg_portal_version: 2.1.1
+wg_portal_version: 2.1.2
 
 wg_portal_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
@@ -12,6 +12,8 @@ wg_portal_working_dir: /var/opt/wg-portal
 wg_portal_config_dir: /etc/wg-portal
 wg_portal_config_file: "{{ wg_portal_config_dir }}/config.yaml"
 wg_portal_service_file: /etc/systemd/system/wg-portal.service
+
+wg_portal_install_wireguard: true
 
 # Config: core
 wg_portal_core_admin_user: admin@example.com

@@ -22,9 +22,19 @@ name = "{{ nomad_node_name }}"
 
 {% if nomad_use_consul | bool %}
 consul {
-  address = "{{ nomad_consul_address }}"
+  address             = "{{ nomad_consul_address }}"
+  token               = "{{ nomad_consul_token }}"
+  server_service_name = "{{ nomad_consul_server_service_name }}"
+  client_service_name = "{{ nomad_consul_client_service_name }}"
+  auto_advertise      = {{ nomad_consul_auto_advertise | bool | string | lower }}
+  server_auto_join    = {{ nomad_consul_server_auto_join | bool | string | lower }}
+  client_auto_join    = {{ nomad_consul_client_auto_join | bool | string | lower }}
 }
 {% endif %}
+
+acl {
+  enabled = {{ nomad_acl_enabled | bool | string | lower }}
+}
 
 {% if nomad_enable_server | bool %}
 # ------------------------------------------------------------------------------
@@ -96,9 +106,11 @@ client {
     retry_interval = "{{ nomad_server_join_retry_interval }}"
   }
 
+  host_volumes_dir = "{{ nomad_client_host_volumes_dir }}"
+
   {% for volume in nomad_client_host_volumes %}
   host_volume "{{ volume.name }}" {
-    path      = "{{ nomad_client_host_volumes_base_dir }}/{{ volume.name }}"
+    path      = "{{ nomad_client_host_volumes_dir }}/{{ volume.name }}"
     read_only = {{ volume.read_only | default(false) | bool | string | lower }}
   }
   {% endfor %}

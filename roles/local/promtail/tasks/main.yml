@@ -22,7 +22,7 @@
         src: "{{ promtail_dl_url }}"
         dest: "{{ _temp_dir.path }}"
         include:
-          - "{{ promtail_dl_bin }}"  # Extract only the binary
+          - "{{ promtail_dl_bin }}"
         owner: root
         group: root
         mode: "0755"

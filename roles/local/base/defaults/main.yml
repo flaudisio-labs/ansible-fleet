@@ -67,6 +67,9 @@ base_logind_parameters: []
 
 base_docker_prune_script_path: /usr/local/bin/docker-prune
 
+base_enable_docker_prune: false
+
+base_docker_prune_cron_name: docker-prune
 base_docker_prune_cron_minute: "15"
 base_docker_prune_cron_hour: "*"
 base_docker_prune_cron_day: "*"

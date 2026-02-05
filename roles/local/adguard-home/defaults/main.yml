@@ -9,7 +9,7 @@ adguard_home_dl_url: >-
 adguard_home_bin_path: /usr/local/bin/AdGuardHome
 
 adguard_home_data_dir: /var/opt/AdGuardHome
-adguard_home_config_dir: "{{ adguard_home_data_dir }}/config"
+adguard_home_config_dir: "{{ adguard_home_data_dir }}/conf"
 adguard_home_work_dir: "{{ adguard_home_data_dir }}/work"
 
 adguard_home_disable_systemd_resolved: false

@@ -1,9 +1,11 @@
 ---
-- name: Reload wg-portal daemon
+- name: Run systemd daemon-reload
   ansible.builtin.systemd:
     daemon_reload: true
+  listen: wg-portal - systemd daemon-reload
 
 - name: Restart wg-portal
   ansible.builtin.service:
     name: wg-portal
     state: restarted
+  listen: wg-portal - restart service

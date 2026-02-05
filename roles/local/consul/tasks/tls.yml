@@ -21,7 +21,7 @@
       dest: "{{ consul_tls_ca_key_file }}"
   loop_control:
     label: "{{ item.dest }}"
-  notify: Restart Consul
+  notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Generate server private key
@@ -33,7 +33,7 @@
     group: "{{ consul_user }}"
     mode: "0600"
     state: present
-  notify: Restart Consul
+  notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Generate server certificate signing request (CSR)
@@ -66,5 +66,5 @@
     group: "{{ consul_user }}"
     mode: "0600"
     state: present
-  notify: Restart Consul
+  notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"

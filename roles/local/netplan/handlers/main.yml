@@ -2,7 +2,7 @@
 - name: Run netplan generate
   ansible.builtin.command: >
     netplan generate
-  listen: Apply Netplan config
+  listen: netplan - apply config
 
 - name: Show instructions before applying
   ansible.builtin.debug:
@@ -15,7 +15,7 @@
       {% if ansible_check_mode %}
       NOTE: check mode detected. No changes have been applied to the host.
       {% endif %}
-  listen: Apply Netplan config
+  listen: netplan - apply config
   when:
     - not (netplan_enable_try_mode | bool)
 
@@ -24,7 +24,7 @@
     netplan apply
   async: "{{ netplan_apply_timeout }}"
   poll: 5
-  listen: Apply Netplan config
+  listen: netplan - apply config
   when:
     - not (netplan_enable_try_mode | bool)
     - not ansible_check_mode
@@ -43,7 +43,7 @@
       {% if ansible_check_mode %}
       NOTE: check mode detected. No changes have been applied to the host.
       {% endif %}
-  listen: Apply Netplan config
+  listen: netplan - apply config
   when:
     - netplan_enable_try_mode | bool
 
@@ -52,7 +52,7 @@
     netplan try --timeout '{{ netplan_try_timeout }}'
   async: "{{ netplan_try_timeout }}"
   poll: "{{ netplan_try_timeout }}"
-  listen: Apply Netplan config
+  listen: netplan - apply config
   when:
     - netplan_enable_try_mode | bool
     - not ansible_check_mode

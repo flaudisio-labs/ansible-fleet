@@ -11,21 +11,19 @@
     src: "{{ nomad_dl_url }}"
     dest: "{{ nomad_bin_path | dirname }}"
     include:
-      - nomad  # Extract only the binary
+      - nomad
     owner: root
     group: root
     mode: "0755"
   when:
     - "('Nomad v' ~ nomad_version) not in _check_version.stdout"
-  notify: Restart Nomad
+  notify: nomad - restart service
   tags: nomad:install
 
 - name: Define nomad_user var according to the node type
   ansible.builtin.set_fact:
     _nomad_user: "{{ (nomad_enable_client | bool) | ternary('root', nomad_user) }}"
-  tags:
-    - nomad:config
-    - nomad:backup
+  tags: nomad:config
 
 - name: Include user-related tasks
   ansible.builtin.import_tasks: user.yml
@@ -52,17 +50,18 @@
 
 - name: Ensure base directory for client host volumes exists
   ansible.builtin.file:
-    path: "{{ nomad_client_host_volumes_base_dir }}"
+    path: "{{ nomad_client_host_volumes_dir }}"
     state: directory
     owner: "{{ _nomad_user }}"
     group: "{{ _nomad_user }}"
     mode: "0755"
   when: nomad_enable_client | bool
+  notify: nomad - restart service
   tags: nomad:config
 
 - name: Ensure client host volume directories exist
   ansible.builtin.file:
-    path: "{{ nomad_client_host_volumes_base_dir }}/{{ item.name }}"
+    path: "{{ nomad_client_host_volumes_dir }}/{{ item.name }}"
     state: directory
     owner: "{{ item.owner | default(_nomad_user) }}"
     group: "{{ item.group | default(_nomad_user) }}"
@@ -71,7 +70,7 @@
   loop_control:
     label: "{{ item.name }}"
   when: nomad_enable_client | bool
-  notify: Restart Nomad
+  notify: nomad - restart service
   tags: nomad:config
 
 - name: Include CNI-related tasks
@@ -92,7 +91,8 @@
     mode: "0600"
     lstrip_blocks: true
     validate: nomad config validate %s
-  notify: Restart Nomad
+  notify: nomad - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: nomad:config
 
 - name: Include service-related tasks
