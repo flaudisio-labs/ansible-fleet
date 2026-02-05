@@ -4,14 +4,12 @@
   when:
     - ansible_facts.service_mgr == "systemd"
     - adguard_home_disable_systemd_resolved | bool
-  tags: adguard-home:systemd-resolved
 
 - name: Check if version {{ adguard_home_version }} is installed
   ansible.builtin.shell: >
     {{ adguard_home_bin_path }} --version || true
   register: _check_version
   changed_when: false
-  tags: adguard-home:install
 
 - name: Install binary
   ansible.builtin.unarchive:
@@ -29,7 +27,6 @@
   when:
     - ("version v" ~ adguard_home_version) not in _check_version.stdout
   notify: adguard-home - restart service
-  tags: adguard-home:install
 
 - name: Ensure data directories exist
   ansible.builtin.file:
@@ -37,31 +34,24 @@
     state: directory
     owner: root
     group: root
-    mode: "0755"
+    mode: "0700"
   loop:
     - "{{ adguard_home_config_dir }}"
     - "{{ adguard_home_work_dir }}"
-  tags: adguard-home:install
 
-- name: Install service
-  ansible.builtin.command:
-    cmd: >
-      {{ adguard_home_bin_path }} --no-check-update
-      --config {{ adguard_home_config_dir }}/AdGuardHome.yaml
-      --work-dir {{ adguard_home_work_dir }}
-      --service install
-    chdir: "{{ adguard_home_work_dir }}"
-  register: _service_install
-  changed_when: >
-    'successfully installed' in _service_install.stderr
-  failed_when:
-    - _service_install.rc != 0
-    - "'Init already exists' not in _service_install.stderr"
-  tags: adguard-home:install
+- name: Create service file
+  ansible.builtin.template:
+    src: adguardhome.service.j2
+    dest: /etc/systemd/system/adguardhome.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - adguard-home - systemd daemon-reload
+    - adguard-home - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:
-    name: AdGuardHome
+    name: adguardhome
     state: started
     enabled: true
-  tags: adguard-home:install

@@ -5,8 +5,13 @@
     state: restarted
   listen: adguard-home - restart systemd-resolved
 
-- name: Restart AdGuard Home
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: adguard-home - systemd daemon-reload
+
+- name: Restart AdGuardHome
   ansible.builtin.service:
-    name: AdGuardHome
+    name: adguardhome
     state: restarted
   listen: adguard-home - restart service
