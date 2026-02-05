@@ -32,6 +32,8 @@ nomad_consul_auto_advertise: true
 nomad_consul_server_auto_join: true
 nomad_consul_client_auto_join: true
 
+nomad_acl_enabled: false
+
 nomad_enable_server: false
 nomad_enable_client: false
 

@@ -32,6 +32,10 @@ consul {
 }
 {% endif %}
 
+acl {
+  enabled = {{ nomad_acl_enabled | bool | string | lower }}
+}
+
 {% if nomad_enable_server | bool %}
 # ------------------------------------------------------------------------------
 # SERVER CONFIGURATION
