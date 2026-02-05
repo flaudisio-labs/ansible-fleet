@@ -14,28 +14,23 @@ global:
     permission: system
     after-network-online: true
     lock-wait: 15m
-    log: {{ resticprofile_log_dir  }}/{{ '{{ .Profile.Name }}' }}.log
+    log: {{ resticprofile_log_dir }}/{{ '{{ .Profile.Name }}' }}.log
 
 .base:
   lock: /tmp/resticprofile.{{ '{{ .Profile.Name }}' }}.lock
   force-inactive-lock: true
   verbose: true
   cache-dir: /var/cache/restic
-  host: {{ __rp_hostname }}
   initialize: true
   env-file:
-    - secrets.env
+    - .env
   backup:
+    host: {{ __rp_hostname }}
     exclude-caches: true
     exclude-file:
       - excludes.txt
-    source:
-      - /etc
-      - /home
-      - /opt/compose-apps
-      - /opt/*-docker
-      - /root
-      - /usr/local/bin
+    files-from:
+      - includes.txt
     send-after-fail:
       method: POST
       # TODO: find a way to get the bot token from secret file
@@ -49,6 +44,9 @@ global:
         - name: Content-Type
           value: application/json
   forget: &forget
+    # Behavior
+    # compact: true
+    host: {{ '{{ .Hostname }}' }}
     group-by: host
     path: false
     prune: true
