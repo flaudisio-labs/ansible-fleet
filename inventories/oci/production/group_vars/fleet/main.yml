@@ -21,7 +21,7 @@ wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
 
 wrestic_extra_backup_dirs:
   - "{{ nomad_data_dir }}/server/keystore"
-  - "{{ nomad_backup_dir }}"
+  - "{{ hashi_backups_data_dir }}"
 
 # ------------------------------------------------------------------------------
 # consul
@@ -67,11 +67,16 @@ nomad_server_job_gc_threshold: 12h
 nomad_install_cni_plugins: true
 nomad_cni_plugins_version: 1.8.0
 
-nomad_backup_token: "{{ vault_nomad_backup_token }}"
-nomad_backup_cron_minute: "{{ wrestic_cron_minute }}"
-nomad_backup_cron_hour: "{{ wrestic_cron_hour }}"
-nomad_backup_enable_retention_policy: true
-nomad_backup_keep_last: 120  # 12 backups per day (every 2 hours) * 7 days
+# ------------------------------------------------------------------------------
+# hashi-backups
+# ------------------------------------------------------------------------------
+
+hashi_backups_enabled: true
+
+hashi_backups_enable_retention_policy: true
+hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
+
+hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
 
 # ------------------------------------------------------------------------------
 # promtail
