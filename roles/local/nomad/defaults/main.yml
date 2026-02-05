@@ -12,7 +12,7 @@ nomad_user: nomad
 
 nomad_config_dir: /etc/nomad.d
 nomad_config_file: "{{ nomad_config_dir }}/nomad.hcl"
-nomad_data_dir: /var/opt/nomad
+nomad_data_dir: /var/opt/nomad/data
 nomad_service_file: /etc/systemd/system/nomad.service
 
 nomad_region: global
