@@ -23,5 +23,7 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
+    - role: hashi-backups
+      tags: [hashi-backups]
     - role: caddy
       tags: [caddy]

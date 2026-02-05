@@ -132,6 +132,22 @@ nomad_install_cni_plugins: true
 nomad_client_host_volumes_dir: "{{ filesystem_mountpoint }}/nomad-volumes"
 
 # ------------------------------------------------------------------------------
+# hashi-backups
+# ------------------------------------------------------------------------------
+
+hashi_backups_enabled: true
+
+hashi_backups_data_dir: "{{ filesystem_mountpoint }}/hashi-backups"
+
+hashi_backups_consul_token: "{{ vault_hashi_backups_consul_token }}"
+hashi_backups_nomad_token: "{{ vault_hashi_backups_nomad_token }}"
+
+hashi_backups_enable_retention_policy: true
+hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
+
+hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
+
+# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
