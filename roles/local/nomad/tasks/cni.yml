@@ -29,7 +29,7 @@
     state: link
     owner: root
     group: root
-  notify: Restart Nomad
+  notify: nomad - restart service
 
 - name: Ensure the br_netfilter module is loaded
   community.general.modprobe:

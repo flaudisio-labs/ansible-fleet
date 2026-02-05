@@ -17,7 +17,7 @@
     mode: "0755"
   when:
     - "('Consul v' ~ consul_version) not in _check_version.stdout"
-  notify: Restart Consul
+  notify: consul - restart service
   tags: consul:install
 
 - name: Ensure Consul user group exists
@@ -73,7 +73,7 @@
     mode: "0600"
     lstrip_blocks: true
     validate: consul validate -config-format=hcl %s
-  notify: Restart Consul
+  notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: consul:config
 

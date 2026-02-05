@@ -1,9 +1,11 @@
 ---
-- name: Reload Nomad daemon
+- name: Run systemd daemon-reload
   ansible.builtin.systemd:
     daemon_reload: true
+  listen: nomad - systemd daemon-reload
 
 - name: Restart Nomad
   ansible.builtin.service:
     name: nomad
     state: restarted
+  listen: nomad - restart service

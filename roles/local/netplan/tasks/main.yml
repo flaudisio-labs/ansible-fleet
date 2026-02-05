@@ -18,7 +18,7 @@
     - netplan_remove_existing_config | bool
     - netplan_configuration != ""
     - item != netplan_config_file
-  notify: Apply Netplan config
+  notify: netplan - apply config
   tags: netplan:config
 
 - name: Create config file
@@ -30,7 +30,7 @@
     mode: "0600"
     lstrip_blocks: true
   when: netplan_configuration != ""
-  notify: Apply Netplan config
+  notify: netplan - apply config
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: netplan:config
 

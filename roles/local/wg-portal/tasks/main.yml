@@ -14,7 +14,7 @@
     owner: root
     group: root
     mode: "0755"
-  notify: Restart wg-portal
+  notify: wg-portal - restart service
   tags: wg-portal:install
 
 - name: Ensure required directories exist
@@ -37,7 +37,7 @@
     group: root
     mode: "0600"
     lstrip_blocks: true
-  notify: Restart wg-portal
+  notify: wg-portal - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: wg-portal:config
 
@@ -55,8 +55,8 @@
     group: root
     mode: "0644"
   notify:
-    - Reload wg-portal daemon
-    - Restart wg-portal
+    - wg-portal - systemd daemon-reload
+    - wg-portal - restart service
   tags:
     - wg-portal:install
     - wg-portal:config

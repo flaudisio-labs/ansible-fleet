@@ -17,7 +17,7 @@
     mode: "0755"
   when:
     - "('Nomad v' ~ nomad_version) not in _check_version.stdout"
-  notify: Restart Nomad
+  notify: nomad - restart service
   tags: nomad:install
 
 - name: Define nomad_user var according to the node type
@@ -58,6 +58,7 @@
     group: "{{ _nomad_user }}"
     mode: "0755"
   when: nomad_enable_client | bool
+  notify: nomad - restart service
   tags: nomad:config
 
 - name: Ensure client host volume directories exist
@@ -71,7 +72,7 @@
   loop_control:
     label: "{{ item.name }}"
   when: nomad_enable_client | bool
-  notify: Restart Nomad
+  notify: nomad - restart service
   tags: nomad:config
 
 - name: Include CNI-related tasks
@@ -92,7 +93,7 @@
     mode: "0600"
     lstrip_blocks: true
     validate: nomad config validate %s
-  notify: Restart Nomad
+  notify: nomad - restart service
   tags: nomad:config
 
 - name: Include service-related tasks

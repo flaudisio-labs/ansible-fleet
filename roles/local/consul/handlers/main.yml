@@ -1,9 +1,11 @@
 ---
-- name: Reload Consul daemon
+- name: Run systemd daemon-reload
   ansible.builtin.systemd:
     daemon_reload: true
+  listen: consul - systemd daemon-reload
 
 - name: Restart Consul
   ansible.builtin.service:
     name: consul
     state: restarted
+  listen: consul - restart service
