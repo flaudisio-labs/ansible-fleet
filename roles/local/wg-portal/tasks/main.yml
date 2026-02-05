@@ -1,4 +1,11 @@
 ---
+- name: Install WireGuard package
+  ansible.builtin.package:
+    name: wireguard
+    state: present
+  when: wg_portal_install_wireguard | bool
+  tags: wg-portal:install
+
 - name: Install server binary
   ansible.builtin.get_url:
     url: "{{ wg_portal_dl_url }}"

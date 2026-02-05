@@ -13,6 +13,8 @@ wg_portal_config_dir: /etc/wg-portal
 wg_portal_config_file: "{{ wg_portal_config_dir }}/config.yaml"
 wg_portal_service_file: /etc/systemd/system/wg-portal.service
 
+wg_portal_install_wireguard: true
+
 # Config: core
 wg_portal_core_admin_user: admin@example.com
 wg_portal_core_admin_password: ChangeMe!123
