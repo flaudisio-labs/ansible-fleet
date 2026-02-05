@@ -37,7 +37,7 @@ nomad_acl_enabled: false
 nomad_enable_server: false
 nomad_enable_client: false
 
-nomad_ui_enabled: false
+nomad_ui_enabled: true
 
 nomad_bootstrap_expect: 1
 
