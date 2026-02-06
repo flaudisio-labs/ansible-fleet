@@ -97,5 +97,5 @@ ansible all -i inventories/example/nomad-servers.ini -m shell -a 'rm -fv /etc/an
 ansible all -i inventories/example/nomad-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
 ```
 
-Update the [mise.toml file](https://github.com/fcorp-team/nomad-config-live/blob/main/mise.toml) accordingly in
+Update the [mise.toml file](https://github.com/flaudisio-labs/nomad-config-live/blob/main/mise.toml) accordingly in
 Nomad Configuration Live repository.

@@ -4,7 +4,9 @@ Playbooks for provisioning servers using Ansible.
 
 ## Usage
 
-1. Install required tools using [mise-en-place](https://mise.jdx.dev/getting-started.html):
+1. Install [mise-en-place](https://mise.jdx.dev/installing-mise.html).
+
+1. Install required tools:
 
     ```bash
     mise install
@@ -20,7 +22,6 @@ Playbooks for provisioning servers using Ansible.
 
     ```bash
     eval $( mise run venv-activate )
-    mise run show-env
     ```
 
 1. Configure the Ansible Vault password:
@@ -28,17 +29,17 @@ Playbooks for provisioning servers using Ansible.
     ```bash
     doppler login
 
-    mise run vault-password
+    mise run vault:password
     ```
 
-1. Configure any required SSH keys and run Ansible against hosts:
+1. Configure any required SSH keys and run Ansible against hosts. Example:
 
     ```bash
-    export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/fcorp/oci/production.pem
+    export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/oci/production.pem
 
-    ansible all -i inventories/oci/production/example.ini -m ping
+    ansible all -i inventories/oci/production/fleet.ini -m ping
 
-    ansible-playbook -i inventories/oci/production/example.ini playbooks/oci/example.yml
+    ansible-playbook -i inventories/oci/production/fleet.ini playbooks/oci/fleet.yml
     ```
 
 ## Cleanup
@@ -54,12 +55,12 @@ mise run clean
 New servers need only the `python3` executable. For continuous configuration, the [ansible-runner script](scripts/ansible-runner.sh)
 should be configured on nodes by using one or more of the following methods:
 
-1. [Packer](_docs/ansible-runner-examples/packer-build.sh) - see the [Golden Images](https://github.com/fcorp-team/golden-images)
+1. [Packer](_docs/ansible-runner-examples/packer-build.sh) - see the [Golden Images](https://github.com/flaudisio-labs/golden-images)
    repository
-1. [User data](_docs/ansible-runner-examples/user-data.sh) - see the [Terraform Catalog](https://github.com/fcorp-team/terraform-service-catalog)
+1. [User data](_docs/ansible-runner-examples/user-data.sh) - see the [Terraform Catalog](https://github.com/flaudisio-labs/terraform-service-catalog)
    repository
 1. [Ansible role](roles/local/ansible-runner)
 
 ## License
 
-© 2023 FCorp
+© 2023 Flaudísio Tolentino

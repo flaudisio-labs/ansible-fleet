@@ -17,7 +17,7 @@ _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 
 [tasks.pre-commit]
 description = "Run pre-commit"
-run = "pre-commit run --all-files --verbose --show-diff-on-failure --color always"
+run = "pre-commit run --all-files --color always"
 
 [tasks.clean]
 description = "Remove Ansible installation artifacts (virtualenv, external collections, external roles, etc)"
