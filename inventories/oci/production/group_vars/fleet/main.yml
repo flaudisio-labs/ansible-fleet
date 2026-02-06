@@ -11,17 +11,18 @@ base_apt_extra_packages:
   - dmidecode
 
 # ------------------------------------------------------------------------------
-# wrestic
+# resticprofile
 # ------------------------------------------------------------------------------
 
-wrestic_password: "{{ vault_wrestic_password }}"
+__rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 
-wrestic_bucket_access_key: 0020REDACTED
-wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
-
-wrestic_extra_backup_dirs:
+__rp_extra_backup_dirs:
   - "{{ nomad_data_dir }}/server/keystore"
   - "{{ hashi_backups_data_dir }}"
+
+resticprofile_enable_schedules:
+  - default
 
 # ------------------------------------------------------------------------------
 # consul
