@@ -30,6 +30,9 @@ resticprofile_enable_schedules:
 
 consul_version: 1.21.5
 
+# TODO: migrate to new default directory
+consul_data_dir: /var/opt/consul
+
 consul_node_type: server
 consul_server_ui_enabled: true
 
@@ -55,15 +58,18 @@ nomad_version: 1.10.5
 nomad_region: sp1
 nomad_datacenter: dc1
 
+# TODO: migrate to new default directory
+nomad_data_dir: /var/opt/nomad
+
 nomad_enable_server: true
 nomad_enable_client: true
-
-nomad_ui_enabled: true
 
 nomad_use_consul: true
 nomad_bootstrap_expect: 3
 
 nomad_server_job_gc_threshold: 12h
+
+nomad_plugin_docker_allow_privileged: true
 
 nomad_install_cni_plugins: true
 nomad_cni_plugins_version: 1.8.0
