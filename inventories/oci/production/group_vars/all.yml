@@ -14,14 +14,25 @@ base_docker_prune_cron_minute: "15"
 base_docker_prune_cron_hour: "03"
 
 # ------------------------------------------------------------------------------
-# wrestic
+# resticprofile
 # ------------------------------------------------------------------------------
 
-wrestic_bucket_endpoint: s3.us-west-002.backblazeb2.com
-wrestic_bucket_name: fcorp-backups-oracle
-wrestic_keep_last: "6"
-wrestic_cron_minute: "40"
-wrestic_cron_hour: "*/2"
+__rp_repo_root: "{{ lookup('ansible.builtin.pipe', 'git rev-parse --show-toplevel') }}"
+__rp_templates_dir: "{{ __rp_repo_root }}/config/resticprofile/templates"
+
+__rp_hostname: "{{ ansible_facts.hostname.split('.')[0] }}"
+
+__rp_backblaze_bucket: fcorp-backups-oracle
+__rp_backblaze_endpoint: s3.us-west-002.backblazeb2.com
+
+resticprofile_symlink_name: rp
+
+resticprofile_config_templates:
+  - src: "{{ __rp_templates_dir }}/.env.j2"
+    sensitive: true
+  - "{{ __rp_templates_dir }}/includes.txt.j2"
+  - "{{ __rp_templates_dir }}/excludes.txt.j2"
+  - "{{ __rp_templates_dir }}/profiles.yaml.j2"
 
 # ------------------------------------------------------------------------------
 # docker

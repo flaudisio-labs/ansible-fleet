@@ -7,6 +7,13 @@ ansible_user: ubuntu
 ansible_become: true
 
 # ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
+base_apt_remove_extra_packages:
+  - command-not-found
+
+# ------------------------------------------------------------------------------
 # resticprofile
 # ------------------------------------------------------------------------------
 
@@ -23,9 +30,10 @@ __rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 resticprofile_symlink_name: rp
 
 resticprofile_config_templates:
-  - "{{ __rp_templates_dir }}/excludes.txt.j2"
-  - src: "{{ __rp_templates_dir }}/secrets.env.j2"
+  - src: "{{ __rp_templates_dir }}/.env.j2"
     sensitive: true
+  - "{{ __rp_templates_dir }}/includes.txt.j2"
+  - "{{ __rp_templates_dir }}/excludes.txt.j2"
   - "{{ __rp_templates_dir }}/profiles.yaml.j2"
 
 resticprofile_enable_schedules:
@@ -33,6 +41,7 @@ resticprofile_enable_schedules:
 
 # ------------------------------------------------------------------------------
 # wrestic
+# TODO: remove after migrating to resticprofile
 # ------------------------------------------------------------------------------
 
 wrestic_password: "{{ vault_wrestic_password }}"

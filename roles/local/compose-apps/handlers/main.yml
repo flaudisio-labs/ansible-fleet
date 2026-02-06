@@ -1,8 +1,0 @@
----
-- name: Restart containers
-  community.docker.docker_compose_v2:
-    project_name: "{{ _project_name }}"
-    project_src: "{{ _project_install_dir }}"
-    state: restarted
-  listen: compose-apps - restart containers
-  when: not ansible_check_mode

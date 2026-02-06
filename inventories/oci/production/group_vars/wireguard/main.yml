@@ -15,13 +15,14 @@ firewall_additional_rules:
   - iptables -t nat -A POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE
 
 # ------------------------------------------------------------------------------
-# wrestic
+# resticprofile
 # ------------------------------------------------------------------------------
 
-wrestic_password: "{{ vault_wrestic_password }}"
+__rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 
-wrestic_bucket_access_key: 0020REDACTED
-wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
+resticprofile_enable_schedules:
+  - default
 
 # ------------------------------------------------------------------------------
 # wireguard
@@ -33,7 +34,7 @@ wireguard_address: 10.5.0.1/24
 # wg-portal
 # ------------------------------------------------------------------------------
 
-wg_portal_version: 2.1.1
+wg_portal_version: 2.1.2
 
 wg_portal_web_listening_address: 127.0.0.1:8123
 wg_portal_web_external_url: https://vpn-oci.corp.flaudisio.com

@@ -1,0 +1,9 @@
+# {{ ansible_managed  }}
+
+/etc
+/home
+/root
+
+{% for dir in __rp_extra_backup_dirs | default([]) %}
+{{ dir }}
+{% endfor %}

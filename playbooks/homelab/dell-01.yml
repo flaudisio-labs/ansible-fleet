@@ -11,13 +11,19 @@
       tags: [filesystem]
     - role: adguard-home
       tags: [adguard-home]
+    - role: wg-portal
+      tags: [wg-portal]
     - role: restic
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
     - role: geerlingguy.docker
       tags: [docker]
-    - role: compose-apps
-      tags: [compose-apps]
+    - role: consul
+      tags: [consul]
+    - role: nomad
+      tags: [nomad]
+    - role: hashi-backups
+      tags: [hashi-backups]
     - role: caddy
       tags: [caddy]

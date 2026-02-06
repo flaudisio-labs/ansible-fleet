@@ -1,8 +1,0 @@
----
-nomad_client_host_volumes:
-  - name: syncthing-data
-    owner: "1505"  # Syncthing user on Docker image
-    group: "1505"
-  - name: pgreplication-primary-data
-    owner: "70"  # postgres user on Alpine image
-    group: "70"
