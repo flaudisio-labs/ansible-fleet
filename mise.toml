@@ -65,7 +65,7 @@ description = "Update Git repositories, mirrors and upload artifacts"
 run = [
   "git push --follow-tags origin HEAD",
   "git push --mirror '{{ vars.RELEASES_REPO_URL }}'",
-  "rsync -avhP --chmod=D755,F644 ./_scripts/ansible-runner.sh '{{ vars.RELEASES_SSH_BASE }}/ansible-runner/current.sh'",
+  "rsync -avhP --chmod=D755,F644 ./scripts/ansible-runner.sh '{{ vars.RELEASES_SSH_BASE }}/ansible-runner/current.sh'",
   "rsync -avhP --delete --chmod=D755,F644 '{{ vars.PEX_DIST_DIR }}/' '{{ vars.RELEASES_SSH_BASE }}/ansible-playbook/'",
 ]
 

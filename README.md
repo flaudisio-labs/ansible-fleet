@@ -51,7 +51,7 @@ mise run clean
 
 ## Bootstrapping new servers
 
-New servers need only the `python3` executable. For continuous configuration, the [ansible-runner script](_scripts/ansible-runner.sh)
+New servers need only the `python3` executable. For continuous configuration, the [ansible-runner script](scripts/ansible-runner.sh)
 should be configured on nodes by using one or more of the following methods:
 
 1. [Packer](_docs/ansible-runner-examples/packer-build.sh) - see the [Golden Images](https://github.com/fcorp-team/golden-images)
