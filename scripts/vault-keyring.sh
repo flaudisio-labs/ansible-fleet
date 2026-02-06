@@ -19,9 +19,11 @@ set -e
 set -o pipefail
 
 : "${DEBUG:=""}"
-: "${VAULT_DUMMY:=""}"
 
-: "${KEYRING_SERVICE:="fcorp-ansible-playbooks"}"
+: "${VAULT_DUMMY:=""}"
+: "${VAULT_PASSWORD:=""}"
+
+: "${KEYRING_SERVICE:="ansible-playbooks"}"
 : "${KEYRING_USERNAME:="ansible-vault-password"}"
 
 function _msg()
@@ -39,7 +41,8 @@ function use_keyring()
 {
     local password
 
-    if read -t 0 ; then
+    if [[ ! -t 0 ]] ; then
+        _msg "Saving password provided via stdin"
         password="$( < /dev/stdin )"
         echo "$password" | _run keyring set "$KEYRING_SERVICE" "$KEYRING_USERNAME"
         exit $?
@@ -51,6 +54,17 @@ function use_keyring()
                 _msg "Error: Vault password was not found on keyring or could not be fetched from it"
                 exit 1
             fi
+        ;;
+        set)
+            password="$2"
+            [[ -n "$password" ]] || password="$VAULT_PASSWORD"
+
+            if [[ -z "$password" ]] ; then
+                _msg "Error: no password defined"
+                exit 2
+            fi
+
+            echo "$password" | _run keyring set "$KEYRING_SERVICE" "$KEYRING_USERNAME"
         ;;
         del|delete)
             _run keyring del "$KEYRING_SERVICE" "$KEYRING_USERNAME"

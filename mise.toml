@@ -2,20 +2,22 @@
 doppler = "3"
 python = "3.13"
 shellcheck = "0.11"
+uv = "latest"
 
 [vars]
+PROJECT_NAME = "{{ cwd | basename }}"
+VENV_DIR = "{{ env.HOME }}/.virtualenvs/{{ vars.PROJECT_NAME }}"
 COLLECTIONS_PATH = "collections/public"
 ROLES_PATH = "roles/public"
-VENV_DIR = "{{ env.HOME }}/.virtualenvs/fcorp-ansible-playbooks"
 RELEASES_SSH_BASE = "ubuntu@releases.home.flaudisio.cloud:/storage/releases"
 RELEASES_REPO_URL = "ubuntu@git.home.flaudisio.cloud:/storage/git/ansible-playbooks.git"
 
 [env]
-PATH = "{{ vars.VENV_DIR }}/bin:{{ env.PATH }}"
+_.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 
 [tasks.pre-commit]
 description = "Run pre-commit"
-run = "pre-commit run --all-files --verbose --show-diff-on-failure --color always"
+run = "pre-commit run --all-files --color always"
 
 [tasks.clean]
 description = "Remove Ansible installation artifacts (virtualenv, external collections, external roles, etc)"
@@ -25,13 +27,8 @@ run = [
 ]
 
 [tasks."install:ansible"]
-description = "Install Ansible and dependencies in a virtualenv"
-run = """
-  #!/usr/bin/env bash
-  set -e -x
-  [ -d '{{ vars.VENV_DIR }}' ] || python3 -m venv --clear --upgrade-deps '{{ vars.VENV_DIR }}'
-  pip install --upgrade pip -r requirements.txt
-"""
+description = "Install Ansible and project dependencies"
+run = "uv pip install -r requirements.txt"
 
 [tasks."install:galaxy"]
 description = "Install Galaxy dependencies from requirements files"
@@ -52,28 +49,15 @@ description = "Print the virtualenv activation command"
 run = "echo source '{{ vars.VENV_DIR }}/bin/activate'"
 quiet = true
 
-[tasks.show-env]
-description = "Print information about the environment"
-run = [
-  "ansible --version",
-  "ansible-galaxy collection list",
-  "ansible-galaxy role list",
-]
-
 [tasks.release]
 description = "Update Git repositories, mirrors and upload artifacts"
 run = [
   "git push --follow-tags origin HEAD",
   "git push --mirror '{{ vars.RELEASES_REPO_URL }}'",
-  "rsync -avhP --chmod=D755,F644 ./_scripts/ansible-runner.sh '{{ vars.RELEASES_SSH_BASE }}/ansible-runner/current.sh'",
+  "rsync -avhP --chmod=D755,F644 ./scripts/ansible-runner.sh '{{ vars.RELEASES_SSH_BASE }}/ansible-runner/current.sh'",
   "rsync -avhP --delete --chmod=D755,F644 '{{ vars.PEX_DIST_DIR }}/' '{{ vars.RELEASES_SSH_BASE }}/ansible-playbook/'",
 ]
 
-[tasks.vault-password]
-description = "Save the Ansible Vault password to the system keyring"
-run = [
-  # Save to a temporary file so the script is not called if the command fails
-  "doppler secrets get ANSIBLE_VAULT_PASSWORD --project ansible-playbooks --config prd --plain > /tmp/doppler-output",
-  "cat /tmp/doppler-output | _scripts/vault-keyring.sh -D",
-  "shred -u -n 5 /tmp/doppler-output",
-]
+[tasks."vault:password"]
+description = "Configure Ansible Vault password"
+run = "doppler secrets get VAULT_PASSWORD --project {{ vars.PROJECT_NAME }} --plain | ./scripts/vault-keyring.sh --debug"

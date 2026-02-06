@@ -10,17 +10,17 @@
 set -o pipefail
 
 # Script configuration
-readonly ProgramName="ansible-runner"
-readonly ProgramVersion="0.4.0"
+readonly SCRIPT_NAME="ansible-runner"
+readonly SCRIPT_VERSION="0.4.0"
 
-readonly AnsibleRepoUrl="http://git.home.flaudisio.cloud/ansible-playbooks.git"
-readonly AnsibleRepoDir="/opt/ansible-playbooks"
-readonly AnsibleVenvDir="/opt/ansible"
+readonly REPO_URL="http://git.home.flaudisio.cloud/ansible-playbooks.git"
+readonly REPO_DIR="/opt/ansible-playbooks"
+readonly VENV_DIR="/opt/ansible"
 
-readonly ConfigDir="/etc/ansible-runner"
-readonly ConfigFile="${ConfigDir}/ansible-runner.conf"
-readonly ForceUpdateFile="${ConfigDir}/force-ansible-update"
-readonly SkipRunFile="${ConfigDir}/skip-run"
+readonly CONFIG_DIR="/etc/ansible-runner"
+readonly CONFIG_FILE="${CONFIG_DIR}/ansible-runner.conf"
+readonly FORCE_UPDATE_FILE="${CONFIG_DIR}/force-ansible-update"
+readonly SKIP_RUN_FILE="${CONFIG_DIR}/skip-run"
 
 # Script environment variables
 : "${REPO_VERSION:="main"}"
@@ -29,7 +29,7 @@ readonly SkipRunFile="${ConfigDir}/skip-run"
 : "${RUN_LIST:="%service%"}"
 
 # Ansible environment variables
-: "${ANSIBLE_VAULT_PASSWORD_FILE:="${ConfigDir}/vault-password"}"
+: "${ANSIBLE_VAULT_PASSWORD_FILE:="${CONFIG_DIR}/vault-password"}"
 
 # Setup
 export ANSIBLE_VAULT_PASSWORD_FILE
@@ -118,14 +118,14 @@ function create_config_dir()
 {
     _msg "--> Creating config dir"
 
-    _run install -v -d -m 755 -o root -g root "$ConfigDir"
+    _run install -v -d -m 755 -o root -g root "$CONFIG_DIR"
 }
 
 function save_config()
 {
     _msg "--> Saving config file"
 
-    cat <<EOF > "$ConfigFile"
+    cat <<EOF > "$CONFIG_FILE"
 REPO_VERSION='${REPO_VERSION}'
 INVENTORY='${INVENTORY}'
 ENVIRONMENT='${ENVIRONMENT}'
@@ -140,8 +140,8 @@ function load_config()
     _msg "--> Loading config file"
 
     # shellcheck disable=SC1090
-    if ! source "$ConfigFile" ; then
-        _msg "Error: could not read config file '$ConfigFile'; aborting"
+    if ! source "$CONFIG_FILE" ; then
+        _msg "Error: could not read config file '$CONFIG_FILE'; aborting"
         exit 1
     fi
 }
@@ -193,15 +193,15 @@ function install_system_deps()
 function update_ansible_repo()
 {
     local -r remote_branch="origin/$REPO_VERSION"
-    local -r status_file="/var/tmp/${ProgramName}.checksum"
+    local -r status_file="/var/tmp/${SCRIPT_NAME}.checksum"
     local saved_commit
     local head_commit
 
-    if [[ ! -d "$AnsibleRepoDir" ]] ; then
+    if [[ ! -d "$REPO_DIR" ]] ; then
         _msg "--> Cloning Playbooks repository (version: $REPO_VERSION)"
 
-        _run git clone --quiet "$AnsibleRepoUrl" "$AnsibleRepoDir"
-        _run git -C "$AnsibleRepoDir" checkout "$REPO_VERSION"
+        _run git clone --quiet "$REPO_URL" "$REPO_DIR"
+        _run git -C "$REPO_DIR" checkout "$REPO_VERSION"
 
         return 0
     fi
@@ -209,13 +209,13 @@ function update_ansible_repo()
     _msg "--> Fetching Playbooks repository"
 
     # Make sure repository still works if URL is changed
-    _run git -C "$AnsibleRepoDir" remote set-url origin "$AnsibleRepoUrl"
-    _run git -C "$AnsibleRepoDir" fetch --all --prune --quiet
+    _run git -C "$REPO_DIR" remote set-url origin "$REPO_URL"
+    _run git -C "$REPO_DIR" fetch --all --prune --quiet
 
     _msg "--> Checking current commit"
 
     saved_commit="$( cat "$status_file" 2> /dev/null )"
-    head_commit="$( git -C "$AnsibleRepoDir" rev-parse "$remote_branch" 2> /dev/null )"
+    head_commit="$( git -C "$REPO_DIR" rev-parse "$remote_branch" 2> /dev/null )"
 
     if [[ "$saved_commit" == "$head_commit" ]] ; then
         _msg "--> The saved commit is the current commit on HEAD ($REPO_VERSION); no need to update the repository"
@@ -224,8 +224,8 @@ function update_ansible_repo()
 
     _msg "--> Updating repository (version: $REPO_VERSION)"
 
-    _run git -C "$AnsibleRepoDir" checkout --force "$REPO_VERSION"
-    _run git -C "$AnsibleRepoDir" reset --hard "$remote_branch"
+    _run git -C "$REPO_DIR" checkout --force "$REPO_VERSION"
+    _run git -C "$REPO_DIR" reset --hard "$remote_branch"
 
     _msg "--> Repository updated!"
 
@@ -236,19 +236,19 @@ function update_ansible_repo()
 
 function install_or_update_ansible()
 {
-    if [[ -d "$AnsibleVenvDir" && ! -f "$ForceUpdateFile" ]] ; then
-        _msg "--> An Ansible virtualenv has been found and file '$ForceUpdateFile' does not exist, skipping Ansible update"
+    if [[ -d "$VENV_DIR" && ! -f "$FORCE_UPDATE_FILE" ]] ; then
+        _msg "--> An Ansible virtualenv has been found and file '$FORCE_UPDATE_FILE' does not exist, skipping Ansible update"
         return 0
     fi
 
     _msg "--> Installing/updating Ansible and playbook dependencies"
 
-    _run_with_retry make -C "$AnsibleRepoDir" install VENV_DIR="$AnsibleVenvDir"
+    _run_with_retry make -C "$REPO_DIR" install VENV_DIR="$VENV_DIR"
 
-    if [[ -f "$ForceUpdateFile" ]] ; then
+    if [[ -f "$FORCE_UPDATE_FILE" ]] ; then
         _msg "--> Ansible successfully installed/updated, removing force update file"
 
-        _run rm -v -- "$ForceUpdateFile"
+        _run rm -v -- "$FORCE_UPDATE_FILE"
     fi
 }
 
@@ -266,7 +266,7 @@ function run_ansible()
 {
     # NOTE: the virtualenv directory must be added to the *end* of PATH so Python binaries
     # in the control and managed virtualenvs are NOT symlinked to the venv binary
-    _run export PATH="${PATH}:${AnsibleVenvDir}/bin"
+    _run export PATH="${PATH}:${VENV_DIR}/bin"
 
     # Example: inventories/homelab/production/example.ini
     local -r inventory_file="inventories/${INVENTORY}/${ENVIRONMENT}/${SERVICE}.ini"
@@ -275,7 +275,7 @@ function run_ansible()
 
     _msg "--> Entering Ansible repo directory"
 
-    _run pushd "$AnsibleRepoDir"
+    _run pushd "$REPO_DIR"
 
     if [[ ! -f "$inventory_file" ]] ; then
         _msg "--> Error: inventory file '$inventory_file' does not exist; aborting"
@@ -315,7 +315,7 @@ function run_ansible()
 
 function main()
 {
-    _msg "Starting ${ProgramName} v${ProgramVersion} at $( date )"
+    _msg "Starting ${SCRIPT_NAME} v${SCRIPT_VERSION} at $( date )"
 
     case "$1" in
         --init)
@@ -359,8 +359,8 @@ function main()
         ;;
 
         --cron)
-            if [[ -f "$SkipRunFile" ]] ; then
-                _msg "--> File '$SkipRunFile' exists; skipping run"
+            if [[ -f "$SKIP_RUN_FILE" ]] ; then
+                _msg "--> File '$SKIP_RUN_FILE' exists; skipping run"
                 exit 0
             fi
 
@@ -375,7 +375,7 @@ function main()
         ;;
 
         *)
-            _msg "Usage: $ProgramName [--init|--packer-build|--user-data|--cron]"
+            _msg "Usage: $SCRIPT_NAME [--init|--packer-build|--user-data|--cron]"
             exit 2
         ;;
     esac
