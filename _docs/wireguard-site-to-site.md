@@ -59,5 +59,5 @@ ListenPort = 51820
 [Peer]
 PublicKey = dQ71ynQCBrj6E8GIGJwzCbWW6+7qV8lbFnU+SERVER1=
 AllowedIPs = 10.253.253.1/32,10.10.10.0/24
-Endpoint = vpn.lab.flaudisio.cloud:62880
+Endpoint = vpn-lab.corp.flaudisio.com:62880
 ```

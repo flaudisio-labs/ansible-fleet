@@ -3,7 +3,7 @@
 cURL default options:
 
 ```bash
-curl_opts=( -sS -H "Content-type: application/json" -H "Authorization: Basic $( cat ~/.sec/fcorp/homelab/adguardhome-auth.txt )" )
+curl_opts=( -sS -H "Content-type: application/json" -H "Authorization: Basic $( cat ~/.sec/labs/home/adguardhome-auth.txt )" )
 ```
 
 Basic tests:

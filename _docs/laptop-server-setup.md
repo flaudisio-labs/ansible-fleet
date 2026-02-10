@@ -23,9 +23,9 @@
 Install and validate the environment's SSH key in the server:
 
 ```bash
-ssh-copy-id -i ~/.ssh/fcorp/homelab/production.pub ubuntu@10.10.10.1
+ssh-copy-id -i ~/.ssh/homelab/production.pub ubuntu@10.10.10.1
 
-ssh -i ~/.ssh/fcorp/homelab/production.pub ubuntu@10.10.10.1 df -h
+ssh -i ~/.ssh/homelab/production.pub ubuntu@10.10.10.1 df -h
 ```
 
 **Optional:** remove other authorized keys, keeping only the environment one.
@@ -35,7 +35,7 @@ ssh -i ~/.ssh/fcorp/homelab/production.pub ubuntu@10.10.10.1 df -h
 If necessary, setup Ansible in the target machine (note: the `--ask-become-pass` parameter is required for now):
 
 ```bash
-ansible-playbook --ask-become-pass -i inventories/homelab/production/bare-metal.ini playbooks/_common/maint-bootstrap-node.yml --diff -v
+ansible-playbook --ask-become-pass -i inventories/homelab/servers.ini playbooks/_common/maint-bootstrap-node.yml --diff -v
 ```
 
 Add `ubuntu` user to `base_sudo_users` variable to allow `sudo` without password:
@@ -49,14 +49,14 @@ base_sudo_users:
 Run the `base` role (note: still using `--ask-become-pass`):
 
 ```bash
-ansible-playbook --ask-become-pass -i inventories/homelab/production/bare-metal.ini playbooks/homelab/asus-01.yml -t base --diff
+ansible-playbook --ask-become-pass -i inventories/homelab/servers.ini playbooks/homelab/asus-01.yml -t base --diff
 ```
 
 Done! From now on, the `ubuntu` user should be able to run `sudo` without requiring its password, so
 the `--ask-become-pass` can be omitted:
 
 ```bash
-ansible-playbook -i inventories/homelab/production/bare-metal.ini playbooks/homelab/asus-01.yml
+ansible-playbook -i inventories/homelab/servers.ini playbooks/homelab/asus-01.yml
 ```
 
 ## Extra configuration
