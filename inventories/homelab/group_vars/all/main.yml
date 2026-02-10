@@ -40,22 +40,6 @@ resticprofile_enable_schedules:
   - default
 
 # ------------------------------------------------------------------------------
-# wrestic
-# TODO: remove after migrating to resticprofile
-# ------------------------------------------------------------------------------
-
-wrestic_password: "{{ vault_wrestic_password }}"
-
-wrestic_bucket_access_key: 0020REDACTED
-wrestic_bucket_secret_key: "{{ vault_wrestic_bucket_secret_key }}"
-
-wrestic_bucket_endpoint: s3.us-west-002.backblazeb2.com
-wrestic_bucket_name: fcorp-backups-homelab
-wrestic_keep_last: "6"
-wrestic_cron_minute: "15"
-wrestic_cron_hour: "*/2"
-
-# ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
 

@@ -12,14 +12,13 @@ __server_count: "{{ __server_hosts | length }}"
 
 base_hostname: "{{ inventory_hostname }}"
 
-base_apt_remove_extra_packages:
-  - command-not-found
-
 # ------------------------------------------------------------------------------
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 1.21.3
+consul_version: 1.22.3
+
+consul_datacenter: dc1
 
 consul_node_type: server
 consul_server_ui_enabled: true
@@ -35,10 +34,10 @@ consul_server_rejoin_age_max: 4320h
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 1.10.3
+nomad_version: 1.11.1
 
-nomad_region: mga1
-nomad_datacenter: lab1
+nomad_region: global
+nomad_datacenter: dc1
 
 nomad_enable_server: true
 nomad_enable_client: false

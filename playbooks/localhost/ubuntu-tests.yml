@@ -1,6 +1,6 @@
 ---
-- name: Packer build tasks
-  hosts: packer_build
+- name: Deploy test nodes
+  hosts: all
 
   roles:
     - role: base

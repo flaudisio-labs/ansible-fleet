@@ -3,12 +3,10 @@
 # base
 # ------------------------------------------------------------------------------
 
-base_disable_systemd_resolved: true
+base_hostname: "{{ inventory_hostname }}"
 
 # ------------------------------------------------------------------------------
-# nomad
+# adguard-home
 # ------------------------------------------------------------------------------
 
-nomad_client_host_volumes:
-  - name: adguardhome-conf
-  - name: adguardhome-work
+adguard_home_disable_systemd_resolved: true
