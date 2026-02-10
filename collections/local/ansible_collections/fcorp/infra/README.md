@@ -1,3 +1,3 @@
-# Ansible Collection - fcorp.infra
+# Ansible Collection - ftlabs.infra
 
-Ansible collection to interact with FCorp infrastructure resources.
+Ansible collection to interact with Flaudísio's infrastructure resources.

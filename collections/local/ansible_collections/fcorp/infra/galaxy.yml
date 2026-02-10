@@ -1,8 +1,8 @@
 ---
-namespace: fcorp
+namespace: ftlabs
 name: infra
 version: 0.0.0
 readme: README.md
 authors:
-  - FCorp <fcorp@flaudisio.com>
-description: Ansible collection to interact with FCorp infrastructure resources.
+  - Flaudísio Tolentino <github@flaudisio.com>
+description: Ansible collection to interact with Flaudísio's infrastructure resources.

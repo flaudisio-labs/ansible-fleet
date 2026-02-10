@@ -9,7 +9,7 @@ from ansible.plugins.inventory import BaseInventoryPlugin
 DOCUMENTATION = """
 author: Flaudísio Tolentino (flaudisio@gmail.com)
 name: compute
-short_description: FCorp Infrastructure inventory source
+short_description: Flaudísio's Infrastructure inventory source
 description:
   - Uses a YAML configuration file with a valid YAML extension.
 requirements:
@@ -19,14 +19,14 @@ options:
     description: Token to ensure this is a source file for the `compute` plugin
     required: true
     type: string
-    choices: [compute, fcorp.infra.compute]
+    choices: [compute, ftlabs.infra.compute]
   api_endpoint:
     description: The API endpoint
     required: false
     type: string
     env:
-      - name: FCORP_INFRA_API_ENDPOINT
-    default: http://infra-api.prd.lab.flaudisio.cloud
+      - name: FTLABS_INFRA_API_ENDPOINT
+    default: http://infra-api.home.flaudisio.cloud
   source_file:
     description: >-
       Path to a local file to act as the API data source. If defined, it has
@@ -47,11 +47,11 @@ options:
 
 EXAMPLES = """
 # Basic usage
-plugin: fcorp.infra.compute
+plugin: ftlabs.infra.compute
 
 # Create inventory groups using tag values. Also, only return instances which
 # have ALL the defined filter tags
-plugin: fcorp.infra.compute
+plugin: ftlabs.infra.compute
 group_tags:
   - environment
   - service-name
@@ -60,18 +60,18 @@ filter_tags:
   environment: production
 
 # Custom API endpoint
-plugin: fcorp.infra.compute
+plugin: ftlabs.infra.compute
 api_endpoint: http://api.example.com:8080
 
 # Use local file instead of the API
-plugin: fcorp.infra.compute
+plugin: ftlabs.infra.compute
 source_file: /tmp/api-data.json
 """
 
 
 class InventoryModule(BaseInventoryPlugin):
-    NAME = "fcorp.infra.compute"
-    INVENTORY_FILE_SUFFIXES = ("fcorp.yml", "fcorp.yaml", "compute.yml",
+    NAME = "ftlabs.infra.compute"
+    INVENTORY_FILE_SUFFIXES = ("ftlabs.yml", "ftlabs.yaml", "compute.yml",
                                "compute.yaml")
 
     def parse(self, inventory, loader, path, cache=False):
