@@ -1,4 +1,4 @@
-# Ref: https://developer.hashicorp.com/nomad/docs/secure/acl/consul#nomad-agents
+# Ref: https://developer.hashicorp.com/nomad/docs/secure/acl/consul#nomad-agents (Nomad servers)
 
 agent_prefix "" {
   policy = "read"

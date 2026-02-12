@@ -1,6 +1,6 @@
 # Consul ACL setup
 
-Bootstrap:
+## Bootstrap
 
 ```bash
 consul acl bootstrap
@@ -22,38 +22,75 @@ Create user token:
 consul acl token create -description 'flaudisio.tolentino' -role-name admins
 ```
 
+## Nomad integration
+
 Setup for next steps:
 
 ```bash
-export CONSUL_HTTP_TOKEN='<my-token>'
+export CONSUL_HTTP_ADDR='http://consul.home.flaudisio.cloud'
+export CONSUL_HTTP_TOKEN='<admin-token>'
 ```
 
-## Nomad integration
+### Tokens for CONSUL AGENTS on Nomad nodes
 
-Create policy for Nomad nodes:
+References:
+
+- https://developer.hashicorp.com/consul/docs/secure/acl/bootstrap#enable-acls-on-the-agents
+- https://developer.hashicorp.com/consul/docs/secure/acl/bootstrap#apply-individual-tokens-to-agents
+
+#### Scenario 1: common token for all agents
+
+Create policy:
+
+```bash
+consul acl policy create -name consul-agents-common -description 'Consul agents (common)' -rules '@policy-rules/consul-agents-common.hcl'
+```
+
+Create token:
+
+```bash
+consul acl token create -description 'Consul agents (common)' -policy-name consul-agents-common
+```
+
+#### Scenario 2: specific tokens for each agent (using node identity)
+
+> **Note:** this is the best practice/recommended approach.
+
+Create token **for each** Nomad node:
+
+```bash
+nomad_server_node_names=(
+  nomad-server-01
+)
+
+for name in "${nomad_server_node_names[@]}" ; do
+  consul acl token create -description "$name" -node-identity "${name}:dc1"
+done
+
+nomad_client_node_names=(
+  nomad-client-01
+)
+
+for name in "${nomad_client_node_names[@]}" ; do
+  consul acl token create -description "$name" -node-identity "${name}:dc1"
+done
+```
+
+### Tokens for NOMAD AGENTS on Nomad nodes
+
+Create policies for Nomad nodes:
 
 ```bash
 consul acl policy create -name nomad-servers -description 'Nomad servers' -rules '@policy-rules/nomad-servers.hcl'
+
+consul acl policy create -name nomad-clients -description 'Nomad clients' -rules '@policy-rules/nomad-clients.hcl'
 ```
 
-Create token for Nomad nodes:
+Create tokens for Nomad nodes:
 
 ```bash
-consul acl token create -description 'Nomad servers' -node-identity 'nomad-servers:dc1' -policy-name nomad-servers
-
-# consul acl token create -description 'nomad-server-01' -node-identity 'nomad-server-01:dc1' -policy-name nomad-servers
-```
-
-## Consul Agent tokens
-
-For each Nomad node:
-
-```bash
-export CONSUL_HTTP_ADDR='http://nomad-server-01.home.flaudisio.cloud:8500'
-export CONSUL_HTTP_TOKEN='<my-token>'
-
-consul acl set-agent-token default <nomad-servers token secret ID>
-consul acl set-agent-token agent <nomad-servers token secret ID>
+consul acl token create -description 'Nomad servers' -policy-name nomad-servers
+consul acl token create -description 'Nomad clients' -policy-name nomad-clients
 ```
 
 ## Snapshot token
