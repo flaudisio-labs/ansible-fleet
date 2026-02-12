@@ -8,8 +8,6 @@ base_hostname: dell-01
 base_sudo_users:
   - ubuntu
 
-base_enable_docker_prune: false
-
 # ------------------------------------------------------------------------------
 # netplan
 # ------------------------------------------------------------------------------
@@ -125,88 +123,6 @@ kvm_users:
   - ubuntu
 
 # ------------------------------------------------------------------------------
-# resticprofile
-# ------------------------------------------------------------------------------
-
-__rp_extra_backup_dirs:
-  - "{{ hashi_backups_data_dir }}"
-  - "{{ adguard_home_data_dir }}/conf"
-
-# ------------------------------------------------------------------------------
-# docker
-# ------------------------------------------------------------------------------
-
-docker_install_compose_plugin: true
-docker_install_compose: false
-
-docker_users:
-  - ubuntu
-
-# ------------------------------------------------------------------------------
-# consul
-# ------------------------------------------------------------------------------
-
-consul_version: 1.22.3
-
-consul_datacenter: dc1
-
-# Avoid errors with multiple private IPs (e.g. when Docker is installed)
-consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
-
-consul_server_bootstrap_expect: 1
-
-consul_retry_join_hosts:
-  - "{{ consul_bind_addr }}"
-
-consul_gossip_key: "{{ vault_consul_gossip_key }}"
-
-consul_acl_enabled: true
-
-consul_node_type: server
-consul_server_ui_enabled: true
-
-consul_server_rejoin_age_max: 4320h
-
-# ------------------------------------------------------------------------------
-# nomad
-# ------------------------------------------------------------------------------
-
-nomad_version: 1.11.1
-
-nomad_region: global
-nomad_datacenter: dc1
-
-nomad_enable_server: true
-nomad_enable_client: true
-
-nomad_use_consul: true
-nomad_consul_token: "{{ vault_nomad_consul_token }}"
-
-nomad_bootstrap_expect: 1
-
-nomad_acl_enabled: true
-
-nomad_install_cni_plugins: true
-
-nomad_client_host_volumes_dir: "{{ filesystem_mountpoint }}/nomad-volumes"
-
-# ------------------------------------------------------------------------------
-# hashi-backups
-# ------------------------------------------------------------------------------
-
-hashi_backups_enabled: true
-
-hashi_backups_data_dir: "{{ filesystem_mountpoint }}/hashi-backups"
-
-hashi_backups_consul_token: "{{ vault_hashi_backups_consul_token }}"
-hashi_backups_nomad_token: "{{ vault_hashi_backups_nomad_token }}"
-
-hashi_backups_enable_retention_policy: true
-hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
-
-hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
-
-# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
@@ -248,3 +164,11 @@ caddy_config: |
   {
     reverse_proxy http://127.0.0.1:9091 # Transmission
   }
+
+# ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_extra_backup_dirs:
+  - "{{ adguard_home_data_dir }}"
+  - "{{ filesystem_mountpoint }}/syncthing/config"

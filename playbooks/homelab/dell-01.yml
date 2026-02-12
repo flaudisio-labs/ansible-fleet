@@ -19,17 +19,9 @@
       tags: [wg-portal]
     - role: kvm
       tags: [kvm]
+    - role: caddy
+      tags: [caddy]
     - role: restic
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
-    - role: geerlingguy.docker
-      tags: [docker]
-    - role: consul
-      tags: [consul]
-    - role: nomad
-      tags: [nomad]
-    - role: hashi-backups
-      tags: [hashi-backups]
-    - role: caddy
-      tags: [caddy]
