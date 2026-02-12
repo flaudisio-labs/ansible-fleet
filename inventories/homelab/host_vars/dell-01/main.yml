@@ -8,8 +8,6 @@ base_hostname: dell-01
 base_sudo_users:
   - ubuntu
 
-base_enable_docker_prune: false
-
 # ------------------------------------------------------------------------------
 # netplan
 # ------------------------------------------------------------------------------
@@ -26,9 +24,8 @@ netplan_configuration: |
   renderer: networkd
   ethernets:
     enp2s0:
-      dhcp4: true
-      dhcp6: true
-      optional: true
+      dhcp4: false
+      dhcp6: false
   wifis:
     wlp3s0:
       dhcp4: true
@@ -36,6 +33,16 @@ netplan_configuration: |
       access-points:
         "{{ vault_netplan_wifi_ssid }}":
           password: "{{ vault_netplan_wifi_password }}"
+  bridges:
+    kvmbr0:
+      macaddress: 6b:c3:ae:e5:8f:fe
+      interfaces:
+        - enp2s0
+      dhcp4: true
+      dhcp6: true
+      parameters:
+        stp: true
+        forward-delay: 4
 
 # ------------------------------------------------------------------------------
 # filesystem
@@ -48,6 +55,34 @@ filesystem_mountpoint: /storage
 filesystem_owner: root
 filesystem_group: root
 filesystem_mode: "0755"
+
+# ------------------------------------------------------------------------------
+# utils
+# ------------------------------------------------------------------------------
+
+utils_create_folders:
+  - path: "{{ filesystem_mountpoint }}/syncthing"
+    owner: "1500"  # Syncthing image UID
+    group: "1500"
+  - path: "{{ filesystem_mountpoint }}/downloads"
+    owner: "1000"
+    group: "1000"
+  - "{{ filesystem_mountpoint }}/hashi-backups"
+  - "{{ filesystem_mountpoint }}/n8n"
+  - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
+    owner: "1000"  # n8n image UID
+    group: "1000"
+
+# ------------------------------------------------------------------------------
+# nfs
+# ------------------------------------------------------------------------------
+
+nfs_exports:
+  - "{{ filesystem_mountpoint }}/hashi-backups      192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/syncthing          192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/restic-server      192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/n8n-data       192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/postgres-data  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
 
 # ------------------------------------------------------------------------------
 # adguard-home
@@ -74,86 +109,20 @@ wg_portal_core_admin_user: flaudisio.tolentino
 wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
 
 # ------------------------------------------------------------------------------
-# resticprofile
+# kvm
 # ------------------------------------------------------------------------------
 
-__rp_extra_backup_dirs:
-  - "{{ hashi_backups_data_dir }}"
-  - "{{ adguard_home_data_dir }}/conf"
+# NOTE: the default network has been MANUALLY disabled in the host to avoid
+# conflicts with AdGuardHome.
+# Command: `virsh net-autostart --disable --network default`
+# TODO: implement in the Ansible role.
 
-# ------------------------------------------------------------------------------
-# docker
-# ------------------------------------------------------------------------------
+kvm_install_server_packages: true
+kvm_install_virt_manager: false
+kvm_install_client_utilities: false
 
-docker_install_compose_plugin: true
-docker_install_compose: false
-
-docker_users:
+kvm_users:
   - ubuntu
-
-# ------------------------------------------------------------------------------
-# consul
-# ------------------------------------------------------------------------------
-
-consul_version: 1.22.3
-
-consul_datacenter: dc1
-
-# Avoid errors with multiple private IPs (e.g. when Docker is installed)
-consul_bind_addr: "{{ ansible_facts.default_ipv4.address }}"
-
-consul_server_bootstrap_expect: 1
-
-consul_retry_join_hosts:
-  - "{{ consul_bind_addr }}"
-
-consul_gossip_key: "{{ vault_consul_gossip_key }}"
-
-consul_acl_enabled: true
-
-consul_node_type: server
-consul_server_ui_enabled: true
-
-consul_server_rejoin_age_max: 4320h
-
-# ------------------------------------------------------------------------------
-# nomad
-# ------------------------------------------------------------------------------
-
-nomad_version: 1.11.1
-
-nomad_region: global
-nomad_datacenter: dc1
-
-nomad_enable_server: true
-nomad_enable_client: true
-
-nomad_use_consul: true
-nomad_consul_token: "{{ vault_nomad_consul_token }}"
-
-nomad_bootstrap_expect: 1
-
-nomad_acl_enabled: true
-
-nomad_install_cni_plugins: true
-
-nomad_client_host_volumes_dir: "{{ filesystem_mountpoint }}/nomad-volumes"
-
-# ------------------------------------------------------------------------------
-# hashi-backups
-# ------------------------------------------------------------------------------
-
-hashi_backups_enabled: true
-
-hashi_backups_data_dir: "{{ filesystem_mountpoint }}/hashi-backups"
-
-hashi_backups_consul_token: "{{ vault_hashi_backups_consul_token }}"
-hashi_backups_nomad_token: "{{ vault_hashi_backups_nomad_token }}"
-
-hashi_backups_enable_retention_policy: true
-hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
-
-hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
 
 # ------------------------------------------------------------------------------
 # caddy
@@ -167,11 +136,18 @@ caddy_config: |
     reverse_proxy {{ wg_portal_web_listening_address }}
   }
 
+  # Downloads
+  http://downloads.home.flaudisio.cloud
+  {
+    root * "{{ filesystem_mountpoint }}/downloads"
+    file_server browse
+  }
+
   # Consul
   http://consul.home.flaudisio.cloud
   {
     reverse_proxy {
-      to {{ ansible_facts.default_ipv4.address }}:8500 # nomad-server-01
+      to 192.168.3.121:8500 # nomad-server-01
 
       health_uri /v1/status/peers
     }
@@ -181,19 +157,33 @@ caddy_config: |
   http://nomad.home.flaudisio.cloud
   {
     reverse_proxy {
-      to {{ ansible_facts.default_ipv4.address }}:4646 # nomad-server-01
+      to 192.168.3.121:4646 # nomad-server-01
 
       health_uri /v1/status/peers
     }
   }
 
-  http://n8n.flaudisio.com,
-  http://n8n.home.flaudisio.cloud
+  # Services
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
   {
-    reverse_proxy http://127.0.0.1:5678
+    reverse_proxy {
+      to 192.168.3.141:8080 # traefik @ nomad-client-01
+    }
   }
+
+  # Temporary / test sites
 
   http://torrent.home.flaudisio.cloud
   {
     reverse_proxy http://127.0.0.1:9091 # Transmission
   }
+
+# ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_extra_backup_dirs:
+  - "{{ adguard_home_data_dir }}"
+  - "{{ filesystem_mountpoint }}/syncthing/config"

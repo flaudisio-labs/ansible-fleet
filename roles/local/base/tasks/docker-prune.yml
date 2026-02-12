@@ -37,11 +37,3 @@
     path: /etc/cron.d/{{ base_docker_prune_cron_name }}
     state: absent
   when: not (base_enable_docker_prune | bool)
-
-- name: Remove deprecated prune-docker-images files
-  ansible.builtin.file:
-    path: "{{ item }}"
-    state: absent
-  loop:
-    - /etc/cron.d/prune-docker-images
-    - /usr/local/bin/prune-docker-images

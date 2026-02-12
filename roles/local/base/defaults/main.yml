@@ -32,6 +32,7 @@ base_apt_packages:
   - rsync
   - rsyslog
   - unzip
+  - vim
   - zip
 
 base_apt_extra_packages: []

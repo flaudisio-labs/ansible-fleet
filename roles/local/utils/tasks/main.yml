@@ -3,9 +3,9 @@
   ansible.builtin.file:
     path: "{{ item.path | default(item) }}"
     state: directory
-    owner: "{{ item.owner | default('root') }}"
-    group: "{{ item.group | default('root') }}"
-    mode: "{{ item.mode | default('0755') }}"
+    owner: "{{ item.owner | default(omit) }}"
+    group: "{{ item.group | default(omit) }}"
+    mode: "{{ item.mode | default(omit) }}"
   loop: "{{ utils_create_folders }}"
   loop_control:
     label: "{{ item.path | default(item) }}"

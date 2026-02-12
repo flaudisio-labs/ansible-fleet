@@ -33,6 +33,15 @@ acl = {
   enabled                  = {{ consul_acl_enabled | bool | string | lower }}
   default_policy           = "deny"
   enable_token_persistence = true
+
+  tokens {
+    {% if consul_acl_tokens_default != "" %}
+    default = "{{ consul_acl_tokens_default }}"
+    {% endif %}
+    {% if consul_acl_tokens_agent != "" %}
+    agent = "{{ consul_acl_tokens_agent }}"
+    {% endif %}
+  }
 }
 
 {% if consul_node_type == "server" %}
