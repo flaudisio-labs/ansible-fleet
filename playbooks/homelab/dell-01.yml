@@ -9,6 +9,10 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
+    - role: utils
+      tags: [utils]
+    - role: geerlingguy.nfs
+      tags: [nfs]
     - role: adguard-home
       tags: [adguard-home]
     - role: wg-portal

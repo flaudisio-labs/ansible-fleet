@@ -59,6 +59,32 @@ filesystem_group: root
 filesystem_mode: "0755"
 
 # ------------------------------------------------------------------------------
+# utils
+# ------------------------------------------------------------------------------
+
+utils_create_folders:
+  # Note: the same UID/GID below must be configured in the Syncthing deployment
+  - path: "{{ filesystem_mountpoint }}/syncthing"
+    owner: "1500"
+    group: "1500"
+  - "{{ filesystem_mountpoint }}/hashi-backups"
+  - "{{ filesystem_mountpoint }}/n8n"
+  - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
+    owner: "1000"
+    group: "1000"
+
+# ------------------------------------------------------------------------------
+# nfs
+# ------------------------------------------------------------------------------
+
+nfs_exports:
+  - "{{ filesystem_mountpoint }}/hashi-backups      192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/syncthing          192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/restic-server      192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/n8n-data       192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/postgres-data  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+
+# ------------------------------------------------------------------------------
 # adguard-home
 # ------------------------------------------------------------------------------
 
