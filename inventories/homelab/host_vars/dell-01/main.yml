@@ -61,14 +61,16 @@ filesystem_mode: "0755"
 # ------------------------------------------------------------------------------
 
 utils_create_folders:
-  # Note: the same UID/GID below must be configured in the Syncthing deployment
   - path: "{{ filesystem_mountpoint }}/syncthing"
-    owner: "1500"
+    owner: "1500"  # Syncthing image UID
     group: "1500"
+  - path: "{{ filesystem_mountpoint }}/downloads"
+    owner: "1000"
+    group: "1000"
   - "{{ filesystem_mountpoint }}/hashi-backups"
   - "{{ filesystem_mountpoint }}/n8n"
   - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
-    owner: "1000"
+    owner: "1000"  # n8n image UID
     group: "1000"
 
 # ------------------------------------------------------------------------------
@@ -134,11 +136,18 @@ caddy_config: |
     reverse_proxy {{ wg_portal_web_listening_address }}
   }
 
+  # Downloads
+  http://downloads.home.flaudisio.cloud
+  {
+    root * "{{ filesystem_mountpoint }}/downloads"
+    file_server browse
+  }
+
   # Consul
   http://consul.home.flaudisio.cloud
   {
     reverse_proxy {
-      to {{ ansible_facts.default_ipv4.address }}:8500 # nomad-server-01
+      to 192.168.3.121:8500 # nomad-server-01
 
       health_uri /v1/status/peers
     }
@@ -148,17 +157,23 @@ caddy_config: |
   http://nomad.home.flaudisio.cloud
   {
     reverse_proxy {
-      to {{ ansible_facts.default_ipv4.address }}:4646 # nomad-server-01
+      to 192.168.3.121:4646 # nomad-server-01
 
       health_uri /v1/status/peers
     }
   }
 
-  http://n8n.flaudisio.com,
-  http://n8n.home.flaudisio.cloud
+  # Services
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
   {
-    reverse_proxy http://127.0.0.1:5678
+    reverse_proxy {
+      to 192.168.3.141:8080 # traefik @ nomad-client-01
+    }
   }
+
+  # Temporary / test sites
 
   http://torrent.home.flaudisio.cloud
   {
