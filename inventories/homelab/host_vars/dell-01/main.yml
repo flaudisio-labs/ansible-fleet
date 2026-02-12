@@ -26,9 +26,8 @@ netplan_configuration: |
   renderer: networkd
   ethernets:
     enp2s0:
-      dhcp4: true
-      dhcp6: true
-      optional: true
+      dhcp4: false
+      dhcp6: false
   wifis:
     wlp3s0:
       dhcp4: true
@@ -36,6 +35,16 @@ netplan_configuration: |
       access-points:
         "{{ vault_netplan_wifi_ssid }}":
           password: "{{ vault_netplan_wifi_password }}"
+  bridges:
+    kvmbr0:
+      macaddress: 6b:c3:ae:e5:8f:fe
+      interfaces:
+        - enp2s0
+      dhcp4: true
+      dhcp6: true
+      parameters:
+        stp: true
+        forward-delay: 4
 
 # ------------------------------------------------------------------------------
 # filesystem
@@ -72,6 +81,22 @@ wg_portal_web_site_title: Flaudísio Labs VPN - Homelab
 
 wg_portal_core_admin_user: flaudisio.tolentino
 wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
+
+# ------------------------------------------------------------------------------
+# kvm
+# ------------------------------------------------------------------------------
+
+# NOTE: the default network has been MANUALLY disabled in the host to avoid
+# conflicts with AdGuardHome.
+# Command: `virsh net-autostart --disable --network default`
+# TODO: implement in the Ansible role.
+
+kvm_install_server_packages: true
+kvm_install_virt_manager: false
+kvm_install_client_utilities: false
+
+kvm_users:
+  - ubuntu
 
 # ------------------------------------------------------------------------------
 # resticprofile

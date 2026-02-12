@@ -13,6 +13,8 @@
       tags: [adguard-home]
     - role: wg-portal
       tags: [wg-portal]
+    - role: kvm
+      tags: [kvm]
     - role: restic
       tags: [restic]
     - role: resticprofile
