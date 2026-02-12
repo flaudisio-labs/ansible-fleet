@@ -36,6 +36,8 @@ consul_retry_join_retry_max: 3
 consul_retry_join_retry_interval: 15s
 
 consul_acl_enabled: false
+consul_acl_tokens_default: ""
+consul_acl_tokens_agent: ""
 
 consul_node_type: server
 
