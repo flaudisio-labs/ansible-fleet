@@ -45,9 +45,3 @@ resticprofile_enable_schedules:
 
 docker_install_compose_plugin: false
 docker_install_compose: false
-
-# ------------------------------------------------------------------------------
-# consul
-# ------------------------------------------------------------------------------
-
-consul_datacenter: lab1
