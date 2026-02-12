@@ -2,7 +2,7 @@
 - name: Add the defined configuration to /etc/hosts
   ansible.builtin.blockinfile:
     path: /etc/hosts
-    marker: "### {mark} Managed by Ansible ###"
+    marker: "### {mark} Ansible - baseline - hosts-file ###"
     block: "{{ base_hosts_config }}"
     state: present
 
