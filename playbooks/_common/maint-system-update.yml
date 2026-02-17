@@ -1,5 +1,5 @@
 ---
-- name: System update
+- name: Upgrade all system packages
   hosts: all
   serial: "{{ run_serial | default(1) }}"
 

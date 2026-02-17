@@ -1,5 +1,5 @@
 ---
-- name: Backup tasks
+- name: Run backup tasks
   hosts: all
 
   vars:
