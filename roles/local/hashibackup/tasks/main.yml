@@ -1,8 +1,8 @@
 ---
 - name: Install script
   ansible.builtin.copy:
-    src: hashi-backups.sh
-    dest: "{{ hashi_backups_script_path }}"
+    src: hashibackup.sh
+    dest: "{{ hashibackup_script_path }}"
     owner: root
     group: root
     mode: "0755"
@@ -15,15 +15,15 @@
     group: root
     mode: "{{ item.mode }}"
   loop:
-    - path: "{{ hashi_backups_data_dir }}"
+    - path: "{{ hashibackup_data_dir }}"
       mode: "0700"
-    - path: "{{ hashi_backups_log_dir }}"
+    - path: "{{ hashibackup_log_dir }}"
       mode: "0755"
 
 - name: Create logrotate configuration
   ansible.builtin.template:
-    src: logrotate/hashi-backups.j2
-    dest: /etc/logrotate.d/{{ hashi_backups_timer_name }}
+    src: logrotate/hashibackup.j2
+    dest: /etc/logrotate.d/{{ hashibackup_timer_name }}
     owner: root
     group: root
     mode: "0644"
@@ -31,8 +31,8 @@
 
 - name: Create environment file
   ansible.builtin.template:
-    src: hashi-backups.env.j2
-    dest: "{{ hashi_backups_config_file }}"
+    src: hashibackup.env.j2
+    dest: "{{ hashibackup_config_file }}"
     owner: root
     group: root
     mode: "0600"
@@ -42,7 +42,7 @@
 - name: Create systemd service and timer
   ansible.builtin.template:
     src: systemd/{{ item }}.j2
-    dest: /etc/systemd/system/{{ hashi_backups_timer_name }}.{{ item }}
+    dest: /etc/systemd/system/{{ hashibackup_timer_name }}.{{ item }}
     owner: root
     group: root
     mode: "0644"
@@ -50,14 +50,14 @@
   loop:
     - service
     - timer
-  notify: hashi-backups - systemd daemon-reload
+  notify: hashibackup - systemd daemon-reload
 
 - name: Ensure desired systemd timer enabled status
   ansible.builtin.systemd_service:
-    name: "{{ hashi_backups_timer_name }}.timer"
-    enabled: "{{ hashi_backups_enabled | bool }}"
+    name: "{{ hashibackup_timer_name }}.timer"
+    enabled: "{{ hashibackup_enabled | bool }}"
 
-- name: Ensure systemd timer is {{ hashi_backups_timer_state }}
+- name: Ensure systemd timer is {{ hashibackup_timer_state }}
   ansible.builtin.systemd_service:
-    name: "{{ hashi_backups_timer_name }}.timer"
-    state: "{{ hashi_backups_timer_state }}"
+    name: "{{ hashibackup_timer_name }}.timer"
+    state: "{{ hashibackup_timer_state }}"

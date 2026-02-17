@@ -44,5 +44,5 @@ A management token is [required](https://developer.hashicorp.com/nomad/commands/
 for taking snapshots:
 
 ```bash
-nomad acl token create -name 'hashi-backups' -type 'management'
+nomad acl token create -name 'hashibackup' -type 'management'
 ```

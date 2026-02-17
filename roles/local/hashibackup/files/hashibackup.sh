@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# hashi-backups.sh
+# hashibackup.sh
 #
 ##
 
@@ -8,9 +8,9 @@
 
 set -o pipefail
 
-: "${CONFIG_FILE:="/etc/hashi-backups.env"}"
+: "${CONFIG_FILE:="/etc/hashibackup.env"}"
 
-readonly SCRIPT_NAME="hashi-backups"
+readonly SCRIPT_NAME="hashibackup"
 readonly SCRIPT_VERSION="0.1.0"
 
 
@@ -74,7 +74,7 @@ function load_config()
     fi
 
     # Script configuration
-    : "${DATA_DIR:="/var/opt/hashi-backups"}"
+    : "${DATA_DIR:="/var/opt/hashibackup"}"
     : "${ENABLE_RETENTION_POLICY:="false"}"
     : "${KEEP_LAST:="60"}"
 

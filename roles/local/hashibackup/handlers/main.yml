@@ -2,4 +2,4 @@
 - name: Run systemd daemon-reload
   ansible.builtin.systemd:
     daemon_reload: true
-  listen: hashi-backups - systemd daemon-reload
+  listen: hashibackup - systemd daemon-reload

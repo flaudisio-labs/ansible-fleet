@@ -99,5 +99,5 @@ A management token is [required](https://developer.hashicorp.com/consul/commands
 for taking snapshots:
 
 ```bash
-consul acl token create -description 'hashi-backups' -policy-name global-management
+consul acl token create -description 'hashibackup' -policy-name global-management
 ```

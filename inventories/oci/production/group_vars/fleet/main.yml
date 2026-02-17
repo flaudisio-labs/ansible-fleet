@@ -23,7 +23,7 @@ __rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 
 __rp_extra_backup_dirs:
   - "{{ nomad_data_dir }}/server/keystore"
-  - "{{ hashi_backups_data_dir }}"
+  - "{{ hashibackup_data_dir }}"
 
 resticprofile_enable_schedules:
   - default
@@ -77,15 +77,15 @@ nomad_server_job_gc_threshold: 12h
 nomad_plugin_docker_allow_privileged: true
 
 # ------------------------------------------------------------------------------
-# hashi-backups
+# hashibackup
 # ------------------------------------------------------------------------------
 
-hashi_backups_enabled: true
+hashibackup_enabled: true
 
-hashi_backups_enable_retention_policy: true
-hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
+hashibackup_enable_retention_policy: true
+hashibackup_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
 
-hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
+hashibackup_timer_schedule: "*:0/15"  # Every 15 minutes
 
 # ------------------------------------------------------------------------------
 # promtail

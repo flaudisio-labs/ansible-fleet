@@ -46,17 +46,17 @@ nomad_bootstrap_expect: 1
 nomad_acl_enabled: true
 
 # ------------------------------------------------------------------------------
-# hashi-backups
+# hashibackup
 # ------------------------------------------------------------------------------
 
-hashi_backups_enabled: true
+hashibackup_enabled: true
 
-hashi_backups_data_dir: "{{ filesystem_mountpoint }}/hashi-backups"
+hashibackup_data_dir: "{{ filesystem_mountpoint }}/hashibackup"
 
-hashi_backups_consul_token: "{{ vault_hashi_backups_consul_token }}"
-hashi_backups_nomad_token: "{{ vault_hashi_backups_nomad_token }}"
+hashibackup_consul_token: "{{ vault_hashibackup_consul_token }}"
+hashibackup_nomad_token: "{{ vault_hashibackup_nomad_token }}"
 
-hashi_backups_enable_retention_policy: true
-hashi_backups_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
+hashibackup_enable_retention_policy: true
+hashibackup_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
 
-hashi_backups_timer_schedule: "*:0/15"  # Every 15 minutes
+hashibackup_timer_schedule: "*:0/15"  # Every 15 minutes
