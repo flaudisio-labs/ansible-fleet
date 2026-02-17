@@ -36,6 +36,13 @@ acl {
   enabled = {{ nomad_acl_enabled | bool | string | lower }}
 }
 
+limits {
+  https_handshake_timeout   = "{{ nomad_limits_https_handshake_timeout }}"
+  http_max_conns_per_client = {{ nomad_limits_http_max_conns_per_client }}
+  rpc_handshake_timeout     = "{{ nomad_limits_rpc_handshake_timeout }}"
+  rpc_max_conns_per_client  = {{ nomad_limits_rpc_max_conns_per_client }}
+}
+
 {% if nomad_enable_server | bool %}
 # ------------------------------------------------------------------------------
 # SERVER CONFIGURATION

@@ -80,6 +80,11 @@ nomad_client_metadata: {}
 nomad_plugin_docker_enable_volumes: true
 nomad_plugin_docker_allow_privileged: false
 
+nomad_limits_https_handshake_timeout: 5s
+nomad_limits_http_max_conns_per_client: 100
+nomad_limits_rpc_handshake_timeout: 5s
+nomad_limits_rpc_max_conns_per_client: 100
+
 # CNI plugins
 
 nomad_install_cni_plugins: true
