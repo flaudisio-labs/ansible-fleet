@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 
 import argparse
-import subprocess
-import re
-import sys
-import os
-import requests
 import logging
+import os
+import re
+import subprocess
+import sys
+
+import requests
+
 from requests.auth import HTTPBasicAuth
 
 try:
@@ -19,7 +21,9 @@ except ImportError:
 IP_CACHE = {}
 
 def get_running_vms():
-    """Returns a list of all currently running VMs via virsh."""
+    """
+    Returns a list of all currently running VMs via virsh.
+    """
     try:
         result = subprocess.run(
             ["virsh", "list", "--name", "--state-running"],
@@ -31,13 +35,15 @@ def get_running_vms():
         sys.exit(1)
 
 def get_vm_ip(vm_name):
-    """Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache."""
+    """
+    Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache.
+    """
     if vm_name in IP_CACHE:
         return IP_CACHE[vm_name]
 
     try:
         result = subprocess.run(
-            ["virsh", "-q", "domifaddr", vm_name, "--source", "agent"],
+            ["virsh", "--quiet", "domifaddr", vm_name, "--source", "agent"],
             capture_output=True, text=True, check=True
         )
 
@@ -70,7 +76,9 @@ def get_vm_ip(vm_name):
         return None
 
 def get_existing_rewrites(adguard_url, auth):
-    """Fetches the list of existing DNS rewrites from AdGuard Home."""
+    """
+    Fetches the list of existing DNS rewrites from AdGuard Home.
+    """
     url = f"{adguard_url.rstrip('/')}/control/rewrite/list"
     try:
         response = requests.get(url, auth=auth, timeout=10)
@@ -121,7 +129,9 @@ def check_only_if_conditions(commands, vm_name, ip):
     return True
 
 def add_rewrite(adguard_url, auth, domain, ip, dry_run):
-    """Helper to add a rewrite rule to AdGuard."""
+    """
+    Helper to add a rewrite rule to AdGuard.
+    """
     if dry_run:
         logging.info(f"Dry-run: Would ADD rule: {domain} -> {ip}")
         return
@@ -138,7 +148,9 @@ def add_rewrite(adguard_url, auth, domain, ip, dry_run):
         logging.error(f"Failed to reach AdGuard API during addition: {e}")
 
 def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
-    """Helper to delete a rewrite rule from AdGuard."""
+    """
+    Helper to delete a rewrite rule from AdGuard.
+    """
     if dry_run:
         logging.info(f"Dry-run: Would DELETE rule: {domain} -> {ip}")
         return
@@ -155,7 +167,9 @@ def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
         logging.error(f"Failed to reach AdGuard API during deletion: {e}")
 
 def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
-    """Processes a single YAML rule block."""
+    """
+    Processes a single YAML rule block.
+    """
     rule_name = rule.get("name", "Unnamed Rule")
     pattern_str = rule.get("filter", ".*")
     record_template = rule.get("record", "")
@@ -245,6 +259,9 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
                             delete_rewrite(adguard_url, auth, r_domain, r_ip, args.dry_run)
 
 def main():
+    """
+    Script entrypoint.
+    """
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
@@ -252,9 +269,11 @@ def main():
     )
 
     parser = argparse.ArgumentParser(description="Map running QEMU/KVM VM IPs to AdGuard Home rewrites via YAML.")
-    parser.add_argument("-c", "--config", required=True, help="Path to config.yaml file")
+
+    parser.add_argument("-c", "--config", default="/etc/km2.yaml", help="Path to config file")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
     parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
+
     args = parser.parse_args()
 
     if not os.path.exists(args.config):
