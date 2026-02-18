@@ -29,18 +29,17 @@ consul_version: 1.22.3
 
 consul_datacenter: dc1
 
-consul_gossip_key: "{{ vault_consul_gossip_key }}"
-
-consul_retry_join_hosts:
-  # TODO: dynamically find out Consul server IPs
-  - 192.168.3.121  # nomad-server-01
-
 consul_node_type: client
 consul_client_addr: 127.0.0.1
 
 # Avoid errors with multiple private IPs (e.g. when Docker is installed)
 consul_bind_addr: >-
   {{ '{{' }} GetInterfaceIP \"{{ ansible_facts.default_ipv4.interface }}\" {{ '}}' }}
+
+consul_gossip_key: "{{ vault_consul_gossip_key }}"
+
+consul_retry_join_hosts:
+  - nomad-servers.home.flaudisio.cloud
 
 consul_acl_enabled: true
 consul_acl_tokens_default: "{{ vault_consul_acl_tokens_default }}"
