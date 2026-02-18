@@ -186,21 +186,33 @@ caddy_config: |
     }
   }
 
-  # Services
-  http://*.flaudisio.com,
-  http://*.flaudisio.cloud,
-  http://*.home.flaudisio.cloud
+  # Traefik dashboard
+  http://traefik.home.flaudisio.cloud
   {
     reverse_proxy {
-      to 192.168.3.141:8080 # traefik @ nomad-client-01
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     8090 # Traefik API entrypoint
+        refresh  1m
+        versions ipv4
+      }
     }
   }
 
-  # Temporary / test sites
-
-  http://torrent.home.flaudisio.cloud
+  # Applications
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.app.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
   {
-    reverse_proxy http://127.0.0.1:9091 # Transmission
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     80 # Traefik web entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
   }
 
 # ------------------------------------------------------------------------------
