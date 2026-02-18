@@ -151,7 +151,6 @@ km2_rules:
 # caddy
 # ------------------------------------------------------------------------------
 
-# yamllint disable rule:line-length
 caddy_config: |
   # WireGuard Portal
   {{ wg_portal_web_external_url }}
@@ -183,35 +182,6 @@ caddy_config: |
       to 192.168.3.121:4646 # nomad-server-01
 
       health_uri /v1/status/peers
-    }
-  }
-
-  # Traefik dashboard
-  http://traefik.home.flaudisio.cloud
-  {
-    reverse_proxy {
-      dynamic a {
-        name     nomad-clients.home.flaudisio.cloud
-        port     8090 # Traefik API entrypoint
-        refresh  1m
-        versions ipv4
-      }
-    }
-  }
-
-  # Applications
-  http://*.flaudisio.com,
-  http://*.flaudisio.cloud,
-  http://*.app.flaudisio.cloud,
-  http://*.home.flaudisio.cloud
-  {
-    reverse_proxy {
-      dynamic a {
-        name     nomad-clients.home.flaudisio.cloud
-        port     80 # Traefik web entrypoint
-        refresh  1m
-        versions ipv4
-      }
     }
   }
 
