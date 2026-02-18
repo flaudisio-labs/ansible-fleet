@@ -1,0 +1,14 @@
+# {{ ansible_managed  }}
+
+[Unit]
+Description="Sync KVM/QEMU IP addresses to AdGuard Home"
+After=network.target libvirtd.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/tmp
+# We include --prune to keep AdGuard clean automatically
+ExecStart={{ km2_script_path }} --config {{ km2_config_file }} --prune
+StandardOutput=append:{{ km2_log_file }}
+StandardError=append:{{ km2_log_file }}

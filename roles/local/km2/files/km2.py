@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+
+import argparse
+import subprocess
+import re
+import sys
+import os
+import requests
+import logging
+from requests.auth import HTTPBasicAuth
+
+try:
+    import yaml
+except ImportError:
+    print("Error: PyYAML is not installed. Please install it using: pip install PyYAML", file=sys.stderr)
+    sys.exit(1)
+
+# Global IP cache to avoid querying virsh repeatedly for the same VM across multiple rules
+IP_CACHE = {}
+
+def get_running_vms():
+    """Returns a list of all currently running VMs via virsh."""
+    try:
+        result = subprocess.run(
+            ["virsh", "list", "--name", "--state-running"],
+            capture_output=True, text=True, check=True
+        )
+        return [name.strip() for name in result.stdout.splitlines() if name.strip()]
+    except subprocess.CalledProcessError as e:
+        logging.error(f"Error executing virsh: {e.stderr}")
+        sys.exit(1)
+
+def get_vm_ip(vm_name):
+    """Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache."""
+    if vm_name in IP_CACHE:
+        return IP_CACHE[vm_name]
+
+    try:
+        result = subprocess.run(
+            ["virsh", "-q", "domifaddr", vm_name, "--source", "agent"],
+            capture_output=True, text=True, check=True
+        )
+
+        ignore_iface = re.compile(r"^(lo|docker.*|veth.*|br-.*|virbr.*|cni.*|flannel.*)$")
+        current_iface = None
+
+        for line in result.stdout.splitlines():
+            parts = line.split()
+            if len(parts) >= 3:
+                if parts[0] != "-":
+                    current_iface = parts[0]
+
+                proto = parts[-2]
+                addr_cidr = parts[-1]
+
+                if not current_iface or ignore_iface.match(current_iface):
+                    continue
+
+                if proto == "ipv4":
+                    ip = addr_cidr.split("/")[0]
+                    IP_CACHE[vm_name] = ip
+                    return ip
+
+        IP_CACHE[vm_name] = None
+        return None
+
+    except subprocess.CalledProcessError:
+        logging.warning(f"Could not fetch agent interfaces for {vm_name}.")
+        IP_CACHE[vm_name] = None
+        return None
+
+def get_existing_rewrites(adguard_url, auth):
+    """Fetches the list of existing DNS rewrites from AdGuard Home."""
+    url = f"{adguard_url.rstrip('/')}/control/rewrite/list"
+    try:
+        response = requests.get(url, auth=auth, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+
+        if isinstance(data, list):
+            return data
+        elif isinstance(data, dict):
+            for key, value in data.items():
+                if isinstance(value, list):
+                    return value
+        return []
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Failed to fetch existing AdGuard rewrites. Aborting: {e}")
+        sys.exit(1)
+
+def check_only_if_conditions(commands, vm_name, ip):
+    """
+    Executes a list of shell commands.
+    Returns True if ALL commands return a 0 exit code (success),
+    or if the commands list is empty.
+    """
+    if not commands:
+        return True
+
+    for cmd_template in commands:
+        # Support substituting both ${ip} and ${name} in the command
+        cmd = cmd_template.replace("${ip}", ip).replace("${name}", vm_name)
+        try:
+            result = subprocess.run(
+                cmd,
+                shell=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+
+            # ALL commands must have a return code == 0 (success).
+            # Therefore, if any command returns != 0, the condition fails.
+            if result.returncode != 0:
+                logging.debug(f"Command failed with exit code {result.returncode}: {cmd}")
+                return False
+
+        except Exception as e:
+            logging.error(f"Error executing only_if command '{cmd}': {e}")
+            return False
+
+    return True
+
+def add_rewrite(adguard_url, auth, domain, ip, dry_run):
+    """Helper to add a rewrite rule to AdGuard."""
+    if dry_run:
+        logging.info(f"Dry-run: Would ADD rule: {domain} -> {ip}")
+        return
+
+    url = f"{adguard_url.rstrip('/')}/control/rewrite/add"
+    payload = {"domain": domain, "answer": ip}
+    try:
+        resp = requests.post(url, json=payload, auth=auth, timeout=10)
+        if resp.status_code == 200:
+            logging.info(f"Success: Added {domain} -> {ip}")
+        else:
+            logging.error(f"Failed to add {domain} -> {ip}. Status: {resp.status_code}, Error: {resp.text}")
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Failed to reach AdGuard API during addition: {e}")
+
+def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
+    """Helper to delete a rewrite rule from AdGuard."""
+    if dry_run:
+        logging.info(f"Dry-run: Would DELETE rule: {domain} -> {ip}")
+        return
+
+    url = f"{adguard_url.rstrip('/')}/control/rewrite/delete"
+    payload = {"domain": domain, "answer": ip}
+    try:
+        resp = requests.post(url, json=payload, auth=auth, timeout=10)
+        if resp.status_code == 200:
+            logging.info(f"Deleted rule: {domain} -> {ip}")
+        else:
+            logging.error(f"Failed to delete {domain} -> {ip}. Status: {resp.status_code}")
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Failed to reach AdGuard API during deletion: {e}")
+
+def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
+    """Processes a single YAML rule block."""
+    rule_name = rule.get("name", "Unnamed Rule")
+    pattern_str = rule.get("filter", ".*")
+    record_template = rule.get("record", "")
+    is_group = rule.get("group", False)
+    only_if_cmds = rule.get("only_if", [])
+
+    if not record_template:
+        logging.warning(f"Rule '{rule_name}' is missing a 'record' template. Skipping.")
+        return
+
+    try:
+        pattern = re.compile(pattern_str)
+    except re.error as e:
+        logging.error(f"Rule '{rule_name}' has an invalid regex filter: {e}")
+        return
+
+    logging.info(f"--- Evaluating Rule: {rule_name} ---")
+    matched_vms = [vm for vm in running_vms if pattern.search(vm)]
+
+    if is_group:
+        # --- GROUP LOGIC (Multiple IPs per Domain) ---
+        domain = record_template
+        expected_ips = set()
+
+        for vm in matched_vms:
+            ip = get_vm_ip(vm)
+            if ip:
+                if check_only_if_conditions(only_if_cmds, vm, ip):
+                    expected_ips.add(ip)
+                else:
+                    logging.info(f"[{rule_name}] Skipped {vm}: only_if condition failed.")
+            else:
+                logging.warning(f"[{rule_name}] Skipped {vm}: No valid external IPv4 found.")
+
+        current_ips = set(r.get("answer") for r in existing_rewrites if r.get("domain") == domain)
+
+        for ip in expected_ips - current_ips:
+            add_rewrite(adguard_url, auth, domain, ip, args.dry_run)
+
+        if args.prune:
+            for stale_ip in current_ips - expected_ips:
+                delete_rewrite(adguard_url, auth, domain, stale_ip, args.dry_run)
+
+    else:
+        # --- INDIVIDUAL LOGIC (One IP per Domain) ---
+        managed_domains = set()
+
+        for vm in matched_vms:
+            ip = get_vm_ip(vm)
+            if not ip:
+                logging.warning(f"[{rule_name}] Skipped {vm}: No valid external IPv4 found.")
+                continue
+
+            if not check_only_if_conditions(only_if_cmds, vm, ip):
+                logging.info(f"[{rule_name}] Skipped {vm}: only_if condition failed.")
+                continue
+
+            domain = record_template.replace("${name}", vm)
+            managed_domains.add(domain)
+
+            current_ips = set(r.get("answer") for r in existing_rewrites if r.get("domain") == domain)
+
+            if ip not in current_ips:
+                add_rewrite(adguard_url, auth, domain, ip, args.dry_run)
+
+            for wrong_ip in current_ips - {ip}:
+                delete_rewrite(adguard_url, auth, domain, wrong_ip, args.dry_run)
+
+        if args.prune:
+            escaped_template = re.escape(record_template)
+            if r"\$\{name\}" in escaped_template:
+                regex_str = "^" + escaped_template.replace(r"\$\{name\}", r"(.*)") + "$"
+            else:
+                regex_str = "^" + escaped_template + "$"
+
+            domain_regex = re.compile(regex_str)
+
+            for r in existing_rewrites:
+                r_domain = r.get("domain", "")
+                r_ip = r.get("answer", "")
+
+                match = domain_regex.match(r_domain)
+                if match:
+                    extracted_name = match.group(1) if domain_regex.groups > 0 else ""
+                    if (not extracted_name or pattern.search(extracted_name)):
+                        if r_domain not in managed_domains:
+                            delete_rewrite(adguard_url, auth, r_domain, r_ip, args.dry_run)
+
+def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S"
+    )
+
+    parser = argparse.ArgumentParser(description="Map running QEMU/KVM VM IPs to AdGuard Home rewrites via YAML.")
+    parser.add_argument("-c", "--config", required=True, help="Path to config.yaml file")
+    parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
+    parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
+    args = parser.parse_args()
+
+    if not os.path.exists(args.config):
+        logging.error(f"Config file not found: {args.config}")
+        sys.exit(1)
+
+    try:
+        with open(args.config, "r") as f:
+            config = yaml.safe_load(f)
+    except yaml.YAMLError as e:
+        logging.error(f"Failed to parse YAML file: {e}")
+        sys.exit(1)
+
+    adguard_cfg = config.get("adguard", {})
+    adguard_url = adguard_cfg.get("host")
+    adguard_user = adguard_cfg.get("user")
+    adguard_pass = adguard_cfg.get("pass")
+
+    if not adguard_url:
+        logging.error("Missing 'adguard.host' in the configuration file.")
+        sys.exit(1)
+
+    rules = config.get("rules", [])
+    if not rules:
+        logging.warning("No 'rules' defined in the configuration file. Exiting.")
+        sys.exit(0)
+
+    auth = HTTPBasicAuth(adguard_user, adguard_pass) if adguard_user and adguard_pass else None
+
+    running_vms = get_running_vms()
+    existing_rewrites = get_existing_rewrites(adguard_url, auth)
+
+    for rule in rules:
+        process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args)
+
+if __name__ == "__main__":
+    main()

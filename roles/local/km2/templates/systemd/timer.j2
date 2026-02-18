@@ -1,0 +1,14 @@
+# {{ ansible_managed  }}
+
+[Unit]
+Description="Run KM2 regularly"
+
+[Timer]
+OnBootSec=1min
+OnCalendar={{ km2_timer_schedule }} {{ km2_timer_timezone }}
+
+# If the machine was off during a scheduled run, run it immediately on boot
+Persistent=true
+
+[Install]
+WantedBy=timers.target
