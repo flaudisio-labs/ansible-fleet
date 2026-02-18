@@ -72,7 +72,7 @@ base_enable_docker_prune: false
 
 base_docker_prune_cron_name: docker-prune
 base_docker_prune_cron_minute: "15"
-base_docker_prune_cron_hour: "*"
+base_docker_prune_cron_hour: "03"
 base_docker_prune_cron_day: "*"
 base_docker_prune_cron_month: "*"
 base_docker_prune_cron_weekday: "*"
