@@ -161,7 +161,7 @@ caddy_config: |
   # Downloads
   http://downloads.home.flaudisio.cloud
   {
-    root * "{{ filesystem_mountpoint }}/downloads"
+    root * {{ filesystem_mountpoint }}/downloads
     file_server browse
   }
 
@@ -169,9 +169,14 @@ caddy_config: |
   http://consul.home.flaudisio.cloud
   {
     reverse_proxy {
-      to 192.168.3.121:8500 # nomad-server-01
+      dynamic a {
+        name     nomad-servers.home.flaudisio.cloud
+        port     8500 # Consul HTTP
+        refresh  1m
+        versions ipv4
+      }
 
-      health_uri /v1/status/peers
+      lb_policy cookie
     }
   }
 
@@ -179,9 +184,14 @@ caddy_config: |
   http://nomad.home.flaudisio.cloud
   {
     reverse_proxy {
-      to 192.168.3.121:4646 # nomad-server-01
+      dynamic a {
+        name     nomad-servers.home.flaudisio.cloud
+        port     4646 # Nomad HTTP
+        refresh  1m
+        versions ipv4
+      }
 
-      health_uri /v1/status/peers
+      lb_policy cookie
     }
   }
 
