@@ -125,6 +125,29 @@ kvm_users:
   - ubuntu
 
 # ------------------------------------------------------------------------------
+# km2
+# ------------------------------------------------------------------------------
+
+km2_adguard_host: http://127.0.0.1:8087
+km2_adguard_user: "{{ vault_km2_adguard_user }}"
+km2_adguard_pass: "{{ vault_km2_adguard_pass }}"
+
+km2_rules:
+  - name: VM records
+    filter: .*
+    record: ${name}.vm.home.flaudisio.cloud
+  - name: Nomad servers
+    filter: ^nomad-server-
+    record: nomad-servers.home.flaudisio.cloud
+    group: true
+  - name: Nomad clients
+    filter: ^nomad-client-
+    record: nomad-clients.home.flaudisio.cloud
+    group: true
+    only_if:
+      - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
+
+# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
@@ -163,21 +186,33 @@ caddy_config: |
     }
   }
 
-  # Services
-  http://*.flaudisio.com,
-  http://*.flaudisio.cloud,
-  http://*.home.flaudisio.cloud
+  # Traefik dashboard
+  http://traefik.home.flaudisio.cloud
   {
     reverse_proxy {
-      to 192.168.3.141:8080 # traefik @ nomad-client-01
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     8090 # Traefik API entrypoint
+        refresh  1m
+        versions ipv4
+      }
     }
   }
 
-  # Temporary / test sites
-
-  http://torrent.home.flaudisio.cloud
+  # Applications
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.app.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
   {
-    reverse_proxy http://127.0.0.1:9091 # Transmission
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     80 # Traefik web entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
   }
 
 # ------------------------------------------------------------------------------

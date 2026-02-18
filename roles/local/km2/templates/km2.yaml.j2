@@ -1,0 +1,7 @@
+---
+adguard:
+  host: "{{ km2_adguard_host }}"
+  user: "{{ km2_adguard_user }}"
+  pass: "{{ km2_adguard_pass }}"
+
+{{ {"rules": km2_rules} | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}

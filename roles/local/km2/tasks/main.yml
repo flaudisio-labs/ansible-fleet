@@ -1,0 +1,58 @@
+---
+- name: Install script
+  ansible.builtin.copy:
+    src: km2.py
+    dest: "{{ km2_script_path }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Ensure log directory exists
+  ansible.builtin.file:
+    path: "{{ km2_log_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Create logrotate configuration
+  ansible.builtin.template:
+    src: logrotate/km2.j2
+    dest: /etc/logrotate.d/{{ km2_timer_name }}
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+
+- name: Create config file
+  ansible.builtin.template:
+    src: km2.yaml.j2
+    dest: "{{ km2_config_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    lstrip_blocks: true
+  no_log: "{{ ansible_verbosity < 3 }}"
+
+- name: Create systemd service and timer
+  ansible.builtin.template:
+    src: systemd/{{ item }}.j2
+    dest: /etc/systemd/system/{{ km2_timer_name }}.{{ item }}
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  loop:
+    - service
+    - timer
+  notify: km2 - systemd daemon-reload
+
+- name: Ensure desired systemd timer enabled status
+  ansible.builtin.systemd_service:
+    name: "{{ km2_timer_name }}.timer"
+    enabled: "{{ km2_enabled | bool }}"
+
+- name: Ensure systemd timer is {{ km2_timer_state }}
+  ansible.builtin.systemd_service:
+    name: "{{ km2_timer_name }}.timer"
+    state: "{{ km2_timer_state }}"
