@@ -125,6 +125,29 @@ kvm_users:
   - ubuntu
 
 # ------------------------------------------------------------------------------
+# km2
+# ------------------------------------------------------------------------------
+
+km2_adguard_host: http://127.0.0.1:8087
+km2_adguard_user: "{{ vault_km2_adguard_user }}"
+km2_adguard_pass: "{{ vault_km2_adguard_pass }}"
+
+km2_rules:
+  - name: VM records
+    filter: .*
+    record: ${name}.vm.home.flaudisio.cloud
+  - name: Nomad servers
+    filter: ^nomad-server-
+    record: nomad-servers.home.flaudisio.cloud
+    group: true
+  - name: Nomad clients
+    filter: ^nomad-client-
+    record: nomad-clients.home.flaudisio.cloud
+    group: true
+    only_if:
+      - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
+
+# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 

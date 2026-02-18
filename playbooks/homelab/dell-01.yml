@@ -19,6 +19,8 @@
       tags: [wg-portal]
     - role: kvm
       tags: [kvm]
+    - role: km2
+      tags: [km2]
     - role: caddy
       tags: [caddy]
     - role: restic
