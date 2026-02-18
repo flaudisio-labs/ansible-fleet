@@ -44,19 +44,3 @@ nomad_consul_token: "{{ vault_nomad_consul_token }}"
 nomad_bootstrap_expect: 1
 
 nomad_acl_enabled: true
-
-# ------------------------------------------------------------------------------
-# hashibackup
-# ------------------------------------------------------------------------------
-
-hashibackup_enabled: true
-
-hashibackup_data_dir: "{{ filesystem_mountpoint }}/hashibackup"
-
-hashibackup_consul_token: "{{ vault_hashibackup_consul_token }}"
-hashibackup_nomad_token: "{{ vault_hashibackup_nomad_token }}"
-
-hashibackup_enable_retention_policy: true
-hashibackup_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
-
-hashibackup_timer_schedule: "*:0/15"  # Every 15 minutes
