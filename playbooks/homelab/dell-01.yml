@@ -23,6 +23,8 @@
       tags: [km2]
     - role: caddy
       tags: [caddy]
+    - role: aws-cli
+      tags: [aws-cli]
     - role: restic
       tags: [restic]
     - role: resticprofile
