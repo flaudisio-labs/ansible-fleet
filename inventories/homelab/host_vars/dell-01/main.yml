@@ -150,6 +150,10 @@ km2_rules:
   - name: VM records
     filter: .*
     record: ${name}.vm.home.flaudisio.cloud
+  - name: Monitoring
+    filter: ^monitoring-
+    record: monitoring.home.flaudisio.cloud
+    group: true
   - name: Nomad servers
     filter: ^nomad-server-
     record: nomad-servers.home.flaudisio.cloud
