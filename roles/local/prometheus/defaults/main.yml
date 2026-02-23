@@ -1,0 +1,60 @@
+---
+prometheus_version: 3.9.1
+
+prometheus_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
+
+prometheus_dl_url: >-
+  https://github.com/prometheus/prometheus/releases/download/v{{ prometheus_version }}/prometheus-{{ prometheus_version }}.linux-{{ prometheus_dl_arch }}.tar.gz
+
+prometheus_system_user: prometheus
+prometheus_system_group: prometheus
+
+prometheus_bin_dir: /usr/local/bin
+prometheus_binaries:
+  - prometheus
+  - promtool
+
+prometheus_db_dir: /var/lib/prometheus
+
+prometheus_config_dir: /etc/prometheus
+prometheus_config_file: "{{ prometheus_config_dir }}/prometheus.yml"
+
+prometheus_service_file: /etc/systemd/system/prometheus.service
+prometheus_service_stop_timeout: 600s
+
+prometheus_storage_retention: 30d
+prometheus_storage_retention_size: 0
+
+prometheus_web_listen_address: 0.0.0.0:9090
+prometheus_web_external_url: ""
+
+prometheus_global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+
+prometheus_alertmanagers: []
+# prometheus_alertmanagers:
+#   - scheme: https
+#     path_prefix: alertmanager/
+#     basic_auth:
+#       username: user
+#       password: pass
+#     static_configs:
+#       - targets:
+#           - 127.0.0.1:9093
+#     proxy_url: 127.0.0.2
+
+prometheus_alert_relabel_configs: []
+# prometheus_alert_relabel_configs:
+#   - action: labeldrop
+#     regex: replica
+
+prometheus_scrape_configs:
+  - job_name: prometheus
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - localhost:9090
+        labels:
+          app: prometheus

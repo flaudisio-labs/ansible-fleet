@@ -1,0 +1,43 @@
+# {{ ansible_managed }}
+
+[Unit]
+Description=Prometheus
+After=network-online.target
+After=local-fs.target
+Requires=local-fs.target
+
+[Service]
+Type=simple
+Environment="GOMAXPROCS={{ ansible_facts.processor_vcpus | default(ansible_facts.processor_count) }}"
+User={{ prometheus_system_user }}
+Group={{ prometheus_system_group }}
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStart={{ prometheus_bin_dir }}/prometheus \
+  --storage.tsdb.path={{ prometheus_db_dir }} \
+  --storage.tsdb.retention.time={{ prometheus_storage_retention }} \
+  --storage.tsdb.retention.size={{ prometheus_storage_retention_size }} \
+  --web.listen-address={{ prometheus_web_listen_address }} \
+  --web.external-url={{ prometheus_web_external_url }} \
+  --config.file={{ prometheus_config_file }}
+Restart=always
+CapabilityBoundingSet=CAP_SET_UID
+LimitNOFILE=65000
+LockPersonality=true
+NoNewPrivileges=true
+MemoryDenyWriteExecute=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+RemoveIPC=true
+RestrictSUIDSGID=true
+ReadWritePaths={{ prometheus_db_dir }}
+PrivateUsers=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+SyslogIdentifier=prometheus
+TimeoutStopSec={{ prometheus_service_stop_timeout }}
+
+[Install]
+WantedBy=multi-user.target
