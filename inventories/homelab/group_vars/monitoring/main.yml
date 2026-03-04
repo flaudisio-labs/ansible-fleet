@@ -20,11 +20,32 @@ __rp_extra_backup_dirs:
 loki_version: 3.6.6
 
 # ------------------------------------------------------------------------------
+# alertmanager
+# ------------------------------------------------------------------------------
+
+alertmanager_version: 0.31.1
+
+alertmanager_receivers:
+  - name: telegram
+    telegram_configs:
+      - send_resolved: true
+        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+
+alertmanager_route:
+  receiver: telegram
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+  group_by: [alertname, cluster]
+
+# ------------------------------------------------------------------------------
 # prometheus
 # ------------------------------------------------------------------------------
 
 prometheus_version: 3.9.1
 
+prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
 prometheus_web_enable_remote_write_receiver: true
 
 # Metrics will be scraped by Alloy
@@ -32,6 +53,11 @@ prometheus_scrape_configs: []
 
 prometheus_config_flags_extra:
   - --web.enable-admin-api
+
+prometheus_alertmanagers:
+  - static_configs:
+      - targets:
+          - localhost:9093
 
 # ------------------------------------------------------------------------------
 # grafana

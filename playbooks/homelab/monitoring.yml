@@ -11,6 +11,8 @@
       tags: [resticprofile]
     - role: grafana.grafana.loki
       tags: [loki]
+    - role: prometheus.prometheus.alertmanager
+      tags: [alertmanager]
     - role: prometheus
       tags: [prometheus]
     - role: grafana.grafana.grafana
