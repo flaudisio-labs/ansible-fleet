@@ -21,6 +21,9 @@ ExecStart={{ prometheus_bin_dir }}/prometheus \
   {% if prometheus_web_enable_remote_write_receiver | bool %}
   --web.enable-remote-write-receiver \
   {% endif %}
+  {% for flag in prometheus_config_flags_extra %}
+  {{ flag }} \
+  {% endfor %}
   --config.file={{ prometheus_config_file }}
 Restart=always
 CapabilityBoundingSet=CAP_SET_UID

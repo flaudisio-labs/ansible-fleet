@@ -29,6 +29,11 @@ prometheus_web_listen_address: 0.0.0.0:9090
 prometheus_web_external_url: ""
 prometheus_web_enable_remote_write_receiver: false
 
+prometheus_config_flags_extra: []
+# prometheus_config_flags_extra:
+#   - --web.enable-admin-api
+#   - --alertmanager.timeout=10s
+
 prometheus_global:
   scrape_interval: 15s
   scrape_timeout: 10s
