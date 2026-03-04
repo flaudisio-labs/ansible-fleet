@@ -43,6 +43,14 @@ limits {
   rpc_max_conns_per_client  = {{ nomad_limits_rpc_max_conns_per_client }}
 }
 
+telemetry {
+  collection_interval        = "{{ nomad_telemetry_collection_interval }}"
+  disable_hostname           = {{ nomad_telemetry_disable_hostname | bool | string | lower }}
+  publish_allocation_metrics = {{ nomad_telemetry_publish_allocation_metrics | bool | string | lower }}
+  publish_node_metrics       = {{ nomad_telemetry_publish_node_metrics | bool | string | lower }}
+  prometheus_metrics         = {{ nomad_telemetry_prometheus_metrics | bool | string | lower }}
+}
+
 {% if nomad_enable_server | bool %}
 # ------------------------------------------------------------------------------
 # SERVER CONFIGURATION
