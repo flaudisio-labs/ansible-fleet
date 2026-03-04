@@ -9,3 +9,9 @@
     name: prometheus
     state: restarted
   listen: prometheus - restart service
+
+- name: Reload Prometheus
+  ansible.builtin.service:
+    name: prometheus
+    state: reloaded
+  listen: prometheus - reload service

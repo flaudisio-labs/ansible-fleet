@@ -4,6 +4,11 @@
 global:
   {{ prometheus_global | to_nice_yaml(indent=2, sort_keys=False) | indent(2) | trim }}
 
+rule_files:
+  - {{ prometheus_config_dir }}/rules/*.yml
+  - {{ prometheus_config_dir }}/rules/*.yaml
+  - {{ prometheus_config_dir }}/rules/*.rules
+
 alerting:
   {% if prometheus_alertmanagers | length > 0 %}
   alertmanagers:
