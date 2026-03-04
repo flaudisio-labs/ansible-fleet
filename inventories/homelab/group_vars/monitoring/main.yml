@@ -102,3 +102,38 @@ alloy_config: |
     scrape_interval = "10s"
     scrape_timeout  = "2s"
   }
+
+  // METRICS - NOMAD
+  // Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics#create-and-run-a-prometheus-job
+  discovery.consul "nomad_instances" {
+    server = "http://consul.home.flaudisio.cloud"
+    token  = "{{ vault_alloy_config_consul_token }}"
+
+    services = ["nomad", "nomad-client"]
+  }
+
+  discovery.relabel "nomad_instances" {
+    targets = discovery.consul.nomad_instances.targets
+
+    rule {
+      source_labels = ["__meta_consul_tags"]
+      regex         = ".*http.*"
+      action        = "keep"
+    }
+
+    rule {
+      target_label = "job"
+      replacement  = "nomad_metrics"
+    }
+  }
+
+  prometheus.scrape "nomad" {
+    targets      = discovery.relabel.nomad_instances.output
+    metrics_path = "/v1/metrics"
+    params       = { format = ["prometheus"] }
+
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    scrape_interval = "10s"
+    scrape_timeout  = "2s"
+  }
