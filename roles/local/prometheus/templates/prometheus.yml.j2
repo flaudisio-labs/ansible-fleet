@@ -2,17 +2,17 @@
 # http://prometheus.io/docs/operating/configuration/
 
 global:
-  {{ prometheus_global | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+  {{ prometheus_global | to_nice_yaml(indent=2, sort_keys=False) | indent(2) | trim }}
 
 alerting:
   {% if prometheus_alertmanagers | length > 0 %}
   alertmanagers:
-    {{ prometheus_alertmanagers | to_nice_yaml(indent=2, sort_keys=False) | indent(4) }}
+    {{ prometheus_alertmanagers | to_nice_yaml(indent=2, sort_keys=False) | indent(4) | trim }}
   {% endif %}
   {% if prometheus_alert_relabel_configs | length > 0 %}
   alert_relabel_configs:
-    {{ prometheus_alert_relabel_configs | to_nice_yaml(indent=2, sort_keys=False) | indent(4) }}
+    {{ prometheus_alert_relabel_configs | to_nice_yaml(indent=2, sort_keys=False) | indent(4) | trim }}
   {% endif %}
 
 scrape_configs:
-  {{ prometheus_scrape_configs | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+  {{ prometheus_scrape_configs | to_nice_yaml(indent=2, sort_keys=False) | indent(2) | trim }}
