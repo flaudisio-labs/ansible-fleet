@@ -26,6 +26,9 @@ consul_acl_enabled: true
 consul_acl_tokens_default: "{{ vault_consul_acl_tokens_default }}"
 consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
 
+consul_telemetry_disable_hostname: true
+consul_telemetry_prometheus_retention_time: 8h
+
 # ------------------------------------------------------------------------------
 # nomad
 # ------------------------------------------------------------------------------
