@@ -1,0 +1,11 @@
+---
+- name: Deploy monitoring hosts
+  hosts: monitoring
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: restic
+      tags: [restic]
+    - role: resticprofile
+      tags: [resticprofile]
