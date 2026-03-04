@@ -9,3 +9,5 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
+    - role: grafana.grafana.alloy
+      tags: [alloy]

@@ -15,3 +15,5 @@
       tags: [prometheus]
     - role: grafana.grafana.grafana
       tags: [grafana]
+    - role: grafana.grafana.alloy
+      tags: [alloy]

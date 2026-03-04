@@ -44,3 +44,15 @@ nomad_consul_token: "{{ vault_nomad_consul_token }}"
 nomad_bootstrap_expect: 1
 
 nomad_acl_enabled: true
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+alloy_version: 1.13.2
+
+alloy_config: |
+  {{ __cm_alloy_metrics_common }}
+  {{ __cm_alloy_metrics_node_exporter }}
+  {{ __cm_alloy_logs_common }}
+  {{ __cm_alloy_logs_systemd_journal }}

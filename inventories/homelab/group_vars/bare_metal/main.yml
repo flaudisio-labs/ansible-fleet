@@ -1,4 +1,8 @@
 ---
+# ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
 base_apt_extra_packages:
   - bash-completion
   - bind9-dnsutils
@@ -19,3 +23,15 @@ base_apt_extra_packages:
   - tmux
   - tree
   - vim
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+alloy_version: 1.13.2
+
+alloy_config: |
+  {{ __cm_alloy_metrics_common }}
+  {{ __cm_alloy_metrics_node_exporter }}
+  {{ __cm_alloy_logs_common }}
+  {{ __cm_alloy_logs_systemd_journal }}
