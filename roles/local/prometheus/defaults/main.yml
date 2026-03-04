@@ -27,6 +27,7 @@ prometheus_storage_retention_size: 0
 
 prometheus_web_listen_address: 0.0.0.0:9090
 prometheus_web_external_url: ""
+prometheus_web_enable_remote_write_receiver: false
 
 prometheus_global:
   scrape_interval: 15s
