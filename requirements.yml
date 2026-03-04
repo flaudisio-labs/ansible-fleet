@@ -8,6 +8,8 @@ collections:
     version: ">=3.0,<4.0"
   - name: community.docker
     version: ">=5.0,<6.0"
+  - name: grafana.grafana
+    version: 6.0.6
 
 roles:
   - src: geerlingguy.docker
