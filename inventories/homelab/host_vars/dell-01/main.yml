@@ -61,28 +61,42 @@ filesystem_mode: "0755"
 # ------------------------------------------------------------------------------
 
 utils_create_folders:
-  - path: "{{ filesystem_mountpoint }}/syncthing"
-    owner: "1500"  # Syncthing image UID
-    group: "1500"
   - path: "{{ filesystem_mountpoint }}/downloads"
     owner: "1000"
     group: "1000"
-  - "{{ filesystem_mountpoint }}/hashibackup"
+  - path: "{{ filesystem_mountpoint }}/hashibackup"
+    owner: "555"
+    group: "555"
+    mode: "0700"
   - "{{ filesystem_mountpoint }}/n8n"
   - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
-    owner: "1000"  # n8n image UID
+    owner: "1000"
     group: "1000"
+  - path: "{{ filesystem_mountpoint }}/syncthing"
+    owner: "1500"
+    group: "1500"
+  - path: "{{ filesystem_mountpoint }}/transmission/config"
+    owner: "1001"
+    group: "1001"
+  - path: "{{ filesystem_mountpoint }}/transmission/downloads"
+    owner: "1001"
+    group: "1001"
 
 # ------------------------------------------------------------------------------
 # nfs
 # ------------------------------------------------------------------------------
 
 nfs_exports:
-  - "{{ filesystem_mountpoint }}/hashibackup        192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/syncthing          192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/restic-server      192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/n8n/n8n-data       192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/n8n/postgres-data  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  # Internal storage
+  - "{{ filesystem_mountpoint }}/hashibackup             192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/n8n-data            192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/n8n/postgres-data       192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/restic-server           192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/syncthing               192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/transmission/config     192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/transmission/downloads  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  # External storage
+  - /external-storage/storage-03  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)
 
 # ------------------------------------------------------------------------------
 # adguard-home
