@@ -82,19 +82,13 @@ alloy_systemd_override: |
   [Service]
   User=root
 
-alloy_env_file_vars:
-  # Allow remote live debugging
-  CUSTOM_ARGS: --server.http.listen-addr=0.0.0.0:12345 --disable-reporting
-
 alloy_config: |
   {{ __cm_alloy_metrics_common }}
   {{ __cm_alloy_metrics_node_exporter }}
   {{ __cm_alloy_logs_common }}
   {{ __cm_alloy_logs_systemd_journal }}
 
-  livedebugging {
-    enabled = true
-  }
+  {{ __cm_alloy_livedebugging }}
 
   // LOGS - DOCKER
   discovery.docker "local" {

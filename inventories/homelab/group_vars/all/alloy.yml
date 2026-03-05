@@ -1,7 +1,12 @@
 ---
 alloy_env_file_vars:
-  # Ref: https://grafana.com/docs/alloy/latest/data-collection/
-  CUSTOM_ARGS: --disable-reporting
+  # Allow remote live debugging & disable data collection
+  CUSTOM_ARGS: --server.http.listen-addr=0.0.0.0:12345 --disable-reporting
+
+__cm_alloy_livedebugging: |
+  livedebugging {
+    enabled = true
+  }
 
 __cm_alloy_metrics_common: |
   // METRICS - COMMON
