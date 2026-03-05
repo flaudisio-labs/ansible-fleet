@@ -14,6 +14,7 @@
     owner: root
     group: root
     mode: "0755"
+  when: km2_log_to_file | bool
 
 - name: Create logrotate configuration
   ansible.builtin.template:
@@ -23,6 +24,7 @@
     group: root
     mode: "0644"
     lstrip_blocks: true
+  when: km2_log_to_file | bool
 
 - name: Create config file
   ansible.builtin.template:

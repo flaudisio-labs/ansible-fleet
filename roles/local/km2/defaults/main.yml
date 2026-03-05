@@ -3,8 +3,10 @@ km2_enabled: true
 
 km2_script_path: /usr/local/bin/km2
 km2_config_file: /etc/km2.yaml
+
 km2_log_dir: /var/log/km2
 km2_log_file: "{{ km2_log_dir }}/km2.log"
+km2_log_to_file: false
 
 km2_adguard_host: http://localhost:8080
 km2_adguard_user: ""
