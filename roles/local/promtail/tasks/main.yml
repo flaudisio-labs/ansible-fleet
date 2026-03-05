@@ -51,7 +51,7 @@
     group: root
     mode: "0600"
     lstrip_blocks: true
-    validate: promtail -config.file %s -check-syntax
+    validate: "{{ promtail_bin_path }} -config.file %s -check-syntax"
   notify: promtail - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: promtail:config

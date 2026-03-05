@@ -90,7 +90,7 @@
     group: "{{ _nomad_user }}"
     mode: "0600"
     lstrip_blocks: true
-    validate: nomad config validate %s
+    validate: "{{ nomad_bin_path }} config validate %s"
   notify: nomad - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: nomad:config
