@@ -1,0 +1,6 @@
+---
+- name: Nomad servers
+  ansible.builtin.import_playbook: nomad-servers.yml
+
+- name: Nomad clients
+  ansible.builtin.import_playbook: nomad-clients.yml
