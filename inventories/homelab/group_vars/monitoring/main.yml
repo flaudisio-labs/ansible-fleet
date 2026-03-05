@@ -33,6 +33,11 @@ alertmanager_receivers:
       - send_resolved: true
         bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
         chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+  - name: telegram-fire-once
+    telegram_configs:
+      - send_resolved: false
+        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
 
 alertmanager_route:
   receiver: telegram
@@ -40,6 +45,10 @@ alertmanager_route:
   group_interval: 5m
   repeat_interval: 12h
   group_by: [alertname, cluster]
+  routes:
+    - receiver: telegram-fire-once
+      matchers:
+        - fire-once = true
 
 # ------------------------------------------------------------------------------
 # prometheus
