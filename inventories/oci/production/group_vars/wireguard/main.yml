@@ -34,7 +34,7 @@ wireguard_address: 10.5.0.1/24
 # wg-portal
 # ------------------------------------------------------------------------------
 
-wg_portal_version: 2.1.2
+wg_portal_version: 2.2.1
 
 wg_portal_web_listening_address: 127.0.0.1:8123
 wg_portal_web_external_url: https://vpn-oci.corp.flaudisio.com

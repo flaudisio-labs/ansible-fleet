@@ -110,7 +110,7 @@ adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
 # wg-portal
 # ------------------------------------------------------------------------------
 
-wg_portal_version: 2.1.2
+wg_portal_version: 2.2.1
 
 wg_portal_install_wireguard: true
 
