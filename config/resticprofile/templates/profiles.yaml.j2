@@ -70,6 +70,10 @@ backblaze:
   inherit: .base
   repository: s3:{{ __rp_backblaze_endpoint }}/{{ __rp_backblaze_bucket }}/{{ __rp_hostname }}
   backup:
+    {% if __rp_backup_run_before | default([]) | length > 0 %}
+    run-before:
+      {{ __rp_backup_run_before | to_nice_yaml(indent=2, sort_keys=False) | indent(6) | trim }}
+    {% endif %}
     # Tip: systemd-analyze calendar --iterations 3 '<schedule>'
     schedule: "*:30"
   forget:
