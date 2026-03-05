@@ -24,6 +24,9 @@ loki_version: 3.6.6
 
 alertmanager_version: 0.31.1
 
+alertmanager_config_flags_extra:
+  data.retention: 120h
+
 alertmanager_receivers:
   - name: telegram
     telegram_configs:
