@@ -7,8 +7,8 @@
     group: root
     mode: "0644"
   notify:
-    - Reload Promtail daemon
-    - Restart Promtail
+    - promtail - systemd daemon-reload
+    - promtail - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:

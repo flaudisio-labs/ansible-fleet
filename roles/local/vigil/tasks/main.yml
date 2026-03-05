@@ -20,7 +20,7 @@
     group: "{{ vigil_user }}"
     mode: "0644"
     lstrip_blocks: true
-  notify: Restart Vigil
+  notify: vigil - restart service
   tags: vigil:config
 
 - name: Create environment file
@@ -30,7 +30,7 @@
     owner: root
     group: root
     mode: "0600"
-  notify: Restart Vigil
+  notify: vigil - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config
 

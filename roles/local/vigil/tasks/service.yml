@@ -7,8 +7,8 @@
     group: root
     mode: "0644"
   notify:
-    - Reload Vigil daemon
-    - Restart Vigil
+    - vigil - systemd daemon-reload
+    - vigil - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:

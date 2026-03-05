@@ -20,7 +20,7 @@
     group: root
     mode: "0644"
     validate: caddy validate --adapter caddyfile --config %s
-  notify: Restart Caddy
+  notify: caddy - restart service
   tags: caddy:config
 
 - name: Ensure service is running

@@ -40,7 +40,7 @@
     mode: "0600"
     lstrip_blocks: true
   no_log: "{{ ansible_verbosity < 3 }}"
-  notify: Restart WireGuard
+  notify: wireguard - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:
