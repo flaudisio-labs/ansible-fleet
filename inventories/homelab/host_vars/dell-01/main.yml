@@ -158,8 +158,8 @@ km2_rules:
     filter: ^nomad-client-
     record: nomad-clients.home.flaudisio.cloud
     group: true
-    only_if:
-      - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
+    # only_if:
+    #   - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
 
 # ------------------------------------------------------------------------------
 # caddy
