@@ -13,7 +13,7 @@
       tags: [loki]
     - role: prometheus.prometheus.alertmanager
       tags: [alertmanager]
-    - role: prometheus
+    - role: prometheus.prometheus.prometheus
       tags: [prometheus]
     - role: grafana.grafana.grafana
       tags: [grafana]

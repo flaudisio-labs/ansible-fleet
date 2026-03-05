@@ -46,18 +46,20 @@ alertmanager_route:
 prometheus_version: 3.9.1
 
 prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
-prometheus_web_enable_remote_write_receiver: true
+
+prometheus_config_flags_extra:
+  web.enable-admin-api:
+  web.enable-remote-write-receiver:
+
+prometheus_external_labels: {}
+
+prometheus_alertmanager_config:
+  - static_configs:
+      - targets:
+          - localhost:{{ alertmanager_web_listen_address.split(':')[1] }}
 
 # Metrics will be scraped by Alloy
 prometheus_scrape_configs: []
-
-prometheus_config_flags_extra:
-  - --web.enable-admin-api
-
-prometheus_alertmanagers:
-  - static_configs:
-      - targets:
-          - localhost:9093
 
 # ------------------------------------------------------------------------------
 # grafana
