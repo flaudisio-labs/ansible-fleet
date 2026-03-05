@@ -150,6 +150,10 @@ km2_rules:
   - name: VM records
     filter: .*
     record: ${name}.vm.home.flaudisio.cloud
+  - name: Monitoring
+    filter: ^monitoring-
+    record: monitoring.home.flaudisio.cloud
+    group: true
   - name: Nomad servers
     filter: ^nomad-server-
     record: nomad-servers.home.flaudisio.cloud
@@ -166,6 +170,12 @@ km2_rules:
 # ------------------------------------------------------------------------------
 
 caddy_config: |
+  # Global options
+  # https://caddyserver.com/docs/caddyfile/options
+  {
+    metrics
+  }
+
   # WireGuard Portal
   {{ wg_portal_web_external_url }}
   {
@@ -223,3 +233,44 @@ __rp_extra_backup_dirs:
   - "{{ adguard_home_data_dir }}"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/syncthing/config"
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+alloy_version: 1.13.2
+
+alloy_config: |
+  {{ __cm_alloy_metrics_common }}
+  {{ __cm_alloy_metrics_node_exporter }}
+  {{ __cm_alloy_logs_common }}
+  {{ __cm_alloy_logs_systemd_journal }}
+
+  {{ __cm_alloy_livedebugging }}
+
+  // METRICS - CADDY
+  // Ref: https://caddyserver.com/docs/metrics#prometheus
+  prometheus.scrape "caddy" {
+    targets = [
+      {"__address__" = "localhost:2019"},
+    ]
+
+    forward_to = [prometheus.relabel.caddy.receiver]
+
+    scrape_interval = "10s"
+    scrape_timeout  = "2s"
+  }
+
+  prometheus.relabel "caddy" {
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    rule {
+      target_label = "instance"
+      replacement  = constants.hostname
+    }
+
+    rule {
+      target_label = "job"
+      replacement  = "caddy"
+    }
+  }

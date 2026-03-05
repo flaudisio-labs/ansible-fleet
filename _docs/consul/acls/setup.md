@@ -101,3 +101,11 @@ for taking snapshots:
 ```bash
 consul acl token create -description 'hashibackup' -policy-name global-management
 ```
+
+## Monitoring tokens
+
+```bash
+# Prometheus
+consul acl policy create -name prometheus-scrape -rules '@policy-rules/prometheus-scrape.hcl'
+consul acl token create -description 'prometheus-scrape' -policy-name prometheus-scrape
+```

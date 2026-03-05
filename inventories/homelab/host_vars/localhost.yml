@@ -1,0 +1,3 @@
+---
+# Avoid sudo errors in tasks delegated to localhost
+ansible_become: false

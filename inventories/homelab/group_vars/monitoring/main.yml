@@ -1,0 +1,179 @@
+---
+# ------------------------------------------------------------------------------
+# base
+# ------------------------------------------------------------------------------
+
+base_hostname: "{{ inventory_hostname }}"
+
+# ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_extra_backup_dirs:
+  - "{{ grafana_ini_default.paths.data }}"
+  - "{{ prometheus_db_dir }}"
+
+# ------------------------------------------------------------------------------
+# loki
+# ------------------------------------------------------------------------------
+
+loki_version: 3.6.6
+
+# ------------------------------------------------------------------------------
+# alertmanager
+# ------------------------------------------------------------------------------
+
+alertmanager_version: 0.31.1
+
+alertmanager_receivers:
+  - name: telegram
+    telegram_configs:
+      - send_resolved: true
+        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+
+alertmanager_route:
+  receiver: telegram
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+  group_by: [alertname, cluster]
+
+# ------------------------------------------------------------------------------
+# prometheus
+# ------------------------------------------------------------------------------
+
+prometheus_version: 3.9.1
+
+prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
+
+prometheus_config_flags_extra:
+  web.enable-admin-api:
+  web.enable-remote-write-receiver:
+
+prometheus_external_labels: {}
+
+prometheus_alertmanager_config:
+  - static_configs:
+      - targets:
+          - localhost:{{ alertmanager_web_listen_address.split(':')[1] }}
+
+# Metrics will be scraped by Alloy
+prometheus_scrape_configs: []
+
+# Fixed rules that should always exist
+prometheus_alert_rules:
+  - alert: Watchdog
+    expr: vector(1)
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      description: >-
+        This is an alert meant to ensure that the entire alerting pipeline is functional. This alert is always firing,
+        therefore it should always be firing in Alertmanager and always fire against a receiver. There are integrations
+        with various notification mechanisms that send a notification when this alert is not firing. For example the
+        "DeadMansSnitch" integration in PagerDuty.
+      summary: Ensure entire alerting pipeline is functional
+
+# See the monitoring playbook for the actual file list
+# prometheus_alert_rules_files: []
+
+# ------------------------------------------------------------------------------
+# grafana
+# ------------------------------------------------------------------------------
+
+grafana_version: 12.4.0
+
+grafana_ini:
+  security:
+    admin_user: admin
+    admin_password: "{{ vault_grafana_ini_security_admin_password }}"
+  analytics:
+    reporting_enabled: false
+
+grafana_datasources:
+  - name: Prometheus
+    type: prometheus
+    url: http://localhost:9090
+    basicAuth: false
+    isDefault: true
+    editable: false
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://localhost:3100
+    basicAuth: false
+    isDefault: false
+    editable: false
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+alloy_version: 1.13.2
+
+alloy_config: |
+  {{ __cm_alloy_metrics_common }}
+  {{ __cm_alloy_metrics_node_exporter }}
+  {{ __cm_alloy_logs_common }}
+  {{ __cm_alloy_logs_systemd_journal }}
+
+  {{ __cm_alloy_livedebugging }}
+
+  // METRICS - CONSUL
+  prometheus.exporter.consul "this" {
+    server = "http://consul.home.flaudisio.cloud"
+  }
+
+  discovery.relabel "consul_exporter" {
+    targets = prometheus.exporter.consul.this.targets
+
+    rule {
+      target_label = "job"
+      replacement  = "consul_exporter"
+    }
+  }
+
+  prometheus.scrape "consul" {
+    targets    = discovery.relabel.consul_exporter.output
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    scrape_interval = "10s"
+    scrape_timeout  = "2s"
+  }
+
+  // METRICS - NOMAD
+  // Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics#create-and-run-a-prometheus-job
+  discovery.consul "nomad_instances" {
+    server = "http://consul.home.flaudisio.cloud"
+    token  = "{{ vault_alloy_config_consul_token }}"
+
+    services = ["nomad", "nomad-client"]
+  }
+
+  discovery.relabel "nomad_instances" {
+    targets = discovery.consul.nomad_instances.targets
+
+    rule {
+      source_labels = ["__meta_consul_tags"]
+      regex         = ".*http.*"
+      action        = "keep"
+    }
+
+    rule {
+      target_label = "job"
+      replacement  = "nomad_metrics"
+    }
+  }
+
+  prometheus.scrape "nomad" {
+    targets      = discovery.relabel.nomad_instances.output
+    metrics_path = "/v1/metrics"
+    params       = { format = ["prometheus"] }
+
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    scrape_interval = "10s"
+    scrape_timeout  = "2s"
+  }

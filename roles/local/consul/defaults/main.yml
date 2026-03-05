@@ -39,6 +39,11 @@ consul_acl_enabled: false
 consul_acl_tokens_default: ""
 consul_acl_tokens_agent: ""
 
+consul_telemetry_disable_hostname: false
+consul_telemetry_enable_host_metrics: false
+consul_telemetry_filter_default: true
+consul_telemetry_prometheus_retention_time: 0s
+
 consul_node_type: server
 
 consul_server_bootstrap_expect: 1

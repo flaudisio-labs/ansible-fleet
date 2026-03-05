@@ -80,10 +80,18 @@ nomad_client_metadata: {}
 nomad_plugin_docker_enable_volumes: true
 nomad_plugin_docker_allow_privileged: false
 
+# Limits
 nomad_limits_https_handshake_timeout: 5s
 nomad_limits_http_max_conns_per_client: 100
 nomad_limits_rpc_handshake_timeout: 5s
 nomad_limits_rpc_max_conns_per_client: 100
+
+# Telemetry
+nomad_telemetry_collection_interval: 1s
+nomad_telemetry_disable_hostname: false
+nomad_telemetry_publish_allocation_metrics: false
+nomad_telemetry_publish_node_metrics: false
+nomad_telemetry_prometheus_metrics: false
 
 # CNI plugins
 

@@ -44,6 +44,13 @@ acl = {
   }
 }
 
+telemetry {
+  disable_hostname          = {{ consul_telemetry_disable_hostname | bool | string | lower }}
+  enable_host_metrics       = {{ consul_telemetry_enable_host_metrics | bool | string | lower }}
+  filter_default            = {{ consul_telemetry_filter_default | bool | string | lower }}
+  prometheus_retention_time = "{{ consul_telemetry_prometheus_retention_time }}"
+}
+
 {% if consul_node_type == "server" %}
 # ------------------------------------------------------------------------------
 # SERVER-ONLY CONFIGURATION

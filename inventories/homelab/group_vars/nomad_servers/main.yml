@@ -26,6 +26,9 @@ consul_acl_enabled: true
 consul_acl_tokens_default: "{{ vault_consul_acl_tokens_default }}"
 consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
 
+consul_telemetry_disable_hostname: true
+consul_telemetry_prometheus_retention_time: 8h
+
 # ------------------------------------------------------------------------------
 # nomad
 # ------------------------------------------------------------------------------
@@ -44,3 +47,21 @@ nomad_consul_token: "{{ vault_nomad_consul_token }}"
 nomad_bootstrap_expect: 1
 
 nomad_acl_enabled: true
+
+# Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics
+nomad_telemetry_disable_hostname: true
+nomad_telemetry_publish_allocation_metrics: true
+nomad_telemetry_publish_node_metrics: true
+nomad_telemetry_prometheus_metrics: true
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+alloy_version: 1.13.2
+
+alloy_config: |
+  {{ __cm_alloy_metrics_common }}
+  {{ __cm_alloy_metrics_node_exporter }}
+  {{ __cm_alloy_logs_common }}
+  {{ __cm_alloy_logs_systemd_journal }}

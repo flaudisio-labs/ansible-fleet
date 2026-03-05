@@ -29,3 +29,5 @@
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
+    - role: grafana.grafana.alloy
+      tags: [alloy]

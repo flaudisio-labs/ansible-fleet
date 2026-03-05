@@ -1,0 +1,113 @@
+---
+alloy_env_file_vars:
+  # Allow remote live debugging & disable data collection
+  CUSTOM_ARGS: --server.http.listen-addr=0.0.0.0:12345 --disable-reporting
+
+__cm_alloy_livedebugging: |
+  livedebugging {
+    enabled = true
+  }
+
+__cm_alloy_metrics_common: |
+  // METRICS - COMMON
+  prometheus.remote_write "common" {
+    endpoint {
+      url = "http://monitoring.home.flaudisio.cloud:9090/api/v1/write"
+    }
+  }
+
+__cm_alloy_logs_common: |
+  // LOGS - COMMON
+  loki.write "common" {
+    endpoint {
+      url = "http://monitoring.home.flaudisio.cloud:3100/loki/api/v1/push"
+    }
+  }
+
+__cm_alloy_metrics_node_exporter: |
+  // METRICS - SYSTEM
+  prometheus.exporter.unix "node_exporter" {
+    disable_collectors = ["btrfs", "infiniband", "ipvs", "xfs", "zfs"]
+    enable_collectors  = ["processes", "systemd"]
+
+    // Ref: https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.unix/#filesystem
+    filesystem {
+      mount_points_exclude = "^/(dev|proc|run/credentials/.+|sys|var/lib/docker/.+|(var/)?opt/nomad/.+)($|/)"
+    }
+
+    netclass {
+      ignored_devices = "^(veth.*|cali.*|[a-f0-9]{15})$"
+    }
+
+    netdev {
+      device_exclude = "^(veth.*|cali.*|[a-f0-9]{15})$"
+    }
+  }
+
+  discovery.relabel "node_exporter" {
+    targets = prometheus.exporter.unix.node_exporter.targets
+
+    rule {
+      target_label = "instance"
+      replacement  = constants.hostname
+    }
+
+    rule {
+      target_label = "job"
+      replacement  = "node_exporter"
+    }
+  }
+
+  prometheus.scrape "node_exporter" {
+    targets    = discovery.relabel.node_exporter.output
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    scrape_interval = "15s"
+  }
+
+__cm_alloy_logs_systemd_journal: |
+  // LOGS - SYSTEMD JOURNAL
+  loki.relabel "systemd_journal" {
+    forward_to = []
+
+    rule {
+      source_labels = ["__journal__systemd_unit"]
+      target_label  = "unit"
+    }
+
+    rule {
+      source_labels = ["__journal__systemd_unit"]
+      regex         = "(.*)\\.(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)$"
+      replacement   = "$1"
+      target_label  = "unit_name"
+    }
+
+    rule {
+      source_labels = ["__journal__systemd_unit"]
+      regex         = "(.*)\\.(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)$"
+      replacement   = "$2"
+      target_label  = "unit_type"
+    }
+
+    rule {
+      source_labels = ["__journal__transport"]
+      target_label  = "transport"
+    }
+
+    rule {
+      source_labels = ["__journal_priority_keyword"]
+      target_label  = "level"
+    }
+  }
+
+  loki.source.journal "systemd_journal" {
+    forward_to    = [loki.write.common.receiver]
+    relabel_rules = loki.relabel.systemd_journal.rules
+
+    labels = {
+      instance = constants.hostname,
+      job      = "systemd_journal",
+    }
+
+    max_age = "24h"
+  }
