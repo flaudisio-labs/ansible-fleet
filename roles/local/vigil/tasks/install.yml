@@ -29,7 +29,7 @@
     state: link
     owner: root
     group: root
-  notify: Restart Vigil
+  notify: vigil - restart service
 
 - name: Ensure Vigil user group exists
   ansible.builtin.group:

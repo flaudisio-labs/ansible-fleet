@@ -1,4 +1,5 @@
 ---
-- name: Flush iptables
+- name: Flush chains
   ansible.builtin.command: >
     iptables -F
+  listen: iptables - flush chains

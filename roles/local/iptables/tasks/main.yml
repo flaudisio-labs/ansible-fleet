@@ -6,7 +6,7 @@
       - netfilter-persistent
     state: absent
     purge: true
-  notify: Flush iptables
+  notify: iptables - flush chains
 
 - name: Flush handlers
   ansible.builtin.meta: flush_handlers
