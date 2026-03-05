@@ -8,10 +8,10 @@
 
 set -o pipefail
 
-: "${CONFIG_FILE:="/etc/hashibackup.env"}"
+: "${HB_CONFIG_FILE:="/etc/hashibackup.env"}"
 
 readonly SCRIPT_NAME="hashibackup"
-readonly SCRIPT_VERSION="0.1.0"
+readonly SCRIPT_VERSION="0.2.1"
 
 
 function _msg()
@@ -69,17 +69,20 @@ function check_dependencies()
 function load_config()
 {
     # shellcheck source=/dev/null
-    if ! . "$CONFIG_FILE" ; then
-        log_warn "Could not load config file; using default values"
+    if [[ ! -f "$HB_CONFIG_FILE" ]] ; then
+        log_info "Config file not found, using default configuration"
+    elif ! . "$HB_CONFIG_FILE" ; then
+        log_warn "Could not load config file, using default configuration"
     fi
 
     # Script configuration
-    : "${DATA_DIR:="/var/opt/hashibackup"}"
-    : "${ENABLE_RETENTION_POLICY:="false"}"
-    : "${KEEP_LAST:="60"}"
+    : "${HB_PRODUCTS:=""}"
+    : "${HB_DATA_DIR:="/var/hashibackup"}"
+    : "${HB_ENABLE_RETENTION_POLICY:="false"}"
+    : "${HB_KEEP_LAST:="60"}"
 
-    CONSUL_BACKUP_DIR="${DATA_DIR}/consul"
-    NOMAD_BACKUP_DIR="${DATA_DIR}/nomad"
+    CONSUL_BACKUP_DIR="${HB_DATA_DIR}/consul"
+    NOMAD_BACKUP_DIR="${HB_DATA_DIR}/nomad"
 
     # Export required variables
     export CONSUL_HTTP_ADDR
@@ -107,12 +110,12 @@ function create_backup_dirs()
 
 function create_consul_snapshot()
 {
-    if ! grep -q 'consul' <<< "$PRODUCTS" ; then
-        log_info "Consul is not enabled in PRODUCTS; skipping"
+    if ! grep -q 'consul' <<< "$HB_PRODUCTS" ; then
+        log_info "Consul is not enabled in HB_PRODUCTS; skipping"
         return 0
     fi
 
-    local -r snapshot_file="${CONSUL_BACKUP_DIR}/$( date --utc +'%Y%m%d-%H%M%S' ).snap"
+    local -r snapshot_file="${CONSUL_BACKUP_DIR}/consul.$( date --utc +'%Y%m%d-%H%M%S' ).snap"
 
     log_info "Creating Consul snapshot"
 
@@ -126,12 +129,12 @@ function create_consul_snapshot()
 
 function create_nomad_snapshot()
 {
-    if ! grep -q 'nomad' <<< "$PRODUCTS" ; then
-        log_info "Nomad is not enabled in PRODUCTS; skipping"
+    if ! grep -q 'nomad' <<< "$HB_PRODUCTS" ; then
+        log_info "Nomad is not enabled in HB_PRODUCTS; skipping"
         return 0
     fi
 
-    local -r snapshot_file="${NOMAD_BACKUP_DIR}/$( date --utc +'%Y%m%d-%H%M%S' ).snap"
+    local -r snapshot_file="${NOMAD_BACKUP_DIR}/nomad.$( date --utc +'%Y%m%d-%H%M%S' ).snap"
 
     log_info "Creating Nomad snapshot"
 
@@ -145,24 +148,24 @@ function create_nomad_snapshot()
 
 function run_retention_policy()
 {
-    if [[ ! "$ENABLE_RETENTION_POLICY" =~ ^(true|yes|1)$ ]] ; then
+    if [[ ! "$HB_ENABLE_RETENTION_POLICY" =~ ^(true|yes|1)$ ]] ; then
         log_info "Retention policy is disabled, skipping removal of old backups"
         return 0
     fi
 
     local target_dir
 
-    log_info "Removing old backups (keeping last $KEEP_LAST files)"
+    log_info "Removing old backups (keeping last $HB_KEEP_LAST files)"
 
     for target_dir in \
         "$CONSUL_BACKUP_DIR" \
         "$NOMAD_BACKUP_DIR"
     do
-        # List backup files by modification time, exclude the KEEP_LAST most recent files
+        # List backup files by modification time, exclude the HB_KEEP_LAST most recent files
         # from the list, then remove the remaining files
         if ! find "$target_dir" -type f -printf '%TY-%Tm-%TdT%TT %p\n' \
             | sort --reverse \
-            | tail -n +"$(( KEEP_LAST + 1 ))" \
+            | tail -n +"$(( HB_KEEP_LAST + 1 ))" \
             | awk '{ print $2 }' \
             | xargs -I '{}' rm -f -v -- '{}'
         then
