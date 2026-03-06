@@ -1,33 +1,22 @@
 {{/* Based on: https://gist.github.com/sanchpet/7641275a42243d3667b3146c5402be40 */ -}}
 {{ define "alert_list" -}}
+{{ range . }}
 ---
-{{ range . -}}
 🪪 <b>{{ .Labels.alertname }}</b>
 
-{{ if eq .Labels.severity "critical" -}}
-🚨 CRITICAL 🚨
-{{ end -}}
-{{ if eq .Labels.severity "warning" -}}
-⚠️ WARNING ⚠️
-{{ end -}}
+[{{ .Labels.severity "critical" | toUpper }}] {{ .Annotations.summary }}
 
-{{ if .Annotations.summary -}}
-📝 {{ .Annotations.summary }}
-{{ end -}}
+{{ .Annotations.description }}
 
-{{ if .Annotations.description -}}
-📖 {{ .Annotations.description }}
-{{ end -}}
+Labels:
 
-🏷 Labels:
-{{ range .Labels.SortedPairs -}}
+{{ range .Labels.SortedPairs }}
 <i>{{ .Name }}</i>: <code>{{ .Value }}</code>
-{{ end -}}
-{{ end -}}
-
-📊 <a href="http://monitoring.home.flaudisio.cloud:3000">Grafana</a>
-🛠 <a href="http://monitoring.home.flaudisio.cloud:9093">Alertmanager</a>
-{{ end -}}
+{{- end }}
+{{ end }}
+---
+Links: <a href="http://monitoring.home.flaudisio.cloud:3000">Grafana</a> | <a href="http://monitoring.home.flaudisio.cloud:9093">Alertmanager</a>
+{{ end }}
 
 {{ define "telegram.message" }}
 {{ if gt (len .Alerts.Firing) 0 }}
