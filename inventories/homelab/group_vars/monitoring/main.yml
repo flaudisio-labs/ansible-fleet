@@ -27,17 +27,24 @@ alertmanager_version: 0.31.1
 alertmanager_config_flags_extra:
   data.retention: 120h
 
+# See the monitoring playbook for the file list
+# alertmanager_template_files: []
+
 alertmanager_receivers:
   - name: telegram
     telegram_configs:
       - send_resolved: true
         bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
         chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        message: >-
+          {% raw %}{{ template "telegram.message" . }}{% endraw %}
   - name: telegram-fire-once
     telegram_configs:
       - send_resolved: false
         bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
         chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        message: >-
+          {% raw %}{{ template "telegram.message" . }}{% endraw %}
 
 alertmanager_route:
   receiver: telegram
@@ -78,7 +85,7 @@ prometheus_alert_rules:
     annotations:
       summary: Placeholder alert to disable the built-in role alerts
 
-# See the monitoring playbook for the actual file list
+# See the monitoring playbook for the file list
 # prometheus_alert_rules_files: []
 
 # ------------------------------------------------------------------------------

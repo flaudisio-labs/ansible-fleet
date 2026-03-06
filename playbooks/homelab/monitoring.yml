@@ -3,6 +3,8 @@
   hosts: monitoring
 
   vars:
+    alertmanager_template_files:
+      - "{{ playbook_dir }}/../../config/alertmanager/templates/*.tmpl"
     prometheus_alert_rules_files:
       - "{{ playbook_dir }}/../../config/prometheus/alert-rules/*.yml"
 
