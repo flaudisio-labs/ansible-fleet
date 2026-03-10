@@ -31,6 +31,8 @@ nomad_consul_client_service_name: nomad-client
 nomad_consul_auto_advertise: true
 nomad_consul_server_auto_join: true
 nomad_consul_client_auto_join: true
+nomad_consul_tags:
+  - datacenter={{ nomad_datacenter }}
 
 nomad_acl_enabled: false
 

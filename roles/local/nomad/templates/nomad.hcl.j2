@@ -29,6 +29,11 @@ consul {
   auto_advertise      = {{ nomad_consul_auto_advertise | bool | string | lower }}
   server_auto_join    = {{ nomad_consul_server_auto_join | bool | string | lower }}
   client_auto_join    = {{ nomad_consul_client_auto_join | bool | string | lower }}
+  tags = [
+    {% for tag in nomad_consul_tags %}
+    "{{ tag }}",
+    {% endfor %}
+  ]
 }
 {% endif %}
 

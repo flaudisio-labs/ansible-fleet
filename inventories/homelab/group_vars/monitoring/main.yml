@@ -122,67 +122,29 @@ grafana_datasources:
 
 alloy_version: 1.13.2
 
-alloy_config: |
-  {{ __cm_alloy_metrics_common }}
-  {{ __cm_alloy_metrics_node_exporter }}
-  {{ __cm_alloy_logs_common }}
-  {{ __cm_alloy_logs_systemd_journal }}
+ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
+ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
 
-  {{ __cm_alloy_livedebugging }}
+ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
 
-  // METRICS - CONSUL
-  prometheus.exporter.consul "this" {
-    server = "http://consul.home.flaudisio.cloud"
-  }
+ft_alloy_consul_services_consul_server: http://consul.home.flaudisio.cloud
+ft_alloy_consul_services_consul_token: "{{ vault_ft_alloy_consul_services_consul_token }}"
 
-  discovery.relabel "consul_exporter" {
-    targets = prometheus.exporter.consul.this.targets
+ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
+ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
-    rule {
-      target_label = "job"
-      replacement  = "consul_exporter"
-    }
-  }
+ft_alloy_traefik_address: traefik.home.flaudisio.cloud:8090
 
-  prometheus.scrape "consul" {
-    targets    = discovery.relabel.consul_exporter.output
-    forward_to = [prometheus.remote_write.common.receiver]
+ft_alloy_templates:
+  - common
+  - node_exporter
+  - systemd_journal
+  - livedebugging
+  - consul
+  - consul_services
+  - nomad
+  - traefik
 
-    scrape_interval = "10s"
-    scrape_timeout  = "2s"
-  }
-
-  // METRICS - NOMAD
-  // Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics#create-and-run-a-prometheus-job
-  discovery.consul "nomad_instances" {
-    server = "http://consul.home.flaudisio.cloud"
-    token  = "{{ vault_alloy_config_consul_token }}"
-
-    services = ["nomad", "nomad-client"]
-  }
-
-  discovery.relabel "nomad_instances" {
-    targets = discovery.consul.nomad_instances.targets
-
-    rule {
-      source_labels = ["__meta_consul_tags"]
-      regex         = ".*http.*"
-      action        = "keep"
-    }
-
-    rule {
-      target_label = "job"
-      replacement  = "nomad_metrics"
-    }
-  }
-
-  prometheus.scrape "nomad" {
-    targets      = discovery.relabel.nomad_instances.output
-    metrics_path = "/v1/metrics"
-    params       = { format = ["prometheus"] }
-
-    forward_to = [prometheus.remote_write.common.receiver]
-
-    scrape_interval = "10s"
-    scrape_timeout  = "2s"
-  }
+ft_alloy_consul_services:
+  - cloudflared
+  - restic-server

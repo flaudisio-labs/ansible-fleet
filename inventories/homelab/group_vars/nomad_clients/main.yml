@@ -82,83 +82,9 @@ alloy_systemd_override: |
   [Service]
   User=root
 
-alloy_config: |
-  {{ __cm_alloy_metrics_common }}
-  {{ __cm_alloy_metrics_node_exporter }}
-  {{ __cm_alloy_logs_common }}
-  {{ __cm_alloy_logs_systemd_journal }}
-
-  {{ __cm_alloy_livedebugging }}
-
-  // LOGS - DOCKER
-  discovery.docker "local" {
-    host = "unix:///var/run/docker.sock"
-  }
-
-  discovery.relabel "docker" {
-    targets = []
-
-    rule {
-      source_labels = ["__meta_docker_container_name"]
-      regex         = "/(.*)"
-      target_label  = "container_name"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
-      target_label  = "nomad_job_name"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_task_group_name"]
-      target_label  = "nomad_task_group_name"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_task_name"]
-      target_label  = "nomad_task_name"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_alloc_id"]
-      target_label  = "nomad_alloc_id"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_node_name"]
-      target_label  = "nomad_node_name"
-    }
-
-    rule {
-      source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_namespace"]
-      target_label  = "nomad_namespace"
-    }
-  }
-
-  loki.source.docker "local" {
-    host    = "unix:///var/run/docker.sock"
-    targets = discovery.docker.local.targets
-
-    forward_to    = [loki.write.common.receiver]
-    relabel_rules = discovery.relabel.docker.rules
-
-    labels = {
-      instance = constants.hostname,
-      job      = "docker",
-    }
-  }
-
-  // METRICS - DOCKER
-  // prometheus.exporter.cadvisor "docker" {
-  //   docker_host = "unix:///var/run/docker.sock"
-  //   docker_only = true
-
-  //   storage_duration = "5m"
-  // }
-
-  // prometheus.scrape "docker" {
-  //   targets    = prometheus.exporter.cadvisor.docker.targets
-  //   forward_to = [prometheus.remote_write.common.receiver]
-
-  //   scrape_interval = "10s"
-  // }
+ft_alloy_templates:
+  - common
+  - node_exporter
+  - systemd_journal
+  - livedebugging
+  - docker

@@ -6,6 +6,8 @@ caddy_package_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 
 caddy_package_url: >-
   https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_package_arch }}.deb
 
+caddy_log_dir: /var/log/caddy
+
 caddy_config: |
   :80 {
     respond "It works!"

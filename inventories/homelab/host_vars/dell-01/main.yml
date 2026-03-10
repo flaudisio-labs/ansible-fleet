@@ -173,7 +173,21 @@ caddy_config: |
   # Global options
   # https://caddyserver.com/docs/caddyfile/options
   {
+    # https://caddyserver.com/docs/caddyfile/options#metrics
     metrics
+
+    log {
+      output file {{ caddy_log_dir }}/access.log {
+        mode      0644  # Must be readable for the Alloy user
+        roll_size 50MiB
+        roll_keep 3
+      }
+    }
+  }
+
+  :2019 {
+    # https://caddyserver.com/docs/caddyfile/directives/metrics
+    metrics /metrics
   }
 
   # WireGuard Portal
@@ -240,37 +254,11 @@ __rp_extra_backup_dirs:
 
 alloy_version: 1.13.2
 
-alloy_config: |
-  {{ __cm_alloy_metrics_common }}
-  {{ __cm_alloy_metrics_node_exporter }}
-  {{ __cm_alloy_logs_common }}
-  {{ __cm_alloy_logs_systemd_journal }}
+ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
-  {{ __cm_alloy_livedebugging }}
-
-  // METRICS - CADDY
-  // Ref: https://caddyserver.com/docs/metrics#prometheus
-  prometheus.scrape "caddy" {
-    targets = [
-      {"__address__" = "localhost:2019"},
-    ]
-
-    forward_to = [prometheus.relabel.caddy.receiver]
-
-    scrape_interval = "10s"
-    scrape_timeout  = "2s"
-  }
-
-  prometheus.relabel "caddy" {
-    forward_to = [prometheus.remote_write.common.receiver]
-
-    rule {
-      target_label = "instance"
-      replacement  = constants.hostname
-    }
-
-    rule {
-      target_label = "job"
-      replacement  = "caddy"
-    }
-  }
+ft_alloy_templates:
+  - common
+  - node_exporter
+  - systemd_journal
+  - livedebugging
+  - caddy

@@ -1,0 +1,28 @@
+---
+ft_alloy_dry_run: false
+
+ft_alloy_templates:
+  - common
+  - node_exporter
+  - systemd_journal
+
+ft_alloy_template_custom: ""
+
+ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
+ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
+
+ft_alloy_caddy_address: localhost:2019
+ft_alloy_caddy_log_dir: /var/log/caddy
+
+ft_alloy_consul_exporter_server: http://localhost:2500
+
+ft_alloy_consul_services: []
+ft_alloy_consul_services_consul_server: localhost:8500
+ft_alloy_consul_services_consul_token: ""
+
+ft_alloy_docker_host: unix:///var/run/docker.sock
+
+ft_alloy_nomad_consul_server: localhost:8500
+ft_alloy_nomad_consul_token: ""
+
+ft_alloy_traefik_address: localhost:8080

@@ -12,6 +12,15 @@
   when: caddy_version not in ansible_facts.packages["caddy"] | default([]) | map(attribute="version")
   tags: caddy:install
 
+- name: Ensure log directory exists
+  ansible.builtin.file:
+    path: "{{ caddy_log_dir }}"
+    state: directory
+    owner: caddy
+    group: caddy
+    mode: "0755"
+  tags: caddy:config
+
 - name: Configure Caddyfile
   ansible.builtin.copy:
     content: "{{ caddy_config }}"
@@ -21,6 +30,22 @@
     mode: "0644"
     validate: caddy validate --adapter caddyfile --config %s
   notify: caddy - restart service
+  tags: caddy:config
+
+- name: Find existing log files
+  ansible.builtin.find:
+    paths: "{{ caddy_log_dir }}"
+    patterns: "*.log"
+  register: _found_log_files
+  tags: caddy:config
+
+- name: Ensure correct permissions for log files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: caddy
+    group: caddy
+    state: file
+  loop: "{{ _found_log_files.files | map(attribute='path') }}"
   tags: caddy:config
 
 - name: Ensure service is running

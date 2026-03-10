@@ -1,0 +1,15 @@
+---
+- name: Set alloy_config variable
+  ansible.builtin.set_fact:
+    alloy_config: "{{ lookup('ansible.builtin.template', 'config.alloy.j2') | trim }}"
+  when: alloy_config is not defined
+
+- name: Show alloy_config
+  ansible.builtin.debug:
+    var: alloy_config
+  when: ft_alloy_dry_run | bool
+
+- name: Include Alloy role
+  ansible.builtin.include_role:
+    name: grafana.grafana.alloy
+  when: not ft_alloy_dry_run | bool
