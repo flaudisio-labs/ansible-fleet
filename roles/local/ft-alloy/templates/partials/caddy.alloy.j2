@@ -29,7 +29,7 @@ prometheus.relabel "caddy" {
 local.file_match "caddy" {
   path_targets = [
     {
-      __path__ = "/var/log/caddy/*.log",
+      __path__ = "{{ ft_alloy_caddy_log_dir }}/*.log",
       instance = constants.hostname,
       job      = "caddy",
     },

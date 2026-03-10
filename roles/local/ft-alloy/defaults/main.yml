@@ -12,6 +12,7 @@ ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
 ft_alloy_caddy_address: localhost:2019
+ft_alloy_caddy_log_dir: /var/log/caddy
 
 ft_alloy_consul_exporter_server: http://localhost:2500
 
