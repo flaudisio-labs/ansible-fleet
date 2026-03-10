@@ -1,11 +1,11 @@
-// COMMON - METRICS RECEIVER
+// PROMETHEUS RECEIVER
 prometheus.remote_write "common" {
   endpoint {
     url = "{{ ft_alloy_common_prometheus_endpoint_url }}"
   }
 }
 
-// COMMON - LOGS RECEIVER
+// LOKI RECEIVER
 loki.write "common" {
   endpoint {
     url = "{{ ft_alloy_common_loki_endpoint_url }}"

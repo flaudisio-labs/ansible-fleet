@@ -13,7 +13,7 @@
 //   scrape_interval = "10s"
 // }
 
-// DOCKER - LOGS
+// LOGS
 discovery.docker "local" {
   host = "{{ ft_alloy_docker_host }}"
 }
@@ -59,7 +59,7 @@ discovery.relabel "docker" {
 }
 
 loki.source.docker "local" {
-  host    = "unix:///var/run/docker.sock"
+  host    = "{{ ft_alloy_docker_host }}"
   targets = discovery.docker.local.targets
 
   forward_to    = [loki.write.common.receiver]

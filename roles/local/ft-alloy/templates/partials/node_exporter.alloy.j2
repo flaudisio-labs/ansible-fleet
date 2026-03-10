@@ -1,4 +1,3 @@
-// NODE EXPORTER
 prometheus.exporter.unix "node_exporter" {
   disable_collectors = ["btrfs", "infiniband", "ipvs", "xfs", "zfs"]
   enable_collectors  = ["processes", "systemd"]

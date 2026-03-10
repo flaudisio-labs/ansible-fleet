@@ -1,5 +1,5 @@
 {% if ft_alloy_consul_services | length > 0 %}
-// CONSUL SERVICES - METRICS
+// METRICS
 discovery.consul "consul_services" {
   server = "{{ ft_alloy_consul_services_consul_server }}"
   token  = "{{ ft_alloy_consul_services_consul_token }}"

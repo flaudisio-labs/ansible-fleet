@@ -1,4 +1,4 @@
-// CADDY - METRICS
+// METRICS
 // Ref: https://caddyserver.com/docs/metrics#prometheus
 prometheus.scrape "caddy" {
   targets = [
@@ -25,7 +25,7 @@ prometheus.relabel "caddy" {
   }
 }
 
-// CADDY - LOGS
+// LOGS
 local.file_match "caddy" {
   path_targets = [
     {
