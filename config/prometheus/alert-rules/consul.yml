@@ -17,7 +17,6 @@ groups:
             Service: `{{ $labels.service_name }}`
             Healthcheck: `{{ $labels.service_id }}`
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}
 
       - alert: ConsulServiceUnhealthy
         expr: consul_health_service_status{status="critical"} == 1
@@ -29,7 +28,6 @@ groups:
           description: |
             A Consul service is down
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}
 
       - alert: ConsulMissingMasterNode
         expr: consul_raft_peers < 3
@@ -41,7 +39,6 @@ groups:
           description: |
             Numbers of consul raft peers should be 3, in order to preserve quorum.
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}
 
       - alert: ConsulAgentUnhealthy
         expr: consul_health_node_status{status="critical"} == 1
@@ -53,4 +50,3 @@ groups:
           description: |
             A Consul agent is down
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}

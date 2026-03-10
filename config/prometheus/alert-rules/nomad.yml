@@ -15,7 +15,6 @@ groups:
           description: |
             Nomad job failed
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}"
 
       - alert: NomadJobLost
         expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
@@ -27,7 +26,6 @@ groups:
           description: |
             Nomad job lost
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}"
 
       - alert: NomadJobQueued
         expr: increase(nomad_nomad_job_summary_queued[5m]) > 0
@@ -40,7 +38,6 @@ groups:
           description: |
             Nomad job queued
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}"
 
       - alert: NomadBlockedEvaluation
         expr: nomad_nomad_blocked_evals_total_blocked > 0
@@ -51,4 +48,3 @@ groups:
           description: |
             Nomad blocked evaluation
             VALUE = {{ $value }}
-            LABELS = {{ $labels }}"
