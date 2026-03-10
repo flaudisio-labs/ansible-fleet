@@ -1,4 +1,14 @@
 ---
+- name: Set Alloy custom args
+  ansible.builtin.set_fact:
+    alloy_env_file_vars: "{{ alloy_env_file_vars | default({}) | combine({'CUSTOM_ARGS': ft_alloy_custom_args | join(' ')}) }}"
+  when: alloy_env_file_vars.CUSTOM_ARGS is not defined
+
+- name: Show Alloy custom args
+  ansible.builtin.debug:
+    var: alloy_env_file_vars.CUSTOM_ARGS
+  when: ft_alloy_dry_run | bool
+
 - name: Set alloy_config variable
   ansible.builtin.set_fact:
     alloy_config: "{{ lookup('ansible.builtin.template', 'config.alloy.j2') | trim }}"

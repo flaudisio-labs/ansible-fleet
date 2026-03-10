@@ -1,4 +1,8 @@
 ---
+ft_alloy_custom_args:
+  # Disable data collection
+  - --disable-reporting
+
 ft_alloy_dry_run: false
 
 ft_alloy_templates:
