@@ -1,17 +1,20 @@
-// DOCKER - METRICS
-// prometheus.exporter.cadvisor "docker" {
-//   docker_host = "{{ ft_alloy_docker_host }}"
-//   docker_only = true
-//
-//   storage_duration = "5m"
-// }
-//
-// prometheus.scrape "docker" {
-//   targets    = prometheus.exporter.cadvisor.docker.targets
-//   forward_to = [prometheus.remote_write.common.receiver]
-//
-//   scrape_interval = "10s"
-// }
+{#
+TODO: not implemented.
+// METRICS
+prometheus.exporter.cadvisor "docker" {
+  docker_host = "{{ ft_alloy_docker_host }}"
+  docker_only = true
+
+  storage_duration = "5m"
+}
+
+prometheus.scrape "docker" {
+  targets    = prometheus.exporter.cadvisor.docker.targets
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "10s"
+}
+#}
 
 // LOGS
 discovery.docker "local" {
