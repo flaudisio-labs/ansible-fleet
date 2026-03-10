@@ -26,17 +26,19 @@ prometheus.relabel "caddy" {
 }
 
 // LOGS
-local.file_match "caddy" {
-  path_targets = [
+loki.source.file "caddy" {
+  targets = [
     {
       __path__ = "{{ ft_alloy_caddy_log_dir }}/*.log",
       instance = constants.hostname,
       job      = "caddy",
     },
   ]
-}
 
-loki.source.file "caddy" {
-  targets    = local.file_match.caddy.targets
+  file_match {
+    enabled     = true
+    sync_period = "10s"
+  }
+
   forward_to = [loki.write.common.receiver]
 }
