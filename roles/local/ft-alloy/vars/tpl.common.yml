@@ -1,0 +1,16 @@
+---
+__ft_alloy_common_metrics_receiver: |
+  // COMMON - METRICS RECEIVER
+  prometheus.remote_write "common" {
+    endpoint {
+      url = "{{ ft_alloy_common_prometheus_endpoint_url }}"
+    }
+  }
+
+__ft_alloy_common_logs_receiver: |
+  // COMMON - LOGS RECEIVER
+  loki.write "common" {
+    endpoint {
+      url = "{{ ft_alloy_common_loki_endpoint_url }}"
+    }
+  }

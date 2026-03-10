@@ -1,0 +1,6 @@
+---
+__ft_alloy_livedebugging: |
+  // LIVEDEBUGGING
+  livedebugging {
+    enabled = true
+  }
