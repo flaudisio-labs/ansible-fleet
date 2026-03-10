@@ -1,0 +1,7 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+{% for tpl in ft_alloy_templates %}
+{{ lookup('ansible.builtin.template', 'partials/' + tpl + '.alloy.j2') }}
+{% endfor %}
+
+{{ ft_alloy_template_custom }}

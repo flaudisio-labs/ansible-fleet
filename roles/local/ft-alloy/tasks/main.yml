@@ -1,18 +1,7 @@
 ---
-- name: Load enabled template variables
-  ansible.builtin.include_vars:
-    file: tpl.{{ item }}.yml
-  loop: "{{ ft_alloy_templates }}"
-  when: alloy_config is not defined
-
 - name: Set alloy_config variable
   ansible.builtin.set_fact:
-    alloy_config: "{{
-      (
-        hostvars[inventory_hostname] | dict2items | selectattr('key', 'match', '^__ft_alloy') | map(attribute='value')
-        + [ft_alloy_template_custom]
-      ) | join('\n') | trim
-    }}"
+    alloy_config: "{{ lookup('ansible.builtin.template', 'config.alloy.j2') | trim }}"
   when: alloy_config is not defined
 
 - name: Show alloy_config

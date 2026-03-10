@@ -1,0 +1,21 @@
+// CONSUL EXPORTER
+prometheus.exporter.consul "this" {
+  server = "{{ ft_alloy_consul_exporter_server }}"
+}
+
+discovery.relabel "consul_exporter" {
+  targets = prometheus.exporter.consul.this.targets
+
+  rule {
+    target_label = "job"
+    replacement  = "consul_exporter"
+  }
+}
+
+prometheus.scrape "consul_exporter" {
+  targets    = discovery.relabel.consul_exporter.output
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "10s"
+  scrape_timeout  = "2s"
+}
