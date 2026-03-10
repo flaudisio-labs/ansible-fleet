@@ -60,8 +60,7 @@ nomad_telemetry_prometheus_metrics: true
 
 alloy_version: 1.13.2
 
-alloy_config: |
-  {{ __cm_alloy_metrics_common }}
-  {{ __cm_alloy_metrics_node_exporter }}
-  {{ __cm_alloy_logs_common }}
-  {{ __cm_alloy_logs_systemd_journal }}
+ft_alloy_templates:
+  - common
+  - node_exporter
+  - systemd_journal

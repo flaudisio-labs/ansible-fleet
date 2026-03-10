@@ -45,3 +45,14 @@ resticprofile_enable_schedules:
 
 docker_install_compose_plugin: false
 docker_install_compose: false
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+ft_alloy_common_prometheus_endpoint_url: http://monitoring.home.flaudisio.cloud:9090/api/v1/write
+ft_alloy_common_loki_endpoint_url: http://monitoring.home.flaudisio.cloud:3100/loki/api/v1/push
+
+alloy_env_file_vars:
+  # Allow remote live debugging & disable data collection
+  CUSTOM_ARGS: --server.http.listen-addr=0.0.0.0:12345 --disable-reporting
