@@ -173,7 +173,13 @@ caddy_config: |
   # Global options
   # https://caddyserver.com/docs/caddyfile/options
   {
+    # https://caddyserver.com/docs/caddyfile/options#metrics
     metrics
+  }
+
+  :2019 {
+    # https://caddyserver.com/docs/caddyfile/directives/metrics
+    metrics /metrics
   }
 
   # WireGuard Portal
