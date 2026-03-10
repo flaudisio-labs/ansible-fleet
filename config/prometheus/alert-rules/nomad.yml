@@ -1,0 +1,50 @@
+---
+# Refs:
+# - https://samber.github.io/awesome-prometheus-alerts/rules#nomad
+# - https://developer.hashicorp.com/nomad/docs/reference/metrics
+groups:
+  - name: Nomad
+    rules:
+      - alert: NomadJobFailed
+        expr: increase(nomad_nomad_job_summary_failed[5m]) > 0
+        labels:
+          severity: warning
+          fire-once: "true"
+        annotations:
+          summary: Nomad job failed (instance {{ $labels.instance }})
+          description: |
+            Nomad job failed
+            VALUE = {{ $value }}
+
+      - alert: NomadJobLost
+        expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
+        labels:
+          severity: warning
+          fire-once: "true"
+        annotations:
+          summary: Nomad job lost (instance {{ $labels.instance }})
+          description: |
+            Nomad job lost
+            VALUE = {{ $value }}
+
+      - alert: NomadJobQueued
+        expr: increase(nomad_nomad_job_summary_queued[5m]) > 0
+        for: 2m
+        labels:
+          severity: warning
+          fire-once: "true"
+        annotations:
+          summary: Nomad job queued (instance {{ $labels.instance }})
+          description: |
+            Nomad job queued
+            VALUE = {{ $value }}
+
+      - alert: NomadBlockedEvaluation
+        expr: nomad_nomad_blocked_evals_total_blocked > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: Nomad blocked evaluation (instance {{ $labels.instance }})
+          description: |
+            Nomad blocked evaluation
+            VALUE = {{ $value }}

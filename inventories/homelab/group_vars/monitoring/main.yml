@@ -11,7 +11,6 @@ base_hostname: "{{ inventory_hostname }}"
 
 __rp_extra_backup_dirs:
   - "{{ grafana_ini_default.paths.data }}"
-  - "{{ prometheus_db_dir }}"
 
 # ------------------------------------------------------------------------------
 # loki
@@ -25,19 +24,38 @@ loki_version: 3.6.6
 
 alertmanager_version: 0.31.1
 
+alertmanager_config_flags_extra:
+  data.retention: 120h
+
+# See the monitoring playbook for the file list
+# alertmanager_template_files: []
+
 alertmanager_receivers:
   - name: telegram
     telegram_configs:
       - send_resolved: true
         bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
         chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        message: >-
+          {% raw %}{{ template "telegram.message" . }}{% endraw %}
+  - name: telegram-fire-once
+    telegram_configs:
+      - send_resolved: false
+        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        message: >-
+          {% raw %}{{ template "telegram.message" . }}{% endraw %}
 
 alertmanager_route:
   receiver: telegram
   group_wait: 30s
   group_interval: 5m
-  repeat_interval: 3h
+  repeat_interval: 12h
   group_by: [alertname, cluster]
+  routes:
+    - receiver: telegram-fire-once
+      matchers:
+        - fire-once = true
 
 # ------------------------------------------------------------------------------
 # prometheus
@@ -61,22 +79,13 @@ prometheus_alertmanager_config:
 # Metrics will be scraped by Alloy
 prometheus_scrape_configs: []
 
-# Fixed rules that should always exist
 prometheus_alert_rules:
-  - alert: Watchdog
-    expr: vector(1)
-    for: 10m
-    labels:
-      severity: warning
+  - alert: Placeholder
+    expr: vector(0) == 1
     annotations:
-      description: >-
-        This is an alert meant to ensure that the entire alerting pipeline is functional. This alert is always firing,
-        therefore it should always be firing in Alertmanager and always fire against a receiver. There are integrations
-        with various notification mechanisms that send a notification when this alert is not firing. For example the
-        "DeadMansSnitch" integration in PagerDuty.
-      summary: Ensure entire alerting pipeline is functional
+      summary: Placeholder alert to disable the built-in role alerts
 
-# See the monitoring playbook for the actual file list
+# See the monitoring playbook for the file list
 # prometheus_alert_rules_files: []
 
 # ------------------------------------------------------------------------------

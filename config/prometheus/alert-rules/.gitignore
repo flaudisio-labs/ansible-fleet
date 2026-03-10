@@ -1,2 +1,0 @@
-# External rules downloaded at runtime. See the monitoring playbook for the actual file list.
-*.yml

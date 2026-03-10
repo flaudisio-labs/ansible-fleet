@@ -1,0 +1,52 @@
+---
+# Refs:
+# - https://samber.github.io/awesome-prometheus-alerts/rules#consul
+# - https://developer.hashicorp.com/consul/docs/reference/agent/telemetry
+# - https://github.com/prometheus/consul_exporter#useful-queries
+groups:
+  - name: Consul
+    rules:
+      - alert: ConsulServiceHealthcheckFailed
+        expr: consul_catalog_service_node_healthy == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Consul service healthcheck failed (instance {{ $labels.instance }})
+          description: |
+            Service: `{{ $labels.service_name }}`
+            Healthcheck: `{{ $labels.service_id }}`
+            VALUE = {{ $value }}
+
+      - alert: ConsulServiceUnhealthy
+        expr: consul_health_service_status{status="critical"} == 1
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: Consul service unhealthy (instance {{ $labels.instance }})
+          description: |
+            A Consul service is down
+            VALUE = {{ $value }}
+
+      - alert: ConsulMissingMasterNode
+        expr: consul_raft_peers < 3
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: Consul missing master node (instance {{ $labels.instance }})
+          description: |
+            Numbers of consul raft peers should be 3, in order to preserve quorum.
+            VALUE = {{ $value }}
+
+      - alert: ConsulAgentUnhealthy
+        expr: consul_health_node_status{status="critical"} == 1
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: Consul agent unhealthy (instance {{ $labels.instance }})
+          description: |
+            A Consul agent is down
+            VALUE = {{ $value }}

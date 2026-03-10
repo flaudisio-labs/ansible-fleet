@@ -3,29 +3,10 @@
   hosts: monitoring
 
   vars:
-    __alert_rules_base_dir: "{{ playbook_dir }}/../../config/prometheus/alert-rules"
-    __alert_rules_base_url: https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/refs/heads/master/dist/rules
-    __alert_rules_items:
-      - url: "{{ __alert_rules_base_url }}/caddy/embedded-exporter.yml"
-        dest: caddy.yml
-      - url: "{{ __alert_rules_base_url }}/consul/consul-exporter.yml"
-        dest: consul.yml
-      - url: "{{ __alert_rules_base_url }}/host-and-hardware/node-exporter.yml"
-        dest: node-exporter.yml
-      - url: "{{ __alert_rules_base_url }}/nomad/embedded-exporter.yml"
-        dest: nomad.yml
-
+    alertmanager_template_files:
+      - "{{ playbook_dir }}/../../config/alertmanager/templates/*.tmpl"
     prometheus_alert_rules_files:
-      - "{{ __alert_rules_base_dir }}/*.yml"
-
-  pre_tasks:
-    - name: Download Prometheus alert rules
-      ansible.builtin.get_url:
-        url: "{{ item.url }}"
-        dest: "{{ __alert_rules_base_dir }}/{{ item.dest }}"
-      loop: "{{ __alert_rules_items }}"
-      delegate_to: localhost
-      tags: [prometheus]
+      - "{{ playbook_dir }}/../../config/prometheus/alert-rules/*.yml"
 
   roles:
     - role: base
