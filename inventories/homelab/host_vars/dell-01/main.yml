@@ -175,6 +175,14 @@ caddy_config: |
   {
     # https://caddyserver.com/docs/caddyfile/options#metrics
     metrics
+
+    log {
+      output file {{ caddy_log_dir }}/access.log {
+        mode      0644  # Must be readable for the Alloy user
+        roll_size 50MiB
+        roll_keep 3
+      }
+    }
   }
 
   :2019 {
@@ -246,8 +254,11 @@ __rp_extra_backup_dirs:
 
 alloy_version: 1.13.2
 
+ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
+
 ft_alloy_templates:
   - common
   - node_exporter
   - systemd_journal
   - livedebugging
+  - caddy
