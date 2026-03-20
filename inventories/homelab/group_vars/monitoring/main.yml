@@ -120,7 +120,7 @@ grafana_datasources:
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.13.2
+alloy_version: 1.14.1
 
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push

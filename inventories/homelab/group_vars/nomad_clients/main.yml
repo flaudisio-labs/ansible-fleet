@@ -74,7 +74,7 @@ nomad_telemetry_prometheus_metrics: true
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.13.2
+alloy_version: 1.14.1
 
 # Required to read files in /var/lib/docker
 # https://github.com/grafana/alloy/issues/990
