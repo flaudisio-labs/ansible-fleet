@@ -1,7 +1,7 @@
 #jinja2: lstrip_blocks: True, trim_blocks: True
 
 {% if ft_alloy_blackbox_targets | length > 0 %}
-prometheus.exporter.blackbox "this" {
+prometheus.exporter.blackbox "default" {
   config_file = "{{ ft_alloy_blackbox_config_file }}"
 
   {% for target in ft_alloy_blackbox_targets %}
@@ -14,7 +14,7 @@ prometheus.exporter.blackbox "this" {
 }
 
 discovery.relabel "blackbox_exporter" {
-  targets = prometheus.exporter.blackbox.this.targets
+  targets = prometheus.exporter.blackbox.default.targets
 
   rule {
     source_labels = ["__param_target"]

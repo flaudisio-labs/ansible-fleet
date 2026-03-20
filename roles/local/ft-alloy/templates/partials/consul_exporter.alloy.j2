@@ -1,9 +1,9 @@
-prometheus.exporter.consul "this" {
+prometheus.exporter.consul "default" {
   server = "{{ ft_alloy_consul_exporter_server }}"
 }
 
 discovery.relabel "consul_exporter" {
-  targets = prometheus.exporter.consul.this.targets
+  targets = prometheus.exporter.consul.default.targets
 
   rule {
     target_label = "job"
