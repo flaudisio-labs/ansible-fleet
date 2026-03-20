@@ -1,0 +1,47 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+{% if ft_alloy_blackbox_targets | length > 0 %}
+prometheus.exporter.blackbox "this" {
+  config_file = "{{ ft_alloy_blackbox_config_file }}"
+
+  {% for target in ft_alloy_blackbox_targets %}
+  target {
+    name    = "{{ target.name }}"
+    address = "{{ target.address }}"
+    module  = "{{ target.module }}"
+  }
+  {% endfor %}
+}
+
+discovery.relabel "blackbox_exporter" {
+  targets = prometheus.exporter.blackbox.this.targets
+
+  rule {
+    source_labels = ["__param_target"]
+    target_label = "instance"
+  }
+
+  rule {
+    source_labels = ["__param_target"]
+    target_label = "target"
+  }
+
+  rule {
+    source_labels = ["__param_module"]
+    target_label = "module"
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "blackbox_exporter"
+  }
+}
+
+prometheus.scrape "blackbox_exporter" {
+  targets    = discovery.relabel.blackbox_exporter.output
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "{{ ft_alloy_blackbox_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_blackbox_scrape_timeout }}"
+}
+{% endif %}

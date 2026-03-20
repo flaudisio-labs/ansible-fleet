@@ -1,0 +1,44 @@
+---
+# {{ ansible_managed }}
+{#
+Based on:
+- https://github.com/prometheus/blackbox_exporter/blob/v0.28.0/blackbox.yml
+- https://github.com/prometheus/blackbox_exporter/blob/v0.28.0/example.yml
+#}
+modules:
+  http_2xx:
+    prober: http
+    http:
+      preferred_ip_protocol: ip4
+  http_post_2xx:
+    prober: http
+    http:
+      method: POST
+      preferred_ip_protocol: ip4
+  grpc:
+    prober: grpc
+    grpc:
+      tls: true
+      preferred_ip_protocol: ip4
+  grpc_plain:
+    prober: grpc
+    grpc:
+      tls: false
+      preferred_ip_protocol: ip4
+  icmp:
+    prober: icmp
+    icmp:
+      preferred_ip_protocol: ip4
+  tcp:
+    prober: tcp
+    timeout: "{{ ft_alloy_blackbox_tcp_timeout }}"
+    tcp:
+      preferred_ip_protocol: ip4
+  tcp_tls:
+    prober: tcp
+    timeout: "{{ ft_alloy_blackbox_tcp_tls_timeout }}"
+    tcp:
+      preferred_ip_protocol: ip4
+      tls: true
+      tls_config:
+        min_version: TLS11

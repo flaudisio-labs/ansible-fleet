@@ -1,4 +1,24 @@
 ---
+- name: Ensure config directory exists
+  ansible.builtin.file:
+    path: "{{ ft_alloy_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: "'blackbox_exporter' in ft_alloy_templates"
+
+- name: Create blackbox config file
+  ansible.builtin.template:
+    src: extra/blackbox.yml.j2
+    dest: "{{ ft_alloy_blackbox_config_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify: ft-alloy - restart alloy
+  when: "'blackbox_exporter' in ft_alloy_templates"
+
 - name: Set Alloy custom args
   ansible.builtin.set_fact:
     alloy_env_file_vars: "{{ alloy_env_file_vars | default({}) | combine({'CUSTOM_ARGS': ft_alloy_custom_args | join(' ')}) }}"
