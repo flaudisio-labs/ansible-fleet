@@ -39,6 +39,9 @@ resticprofile_config_templates:
 resticprofile_enable_schedules:
   - default
 
+# Metrics (see ft-alloy textfile config below)
+__rp_prometheus_save_to_file: "{{ ft_alloy_node_exporter_textfile_directory_path }}/resticprofile.{{ '{{ .Profile.Name }}' }}.prom"
+
 # ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
@@ -57,6 +60,8 @@ ft_alloy_custom_args:
 
 ft_alloy_common_prometheus_endpoint_url: http://monitoring.home.flaudisio.cloud:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://monitoring.home.flaudisio.cloud:3100/loki/api/v1/push
+
+ft_alloy_node_exporter_enable_textfile: true
 
 ft_alloy_custom_logs_targets:
   - path: /var/log/apt/*.log
