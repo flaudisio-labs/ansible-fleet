@@ -50,12 +50,12 @@ alertmanager_route:
   receiver: telegram
   group_wait: 30s
   group_interval: 5m
-  repeat_interval: 12h
+  repeat_interval: 4h
   group_by: [alertname, cluster]
   routes:
     - receiver: telegram-fire-once
       matchers:
-        - fire-once = true
+        - fire-once = "true"
 
 # ------------------------------------------------------------------------------
 # prometheus
