@@ -16,7 +16,7 @@ __rp_extra_backup_dirs:
 # loki
 # ------------------------------------------------------------------------------
 
-loki_version: 3.6.6
+loki_version: 3.6.7
 
 # ------------------------------------------------------------------------------
 # alertmanager
@@ -61,7 +61,7 @@ alertmanager_route:
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_version: 3.9.1
+prometheus_version: 3.10.0
 
 prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
 
@@ -92,7 +92,7 @@ prometheus_alert_rules:
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 12.4.0
+grafana_version: 12.4.1
 
 grafana_ini:
   security:
