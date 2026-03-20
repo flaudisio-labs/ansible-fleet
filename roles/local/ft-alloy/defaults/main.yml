@@ -37,6 +37,10 @@ ft_alloy_consul_services: []
 ft_alloy_consul_services_consul_server: localhost:8500
 ft_alloy_consul_services_consul_token: ""
 
+# custom_logs
+ft_alloy_custom_logs_targets: []
+ft_alloy_custom_logs_sync_period: 10s
+
 # docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
 

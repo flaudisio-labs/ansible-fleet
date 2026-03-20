@@ -1,4 +1,16 @@
 ---
+- name: Ensure all custom log targets are properly defined
+  ansible.builtin.assert:
+    that:
+      - item.path is defined
+      - item.app is defined
+    fail_msg: |
+      Validation failed: item '{{ item }}' is missing a required 'app' or 'path' attribute.
+    quiet: true
+  loop: "{{ ft_alloy_custom_logs_targets }}"
+  loop_control:
+    label: "{{ item.name | default('Unnamed item') }}"
+
 - name: Ensure config directory exists
   ansible.builtin.file:
     path: "{{ ft_alloy_config_dir }}"

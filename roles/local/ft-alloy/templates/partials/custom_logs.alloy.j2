@@ -1,0 +1,37 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+{% if ft_alloy_custom_logs_targets | length > 0 %}
+loki.source.file "custom_logs" {
+  targets = [
+    {% for target in ft_alloy_custom_logs_targets %}
+    {
+      __path__ = "{{ target.path }}",
+      instance = constants.hostname,
+      job      = "{{ target.job | default("custom_logs") }}",
+      app      = "{{ target.app }}",
+      {% for key, value in target.items() %}
+      {% if key not in ["path", "job", "app"] %}
+      {{ key | replace("-", "_") }} = "{{ value }}",
+      {% endif %}
+      {% endfor %}
+    },
+    {% endfor %}
+  ]
+
+  file_match {
+    enabled     = true
+    sync_period = "{{ ft_alloy_custom_logs_sync_period }}"
+  }
+
+  forward_to = [loki.process.custom_logs.receiver]
+}
+
+loki.process "custom_logs" {
+  // Drop empty lines
+  stage.drop {
+    expression = "^\\s*$"
+  }
+
+  forward_to = [loki.write.common.receiver]
+}
+{% endif %}
