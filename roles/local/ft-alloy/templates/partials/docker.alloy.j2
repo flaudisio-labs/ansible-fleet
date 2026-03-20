@@ -24,12 +24,25 @@ discovery.docker "local" {
 discovery.relabel "docker" {
   targets = []
 
+  // Base labels
   rule {
     source_labels = ["__meta_docker_container_name"]
     regex         = "/(.*)"
     target_label  = "container_name"
   }
 
+  // Docker Compose labels
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "compose_project"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "compose_service"
+  }
+
+  // Nomad labels
   rule {
     source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
     target_label  = "nomad_job_name"
