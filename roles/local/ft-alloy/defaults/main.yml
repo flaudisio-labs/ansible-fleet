@@ -6,7 +6,6 @@ ft_alloy_custom_args:
 ft_alloy_dry_run: false
 
 ft_alloy_templates:
-  - common
   - node_exporter
   - systemd_journal
 

@@ -1,5 +1,9 @@
 #jinja2: lstrip_blocks: True, trim_blocks: True
 
+// BEGIN common
+{{ lookup('ansible.builtin.template', 'core/common.alloy.j2') | trim }}
+// END common
+
 {% for tpl in ft_alloy_templates %}
 // BEGIN {{ tpl }}
 {{ lookup('ansible.builtin.template', 'partials/' + tpl + '.alloy.j2') | trim }}
