@@ -34,6 +34,11 @@ discovery.relabel "docker" {
   // Docker Compose labels
   rule {
     source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "app"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
     target_label  = "compose_project"
   }
 
@@ -43,6 +48,11 @@ discovery.relabel "docker" {
   }
 
   // Nomad labels
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
+    target_label  = "app"
+  }
+
   rule {
     source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
     target_label  = "nomad_job_name"

@@ -32,6 +32,7 @@ loki.source.file "caddy" {
       __path__ = "{{ ft_alloy_caddy_log_dir }}/*.log",
       instance = constants.hostname,
       job      = "caddy",
+      app      = "caddy",
     },
   ]
 
