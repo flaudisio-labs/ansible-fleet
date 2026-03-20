@@ -136,11 +136,11 @@ ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 ft_alloy_traefik_address: traefik.home.flaudisio.cloud:8090
 
 ft_alloy_templates:
-  - common
+  - livedebugging
   - node_exporter
   - systemd_journal
-  - livedebugging
-  - consul
+  - custom_logs
+  - consul_exporter
   - consul_services
   - nomad
   - traefik
