@@ -68,7 +68,6 @@ utils_create_folders:
     owner: "555"
     group: "555"
     mode: "0700"
-  - "{{ filesystem_mountpoint }}/n8n"
   - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
     owner: "1000"
     group: "1000"
@@ -95,8 +94,6 @@ nfs_exports:
   - "{{ filesystem_mountpoint }}/syncthing               192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/transmission/config     192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/transmission/downloads  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  # External storage
-  - /external-storage/storage-03  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)
 
 # ------------------------------------------------------------------------------
 # adguard-home
