@@ -1,5 +1,5 @@
 ---
-adguard_home_version: 0.107.71
+adguard_home_version: 0.107.73
 
 adguard_home_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
 
