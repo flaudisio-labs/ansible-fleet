@@ -143,7 +143,7 @@ ft_alloy_consul_services_consul_token: "{{ vault_ft_alloy_consul_services_consul
 ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
 ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
-ft_alloy_traefik_address: traefik.home.flaudisio.cloud:8090
+ft_alloy_traefik_address: traefik.home.flaudisio.cloud
 
 ft_alloy_templates:
   - livedebugging

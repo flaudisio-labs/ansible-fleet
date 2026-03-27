@@ -233,6 +233,35 @@ caddy_config: |
     }
   }
 
+  # Traefik dashboard
+  http://traefik.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     8090 # Traefik API entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
+  }
+
+  # Applications
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.app.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     80 # Traefik web entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
+  }
+
 # ------------------------------------------------------------------------------
 # awscli
 # ------------------------------------------------------------------------------
