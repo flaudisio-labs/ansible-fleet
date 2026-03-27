@@ -18,6 +18,11 @@ ft_alloy_template_custom: ""
 ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
+# adguard
+ft_alloy_adguard_exporter_address: 10.0.0.1:8080
+ft_alloy_adguard_exporter_scrape_interval: 10s
+ft_alloy_adguard_exporter_scrape_timeout: 2s
+
 # blackbox_exporter
 ft_alloy_blackbox_targets: []
 ft_alloy_blackbox_config_file: "{{ ft_alloy_config_dir }}/blackbox.yml"
