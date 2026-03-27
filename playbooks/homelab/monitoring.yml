@@ -16,12 +16,12 @@
     - role: resticprofile
       tags: [resticprofile]
     - role: grafana.grafana.loki
-      tags: [loki]
+      tags: [monitoring, loki]
     - role: prometheus.prometheus.alertmanager
-      tags: [alertmanager]
+      tags: [monitoring, alertmanager]
     - role: prometheus.prometheus.prometheus
-      tags: [prometheus]
+      tags: [monitoring, prometheus]
     - role: grafana.grafana.grafana
-      tags: [grafana]
+      tags: [monitoring, grafana]
     - role: ft-alloy
-      tags: [alloy]
+      tags: [monitoring, alloy]

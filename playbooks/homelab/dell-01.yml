@@ -32,4 +32,4 @@
     - role: libvirt-exporter
       tags: [libvirt-exporter]
     - role: ft-alloy
-      tags: [alloy]
+      tags: [monitoring, alloy]
