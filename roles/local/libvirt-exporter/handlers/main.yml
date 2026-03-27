@@ -1,0 +1,11 @@
+---
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: libvirt-exporter - systemd daemon-reload
+
+- name: Restart exporter
+  ansible.builtin.service:
+    name: prometheus-libvirt-exporter
+    state: restarted
+  listen: libvirt-exporter - restart service

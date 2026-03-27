@@ -10,4 +10,4 @@
     - role: nomad
       tags: [nomad]
     - role: ft-alloy
-      tags: [alloy]
+      tags: [monitoring, alloy]

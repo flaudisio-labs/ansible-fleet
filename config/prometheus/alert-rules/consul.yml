@@ -6,47 +6,49 @@
 groups:
   - name: Consul
     rules:
-      - alert: ConsulServiceHealthcheckFailed
+      - alert: ConsulServiceHealthCheckFailed
         expr: consul_catalog_service_node_healthy == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Consul service healthcheck failed (instance {{ $labels.instance }})
+          summary: Consul service health check failed
           description: |
-            Service: `{{ $labels.service_name }}`
-            Healthcheck: `{{ $labels.service_id }}`
-            VALUE = {{ $value }}
+            Health checks of Consul service {{ $labels.service_name }} on {{ $labels.instance }}
+            are failing.
+
+            - Service ID: {{ $labels.service_id }}
+            - Metric value: {{ $value }}
 
       - alert: ConsulServiceUnhealthy
         expr: consul_health_service_status{status="critical"} == 1
-        for: 0m
+        for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Consul service unhealthy (instance {{ $labels.instance }})
+          summary: Consul service unhealthy
           description: |
-            A Consul service is down
-            VALUE = {{ $value }}
+            Consul service {{ $labels.service_name }} is unhealthy on {{ $labels.instance }}.
 
-      - alert: ConsulMissingMasterNode
+      - alert: ConsulInsufficientRaftPeers
         expr: consul_raft_peers < 3
-        for: 0m
+        for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Consul missing master node (instance {{ $labels.instance }})
+          summary: Insufficient raft peers on Consul cluster
           description: |
-            Numbers of consul raft peers should be 3, in order to preserve quorum.
-            VALUE = {{ $value }}
+            Consul cluster {{ $labels.instance }} has less than 3 raft peers. The cluster quorum
+            is compromised.
+
+            Current number of peers: {{ $value }}
 
       - alert: ConsulAgentUnhealthy
         expr: consul_health_node_status{status="critical"} == 1
-        for: 0m
+        for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Consul agent unhealthy (instance {{ $labels.instance }})
+          summary: Consul Agent is unhealthy
           description: |
-            A Consul agent is down
-            VALUE = {{ $value }}
+            Consul Agent is unhealthy on instance {{ $labels.instance }}.

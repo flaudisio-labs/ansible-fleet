@@ -1,30 +1,28 @@
-{{/* Based on: https://gist.github.com/sanchpet/7641275a42243d3667b3146c5402be40 */ -}}
-{{ define "alert_list" -}}
-{{ range . }}
----
-🪪 <b>{{ .Labels.alertname }}</b>
-
-[{{ .Labels.severity "critical" | toUpper }}] {{ .Annotations.summary }}
-
-{{ .Annotations.description }}
-
-Labels:
-
-{{ range .Labels.SortedPairs }}
-<i>{{ .Name }}</i>: <code>{{ .Value }}</code>
+{{- define "alert_list" }}
+{{- range $idx, $alert := . }}
+{{- "\n" }}
+{{- if eq $alert.Status "firing" }}
+🔥 FIRING 🔥
+{{- else }}
+✅ RESOLVED ✅
 {{- end }}
-{{ end }}
----
-Links: <a href="http://monitoring.home.flaudisio.cloud:3000">Grafana</a> | <a href="http://monitoring.home.flaudisio.cloud:9093">Alertmanager</a>
-{{ end }}
 
-{{ define "telegram.message" }}
-{{ if gt (len .Alerts.Firing) 0 }}
-🔥 Alerts Firing 🔥
-{{ template "alert_list" .Alerts.Firing }}
-{{ end }}
-{{ if gt (len .Alerts.Resolved) 0 }}
-✅ Alerts Resolved ✅
-{{ template "alert_list" .Alerts.Resolved }}
-{{ end }}
-{{ end }}
+{{ or $alert.Annotations.summary "(No summary)" | trimSpace }}
+
+{{ or $alert.Annotations.description "(No description)" | trimSpace }}
+
+<b>Details:</b>
+{{- range $alert.Labels.SortedPairs }}
+- <i>{{ .Name }}</i>: <code>{{ .Value }}</code>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "telegram.message" }}
+{{- if gt (len .Alerts.Firing) 0 }}
+{{- template "alert_list" .Alerts.Firing }}
+{{- end }}
+{{- if gt (len .Alerts.Resolved) 0 }}
+{{- template "alert_list" .Alerts.Resolved }}
+{{- end }}
+{{- end }}

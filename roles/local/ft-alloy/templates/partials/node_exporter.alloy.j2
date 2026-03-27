@@ -1,3 +1,5 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
 prometheus.exporter.unix "node_exporter" {
   disable_collectors = ["btrfs", "infiniband", "ipvs", "xfs", "zfs"]
   enable_collectors  = ["processes", "systemd"]
@@ -14,6 +16,12 @@ prometheus.exporter.unix "node_exporter" {
   netdev {
     device_exclude = "^(veth.*|cali.*|[a-f0-9]{15})$"
   }
+
+  {% if ft_alloy_node_exporter_enable_textfile | bool %}
+  textfile {
+    directory = "{{ ft_alloy_node_exporter_textfile_directory_path }}"
+  }
+  {% endif %}
 }
 
 discovery.relabel "node_exporter" {

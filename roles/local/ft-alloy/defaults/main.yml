@@ -1,4 +1,7 @@
 ---
+ft_alloy_config_dir: /etc/ft-alloy
+ft_alloy_data_dir: /var/opt/ft-alloy
+
 ft_alloy_custom_args:
   # Disable data collection
   - --disable-reporting
@@ -6,27 +9,62 @@ ft_alloy_custom_args:
 ft_alloy_dry_run: false
 
 ft_alloy_templates:
-  - common
   - node_exporter
   - systemd_journal
 
 ft_alloy_template_custom: ""
 
+# common
 ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
+# adguard
+ft_alloy_adguard_exporter_address: 10.0.0.1:8080
+ft_alloy_adguard_exporter_scrape_interval: 10s
+ft_alloy_adguard_exporter_scrape_timeout: 2s
+
+# blackbox_exporter
+ft_alloy_blackbox_targets: []
+ft_alloy_blackbox_config_file: "{{ ft_alloy_config_dir }}/blackbox.yml"
+ft_alloy_blackbox_scrape_interval: 30s
+ft_alloy_blackbox_scrape_timeout: 5s
+ft_alloy_blackbox_tcp_timeout: "{{ ft_alloy_blackbox_scrape_timeout }}"
+ft_alloy_blackbox_tcp_tls_timeout: "{{ ft_alloy_blackbox_scrape_timeout }}"
+
+# caddy
 ft_alloy_caddy_address: localhost:2019
 ft_alloy_caddy_log_dir: /var/log/caddy
 
+# consul_exporter
 ft_alloy_consul_exporter_server: http://localhost:2500
 
+# consul_services
 ft_alloy_consul_services: []
 ft_alloy_consul_services_consul_server: localhost:8500
 ft_alloy_consul_services_consul_token: ""
 
+# custom_logs
+ft_alloy_custom_logs_targets: []
+ft_alloy_custom_logs_sync_period: 10s
+
+# docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
 
+# libvirt
+ft_alloy_libvirt_exporter_address: localhost:9177
+ft_alloy_libvirt_exporter_scrape_interval: 10s
+ft_alloy_libvirt_exporter_scrape_timeout: 2s
+
+# node_exporter
+ft_alloy_node_exporter_enable_textfile: false
+ft_alloy_node_exporter_textfile_directory_path: "{{ ft_alloy_data_dir }}/textfile-collector"
+ft_alloy_node_exporter_textfile_directory_owner: root
+ft_alloy_node_exporter_textfile_directory_group: root
+ft_alloy_node_exporter_textfile_directory_mode: "0755"
+
+# nomad
 ft_alloy_nomad_consul_server: localhost:8500
 ft_alloy_nomad_consul_token: ""
 
+# traefik
 ft_alloy_traefik_address: localhost:8080

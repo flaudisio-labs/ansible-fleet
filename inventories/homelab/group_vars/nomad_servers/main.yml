@@ -58,9 +58,9 @@ nomad_telemetry_prometheus_metrics: true
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.13.2
+alloy_version: 1.14.2
 
 ft_alloy_templates:
-  - common
   - node_exporter
   - systemd_journal
+  - custom_logs

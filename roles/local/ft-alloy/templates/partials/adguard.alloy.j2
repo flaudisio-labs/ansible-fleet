@@ -1,0 +1,21 @@
+// METRICS
+// Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
+prometheus.scrape "adguard_exporter" {
+  targets = [
+    {"__address__" = "{{ ft_alloy_adguard_exporter_address }}"},
+  ]
+
+  forward_to = [prometheus.relabel.adguard_exporter.receiver]
+
+  scrape_interval = "{{ ft_alloy_adguard_exporter_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_adguard_exporter_scrape_timeout }}"
+}
+
+prometheus.relabel "adguard_exporter" {
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  rule {
+    target_label = "job"
+    replacement  = "adguard_exporter"
+  }
+}

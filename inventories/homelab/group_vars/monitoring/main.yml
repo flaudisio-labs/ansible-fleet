@@ -16,7 +16,7 @@ __rp_extra_backup_dirs:
 # loki
 # ------------------------------------------------------------------------------
 
-loki_version: 3.6.6
+loki_version: 3.7.0
 
 # ------------------------------------------------------------------------------
 # alertmanager
@@ -50,18 +50,21 @@ alertmanager_route:
   receiver: telegram
   group_wait: 30s
   group_interval: 5m
-  repeat_interval: 12h
+  repeat_interval: 4h
   group_by: [alertname, cluster]
   routes:
     - receiver: telegram-fire-once
       matchers:
-        - fire-once = true
+        - fire-once = "true"
+    - repeat_interval: 7d
+      matchers:
+        - repeat = "weekly"
 
 # ------------------------------------------------------------------------------
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_version: 3.9.1
+prometheus_version: 3.10.0
 
 prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
 
@@ -92,14 +95,19 @@ prometheus_alert_rules:
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 12.4.0
+grafana_version: 12.4.2
 
 grafana_ini:
+  server:
+    root_url: http://monitoring.home.flaudisio.cloud:3000
   security:
     admin_user: admin
     admin_password: "{{ vault_grafana_ini_security_admin_password }}"
   analytics:
+    enabled: false
     reporting_enabled: false
+  feature_toggles:
+    dashboardNewLayouts: true
 
 grafana_datasources:
   - name: Prometheus
@@ -120,10 +128,12 @@ grafana_datasources:
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.13.2
+alloy_version: 1.14.2
 
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
+
+ft_alloy_adguard_exporter_address: adguard-exporter.app.flaudisio.cloud
 
 ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
 
@@ -136,11 +146,12 @@ ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 ft_alloy_traefik_address: traefik.home.flaudisio.cloud:8090
 
 ft_alloy_templates:
-  - common
+  - livedebugging
   - node_exporter
   - systemd_journal
-  - livedebugging
-  - consul
+  - custom_logs
+  - blackbox_exporter
+  - consul_exporter
   - consul_services
   - nomad
   - traefik
@@ -148,3 +159,68 @@ ft_alloy_templates:
 ft_alloy_consul_services:
   - cloudflared
   - restic-server
+
+ft_alloy_blackbox_targets:
+  # FTLabs - homelab
+  - name: huawei-wifi-be3-02
+    address: 192.168.3.2:80
+    module: tcp
+  - name: lb-01
+    address: lb-01.home.flaudisio.cloud:80
+    module: tcp
+  - name: consul
+    address: http://consul.home.flaudisio.cloud/v1/status/leader
+    module: http_2xx
+  - name: nomad
+    address: http://nomad.home.flaudisio.cloud/v1/status/leader
+    module: http_2xx
+  - name: traefik
+    address: http://traefik.home.flaudisio.cloud/ping
+    module: http_2xx
+
+  # FTLabs - external
+  - name: gotify
+    address: https://gotify.flaudisio.com
+    module: http_2xx
+  - name: pwpush
+    address: https://pwpush.flaudisio.com
+    module: http_2xx
+  - name: sync
+    address: https://sync.flaudisio.com
+    module: http_2xx
+  - name: transfer
+    address: https://transfer.flaudisio.com
+    module: http_2xx
+
+  # Internet - HTTP
+  - name: uol
+    address: https://www.uol.com.br
+    module: http_2xx
+
+  # Internet - TCP
+  - name: google
+    address: www.google.com:443
+    module: tcp
+  - name: google-drive
+    address: drive.google.com:443
+    module: tcp
+  - name: aws-s3-us-east-1
+    address: s3.us-east-1.amazonaws.com:443
+    module: tcp
+  - name: aws-s3-us-east-2
+    address: s3.us-east-2.amazonaws.com:443
+    module: tcp
+
+  # Internet - TCP (DNS DoH)
+  - name: cloudflare-dns-1
+    address: 1.1.1.1:443
+    module: tcp
+  - name: cloudflare-dns-2
+    address: 1.0.0.1:443
+    module: tcp
+  - name: google-dns-1
+    address: 8.8.8.8:443
+    module: tcp
+  - name: google-dns-2
+    address: 8.8.4.4:443
+    module: tcp
