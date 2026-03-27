@@ -270,7 +270,7 @@ awscli_version: 2.33.29
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
-  - "{{ adguard_home_data_dir }}"
+  - "{{ adguard_home_data_dir }}/conf"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/syncthing/config"
 
