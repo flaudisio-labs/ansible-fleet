@@ -1,14 +1,38 @@
 ---
-- name: Gather package facts
-  ansible.builtin.package_facts:
-    manager: auto
-  when: ansible_facts.packages is not defined
+- name: Check if version {{ libvirt_exporter_version }} is installed
+  ansible.builtin.shell: >
+    {{ libvirt_exporter_bin_path }} --version || true
+  register: _check_version
+  changed_when: false
 
-- name: Install package
-  ansible.builtin.apt:
-    deb: "{{ libvirt_exporter_package_url }}"
-    state: present
-  when: libvirt_exporter_version not in ansible_facts.packages["prometheus-libvirt-exporter"] | default([]) | map(attribute="version")
+- name: Install binary
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "{{ libvirt_exporter_dl_url }}"
+    dest: "{{ libvirt_exporter_bin_path | dirname }}"
+    extra_opts:
+      - --transform
+      - s/.*\///
+      - --wildcards
+    include:
+      - "*/prometheus-libvirt-exporter"
+    owner: root
+    group: root
+    mode: "0755"
+  when:
+    - ("version " ~ libvirt_exporter_version ~ " ") not in _check_version.stdout
+  notify: libvirt-exporter - restart service
+
+- name: Create service file
+  ansible.builtin.template:
+    src: service.j2
+    dest: /etc/systemd/system/prometheus-libvirt-exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - libvirt-exporter - systemd daemon-reload
+    - libvirt-exporter - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:

@@ -1,0 +1,16 @@
+# {{ ansible_managed }}
+# Ref: https://github.com/inovex/prometheus-libvirt-exporter/blob/master/contrib/prometheus-libvirt-exporter.service
+
+[Unit]
+Description=Host and VM metrics exposed for Prometheus, written in Go with pluggable metric collectors
+Requires=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart={{ libvirt_exporter_bin_path }}
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target
