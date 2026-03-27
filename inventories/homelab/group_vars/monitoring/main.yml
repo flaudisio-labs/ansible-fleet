@@ -222,3 +222,25 @@ ft_alloy_blackbox_targets:
   - name: google-dns-2
     address: 8.8.4.4:443
     module: tcp
+
+ft_alloy_template_custom: |
+  // METRICS - ADGUARD EXPORTER
+  prometheus.scrape "adguard_exporter" {
+    targets = [
+      {"__address__" = "adguard-exporter.app.flaudisio.cloud"},
+    ]
+
+    forward_to = [prometheus.relabel.adguard_exporter.receiver]
+
+    scrape_interval = "10s"
+    scrape_timeout  = "2s"
+  }
+
+  prometheus.relabel "adguard_exporter" {
+    forward_to = [prometheus.remote_write.common.receiver]
+
+    rule {
+      target_label = "job"
+      replacement  = "adguard_exporter"
+    }
+  }

@@ -1,0 +1,32 @@
+---
+# Refs:
+# - https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
+groups:
+  - name: AdGuardHome
+    rules:
+      - alert: AdGuardDown
+        expr: adguard_running == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: AdGuard Home is down
+          description: |
+            AdGuard Home is not responding - the DNS server is down!
+
+      - alert: AdGuardHighUpstreamLatency
+        expr: |
+          (
+            rate(adguard_upstream_latency_seconds_sum[5m]) / rate(adguard_upstream_latency_seconds_count[5m]) > 0.1
+          )
+          and rate(adguard_upstream_latency_seconds_count[5m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: High DNS upstream latency
+          description: |
+            Latency is increasing for DNS upstream {{ $labels.upstream }}
+
+            - Current latency: {{ $value | humanizeDuration }}
+            - Threshold: {{ "0.1" | humanizeDuration }}
