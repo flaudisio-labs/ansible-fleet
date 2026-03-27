@@ -148,6 +148,7 @@ ft_alloy_templates:
   - node_exporter
   - systemd_journal
   - custom_logs
+  - blackbox_exporter
   - consul_exporter
   - consul_services
   - nomad
@@ -156,3 +157,68 @@ ft_alloy_templates:
 ft_alloy_consul_services:
   - cloudflared
   - restic-server
+
+ft_alloy_blackbox_targets:
+  # FTLabs - homelab
+  - name: huawei-wifi-be3-02
+    address: 192.168.3.2:80
+    module: tcp
+  - name: lb-01
+    address: lb-01.home.flaudisio.cloud:80
+    module: tcp
+  - name: consul
+    address: http://consul.home.flaudisio.cloud/v1/status/leader
+    module: http_2xx
+  - name: nomad
+    address: http://nomad.home.flaudisio.cloud/v1/status/leader
+    module: http_2xx
+  - name: traefik
+    address: http://traefik.home.flaudisio.cloud/ping
+    module: http_2xx
+
+  # FTLabs - external
+  - name: gotify
+    address: https://gotify.flaudisio.com
+    module: http_2xx
+  - name: pwpush
+    address: https://pwpush.flaudisio.com
+    module: http_2xx
+  - name: sync
+    address: https://sync.flaudisio.com
+    module: http_2xx
+  - name: transfer
+    address: https://transfer.flaudisio.com
+    module: http_2xx
+
+  # Internet - HTTP
+  - name: uol
+    address: https://www.uol.com.br
+    module: http_2xx
+
+  # Internet - TCP
+  - name: google
+    address: www.google.com:443
+    module: tcp
+  - name: google-drive
+    address: drive.google.com:443
+    module: tcp
+  - name: aws-s3-us-east-1
+    address: s3.us-east-1.amazonaws.com:443
+    module: tcp
+  - name: aws-s3-us-east-2
+    address: s3.us-east-2.amazonaws.com:443
+    module: tcp
+
+  # Internet - TCP (DNS DoH)
+  - name: cloudflare-dns-1
+    address: 1.1.1.1:443
+    module: tcp
+  - name: cloudflare-dns-2
+    address: 1.0.0.1:443
+    module: tcp
+  - name: google-dns-1
+    address: 8.8.8.8:443
+    module: tcp
+  - name: google-dns-2
+    address: 8.8.4.4:443
+    module: tcp
