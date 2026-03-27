@@ -155,6 +155,7 @@ ft_alloy_templates:
   - consul_services
   - nomad
   - traefik
+  - adguard
 
 ft_alloy_consul_services:
   - cloudflared
