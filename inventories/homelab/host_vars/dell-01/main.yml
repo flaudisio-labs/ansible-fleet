@@ -68,7 +68,6 @@ utils_create_folders:
     owner: "555"
     group: "555"
     mode: "0700"
-  - "{{ filesystem_mountpoint }}/n8n"
   - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
     owner: "1000"
     group: "1000"
@@ -95,8 +94,6 @@ nfs_exports:
   - "{{ filesystem_mountpoint }}/syncthing               192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/transmission/config     192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/transmission/downloads  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  # External storage
-  - /external-storage/storage-03  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)
 
 # ------------------------------------------------------------------------------
 # adguard-home
@@ -233,6 +230,35 @@ caddy_config: |
     }
   }
 
+  # Traefik dashboard
+  http://traefik.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     8090 # Traefik API entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
+  }
+
+  # Applications
+  http://*.flaudisio.com,
+  http://*.flaudisio.cloud,
+  http://*.app.flaudisio.cloud,
+  http://*.home.flaudisio.cloud
+  {
+    reverse_proxy {
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     80 # Traefik web entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
+  }
+
 # ------------------------------------------------------------------------------
 # awscli
 # ------------------------------------------------------------------------------
@@ -244,7 +270,7 @@ awscli_version: 2.33.29
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
-  - "{{ adguard_home_data_dir }}"
+  - "{{ adguard_home_data_dir }}/conf"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/syncthing/config"
 
