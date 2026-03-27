@@ -1,0 +1,17 @@
+---
+- name: Gather package facts
+  ansible.builtin.package_facts:
+    manager: auto
+  when: ansible_facts.packages is not defined
+
+- name: Install package
+  ansible.builtin.apt:
+    deb: "{{ libvirt_exporter_package_url }}"
+    state: present
+  when: libvirt_exporter_version not in ansible_facts.packages["prometheus-libvirt-exporter"] | default([]) | map(attribute="version")
+
+- name: Ensure service is running
+  ansible.builtin.service:
+    name: prometheus-libvirt-exporter
+    state: started
+    enabled: true
