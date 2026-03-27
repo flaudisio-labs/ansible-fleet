@@ -133,6 +133,8 @@ alloy_version: 1.14.2
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
 
+ft_alloy_adguard_exporter_address: adguard-exporter.app.flaudisio.cloud
+
 ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
 
 ft_alloy_consul_services_consul_server: http://consul.home.flaudisio.cloud
@@ -222,25 +224,3 @@ ft_alloy_blackbox_targets:
   - name: google-dns-2
     address: 8.8.4.4:443
     module: tcp
-
-ft_alloy_template_custom: |
-  // METRICS - ADGUARD EXPORTER
-  prometheus.scrape "adguard_exporter" {
-    targets = [
-      {"__address__" = "adguard-exporter.app.flaudisio.cloud"},
-    ]
-
-    forward_to = [prometheus.relabel.adguard_exporter.receiver]
-
-    scrape_interval = "10s"
-    scrape_timeout  = "2s"
-  }
-
-  prometheus.relabel "adguard_exporter" {
-    forward_to = [prometheus.remote_write.common.receiver]
-
-    rule {
-      target_label = "job"
-      replacement  = "adguard_exporter"
-    }
-  }
