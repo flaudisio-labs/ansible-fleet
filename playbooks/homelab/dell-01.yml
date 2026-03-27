@@ -29,5 +29,7 @@
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
+    - role: libvirt-exporter
+      tags: [libvirt-exporter]
     - role: ft-alloy
       tags: [alloy]
