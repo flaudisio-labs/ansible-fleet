@@ -56,6 +56,9 @@ alertmanager_route:
     - receiver: telegram-fire-once
       matchers:
         - fire-once = "true"
+    - repeat_interval: 7d
+      matchers:
+        - repeat = "weekly"
 
 # ------------------------------------------------------------------------------
 # prometheus
