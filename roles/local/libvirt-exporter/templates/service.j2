@@ -7,7 +7,15 @@ Requires=network-online.target
 After=network-online.target
 
 [Service]
-ExecStart={{ libvirt_exporter_bin_path }}
+ExecStart={{ libvirt_exporter_bin_path }} \
+  --web.listen-address={{ libvirt_exporter_web_listen_address }} \
+  --web.telemetry-path={{ libvirt_exporter_web_telemetry_path }} \
+  --libvirt.uri={{ libvirt_exporter_libvirt_uri }} \
+  --libvirt.driver={{ libvirt_exporter_libvirt_driver }} \
+  --exporter.timeout={{ libvirt_exporter_timeout }} \
+  --exporter.max-concurrent-collects={{ libvirt_exporter_max_concurrent_collects }} \
+  --log.level={{ libvirt_exporter_log_level }} \
+  --log.format={{ libvirt_exporter_log_format }}
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 KillSignal=SIGINT
