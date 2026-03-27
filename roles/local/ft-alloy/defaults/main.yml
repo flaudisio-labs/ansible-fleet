@@ -45,6 +45,11 @@ ft_alloy_custom_logs_sync_period: 10s
 # docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
 
+# libvirt
+ft_alloy_libvirt_exporter_address: localhost:9177
+ft_alloy_libvirt_exporter_scrape_interval: 10s
+ft_alloy_libvirt_exporter_scrape_timeout: 2s
+
 # node_exporter
 ft_alloy_node_exporter_enable_textfile: false
 ft_alloy_node_exporter_textfile_directory_path: "{{ ft_alloy_data_dir }}/textfile-collector"
