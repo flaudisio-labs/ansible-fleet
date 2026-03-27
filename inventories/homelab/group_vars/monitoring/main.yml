@@ -98,11 +98,16 @@ prometheus_alert_rules:
 grafana_version: 12.4.1
 
 grafana_ini:
+  server:
+    root_url: http://monitoring.home.flaudisio.cloud:3000
   security:
     admin_user: admin
     admin_password: "{{ vault_grafana_ini_security_admin_password }}"
   analytics:
+    enabled: false
     reporting_enabled: false
+  feature_toggles:
+    dashboardNewLayouts: true
 
 grafana_datasources:
   - name: Prometheus
