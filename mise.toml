@@ -7,7 +7,7 @@ uv = "latest"
 
 [vars]
 PROJECT_NAME = "{{ config_root | basename }}"
-VENV_DIR = "{{ env.HOME }}/.virtualenvs/{{ vars.PROJECT_NAME }}"
+VENV_DIR = ".venv"
 COLLECTIONS_PATH = "collections/public"
 ROLES_PATH = "roles/public"
 RELEASES_SSH_BASE = "ubuntu@releases.home.flaudisio.cloud:/storage/releases"
