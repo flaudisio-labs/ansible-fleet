@@ -1,0 +1,25 @@
+// METRICS
+// Ref: https://github.com/ncabatoff/process-exporter/blob/master/README.md#group-metrics
+prometheus.exporter.process "default" {
+  matcher {
+    name    = "{{ '{{.Comm}}' }}"
+    cmdline = [".+"]
+  }
+}
+
+discovery.relabel "process_exporter" {
+  targets = prometheus.exporter.process.default.targets
+
+  rule {
+    target_label = "job"
+    replacement  = "process_exporter"
+  }
+}
+
+prometheus.scrape "process_exporter" {
+  targets    = discovery.relabel.process_exporter.output
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "{{ ft_alloy_process_exporter_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_process_exporter_scrape_timeout }}"
+}

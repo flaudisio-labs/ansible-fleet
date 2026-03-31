@@ -66,5 +66,9 @@ ft_alloy_node_exporter_textfile_directory_mode: "0755"
 ft_alloy_nomad_consul_server: localhost:8500
 ft_alloy_nomad_consul_token: ""
 
+# process_exporter
+ft_alloy_process_exporter_scrape_interval: 10s
+ft_alloy_process_exporter_scrape_timeout: 2s
+
 # traefik
 ft_alloy_traefik_address: localhost:8080
