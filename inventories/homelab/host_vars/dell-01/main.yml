@@ -278,7 +278,7 @@ __rp_extra_backup_dirs:
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.14.2
+alloy_version: 1.15.0
 
 ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
