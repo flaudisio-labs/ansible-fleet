@@ -150,6 +150,7 @@ ft_alloy_templates:
   - node_exporter
   - systemd_journal
   - custom_logs
+  - process_exporter
   - blackbox_exporter
   - consul_exporter
   - consul_services
