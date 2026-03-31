@@ -17,9 +17,68 @@ prometheus.scrape "docker" {
 prometheus.relabel "docker" {
   forward_to = [prometheus.remote_write.common.receiver]
 
+  // Base labels
   rule {
     target_label = "job"
     replacement  = "docker"
+  }
+
+  // Docker Compose labels
+  rule {
+    source_labels = ["container_label_com_docker_compose_project"]
+    target_label  = "app"
+  }
+
+  rule {
+    source_labels = ["container_label_com_docker_compose_project"]
+    target_label  = "compose_project"
+  }
+
+  rule {
+    source_labels = ["container_label_com_docker_compose_service"]
+    target_label  = "compose_service"
+  }
+
+  // Nomad labels
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_job_name"]
+    target_label  = "app"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_job_name"]
+    target_label  = "nomad_job_name"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_task_group_name"]
+    target_label  = "nomad_task_group_name"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_task_name"]
+    target_label  = "nomad_task_name"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_alloc_id"]
+    target_label  = "nomad_alloc_id"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_node_name"]
+    target_label  = "nomad_node_name"
+  }
+
+  rule {
+    source_labels = ["container_label_com_hashicorp_nomad_namespace"]
+    target_label  = "nomad_namespace"
+  }
+
+  // Cleanup
+  rule {
+    action = "labeldrop"
+    regex  = "^container_label.*"
   }
 }
 
@@ -35,7 +94,7 @@ discovery.relabel "docker" {
   rule {
     source_labels = ["__meta_docker_container_name"]
     regex         = "/(.*)"
-    target_label  = "container_name"
+    target_label  = "name"
   }
 
   // Docker Compose labels
