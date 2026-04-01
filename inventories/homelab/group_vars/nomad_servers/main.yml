@@ -9,7 +9,7 @@ base_hostname: "{{ inventory_hostname }}"
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 1.22.3
+consul_version: 1.22.6
 
 consul_datacenter: dc1
 
@@ -33,7 +33,7 @@ consul_telemetry_prometheus_retention_time: 24h
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 1.11.2
+nomad_version: 1.11.3
 
 nomad_region: global
 nomad_datacenter: dc1
