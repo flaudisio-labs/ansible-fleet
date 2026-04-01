@@ -26,7 +26,7 @@ groups:
         annotations:
           summary: High DNS upstream latency
           description: |
-            Latency is increasing for DNS upstream {{ $labels.upstream }}
+            DNS upstream {{ $labels.upstream }} is experiencing high latency
 
-            - Current latency: {{ $value | humanizeDuration }}
+            - Current value: {{ $value | humanizeDuration }}
             - Threshold: {{ "0.1" | humanizeDuration }}
