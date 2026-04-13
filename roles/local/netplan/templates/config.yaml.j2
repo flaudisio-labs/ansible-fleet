@@ -4,9 +4,7 @@
 # 'netplan_enable_try_mode' is changed, so the Ansible handler is properly called
 # try mode: {{ netplan_enable_try_mode }}
 
-{% if netplan_configuration %}
 network:
   version: {{ netplan_version }}
 
   {{ netplan_configuration | from_yaml | to_nice_yaml(indent=2, sort_keys=False) | trim | indent(2) }}
-{% endif %}

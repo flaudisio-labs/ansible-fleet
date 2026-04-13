@@ -11,7 +11,7 @@ netplan_remove_existing_config: false
 
 netplan_version: 2
 
-# Ref: https://netplan.readthedocs.io/en/latest/netplan-yaml
+# Ref: https://netplan.readthedocs.io/en/stable/netplan-yaml/
 # netplan_configuration: |
 #   ethernets:
 #     eth0:
