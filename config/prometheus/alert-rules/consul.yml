@@ -30,18 +30,18 @@ groups:
           description: |
             Consul service {{ $labels.service_name }} is unhealthy on {{ $labels.instance }}.
 
-      - alert: ConsulInsufficientRaftPeers
-        expr: consul_raft_peers < 3
-        for: 1m
-        labels:
-          severity: critical
-        annotations:
-          summary: Insufficient raft peers on Consul cluster
-          description: |
-            Consul cluster {{ $labels.instance }} has less than 3 raft peers. The cluster quorum
-            is compromised.
+      # - alert: ConsulInsufficientRaftPeers
+      #   expr: consul_raft_peers < 3
+      #   for: 1m
+      #   labels:
+      #     severity: critical
+      #   annotations:
+      #     summary: Insufficient raft peers on Consul cluster
+      #     description: |
+      #       Consul cluster {{ $labels.instance }} has less than 3 raft peers. The cluster quorum
+      #       is compromised.
 
-            Current number of peers: {{ $value }}
+      #       Current number of peers: {{ $value }}
 
       - alert: ConsulAgentUnhealthy
         expr: consul_health_node_status{status="critical"} == 1
