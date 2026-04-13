@@ -23,6 +23,10 @@ ft_alloy_adguard_exporter_address: 10.0.0.1:9617
 ft_alloy_adguard_scrape_interval: 10s
 ft_alloy_adguard_scrape_timeout: 2s
 
+# alloy
+ft_alloy_alloy_scrape_interval: 20s
+ft_alloy_alloy_scrape_timeout: 5s
+
 # blackbox_exporter
 ft_alloy_blackbox_targets: []
 ft_alloy_blackbox_config_file: "{{ ft_alloy_config_dir }}/blackbox.yml"
@@ -55,6 +59,11 @@ ft_alloy_libvirt_exporter_address: localhost:9177
 ft_alloy_libvirt_scrape_interval: 10s
 ft_alloy_libvirt_scrape_timeout: 2s
 
+# loki
+ft_alloy_loki_address: localhost:3100
+ft_alloy_loki_scrape_interval: 20s
+ft_alloy_loki_scrape_timeout: 5s
+
 # node_exporter
 ft_alloy_node_exporter_enable_textfile: false
 ft_alloy_node_exporter_textfile_directory_path: "{{ ft_alloy_data_dir }}/textfile-collector"
@@ -69,6 +78,13 @@ ft_alloy_nomad_consul_token: ""
 # process_exporter
 ft_alloy_process_exporter_scrape_interval: 10s
 ft_alloy_process_exporter_scrape_timeout: 2s
+
+# speedtest
+ft_alloy_speedtest_exporter_address: 10.0.0.1:9469
+ft_alloy_speedtest_speed_scrape_interval: 30m
+ft_alloy_speedtest_speed_scrape_timeout: 90s
+ft_alloy_speedtest_exporter_scrape_interval: 20s
+ft_alloy_speedtest_exporter_scrape_timeout: 5s
 
 # traefik
 ft_alloy_traefik_address: localhost:8080
