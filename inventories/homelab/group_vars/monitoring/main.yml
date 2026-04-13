@@ -30,7 +30,7 @@ loki_limits_config:
 # alertmanager
 # ------------------------------------------------------------------------------
 
-alertmanager_version: 0.31.1
+alertmanager_version: 0.32.0
 
 alertmanager_config_flags_extra:
   data.retention: 120h
@@ -72,7 +72,7 @@ alertmanager_route:
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_version: 3.10.0
+prometheus_version: 3.11.2
 
 prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
 
