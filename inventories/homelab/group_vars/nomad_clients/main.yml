@@ -12,7 +12,7 @@ base_apt_extra_packages:
   # - https://github.com/hashicorp/nomad/issues/19343
   - dmidecode
 
-base_enable_docker_prune: true
+base_docker_prune_enabled: true
 
 # ------------------------------------------------------------------------------
 # docker
