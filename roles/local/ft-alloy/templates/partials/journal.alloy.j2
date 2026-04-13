@@ -1,4 +1,4 @@
-loki.relabel "systemd_journal" {
+loki.relabel "journal" {
   forward_to = []
 
   rule {
@@ -38,13 +38,13 @@ loki.relabel "systemd_journal" {
   }
 }
 
-loki.source.journal "systemd_journal" {
+loki.source.journal "journal" {
   forward_to    = [loki.write.common.receiver]
-  relabel_rules = loki.relabel.systemd_journal.rules
+  relabel_rules = loki.relabel.journal.rules
 
   labels = {
     instance = constants.hostname,
-    job      = "systemd_journal",
+    job      = "journal",
   }
 
   max_age = "24h"

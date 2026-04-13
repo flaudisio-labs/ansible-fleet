@@ -282,13 +282,13 @@ alloy_version: 1.15.0
 
 ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
-ft_alloy_libvirt_exporter_address: localhost:{{ libvirt_exporter_web_listen_address.split(":")[1]}}
+ft_alloy_libvirt_exporter_address: localhost:{{ libvirt_exporter_web_listen_address.split(":")[1] }}
 
 ft_alloy_templates:
   - livedebugging
-  - node_exporter
-  - systemd_journal
-  - custom_logs
-  - process_exporter
+  - node-exporter
+  - journal
+  - process-exporter
+  - custom-logs
   - caddy
   - libvirt

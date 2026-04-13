@@ -4,6 +4,7 @@
 # - "Magic URL" alert: http://downloads.home.flaudisio.cloud/enable-example-alert.txt
 # - Rule without summary.
 # - Rule without description.
+# - Self-healing (ex: AdGuard upstream is down -> HTTP POST to disable it in the upstream list)
 groups:
   - name: Tests
     rules:

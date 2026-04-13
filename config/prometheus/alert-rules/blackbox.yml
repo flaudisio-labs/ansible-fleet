@@ -7,13 +7,23 @@ groups:
     rules:
       - alert: BlackboxProbeFailed
         expr: probe_success == 0
-        for: 10m
+        for: 5m
         labels:
           severity: critical
         annotations:
           summary: Probe failed for {{ $labels.instance }}
           description: |
             {{ $labels.module | toUpper }} probes are failing for target {{ $labels.instance }}
+
+      - alert: BlackboxHTTPProbeFailure
+        expr: probe_http_status_code <= 199 OR probe_http_status_code >= 400
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: HTTP status error for {{ $labels.instance }}
+          description: |
+            HTTP requests to {{ $labels.instance }} returned status code {{ $value }}
 
       - alert: BlackboxSlowProbe
         expr: avg_over_time(probe_duration_seconds[1m]) > 1
@@ -52,16 +62,6 @@ groups:
 
             Current average duration: {{ $value }}s
 
-      - alert: BlackboxHTTPProbeFailure
-        expr: probe_http_status_code <= 199 OR probe_http_status_code >= 400
-        for: 10m
-        labels:
-          severity: critical
-        annotations:
-          summary: HTTP status error for {{ $labels.instance }}
-          description: |
-            HTTP requests to {{ $labels.instance }} returned status code {{ $value }}
-
       - alert: BlackboxSSLCertificateWillExpireSoon
         expr: 3 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 20
         for: 10m
@@ -71,6 +71,18 @@ groups:
           summary: SSL certificate expiring soon for {{ $labels.instance }}
           description: |
             SSL certificate of {{ $labels.instance }} will expire in less than 20 days.
+
+            Current value: {{ $value }}
+
+      - alert: BlackboxSSLCertificateWillExpireSoon
+        expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 7
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: SSL certificate expiring soon for {{ $labels.instance }}
+          description: |
+            SSL certificate of {{ $labels.instance }} will expire in less than 7 days.
 
             Current value: {{ $value }}
 

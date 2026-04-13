@@ -7,7 +7,7 @@ loki.source.file "custom_logs" {
     {
       __path__ = "{{ target.path }}",
       instance = constants.hostname,
-      job      = "{{ target.job | default("custom_logs") }}",
+      job      = "{{ target.job | replace("_", "-") | default("custom-logs") }}",
       app      = "{{ target.app }}",
       {% for key, value in target.items() %}
       {% if key not in ["path", "job", "app"] %}

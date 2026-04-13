@@ -1,17 +1,17 @@
 // METRICS
 // Ref: https://github.com/inovex/prometheus-libvirt-exporter/blob/master/README.md#metrics
-prometheus.scrape "libvirt_exporter" {
+prometheus.scrape "libvirt" {
   targets = [
     {"__address__" = "{{ ft_alloy_libvirt_exporter_address }}"},
   ]
 
-  forward_to = [prometheus.relabel.libvirt_exporter.receiver]
+  forward_to = [prometheus.relabel.libvirt.receiver]
 
-  scrape_interval = "{{ ft_alloy_libvirt_exporter_scrape_interval }}"
-  scrape_timeout  = "{{ ft_alloy_libvirt_exporter_scrape_timeout }}"
+  scrape_interval = "{{ ft_alloy_libvirt_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_libvirt_scrape_timeout }}"
 }
 
-prometheus.relabel "libvirt_exporter" {
+prometheus.relabel "libvirt" {
   forward_to = [prometheus.remote_write.common.receiver]
 
   rule {
@@ -21,6 +21,6 @@ prometheus.relabel "libvirt_exporter" {
 
   rule {
     target_label = "job"
-    replacement  = "libvirt_exporter"
+    replacement  = "libvirt"
   }
 }

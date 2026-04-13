@@ -18,11 +18,19 @@ __rp_extra_backup_dirs:
 
 loki_version: 3.7.1
 
+loki_compactor:
+  retention_enabled: true
+  delete_request_store: filesystem
+
+loki_limits_config:
+  retention_period: 30d
+  deletion_mode: filter-and-delete
+
 # ------------------------------------------------------------------------------
 # alertmanager
 # ------------------------------------------------------------------------------
 
-alertmanager_version: 0.31.1
+alertmanager_version: 0.32.0
 
 alertmanager_config_flags_extra:
   data.retention: 120h
@@ -64,7 +72,7 @@ alertmanager_route:
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_version: 3.10.0
+prometheus_version: 3.11.2
 
 prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
 
@@ -130,6 +138,22 @@ grafana_datasources:
 
 alloy_version: 1.15.0
 
+ft_alloy_templates:
+  - livedebugging
+  - node-exporter
+  - journal
+  - process-exporter
+  - custom-logs
+  - alloy
+  - loki
+  - blackbox
+  - consul-exporter
+  - consul-services
+  - nomad
+  - traefik
+  - adguard
+  - speedtest
+
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
 
@@ -143,20 +167,13 @@ ft_alloy_consul_services_consul_token: "{{ vault_ft_alloy_consul_services_consul
 ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
 ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
-ft_alloy_traefik_address: traefik.home.flaudisio.cloud
+ft_alloy_loki_address: localhost:3100  # TODO: reuse 'ft_alloy_common_loki_endpoint_url'
 
-ft_alloy_templates:
-  - livedebugging
-  - node_exporter
-  - systemd_journal
-  - custom_logs
-  - process_exporter
-  - blackbox_exporter
-  - consul_exporter
-  - consul_services
-  - nomad
-  - traefik
-  - adguard
+ft_alloy_speedtest_exporter_address: speedtest-exporter.app.flaudisio.cloud
+ft_alloy_speedtest_speed_scrape_interval: 60m
+ft_alloy_speedtest_speed_scrape_timeout: 90s
+
+ft_alloy_traefik_address: traefik.home.flaudisio.cloud
 
 ft_alloy_consul_services:
   - cloudflared

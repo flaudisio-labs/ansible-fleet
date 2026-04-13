@@ -1,0 +1,40 @@
+// METRICS
+// Ref: https://github.com/billimek/prometheus-speedtest-exporter/blob/master/README.md#prometheus-configuration
+prometheus.scrape "speedtest_speed" {
+  targets = [
+    {"__address__" = "{{ ft_alloy_speedtest_exporter_address }}"},
+  ]
+
+  metrics_path = "/probe"
+  params       = { script = ["speedtest"] }
+
+  forward_to = [prometheus.relabel.speedtest.receiver]
+
+  scrape_interval = "{{ ft_alloy_speedtest_speed_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_speedtest_speed_scrape_timeout }}"
+}
+
+prometheus.scrape "speedtest_exporter" {
+  targets = [
+    {"__address__" = "{{ ft_alloy_speedtest_exporter_address }}"},
+  ]
+
+  forward_to = [prometheus.relabel.speedtest.receiver]
+
+  scrape_interval = "{{ ft_alloy_speedtest_exporter_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_speedtest_exporter_scrape_timeout }}"
+}
+
+prometheus.relabel "speedtest" {
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  rule {
+    target_label = "instance"
+    replacement  = constants.hostname
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "speedtest"
+  }
+}
