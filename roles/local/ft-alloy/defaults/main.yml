@@ -9,8 +9,8 @@ ft_alloy_custom_args:
 ft_alloy_dry_run: false
 
 ft_alloy_templates:
-  - node_exporter
-  - systemd_journal
+  - node-exporter
+  - journal
 
 ft_alloy_template_custom: ""
 
@@ -19,9 +19,9 @@ ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
 # adguard
-ft_alloy_adguard_exporter_address: 10.0.0.1:8080
-ft_alloy_adguard_exporter_scrape_interval: 10s
-ft_alloy_adguard_exporter_scrape_timeout: 2s
+ft_alloy_adguard_exporter_address: 10.0.0.1:9617
+ft_alloy_adguard_scrape_interval: 10s
+ft_alloy_adguard_scrape_timeout: 2s
 
 # blackbox_exporter
 ft_alloy_blackbox_targets: []
@@ -52,8 +52,8 @@ ft_alloy_docker_host: unix:///var/run/docker.sock
 
 # libvirt
 ft_alloy_libvirt_exporter_address: localhost:9177
-ft_alloy_libvirt_exporter_scrape_interval: 10s
-ft_alloy_libvirt_exporter_scrape_timeout: 2s
+ft_alloy_libvirt_scrape_interval: 10s
+ft_alloy_libvirt_scrape_timeout: 2s
 
 # node_exporter
 ft_alloy_node_exporter_enable_textfile: false

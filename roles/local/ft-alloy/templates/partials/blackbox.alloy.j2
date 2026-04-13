@@ -13,7 +13,7 @@ prometheus.exporter.blackbox "default" {
   {% endfor %}
 }
 
-discovery.relabel "blackbox_exporter" {
+discovery.relabel "blackbox" {
   targets = prometheus.exporter.blackbox.default.targets
 
   rule {
@@ -33,12 +33,12 @@ discovery.relabel "blackbox_exporter" {
 
   rule {
     target_label = "job"
-    replacement  = "blackbox_exporter"
+    replacement  = "blackbox"
   }
 }
 
-prometheus.scrape "blackbox_exporter" {
-  targets    = discovery.relabel.blackbox_exporter.output
+prometheus.scrape "blackbox" {
+  targets    = discovery.relabel.blackbox.output
   forward_to = [prometheus.remote_write.common.receiver]
 
   scrape_interval = "{{ ft_alloy_blackbox_scrape_interval }}"
