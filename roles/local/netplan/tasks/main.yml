@@ -6,7 +6,6 @@
   register: _found_config_files
   when:
     - netplan_remove_existing_config | bool
-  tags: netplan:config
 
 - name: Remove existing configuration files
   ansible.builtin.file:
@@ -19,7 +18,6 @@
     - netplan_configuration != ""
     - item != netplan_config_file
   notify: netplan - apply config
-  tags: netplan:config
 
 - name: Create config file
   ansible.builtin.template:
@@ -32,8 +30,6 @@
   when: netplan_configuration != ""
   notify: netplan - apply config
   no_log: "{{ ansible_verbosity < 3 }}"
-  tags: netplan:config
 
 - name: Make sure configuration is applied
   ansible.builtin.meta: flush_handlers
-  tags: netplan:config
