@@ -36,7 +36,7 @@
 
 - name: Configure sudoers
   ansible.builtin.template:
-    src: sudoers.j2
+    src: sudoers/sudoers.j2
     dest: /etc/sudoers.d/95-ansible-users
     owner: root
     group: root

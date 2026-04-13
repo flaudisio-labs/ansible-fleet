@@ -6,7 +6,7 @@
 
 - name: Install configuration files for automatic updates
   ansible.builtin.template:
-    src: "{{ item }}"
+    src: apt/{{ item }}
     dest: /etc/apt/apt.conf.d/{{ item | replace(".j2", "") }}
     owner: root
     group: root
