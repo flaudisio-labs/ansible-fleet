@@ -186,11 +186,11 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         logging.error(f"Rule '{rule_name}' has an invalid regex filter: {e}")
         return
 
-    logging.info(f"--- Evaluating Rule: {rule_name} ---")
+    logging.info(f"Evaluating rule '{rule_name}'")
     matched_vms = [vm for vm in running_vms if pattern.search(vm)]
 
     if is_group:
-        # --- GROUP LOGIC (Multiple IPs per Domain) ---
+        # GROUP LOGIC (Multiple IPs per Domain)
         domain = record_template
         expected_ips = set()
 
@@ -214,7 +214,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
                 delete_rewrite(adguard_url, auth, domain, stale_ip, args.dry_run)
 
     else:
-        # --- INDIVIDUAL LOGIC (One IP per Domain) ---
+        # INDIVIDUAL LOGIC (One IP per Domain)
         managed_domains = set()
 
         for vm in matched_vms:
