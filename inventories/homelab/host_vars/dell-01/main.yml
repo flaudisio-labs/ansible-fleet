@@ -107,8 +107,6 @@ adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
 # wg-portal
 # ------------------------------------------------------------------------------
 
-wg_portal_version: 2.2.2
-
 wg_portal_install_wireguard: true
 
 wg_portal_web_listening_address: 127.0.0.1:8123
