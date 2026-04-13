@@ -7,33 +7,30 @@
     group: root
     mode: "0755"
 
-- name: Configure docker-prune cron environment variables
-  ansible.builtin.cron:
-    env: true
-    name: PATH
-    job: /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-    user: root
-    cron_file: "{{ base_docker_prune_cron_name }}"
-    state: present
-  when: base_enable_docker_prune | bool
-
-- name: Configure docker-prune cron job
-  ansible.builtin.cron:
-    name: docker-prune
-    minute: "{{ base_docker_prune_cron_minute }}"
-    hour: "{{ base_docker_prune_cron_hour }}"
-    day: "{{ base_docker_prune_cron_day }}"
-    month: "{{ base_docker_prune_cron_month }}"
-    weekday: "{{ base_docker_prune_cron_weekday }}"
-    user: root
-    job: >
-      docker-prune >> /var/log/docker-prune.log 2>&1
-    cron_file: "{{ base_docker_prune_cron_name }}"
-    state: present
-  when: base_enable_docker_prune | bool
-
-- name: Remove docker-prune cron job
+- name: Remove legacy docker-prune cron job
   ansible.builtin.file:
-    path: /etc/cron.d/{{ base_docker_prune_cron_name }}
+    path: /etc/cron.d/docker-prune
     state: absent
-  when: not (base_enable_docker_prune | bool)
+
+- name: Create systemd service and timer
+  ansible.builtin.template:
+    src: docker-prune/{{ item }}.j2
+    dest: /etc/systemd/system/{{ base_docker_prune_timer_name }}.{{ item }}
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  loop:
+    - service
+    - timer
+  notify: base - systemd daemon-reload
+
+- name: Ensure desired systemd timer enabled status
+  ansible.builtin.systemd_service:
+    name: "{{ base_docker_prune_timer_name }}.timer"
+    enabled: "{{ base_docker_prune_enabled | bool }}"
+
+- name: Ensure systemd timer is {{ base_docker_prune_timer_state }}
+  ansible.builtin.systemd_service:
+    name: "{{ base_docker_prune_timer_name }}.timer"
+    state: "{{ base_docker_prune_timer_state }}"

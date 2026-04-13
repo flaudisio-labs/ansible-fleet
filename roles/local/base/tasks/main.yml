@@ -60,7 +60,6 @@
 
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
-  # TODO: migrate to systemd timer
-  # TODO: add cron support to Alpine
+  # TODO: add support to Alpine
   when: ansible_facts.distribution != "Alpine"
   tags: base:docker-prune

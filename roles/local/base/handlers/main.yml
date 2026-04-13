@@ -10,3 +10,8 @@
     name: systemd-logind
     state: restarted
   listen: base - restart systemd-logind
+
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: base - systemd daemon-reload

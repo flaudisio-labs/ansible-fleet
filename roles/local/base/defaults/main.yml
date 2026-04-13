@@ -66,13 +66,17 @@ base_sudo_users: []
 base_configure_logind: false
 base_logind_parameters: []
 
+# docker-prune
+
 base_docker_prune_script_path: /usr/local/bin/docker-prune
 
-base_enable_docker_prune: false
+base_docker_prune_enabled: false
 
-base_docker_prune_cron_name: docker-prune
-base_docker_prune_cron_minute: "15"
-base_docker_prune_cron_hour: "03"
-base_docker_prune_cron_day: "*"
-base_docker_prune_cron_month: "*"
-base_docker_prune_cron_weekday: "*"
+base_docker_prune_timer_name: docker-prune
+base_docker_prune_timer_state: "{{ base_docker_prune_enabled | ternary('started', 'stopped') }}"
+
+# Simulate:
+# - https://systemd.guru
+# - systemd-analyze calendar --iterations 3 '03:15 America/Sao_Paulo'
+base_docker_prune_timer_schedule: "03:15"
+base_docker_prune_timer_timezone: America/Sao_Paulo
