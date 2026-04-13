@@ -18,6 +18,14 @@ __rp_extra_backup_dirs:
 
 loki_version: 3.7.1
 
+loki_compactor:
+  retention_enabled: true
+  delete_request_store: filesystem
+
+loki_limits_config:
+  retention_period: 30d
+  deletion_mode: filter-and-delete
+
 # ------------------------------------------------------------------------------
 # alertmanager
 # ------------------------------------------------------------------------------
