@@ -130,6 +130,19 @@ grafana_datasources:
 
 alloy_version: 1.15.0
 
+ft_alloy_templates:
+  - livedebugging
+  - node-exporter
+  - journal
+  - process-exporter
+  - custom-logs
+  - blackbox
+  - consul-exporter
+  - consul-services
+  - nomad
+  - traefik
+  - adguard
+
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
 
@@ -145,18 +158,6 @@ ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
 ft_alloy_traefik_address: traefik.home.flaudisio.cloud
 
-ft_alloy_templates:
-  - livedebugging
-  - node_exporter
-  - systemd_journal
-  - custom_logs
-  - process_exporter
-  - blackbox_exporter
-  - consul_exporter
-  - consul_services
-  - nomad
-  - traefik
-  - adguard
 
 ft_alloy_consul_services:
   - cloudflared

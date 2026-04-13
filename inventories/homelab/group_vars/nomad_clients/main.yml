@@ -84,8 +84,8 @@ alloy_systemd_override: |
 
 ft_alloy_templates:
   - livedebugging
-  - node_exporter
-  - systemd_journal
-  - custom_logs
-  - process_exporter
+  - node-exporter
+  - journal
+  - process-exporter
+  - custom-logs
   - docker
