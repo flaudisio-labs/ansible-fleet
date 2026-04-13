@@ -35,7 +35,7 @@ netplan_configuration: |
           password: "{{ vault_netplan_wifi_password }}"
   bridges:
     kvmbr0:
-      macaddress: 6b:c3:ae:e5:8f:fe
+      macaddress: {{ vault_netplan_kvmbr0_macaddress }}
       interfaces:
         - enp2s0
       dhcp4: true
