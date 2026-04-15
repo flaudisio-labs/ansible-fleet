@@ -11,33 +11,52 @@
 set -eo pipefail
 
 : "${METRICS_PREFIX:="pkg"}"
+: "${APT_CHECK_PATH:="apt-check.py"}"
 
-function main()
+function get_metrics()
 {
     local apt_check_output
-    local updates
-    local security
-    local reboot
+    local upgrades_pending
+    local security_pending
+    local reboot_required
 
     # Available updates are written to stderr
-    # TODO: replace with directory variable
-    apt_check_output="$( apt-check.py 2>&1 )"
+    if ! apt_check_output="$( "$APT_CHECK_PATH" 2>&1 )" ; then
+        echo "Fatal: error running '$APT_CHECK_PATH' command: ${apt_check_output}" >&2
+        exit 1
+    fi
 
-    updates="$( cut -d ';' -f 1 <<< "$apt_check_output" )"
-    security="$( cut -d ';' -f 2 <<< "$apt_check_output" )"
-    reboot="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
+    upgrades_pending="$( cut -d ';' -f 1 <<< "$apt_check_output" )"
+    security_pending="$( cut -d ';' -f 2 <<< "$apt_check_output" )"
 
     echo "# HELP ${METRICS_PREFIX}_upgrades_pending System package pending updates"
     echo "# TYPE ${METRICS_PREFIX}_upgrades_pending gauge"
-    echo "${METRICS_PREFIX}_upgrades_pending ${updates}"
+    echo "${METRICS_PREFIX}_upgrades_pending ${upgrades_pending}"
 
     echo "# HELP ${METRICS_PREFIX}_security_upgrades_pending System package pending security updates"
     echo "# TYPE ${METRICS_PREFIX}_security_upgrades_pending gauge"
-    echo "${METRICS_PREFIX}_security_upgrades_pending ${security}"
+    echo "${METRICS_PREFIX}_security_upgrades_pending ${security_pending}"
+
+    reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
     echo "# HELP node_reboot_required Node reboot is required for software updates"
     echo "# TYPE node_reboot_required gauge"
-    echo "node_reboot_required ${reboot}"
+    echo "node_reboot_required ${reboot_required}"
+}
+
+function main()
+{
+    local -r textfile_path="$1"
+    local -r temp_file="/tmp/apt-metrics.$$"
+
+    trap 'rm -f -v -- "$temp_file"' EXIT
+
+    if [[ -n "$textfile_path" ]] ; then
+        get_metrics > "$temp_file"
+        mv "$temp_file" "$textfile_path"
+    else
+        get_metrics
+    fi
 }
 
 main "$@"

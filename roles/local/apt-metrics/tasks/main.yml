@@ -1,9 +1,4 @@
 ---
-- name: Install dependencies
-  ansible.builtin.apt:
-    name: moreutils
-    state: present
-
 - name: Ensure installation directory exists
   ansible.builtin.file:
     path: "{{ apt_metrics_install_dir }}"
