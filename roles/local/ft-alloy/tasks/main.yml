@@ -18,7 +18,7 @@
     owner: root
     group: root
     mode: "0755"
-  when: "'blackbox_exporter' in ft_alloy_templates"
+  when: "'blackbox' in ft_alloy_templates"
 
 - name: Create blackbox config file
   ansible.builtin.template:
@@ -29,7 +29,7 @@
     mode: "0644"
     lstrip_blocks: true
   notify: ft-alloy - restart alloy
-  when: "'blackbox_exporter' in ft_alloy_templates"
+  when: "'blackbox' in ft_alloy_templates"
 
 - name: Ensure textfile directory exists
   ansible.builtin.file:
