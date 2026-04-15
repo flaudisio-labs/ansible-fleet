@@ -39,9 +39,9 @@ function get_metrics()
 
     reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
-    echo "# HELP node_reboot_required Node reboot is required for software updates"
-    echo "# TYPE node_reboot_required gauge"
-    echo "node_reboot_required ${reboot_required}"
+    echo "# HELP ${METRICS_PREFIX}_reboot_required Node reboot is required for software updates"
+    echo "# TYPE ${METRICS_PREFIX}_reboot_required gauge"
+    echo "${METRICS_PREFIX}_reboot_required ${reboot_required}"
 }
 
 function main()
