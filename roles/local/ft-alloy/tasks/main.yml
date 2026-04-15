@@ -11,9 +11,9 @@
   loop_control:
     label: "{{ item.name | default('Unnamed item') }}"
 
-- name: Ensure config directory exists
+- name: Ensure blackbox config directory exists
   ansible.builtin.file:
-    path: "{{ ft_alloy_config_dir }}"
+    path: "{{ ft_alloy_blackbox_config_file | dirname }}"
     state: directory
     owner: root
     group: root

@@ -1,6 +1,4 @@
 ---
-ft_alloy_config_dir: /etc/ft-alloy
-
 ft_alloy_alloy_version: 1.15.1
 
 ft_alloy_alloy_custom_args:
@@ -30,7 +28,7 @@ ft_alloy_alloy_scrape_timeout: 5s
 
 # blackbox_exporter
 ft_alloy_blackbox_targets: []
-ft_alloy_blackbox_config_file: "{{ ft_alloy_config_dir }}/blackbox.yml"
+ft_alloy_blackbox_config_file: /etc/blackbox-exporter/blackbox.yml
 ft_alloy_blackbox_scrape_interval: 30s
 ft_alloy_blackbox_scrape_timeout: 5s
 ft_alloy_blackbox_tcp_timeout: "{{ ft_alloy_blackbox_scrape_timeout }}"
