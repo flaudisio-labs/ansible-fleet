@@ -1,6 +1,5 @@
 ---
 ft_alloy_config_dir: /etc/ft-alloy
-ft_alloy_data_dir: /var/opt/ft-alloy
 
 ft_alloy_custom_args:
   # Disable data collection
@@ -66,7 +65,7 @@ ft_alloy_loki_scrape_timeout: 5s
 
 # node_exporter
 ft_alloy_node_exporter_enable_textfile: false
-ft_alloy_node_exporter_textfile_directory_path: "{{ ft_alloy_data_dir }}/textfile-collector"
+ft_alloy_node_exporter_textfile_directory_path: /var/opt/node-exporter/textfile-collector
 ft_alloy_node_exporter_textfile_directory_owner: root
 ft_alloy_node_exporter_textfile_directory_group: root
 ft_alloy_node_exporter_textfile_directory_mode: "0755"
