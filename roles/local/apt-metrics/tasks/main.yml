@@ -1,29 +1,16 @@
 ---
-- name: Ensure installation directory exists
-  ansible.builtin.file:
-    path: "{{ apt_metrics_install_dir }}"
-    state: directory
-    owner: root
-    group: root
-    mode: "0755"
+- name: Ensure dependencies are installed
+  ansible.builtin.apt:
+    name: update-notifier-common
+    state: present
 
-- name: Install scripts
+- name: Install script
   ansible.builtin.copy:
-    src: "{{ item }}"
-    dest: "{{ apt_metrics_install_dir }}/{{ item }}"
+    src: apt-metrics.sh
+    dest: "{{ apt_metrics_script_path }}"
     owner: root
     group: root
     mode: "0755"
-  loop: "{{ apt_metrics_scripts }}"
-
-- name: Create symlinks
-  ansible.builtin.file:
-    src: "{{ apt_metrics_install_dir }}/{{ item }}"
-    dest: /usr/local/bin/{{ item }}
-    owner: root
-    group: root
-    state: link
-  loop: "{{ apt_metrics_scripts }}"
 
 - name: Create APT configuration file
   ansible.builtin.template:

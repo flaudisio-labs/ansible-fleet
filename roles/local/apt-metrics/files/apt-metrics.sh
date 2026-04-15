@@ -11,7 +11,7 @@
 set -eo pipefail
 
 : "${METRICS_PREFIX:="pkg"}"
-: "${APT_CHECK_PATH:="apt-check.py"}"
+: "${APT_CHECK_PATH:="/lib/update-notifier/apt-check"}"
 
 function get_metrics()
 {

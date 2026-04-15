@@ -1,9 +1,9 @@
 // {{ ansible_managed }}
 
 APT::Update::Post-Invoke-Success {
-  "{{ apt_metrics_install_dir }}/apt-metrics.sh {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom || true"
+  "{{ apt_metrics_script_path }} {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom || true"
 };
 
 DPkg::Post-Invoke {
-  "{{ apt_metrics_install_dir }}/apt-metrics.sh {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom || true"
+  "{{ apt_metrics_script_path }} {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom || true"
 };

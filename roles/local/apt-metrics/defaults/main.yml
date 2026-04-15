@@ -1,8 +1,4 @@
 ---
-apt_metrics_install_dir: /opt/apt-metrics/bin
-
-apt_metrics_scripts:
-  - apt-check.py
-  - apt-metrics.sh
+apt_metrics_script_path: /usr/local/bin/apt-metrics.sh
 
 apt_metrics_node_exporter_textfile_dir: /var/opt/node-exporter/textfile-collector
