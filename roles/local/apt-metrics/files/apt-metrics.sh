@@ -18,6 +18,7 @@ function get_metrics()
     local apt_check_output
     local upgrades_pending
     local security_pending
+    local timestamp
     local reboot_required
 
     # Available updates are written to stderr
@@ -28,6 +29,7 @@ function get_metrics()
 
     upgrades_pending="$( cut -d ';' -f 1 <<< "$apt_check_output" )"
     security_pending="$( cut -d ';' -f 2 <<< "$apt_check_output" )"
+    timestamp="$( date +%s )"
 
     echo "# HELP ${METRICS_PREFIX}_upgrades_pending System package pending updates"
     echo "# TYPE ${METRICS_PREFIX}_upgrades_pending gauge"
@@ -36,6 +38,10 @@ function get_metrics()
     echo "# HELP ${METRICS_PREFIX}_security_upgrades_pending System package pending security updates"
     echo "# TYPE ${METRICS_PREFIX}_security_upgrades_pending gauge"
     echo "${METRICS_PREFIX}_security_upgrades_pending ${security_pending}"
+
+    echo "# HELP ${METRICS_PREFIX}_last_run_timestamp_seconds Last execution time in UNIX epoch"
+    echo "# TYPE ${METRICS_PREFIX}_last_run_timestamp_seconds gauge"
+    echo "${METRICS_PREFIX}_last_run_timestamp_seconds ${timestamp}"
 
     reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
