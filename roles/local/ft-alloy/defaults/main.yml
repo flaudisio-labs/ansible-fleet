@@ -7,6 +7,9 @@ ft_alloy_alloy_custom_args:
 
 ft_alloy_dry_run: false
 
+ft_alloy_addons:
+  - apt-metrics
+
 ft_alloy_templates:
   - node-exporter
   - journal

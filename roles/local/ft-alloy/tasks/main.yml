@@ -40,6 +40,9 @@
     mode: "{{ ft_alloy_node_exporter_textfile_directory_mode }}"
   when: ft_alloy_node_exporter_enable_textfile | bool
 
+- name: Include add-ons tasks
+  ansible.builtin.import_tasks: add-ons.yml
+
 - name: Include Alloy configuration tasks
   ansible.builtin.import_tasks: alloy-config.yml
 
