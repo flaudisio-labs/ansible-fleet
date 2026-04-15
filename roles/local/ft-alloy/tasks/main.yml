@@ -40,32 +40,8 @@
     mode: "{{ ft_alloy_node_exporter_textfile_directory_mode }}"
   when: ft_alloy_node_exporter_enable_textfile | bool
 
-- name: Set Alloy version
-  ansible.builtin.set_fact:
-    alloy_version: "{{ ft_alloy_alloy_version }}"
-  when: alloy_version is not defined
-
-- name: Set Alloy custom args
-  ansible.builtin.set_fact:
-    alloy_env_file_vars: "{{ alloy_env_file_vars | default({}) | combine({'CUSTOM_ARGS': ft_alloy_custom_args | join(' ')}) }}"
-  when: alloy_env_file_vars.CUSTOM_ARGS is not defined
-
-- name: Show Alloy-defined variables
-  ansible.builtin.debug:
-    msg: |
-      alloy_version                   = {{ alloy_version }}
-      alloy_env_file_vars.CUSTOM_ARGS = {{ alloy_env_file_vars.CUSTOM_ARGS }}
-  when: ft_alloy_dry_run | bool
-
-- name: Set alloy_config variable
-  ansible.builtin.set_fact:
-    alloy_config: "{{ lookup('ansible.builtin.template', 'config.alloy.j2') | trim }}"
-  when: alloy_config is not defined
-
-- name: Show alloy_config
-  ansible.builtin.debug:
-    var: alloy_config
-  when: ft_alloy_dry_run | bool
+- name: Include Alloy configuration tasks
+  ansible.builtin.import_tasks: alloy-config.yml
 
 - name: Include Alloy role
   ansible.builtin.include_role:
