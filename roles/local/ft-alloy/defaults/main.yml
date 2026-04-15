@@ -1,6 +1,8 @@
 ---
 ft_alloy_config_dir: /etc/ft-alloy
 
+ft_alloy_alloy_version: 1.15.1
+
 ft_alloy_custom_args:
   # Disable data collection
   - --disable-reporting
