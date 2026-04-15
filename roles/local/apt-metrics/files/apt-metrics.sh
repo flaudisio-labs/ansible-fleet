@@ -16,10 +16,7 @@ set -eo pipefail
 function get_metrics()
 {
     local apt_check_output
-    local upgrades_pending
-    local security_pending
-    local timestamp
-    local reboot_required
+    local sanitized_output
 
     # Available updates are written to stderr
     if ! apt_check_output="$( "$APT_CHECK_PATH" 2>&1 )" ; then
@@ -27,8 +24,16 @@ function get_metrics()
         exit 1
     fi
 
-    upgrades_pending="$( cut -d ';' -f 1 <<< "$apt_check_output" )"
-    security_pending="$( cut -d ';' -f 2 <<< "$apt_check_output" )"
+    # Filter out error messages
+    sanitized_output="$( grep -E '^[0-9]+;.*' <<< "$apt_check_output" )"
+
+    local upgrades_pending
+    local security_pending
+    local timestamp
+    local reboot_required
+
+    upgrades_pending="$( cut -d ';' -f 1 <<< "$sanitized_output" )"
+    security_pending="$( cut -d ';' -f 2 <<< "$sanitized_output" )"
     timestamp="$( date +%s )"
 
     echo "# HELP ${METRICS_PREFIX}_upgrades_pending System package pending updates"
