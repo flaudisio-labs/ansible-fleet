@@ -1,0 +1,40 @@
+---
+- name: Install dependencies
+  ansible.builtin.apt:
+    name: moreutils
+    state: present
+
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: "{{ apt_metrics_install_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install scripts
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ apt_metrics_install_dir }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0755"
+  loop: "{{ apt_metrics_scripts }}"
+
+- name: Create symlinks
+  ansible.builtin.file:
+    src: "{{ apt_metrics_install_dir }}/{{ item }}"
+    dest: /usr/local/bin/{{ item }}
+    owner: root
+    group: root
+    state: link
+  loop: "{{ apt_metrics_scripts }}"
+
+- name: Create APT configuration file
+  ansible.builtin.template:
+    src: apt/60apt-metrics.j2
+    dest: /etc/apt/apt.conf.d/60apt-metrics
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
