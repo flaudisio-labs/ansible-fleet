@@ -4,6 +4,8 @@
 
 ### Remove metrics
 
+By job labels:
+
 ```bash
 curl -v -X POST -g 'http://monitoring.home.flaudisio.cloud:9090/api/v1/admin/tsdb/delete_series' \
   -d 'match[]={job="prometheus.scrape.nomad"}'
@@ -13,6 +15,16 @@ curl -v -X POST -g 'http://monitoring.home.flaudisio.cloud:9090/api/v1/admin/tsd
 
 curl -v -X POST -g 'http://monitoring.home.flaudisio.cloud:9090/api/v1/admin/tsdb/delete_series' \
   -d 'match[]=probe_success{job="blackbox_exporter",module="http_2xx",instance=~".*google.*"}'
+```
+
+By metric names:
+
+```bash
+curl -v -X POST -g 'http://monitoring.home.flaudisio.cloud:9090/api/v1/admin/tsdb/delete_series' \
+  -d 'match[]={__name__="node_reboot_required"}'
+
+curl -v -X POST -g 'http://monitoring.home.flaudisio.cloud:9090/api/v1/admin/tsdb/delete_series' \
+  -d 'match[]={__name__=~"^apt_.*"}'
 ```
 
 ## Loki
