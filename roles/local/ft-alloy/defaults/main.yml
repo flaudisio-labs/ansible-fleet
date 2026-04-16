@@ -53,6 +53,15 @@ ft_alloy_consul_services_consul_token: ""
 ft_alloy_custom_logs_targets: []
 ft_alloy_custom_logs_sync_period: 10s
 
+# custom-scrapes
+ft_alloy_custom_scrapes: []
+# ft_alloy_custom_scrapes:
+#   - name: my-app
+#     target: my-app.example.com
+#     scrape_interval: 20s # Optional
+#     scrape_timeout: 5s   # Optional
+#     job_name: my-app     # Optional
+
 # docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
 
