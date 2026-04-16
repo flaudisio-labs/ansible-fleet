@@ -210,8 +210,8 @@ ft_alloy_blackbox_targets:
     module: http_2xx
 
   # Internet - HTTP
-  - name: uol
-    address: https://www.uol.com.br
+  - name: g1
+    address: https://g1.globo.com
     module: http_2xx
 
   # Internet - TCP
