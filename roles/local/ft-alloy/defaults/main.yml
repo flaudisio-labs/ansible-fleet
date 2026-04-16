@@ -20,11 +20,6 @@ ft_alloy_template_custom: ""
 ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
-# adguard
-ft_alloy_adguard_exporter_address: 10.0.0.1:9617
-ft_alloy_adguard_scrape_interval: 10s
-ft_alloy_adguard_scrape_timeout: 2s
-
 # alloy
 ft_alloy_alloy_scrape_interval: 20s
 ft_alloy_alloy_scrape_timeout: 5s
@@ -96,6 +91,3 @@ ft_alloy_speedtest_speed_scrape_interval: 30m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
 ft_alloy_speedtest_exporter_scrape_interval: 20s
 ft_alloy_speedtest_exporter_scrape_timeout: 5s
-
-# traefik
-ft_alloy_traefik_address: localhost:8080
