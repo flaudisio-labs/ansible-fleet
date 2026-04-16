@@ -148,14 +148,11 @@ ft_alloy_templates:
   - consul-exporter
   - consul-services
   - nomad
-  - traefik
-  - adguard
   - speedtest
+  - custom-scrapes
 
 ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
-
-ft_alloy_adguard_exporter_address: adguard-exporter.app.flaudisio.cloud
 
 ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
 
@@ -170,8 +167,6 @@ ft_alloy_loki_address: localhost:3100  # TODO: reuse 'ft_alloy_common_loki_endpo
 ft_alloy_speedtest_exporter_address: speedtest-exporter.app.flaudisio.cloud
 ft_alloy_speedtest_speed_scrape_interval: 60m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
-
-ft_alloy_traefik_address: traefik.home.flaudisio.cloud
 
 ft_alloy_consul_services:
   - cloudflared
@@ -241,3 +236,17 @@ ft_alloy_blackbox_targets:
   - name: google-dns-2
     address: 8.8.4.4:443
     module: tcp
+
+ft_alloy_custom_scrapes:
+  # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
+  - name: adguard
+    target: adguard-exporter.app.flaudisio.cloud
+    scrape_interval: 10s
+    scrape_timeout: 2s
+    job_name: adguard
+  # Ref: https://doc.traefik.io/traefik/reference/install-configuration/observability/metrics/#prometheus
+  - name: traefik
+    target: traefik.home.flaudisio.cloud
+    scrape_interval: 10s
+    scrape_timeout: 2s
+    job_name: traefik
