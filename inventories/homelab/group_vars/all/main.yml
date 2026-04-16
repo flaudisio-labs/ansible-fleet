@@ -65,17 +65,17 @@ ft_alloy_node_exporter_enable_textfile: true
 
 ft_alloy_custom_logs_targets:
   - path: /var/log/apt/*.log
-    job: varlogs
+    job_name: varlogs
     app: apt
   - path: /var/log/unattended-upgrades/*.log
-    job: varlogs
+    job_name: varlogs
     app: unattended-upgrades
   - path: /var/log/alternatives.log
-    job: varlogs
+    job_name: varlogs
     app: alternatives
   - path: /var/log/auth.log
-    job: varlogs
+    job_name: varlogs
     app: auth
   - path: /var/log/{dmesg,kern}.log
-    job: varlogs
+    job_name: varlogs
     app: kernel
