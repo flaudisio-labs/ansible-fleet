@@ -136,8 +136,6 @@ grafana_datasources:
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.15.0
-
 ft_alloy_templates:
   - livedebugging
   - node-exporter

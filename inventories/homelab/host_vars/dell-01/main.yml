@@ -276,8 +276,6 @@ __rp_extra_backup_dirs:
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.15.0
-
 ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
 ft_alloy_libvirt_exporter_address: localhost:{{ libvirt_exporter_web_listen_address.split(":")[1] }}

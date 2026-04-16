@@ -53,7 +53,7 @@ docker_install_compose: false
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_custom_args:
+ft_alloy_alloy_custom_args:
   # Allow remote live debugging & disable data collection
   - --server.http.listen-addr=0.0.0.0:12345
   - --disable-reporting

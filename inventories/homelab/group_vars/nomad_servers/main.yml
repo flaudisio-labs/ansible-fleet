@@ -58,8 +58,6 @@ nomad_telemetry_prometheus_metrics: true
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_version: 1.15.0
-
 ft_alloy_templates:
   - node-exporter
   - journal
