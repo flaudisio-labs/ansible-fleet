@@ -2,3 +2,11 @@
 apt_metrics_script_path: /usr/local/bin/apt-metrics.sh
 
 apt_metrics_node_exporter_textfile_dir: /var/opt/node-exporter/textfile-collector
+
+apt_metrics_timer_enabled: true
+
+apt_metrics_timer_name: apt-metrics
+apt_metrics_timer_state: "{{ apt_metrics_timer_enabled | ternary('started', 'stopped') }}"
+
+apt_metrics_timer_schedule: "0/2:25"
+apt_metrics_timer_timezone: America/Sao_Paulo

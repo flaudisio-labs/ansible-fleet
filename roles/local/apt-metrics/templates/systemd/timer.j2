@@ -1,0 +1,11 @@
+# {{ ansible_managed  }}
+
+[Unit]
+Description="Run apt-metrics regularly"
+
+[Timer]
+OnBootSec=5min
+OnCalendar={{ apt_metrics_timer_schedule }} {{ apt_metrics_timer_timezone }}
+
+[Install]
+WantedBy=timers.target
