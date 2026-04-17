@@ -74,7 +74,7 @@ alertmanager_route:
 
 prometheus_version: 3.11.2
 
-prometheus_web_external_url: http://monitoring.home.flaudisio.cloud:9090
+prometheus_web_external_url: http://prometheus.home.flaudisio.cloud
 
 prometheus_config_flags_extra:
   web.enable-admin-api:
@@ -107,7 +107,7 @@ grafana_version: 13.0.0
 
 grafana_ini:
   server:
-    root_url: http://monitoring.home.flaudisio.cloud:3000
+    root_url: http://grafana.home.flaudisio.cloud
   security:
     admin_user: admin
     admin_password: "{{ vault_grafana_ini_security_admin_password }}"
