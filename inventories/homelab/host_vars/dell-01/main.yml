@@ -326,3 +326,12 @@ ft_alloy_templates:
   - custom-logs
   - caddy
   - libvirt
+  - custom-scrapes
+
+ft_alloy_custom_scrapes:
+  # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
+  - name: wireguard-portal
+    target: vpn.home.flaudisio.cloud:8787
+    scrape_interval: 30s
+    scrape_timeout: 5s
+    job_name: wireguard-portal
