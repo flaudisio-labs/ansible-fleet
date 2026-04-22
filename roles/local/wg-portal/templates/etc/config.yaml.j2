@@ -36,15 +36,15 @@ database:
   encryption_passphrase: "{{ wg_portal_database_encryption_passphrase }}"
 
 statistics:
-  use_ping_checks: true
-  ping_check_workers: 10
-  ping_unprivileged: false
-  ping_check_interval: 1m
-  data_collection_interval: 1m
-  collect_interface_data: true
-  collect_peer_data: true
-  collect_audit_data: true
-  listening_address: :8787
+  use_ping_checks: {{ wg_portal_statistics_use_ping_checks | bool | string | lower }}
+  ping_check_workers: {{ wg_portal_statistics_ping_check_workers }}
+  ping_unprivileged: {{ wg_portal_statistics_ping_unprivileged | bool | string | lower }}
+  ping_check_interval: {{ wg_portal_statistics_ping_check_interval }}
+  data_collection_interval: {{ wg_portal_statistics_data_collection_interval }}
+  collect_interface_data: {{ wg_portal_statistics_collect_interface_data | bool | string | lower }}
+  collect_peer_data: {{ wg_portal_statistics_collect_peer_data | bool | string | lower }}
+  collect_audit_data: {{ wg_portal_statistics_collect_audit_data | bool | string | lower }}
+  listening_address: {{ wg_portal_statistics_listening_address }}
 
 {% if wg_portal_mail_enabled | bool %}
 mail:

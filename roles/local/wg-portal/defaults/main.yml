@@ -36,6 +36,17 @@ wg_portal_database_type: sqlite
 wg_portal_database_dsn: "{{ wg_portal_working_dir }}/data/sqlite.db"
 wg_portal_database_encryption_passphrase: ""
 
+# Config: statistics
+wg_portal_statistics_use_ping_checks: true
+wg_portal_statistics_ping_check_workers: 10
+wg_portal_statistics_ping_unprivileged: false
+wg_portal_statistics_ping_check_interval: 1m
+wg_portal_statistics_data_collection_interval: 1m
+wg_portal_statistics_collect_interface_data: true
+wg_portal_statistics_collect_peer_data: true
+wg_portal_statistics_collect_audit_data: true
+wg_portal_statistics_listening_address: :8787
+
 # Config: web
 wg_portal_web_listening_address: :8888
 wg_portal_web_external_url: http://localhost:8888
