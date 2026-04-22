@@ -8,7 +8,7 @@ libvirt_exporter_dl_url: >-
 
 libvirt_exporter_bin_path: /usr/local/bin/prometheus-libvirt-exporter
 
-libvirt_exporter_web_listen_address: :9177
+libvirt_exporter_web_listen_address: 127.0.0.1:9177
 libvirt_exporter_web_telemetry_path: /metrics
 
 libvirt_exporter_libvirt_uri: /var/run/libvirt/libvirt-sock-ro
