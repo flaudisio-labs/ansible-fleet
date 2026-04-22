@@ -136,6 +136,8 @@ wg_portal_web_site_title: Flaudísio Labs VPN - Homelab
 wg_portal_core_admin_user: flaudisio.tolentino
 wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
 
+wg_portal_statistics_listening_address: 127.0.0.1:8787
+
 # ------------------------------------------------------------------------------
 # kvm
 # ------------------------------------------------------------------------------
@@ -316,7 +318,7 @@ __rp_extra_backup_dirs:
 
 ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
-ft_alloy_libvirt_exporter_address: localhost:{{ libvirt_exporter_web_listen_address.split(":")[1] }}
+ft_alloy_libvirt_exporter_address: "{{ libvirt_exporter_web_listen_address }}"
 
 ft_alloy_templates:
   - livedebugging
@@ -331,7 +333,7 @@ ft_alloy_templates:
 ft_alloy_custom_scrapes:
   # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
   - name: wireguard-portal
-    target: vpn.home.flaudisio.cloud:8787
+    target: "{{ wg_portal_statistics_listening_address }}"
     scrape_interval: 30s
     scrape_timeout: 5s
     job_name: wireguard-portal
