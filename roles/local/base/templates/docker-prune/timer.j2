@@ -4,7 +4,7 @@
 Description="Run docker-prune regularly"
 
 [Timer]
-OnBootSec=5min
+OnBootSec=30min
 OnCalendar={{ base_docker_prune_timer_schedule }} {{ base_docker_prune_timer_timezone }}
 
 [Install]
