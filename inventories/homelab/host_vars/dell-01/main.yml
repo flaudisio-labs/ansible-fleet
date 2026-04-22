@@ -74,12 +74,6 @@ utils_create_folders:
   - path: "{{ filesystem_mountpoint }}/syncthing"
     owner: "1500"
     group: "1500"
-  - path: "{{ filesystem_mountpoint }}/transmission/config"
-    owner: "1001"
-    group: "1001"
-  - path: "{{ filesystem_mountpoint }}/transmission/downloads"
-    owner: "1001"
-    group: "1001"
 
 # ------------------------------------------------------------------------------
 # nfs
@@ -92,8 +86,6 @@ nfs_exports:
   - "{{ filesystem_mountpoint }}/n8n/postgres-data       192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/restic-server           192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/syncthing               192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/transmission/config     192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/transmission/downloads  192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
 
 # ------------------------------------------------------------------------------
 # adguard-home
