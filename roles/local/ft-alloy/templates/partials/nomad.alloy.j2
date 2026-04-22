@@ -29,7 +29,7 @@ discovery.relabel "nomad_services" {
 
   rule {
     source_labels = ["__meta_consul_node"]
-    // Commonly used in Grafana dashboards
+    // Used in Grafana dashboards and Prometheus alerts
     target_label = "host"
   }
 
