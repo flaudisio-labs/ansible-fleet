@@ -9,6 +9,8 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
+    - role: geerlingguy.firewall
+      tags: [firewall]
     - role: utils
       tags: [utils]
     - role: geerlingguy.nfs

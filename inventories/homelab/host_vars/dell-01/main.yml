@@ -57,6 +57,32 @@ filesystem_group: root
 filesystem_mode: "0755"
 
 # ------------------------------------------------------------------------------
+# firewall
+# ------------------------------------------------------------------------------
+
+# Avoid removing rules managed by libvirt on changes
+firewall_flush_rules_and_chains: false
+
+firewall_allowed_tcp_ports:
+  - 22
+  - 53  # AdGuard DNS
+  - 80
+  - 443
+  - 2019  # Caddy metrics
+  - 2049  # NFS v4
+  - 8087  # AdGuard HTTP
+  - 12345  # Alloy
+  - "{{ libvirt_exporter_web_listen_address.split(':')[1] }}"
+  - "{{ wg_portal_statistics_listening_address.split(':')[1] }}"
+
+firewall_allowed_udp_ports:
+  - 53  # AdGuard DNS
+  - 51820  # WireGuard
+
+firewall_additional_rules:
+  - iptables -t nat -A POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE
+
+# ------------------------------------------------------------------------------
 # utils
 # ------------------------------------------------------------------------------
 
@@ -100,6 +126,7 @@ adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
 # ------------------------------------------------------------------------------
 
 wg_portal_install_wireguard: true
+wg_portal_enable_ip_forward: true
 
 wg_portal_web_listening_address: 127.0.0.1:8123
 wg_portal_web_external_url: http://vpn.home.flaudisio.cloud
