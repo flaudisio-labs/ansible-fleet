@@ -79,8 +79,17 @@ nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
 nomad_client_metadata: {}
 
-nomad_plugin_docker_enable_volumes: true
+# Docker
 nomad_plugin_docker_allow_privileged: false
+nomad_plugin_docker_disable_log_collection: false
+nomad_plugin_docker_gc_image: true
+nomad_plugin_docker_gc_image_delay: 5m
+nomad_plugin_docker_gc_container: true
+nomad_plugin_docker_gc_dangling_containers_enabled: true
+nomad_plugin_docker_gc_dangling_containers_dry_run: false
+nomad_plugin_docker_gc_dangling_containers_period: 5m
+nomad_plugin_docker_gc_dangling_containers_creation_grace: 5m
+nomad_plugin_docker_volumes_enabled: true
 
 # Limits
 nomad_limits_https_handshake_timeout: 5s

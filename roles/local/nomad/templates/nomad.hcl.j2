@@ -146,20 +146,34 @@ client {
 }
 
 plugin "docker" {
+  {# Ref: https://developer.hashicorp.com/nomad/docs/deploy/task-driver/docker#plugin-options #}
   config {
-    volumes {
-      enabled = {{ nomad_plugin_docker_enable_volumes | bool | string | lower }}
+    allow_privileged       = {{ nomad_plugin_docker_allow_privileged | bool | string | lower }}
+    disable_log_collection = {{ nomad_plugin_docker_disable_log_collection | bool | string | lower }}
+
+    gc {
+      image       = {{ nomad_plugin_docker_gc_image | bool | string | lower }}
+      image_delay = "{{ nomad_plugin_docker_gc_image_delay }}"
+      container   = {{ nomad_plugin_docker_gc_container | bool | string | lower }}
+
+      dangling_containers {
+        enabled        = {{ nomad_plugin_docker_gc_dangling_containers_enabled | bool | string | lower }}
+        dry_run        = {{ nomad_plugin_docker_gc_dangling_containers_dry_run | bool | string | lower }}
+        period         = "{{ nomad_plugin_docker_gc_dangling_containers_period }}"
+        creation_grace = "{{ nomad_plugin_docker_gc_dangling_containers_creation_grace }}"
+      }
     }
 
-    # Ref: https://developer.hashicorp.com/nomad/docs/deploy/task-driver/docker#extra_labels
+    volumes {
+      enabled = {{ nomad_plugin_docker_volumes_enabled | bool | string | lower }}
+    }
+
     extra_labels = [
       "node_*",
       "namespace",
       "job_*",
       "task_*",
     ]
-
-    allow_privileged = {{ nomad_plugin_docker_allow_privileged | bool | string | lower }}
   }
 }
 {% endif %}
