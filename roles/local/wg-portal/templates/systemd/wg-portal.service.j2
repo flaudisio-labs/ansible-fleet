@@ -1,4 +1,5 @@
 # {{ ansible_managed }}
+# Ref: https://github.com/h44z/wg-portal/blob/master/scripts/wg-portal.service
 
 [Unit]
 Description=WireGuard Portal
@@ -9,13 +10,14 @@ After=network.target
 Type=simple
 User=root
 Group=root
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
 
 Restart=on-failure
 RestartSec=10
 
 WorkingDirectory={{ wg_portal_working_dir }}
-ExecStart={{ wg_portal_bin_path }}
 Environment=WG_PORTAL_CONFIG={{ wg_portal_config_file }}
+ExecStart={{ wg_portal_bin_path }}
 
 [Install]
 WantedBy=multi-user.target
