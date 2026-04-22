@@ -190,28 +190,19 @@ caddy_config: |
     file_server browse
   }
 
-  # Consul
-  http://consul.home.flaudisio.cloud
-  {
-    reverse_proxy {
-      dynamic a {
-        name     nomad-servers.home.flaudisio.cloud
-        port     8500 # Consul HTTP
-        refresh  1m
-        versions ipv4
-      }
-
-      lb_policy cookie
-    }
-  }
-
-  # Nomad
+  # Consul & Nomad
+  http://consul.home.flaudisio.cloud,
   http://nomad.home.flaudisio.cloud
   {
+    map {host} {upstream_port} {
+      ~^consul\. 8500
+      ~^nomad\.  4646
+    }
+
     reverse_proxy {
       dynamic a {
         name     nomad-servers.home.flaudisio.cloud
-        port     4646 # Nomad HTTP
+        port     {upstream_port}
         refresh  1m
         versions ipv4
       }
