@@ -6,29 +6,41 @@
 groups:
   - name: Consul
     rules:
-      - alert: ConsulServiceHealthCheckFailed
+      - alert: ConsulAgentDown
+        expr: consul_health_node_status{status="critical"} == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Consul agent is down
+          description: |
+            Consul agent on instance {{ $labels.instance }} has been down for more than 1 minute.
+
+      - alert: ConsulServiceDown
         expr: consul_catalog_service_node_healthy == 0
-        for: 1m
+        for: 2m
         labels:
           severity: critical
         annotations:
-          summary: Consul service health check failed
+          summary: Consul service is down
           description: |
-            Health checks of Consul service {{ $labels.service_name }} on {{ $labels.instance }}
-            are failing.
+            Consul service {{ $labels.service_name }} on {{ $labels.instance }} has been down for more than 2 minutes.
 
+            - Service name: {{ $labels.service_name }}
             - Service ID: {{ $labels.service_id }}
-            - Metric value: {{ $value }}
 
-      - alert: ConsulServiceUnhealthy
+      - alert: ConsulServiceStatusCritical
         expr: consul_health_service_status{status="critical"} == 1
-        for: 1m
+        for: 2m
         labels:
           severity: critical
         annotations:
-          summary: Consul service unhealthy
+          summary: Consul service status is critical
           description: |
-            Consul service {{ $labels.service_name }} is unhealthy on {{ $labels.instance }}.
+            Consul service {{ $labels.service_name }} on {{ $labels.instance }} has been down in CRITICAL status for more than 2 minutes.
+
+            - Service name: {{ $labels.service_name }}
+            - Service ID: {{ $labels.service_id }}
 
       # - alert: ConsulInsufficientRaftPeers
       #   expr: consul_raft_peers < 3
@@ -38,17 +50,5 @@ groups:
       #   annotations:
       #     summary: Insufficient raft peers on Consul cluster
       #     description: |
-      #       Consul cluster {{ $labels.instance }} has less than 3 raft peers. The cluster quorum
-      #       is compromised.
-
-      #       Current number of peers: {{ $value }}
-
-      - alert: ConsulAgentUnhealthy
-        expr: consul_health_node_status{status="critical"} == 1
-        for: 1m
-        labels:
-          severity: critical
-        annotations:
-          summary: Consul Agent is unhealthy
-          description: |
-            Consul Agent is unhealthy on instance {{ $labels.instance }}.
+      #       Consul cluster {{ $labels.instance }} has {{ $value }} peer(s). Make sure the cluster
+      #       has 3 peers to ensure the required quorum.

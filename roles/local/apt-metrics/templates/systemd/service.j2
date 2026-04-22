@@ -1,0 +1,10 @@
+# {{ ansible_managed  }}
+
+[Unit]
+Description="Generate package metrics for Prometheus"
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart={{ apt_metrics_script_path }} {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom

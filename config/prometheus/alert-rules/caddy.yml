@@ -4,41 +4,60 @@
 groups:
   - name: Caddy
     rules:
-      - alert: CaddyReverseProxyDown
-        expr: count(caddy_reverse_proxy_upstreams_healthy) by (upstream) == 0
-        for: 0m
-        labels:
-          severity: critical
-        annotations:
-          summary: Caddy Reverse Proxy Down (instance {{ $labels.instance }})
-          description: |
-            All Caddy reverse proxies are down
-            VALUE = {{ $value }}
-
-      - alert: CaddyHighHttp4xxErrorRateService
-        expr: |
-          sum(rate(caddy_http_request_duration_seconds_count{code=~"4.."}[3m])) by (instance)
-          /
-          sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance) * 100 > 5
+      - alert: CaddyIsDown
+        expr: up{job="caddy"} == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Caddy high HTTP 4xx error rate service (instance {{ $labels.instance }})
+          summary: Is down
           description: |
-            Caddy service 4xx error rate is above 5%
-            VALUE = {{ $value }}
+            Caddy has been down for more than 1 minute on instance {{ $labels.instance }}.
 
-      - alert: CaddyHighHttp5xxErrorRateService
-        expr: |
-          sum(rate(caddy_http_request_duration_seconds_count{code=~"5.."}[3m])) by (instance)
-          /
-          sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance) * 100 > 5
+      - alert: CaddyUpstreamDown
+        expr: caddy_reverse_proxy_upstreams_healthy == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Caddy high HTTP 5xx error rate service (instance {{ $labels.instance }})
+          summary: Upstream is down
           description: |
-            Caddy service 5xx error rate is above 5%
-            VALUE = {{ $value }}
+            Caddy reverse proxy upstream {{ $labels.upstream }} is unhealthy for more than 1 minute.
+
+      - alert: CaddyHighHTTP4xxErrorRate
+        expr: |
+          (
+            sum(rate(caddy_http_request_duration_seconds_count{code=~"4.."}[3m])) by (instance)
+            /
+            sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance)
+          ) * 100 > 5
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: High HTTP 4xx error rate on {{ $labels.instance }}
+          description: |
+            Caddy instance {{ $labels.instance }} has been experiencing a high rate of 4xx errors for more than 3 minutes.
+            This may indicate broken clients or configuration issues.
+
+            - Current rate: {{ $value | humanizePercentage }}
+            - Threshold: 5%
+
+      - alert: CaddyHighHTTP5xxErrorRate
+        expr: |
+          (
+            sum(rate(caddy_http_request_duration_seconds_count{code=~"5.."}[3m])) by (instance)
+            /
+            sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance)
+          ) * 100 > 5
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: High HTTP 5xx error rate on {{ $labels.instance }}
+          description: |
+            Caddy instance {{ $labels.instance }} has been experiencing a high rate of 4xx errors for more than 3 minutes.
+            This may indicate a backend outage.
+
+            - Current rate: {{ $value | humanizePercentage }}
+            - Threshold: 5%

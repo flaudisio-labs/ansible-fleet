@@ -1,0 +1,24 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+{% for config in ft_alloy_custom_scrapes %}
+// {{ config.name }}
+prometheus.scrape "{{ config.name }}" {
+  targets = [
+    {"__address__" = "{{ config.target }}"},
+  ]
+
+  forward_to = [prometheus.relabel.{{ config.name }}.receiver]
+
+  scrape_interval = "{{ config.scrape_interval | default("20s") }}"
+  scrape_timeout  = "{{ config.scrape_timeout | default("5s") }}"
+}
+
+prometheus.relabel "{{ config.name }}" {
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  rule {
+    target_label = "job"
+    replacement  = "{{ config.job_name | default(config.name) }}"
+  }
+}
+{% endfor %}

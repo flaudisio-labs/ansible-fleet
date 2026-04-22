@@ -1,0 +1,12 @@
+---
+- name: Set apt-metrics node exporter textfile directory
+  ansible.builtin.set_fact:
+    apt_metrics_node_exporter_textfile_dir: "{{ ft_alloy_node_exporter_textfile_directory_path }}"
+  when:
+    - apt_metrics_node_exporter_textfile_dir is not defined
+    - "'apt-metrics' in ft_alloy_addons"
+
+- name: Include apt-metrics role
+  ansible.builtin.include_role:
+    name: apt-metrics
+  when: "'apt-metrics' in ft_alloy_addons"

@@ -33,10 +33,10 @@ groups:
         annotations:
           summary: Slow probes for {{ $labels.instance }}
           description: |
-            {{ $labels.module | toUpper }} probes are tooking more than 1s to complete
-            for target {{ $labels.instance }}
+            {{ $labels.module | toUpper }} probes are tooking more than 1s to complete for target {{ $labels.instance }}.
 
-            Current average duration: {{ $value }}s
+            - Current average duration: {{ $value | humanizeDuration }}
+            - Threshold: 1s
 
       - alert: BlackboxSlowProbeICMP
         expr: avg_over_time(probe_icmp_duration_seconds[1m]) > 1
@@ -48,7 +48,8 @@ groups:
           description: |
             ICMP probes are tooking more than 1s to complete for target {{ $labels.instance }}
 
-            Current average duration: {{ $value }}s
+            - Current average duration: {{ $value | humanizeDuration }}
+            - Threshold: 1s
 
       - alert: BlackboxSlowProbeHTTP
         expr: avg_over_time(probe_http_duration_seconds[1m]) > 1
@@ -60,55 +61,38 @@ groups:
           description: |
             HTTP probes are tooking more than 1s to complete for target {{ $labels.instance }}
 
-            Current average duration: {{ $value }}s
+            - Current average duration: {{ $value | humanizeDuration }}
+            - Threshold: 1s
 
       - alert: BlackboxSSLCertificateWillExpireSoon
-        expr: 3 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 20
+        expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) <= 20
         for: 10m
         labels:
           severity: warning
         annotations:
           summary: SSL certificate expiring soon for {{ $labels.instance }}
           description: |
-            SSL certificate of {{ $labels.instance }} will expire in less than 20 days.
-
-            Current value: {{ $value }}
+            The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
 
       - alert: BlackboxSSLCertificateWillExpireSoon
-        expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 7
+        expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) <= 3
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: SSL certificate expiring soon for {{ $labels.instance }}
+          summary: SSL certificate expiring VERY soon for {{ $labels.instance }}
           description: |
-            SSL certificate of {{ $labels.instance }} will expire in less than 7 days.
-
-            Current value: {{ $value }}
-
-      - alert: BlackboxSSLCertificateWillExpireSoon
-        expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 3
-        for: 10m
-        labels:
-          severity: critical
-        annotations:
-          summary: SSL certificate expiring soon for {{ $labels.instance }}
-          description: |
-            SSL certificate of {{ $labels.instance }} will expire in less than 3 days.
-
-            Current value: {{ $value }}
+            The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
 
       # Note: for `probe_ssl_earliest_cert_expiry` to be exposed after expiration, you need to
       # enable `insecure_skip_verify`. Note that this will disable certificate validation.
       # See https://github.com/prometheus/blackbox_exporter/blob/master/CONFIGURATION.md#tls_config
       - alert: BlackboxSSLCertificateExpired
-        expr: round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 0
+        expr: round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) <= 0
         for: 10m
         labels:
           severity: critical
         annotations:
           summary: SSL certificate expired for {{ $labels.instance }}
           description: |
-            SSL certificate of {{ $labels.instance }} has expired.
-
-            Current value: {{ $value }}
+            The SSL certificate of {{ $labels.instance }} has expired.

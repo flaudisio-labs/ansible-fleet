@@ -1,0 +1,45 @@
+---
+- name: Ensure dependencies are installed
+  ansible.builtin.apt:
+    name: update-notifier-common
+    state: present
+
+- name: Install script
+  ansible.builtin.copy:
+    src: apt-metrics.sh
+    dest: "{{ apt_metrics_script_path }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Create APT configuration file
+  ansible.builtin.template:
+    src: apt/60apt-metrics.j2
+    dest: /etc/apt/apt.conf.d/60apt-metrics
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+
+- name: Create systemd service and timer
+  ansible.builtin.template:
+    src: systemd/{{ item }}.j2
+    dest: /etc/systemd/system/{{ apt_metrics_timer_name }}.{{ item }}
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  loop:
+    - service
+    - timer
+  notify: apt-metrics - systemd daemon-reload
+
+- name: Ensure desired systemd timer enabled status
+  ansible.builtin.systemd_service:
+    name: "{{ apt_metrics_timer_name }}.timer"
+    enabled: "{{ apt_metrics_timer_enabled | bool }}"
+
+- name: Ensure systemd timer is {{ apt_metrics_timer_state }}
+  ansible.builtin.systemd_service:
+    name: "{{ apt_metrics_timer_name }}.timer"
+    state: "{{ apt_metrics_timer_state }}"

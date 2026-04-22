@@ -1,12 +1,14 @@
 ---
-ft_alloy_config_dir: /etc/ft-alloy
-ft_alloy_data_dir: /var/opt/ft-alloy
+ft_alloy_alloy_version: 1.15.1
 
-ft_alloy_custom_args:
+ft_alloy_alloy_custom_args:
   # Disable data collection
   - --disable-reporting
 
 ft_alloy_dry_run: false
+
+ft_alloy_addons:
+  - apt-metrics
 
 ft_alloy_templates:
   - node-exporter
@@ -18,18 +20,13 @@ ft_alloy_template_custom: ""
 ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
 
-# adguard
-ft_alloy_adguard_exporter_address: 10.0.0.1:9617
-ft_alloy_adguard_scrape_interval: 10s
-ft_alloy_adguard_scrape_timeout: 2s
-
 # alloy
 ft_alloy_alloy_scrape_interval: 20s
 ft_alloy_alloy_scrape_timeout: 5s
 
-# blackbox_exporter
+# blackbox
 ft_alloy_blackbox_targets: []
-ft_alloy_blackbox_config_file: "{{ ft_alloy_config_dir }}/blackbox.yml"
+ft_alloy_blackbox_config_file: /etc/blackbox-exporter/blackbox.yml
 ft_alloy_blackbox_scrape_interval: 30s
 ft_alloy_blackbox_scrape_timeout: 5s
 ft_alloy_blackbox_tcp_timeout: "{{ ft_alloy_blackbox_scrape_timeout }}"
@@ -39,17 +36,33 @@ ft_alloy_blackbox_tcp_tls_timeout: "{{ ft_alloy_blackbox_scrape_timeout }}"
 ft_alloy_caddy_address: localhost:2019
 ft_alloy_caddy_log_dir: /var/log/caddy
 
-# consul_exporter
+# consul-exporter
 ft_alloy_consul_exporter_server: http://localhost:2500
 
-# consul_services
+# consul-services
 ft_alloy_consul_services: []
 ft_alloy_consul_services_consul_server: localhost:8500
 ft_alloy_consul_services_consul_token: ""
 
-# custom_logs
+# custom-logs
 ft_alloy_custom_logs_targets: []
+# ft_alloy_custom_logs_targets:
+#   - path: /var/log/apt/*.log
+#     job_name: varlogs
+#     app: apt
+#   - path: /var/log/example-app/app.log
+#     job_name: example-app
+#     app: example-app
 ft_alloy_custom_logs_sync_period: 10s
+
+# custom-scrapes
+ft_alloy_custom_scrapes: []
+# ft_alloy_custom_scrapes:
+#   - name: my-app
+#     target: my-app.example.com
+#     scrape_interval: 20s # Optional
+#     scrape_timeout: 5s   # Optional
+#     job_name: my-app     # Optional
 
 # docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
@@ -64,9 +77,9 @@ ft_alloy_loki_address: localhost:3100
 ft_alloy_loki_scrape_interval: 20s
 ft_alloy_loki_scrape_timeout: 5s
 
-# node_exporter
+# node-exporter
 ft_alloy_node_exporter_enable_textfile: false
-ft_alloy_node_exporter_textfile_directory_path: "{{ ft_alloy_data_dir }}/textfile-collector"
+ft_alloy_node_exporter_textfile_directory_path: /var/opt/node-exporter/textfile-collector
 ft_alloy_node_exporter_textfile_directory_owner: root
 ft_alloy_node_exporter_textfile_directory_group: root
 ft_alloy_node_exporter_textfile_directory_mode: "0755"
@@ -75,7 +88,7 @@ ft_alloy_node_exporter_textfile_directory_mode: "0755"
 ft_alloy_nomad_consul_server: localhost:8500
 ft_alloy_nomad_consul_token: ""
 
-# process_exporter
+# process-exporter
 ft_alloy_process_exporter_scrape_interval: 10s
 ft_alloy_process_exporter_scrape_timeout: 2s
 
@@ -85,6 +98,3 @@ ft_alloy_speedtest_speed_scrape_interval: 30m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
 ft_alloy_speedtest_exporter_scrape_interval: 20s
 ft_alloy_speedtest_exporter_scrape_timeout: 5s
-
-# traefik
-ft_alloy_traefik_address: localhost:8080

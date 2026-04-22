@@ -12,26 +12,30 @@ groups:
         annotations:
           summary: Nomad job failed
           description: |
-            Nomad job {{ $labels.exported_job }} has failed on client {{ $labels.instance }}
+            Nomad job {{ $labels.exported_job }} has failed on instance {{ $labels.instance }}.
 
       - alert: NomadJobLost
-        expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
+        expr: nomad_nomad_job_summary_lost > 0
         labels:
           severity: warning
         annotations:
           summary: Nomad job lost
           description: |
-            Nomad job {{ $labels.exported_job }} has been lost on client {{ $labels.instance }}
+            Nomad job {{ $labels.exported_job }} has {{ $value }} lost allocations on instance {{ $labels.instance }}.
 
       - alert: NomadJobQueued
-        expr: increase(nomad_nomad_job_summary_queued[5m]) > 0
+        expr: nomad_nomad_job_summary_queued > 0
         for: 2m
         labels:
           severity: warning
         annotations:
           summary: Nomad job queued
           description: |
-            Nomad job {{ $labels.exported_job }} is queued on client {{ $labels.instance }}
+            Nomad job {{ $labels.exported_job }} is queued for more than 2 minutes on instance {{ $labels.instance }}.
+
+            - Namespace: {{ $labels.namespace }}
+            - Job: {{ $labels.exported_job }}
+            - Task group: {{ $labels.task_group }}
 
       - alert: NomadBlockedEvaluation
         expr: nomad_nomad_blocked_evals_total_blocked > 0
@@ -41,4 +45,4 @@ groups:
         annotations:
           summary: Nomad has blocked evaluations
           description: |
-            Nomad has evaluations blocked on client {{ $labels.instance }}
+            Nomad has blocked evaluations on instance {{ $labels.instance }} for more than 2 minutes.

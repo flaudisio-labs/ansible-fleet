@@ -53,29 +53,29 @@ docker_install_compose: false
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_custom_args:
+ft_alloy_alloy_custom_args:
   # Allow remote live debugging & disable data collection
   - --server.http.listen-addr=0.0.0.0:12345
   - --disable-reporting
 
-ft_alloy_common_prometheus_endpoint_url: http://monitoring.home.flaudisio.cloud:9090/api/v1/write
-ft_alloy_common_loki_endpoint_url: http://monitoring.home.flaudisio.cloud:3100/loki/api/v1/push
+ft_alloy_common_prometheus_endpoint_url: http://prometheus.home.flaudisio.cloud/api/v1/write
+ft_alloy_common_loki_endpoint_url: http://loki.home.flaudisio.cloud/loki/api/v1/push
 
 ft_alloy_node_exporter_enable_textfile: true
 
 ft_alloy_custom_logs_targets:
   - path: /var/log/apt/*.log
-    job: varlogs
+    job_name: varlogs
     app: apt
   - path: /var/log/unattended-upgrades/*.log
-    job: varlogs
+    job_name: varlogs
     app: unattended-upgrades
   - path: /var/log/alternatives.log
-    job: varlogs
+    job_name: varlogs
     app: alternatives
   - path: /var/log/auth.log
-    job: varlogs
+    job_name: varlogs
     app: auth
   - path: /var/log/{dmesg,kern}.log
-    job: varlogs
+    job_name: varlogs
     app: kernel
