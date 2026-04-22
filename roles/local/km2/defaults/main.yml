@@ -17,8 +17,5 @@ km2_rules: []
 km2_timer_name: km2
 km2_timer_state: "{{ km2_enabled | ternary('started', 'stopped') }}"
 
-# Simulate:
-# - https://systemd.guru
-# - systemd-analyze calendar --iterations 3 '*:0/2 America/Sao_Paulo'
-km2_timer_schedule: "*:0/2"
+km2_timer_schedule: "*:0/5"
 km2_timer_timezone: America/Sao_Paulo
