@@ -72,17 +72,17 @@ groups:
             Host {{ $labels.instance }} is under heavy memory pressure. This means that there's a
             high rate of loading memory pages from disk.
 
-      - alert: HostMemoryIsUnderutilized
-        expr: min_over_time(node_memory_MemFree_bytes[1w]) > (node_memory_MemTotal_bytes * .8)
-        for: 0m
-        labels:
-          disabled: "true"
-          severity: info
-          repeat: weekly
-        annotations:
-          summary: Memory is underutilized on {{ $labels.instance }}
-          description: |
-            Node memory usage is < 20% for 1 week. Consider reducing memory space.
+      # - alert: HostMemoryIsUnderutilized
+      #   expr: min_over_time(node_memory_MemFree_bytes[1w]) > (node_memory_MemTotal_bytes * .8)
+      #   for: 0m
+      #   labels:
+      #     disabled: "true"
+      #     severity: info
+      #     repeat: weekly
+      #   annotations:
+      #     summary: Memory is underutilized on {{ $labels.instance }}
+      #     description: |
+      #       Node memory usage is < 20% for 1 week. Consider reducing memory space.
 
       - alert: HostUnusualNetworkThroughputIn
         expr: (rate(node_network_receive_bytes_total[5m]) / node_network_speed_bytes) > .80
@@ -247,19 +247,17 @@ groups:
             - Current I/O wait: {{ $value | humanizePercentage }}
             - Threshold: 10%
 
-      - alert: HostCPUIsUnderutilized
-        expr: (min without (cpu) (rate(node_cpu_seconds_total{mode="idle"}[1h]))) > 0.8
-        for: 1w
-        labels:
-          disabled: "true"
-          severity: info
-          repeat: weekly
-        annotations:
-          summary: CPU is underutilized on {{ $labels.instance }}
-          description: |
-            CPU load has been < 20% for 1 week. Consider reducing the number of CPUs.
-
-            Current value: {{ $value | humanizePercentage }}
+      # - alert: HostCPUIsUnderutilized
+      #   expr: (min without (cpu) (rate(node_cpu_seconds_total{mode="idle"}[1h]))) > 0.8
+      #   for: 1w
+      #   labels:
+      #     disabled: "true"
+      #     severity: info
+      #     repeat: weekly
+      #   annotations:
+      #     summary: CPU is underutilized on {{ $labels.instance }}
+      #     description: |
+      #       CPU load has been < 20% for 1 week. Consider reducing the number of CPUs.
 
       - alert: HostCPUStealNoisyNeighbor
         expr: (avg without (cpu) (rate(node_cpu_seconds_total{mode="steal"}[5m])) * 100) > 10

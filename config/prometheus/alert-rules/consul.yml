@@ -18,26 +18,26 @@ groups:
 
       - alert: ConsulServiceDown
         expr: consul_catalog_service_node_healthy == 0
-        for: 2m
+        for: 5m
         labels:
           severity: critical
         annotations:
           summary: Consul service is down
           description: |
-            Consul service {{ $labels.service_name }} on {{ $labels.instance }} has been down for more than 2 minutes.
+            Service {{ $labels.service_name }} on {{ $labels.instance }} has been down for more than 5 minutes.
 
             - Service name: {{ $labels.service_name }}
             - Service ID: {{ $labels.service_id }}
 
       - alert: ConsulServiceStatusCritical
         expr: consul_health_service_status{status="critical"} == 1
-        for: 2m
+        for: 5m
         labels:
           severity: critical
         annotations:
           summary: Consul service status is critical
           description: |
-            Consul service {{ $labels.service_name }} on {{ $labels.instance }} has been down in CRITICAL status for more than 2 minutes.
+            Service {{ $labels.service_name }} on {{ $labels.instance }} has been in CRITICAL state for more than 5 minutes.
 
             - Service name: {{ $labels.service_name }}
             - Service ID: {{ $labels.service_id }}
