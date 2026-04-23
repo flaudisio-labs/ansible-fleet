@@ -20,6 +20,3 @@
       tags: [nomad]
     - role: hashibackup
       tags: [hashibackup]
-    - role: promtail
-      tags: [promtail]
-      when: not (_playbooks_skip_promtail | default(false))

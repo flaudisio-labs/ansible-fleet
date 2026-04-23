@@ -84,27 +84,3 @@ hashibackup_enable_retention_policy: true
 hashibackup_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
 
 hashibackup_timer_schedule: "*:0/15"  # Every 15 minutes
-
-# ------------------------------------------------------------------------------
-# promtail
-# ------------------------------------------------------------------------------
-
-promtail_client_urls: "{{ vault_promtail_client_urls }}"
-
-promtail_scrape_configs:
-  - job_name: system
-    static_configs:
-      - targets:
-          - localhost
-        labels:
-          job: var-logs
-          hostname: "{{ ansible_facts.hostname }}"
-          __path__: /var/log/*log
-          __path_exclude__: /var/log/cloud-init-output.log
-      - targets:
-          - localhost
-        labels:
-          job: nomad-allocs
-          hostname: "{{ ansible_facts.hostname }}"
-          __path__: /var/opt/nomad/alloc/*/alloc/logs/*.std*
-          __path_exclude__: /var/opt/nomad/alloc/*/alloc/logs/*.fifo
