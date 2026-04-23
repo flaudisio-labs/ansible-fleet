@@ -73,6 +73,6 @@
     name: net.ipv4.ip_forward
     value: "1"
     state: "{{ wg_portal_enable_ip_forward | bool | ternary('present', 'absent') }}"
-    sysctl_file: /etc/sysctl.d/90-wireguard.conf
+    sysctl_file: /etc/sysctl.d/90-wg-portal.conf
     reload: true
   tags: wg-portal:ip-forward
