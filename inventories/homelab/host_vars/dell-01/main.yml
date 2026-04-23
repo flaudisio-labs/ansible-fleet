@@ -68,12 +68,9 @@ firewall_allowed_tcp_ports:
   - 53  # AdGuard DNS
   - 80
   - 443
-  - 2019  # Caddy metrics
   - 2049  # NFS v4
   - 8087  # AdGuard HTTP
   - 12345  # Alloy
-  - "{{ libvirt_exporter_web_listen_address.split(':')[1] }}"
-  - "{{ wg_portal_statistics_listening_address.split(':')[1] }}"
 
 firewall_allowed_udp_ports:
   - 53  # AdGuard DNS
