@@ -20,10 +20,13 @@ except ImportError:
 # Global IP cache to avoid querying virsh repeatedly for the same VM across multiple rules
 IP_CACHE = {}
 
+
 def get_running_vms():
     """
     Returns a list of all currently running VMs via virsh.
     """
+    logging.info("Fetching running VMs")
+
     try:
         result = subprocess.run(
             ["virsh", "list", "--name", "--state-running"],
@@ -34,11 +37,13 @@ def get_running_vms():
         logging.error(f"Error executing virsh: {e.stderr}")
         sys.exit(1)
 
+
 def get_vm_ip(vm_name):
     """
     Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache.
     """
     if vm_name in IP_CACHE:
+        logging.info(f"Using IP from cache for VM '{vm_name}'")
         return IP_CACHE[vm_name]
 
     try:
@@ -80,6 +85,7 @@ def get_existing_rewrites(adguard_url, auth):
     Fetches the list of existing DNS rewrites from AdGuard Home.
     """
     url = f"{adguard_url.rstrip('/')}/control/rewrite/list"
+
     try:
         response = requests.get(url, auth=auth, timeout=10)
         response.raise_for_status()
@@ -87,20 +93,22 @@ def get_existing_rewrites(adguard_url, auth):
 
         if isinstance(data, list):
             return data
-        elif isinstance(data, dict):
-            for key, value in data.items():
+
+        if isinstance(data, dict):
+            for _, value in data.items():
                 if isinstance(value, list):
                     return value
+
         return []
     except requests.exceptions.RequestException as e:
         logging.error(f"Failed to fetch existing AdGuard rewrites. Aborting: {e}")
         sys.exit(1)
 
+
 def check_only_if_conditions(commands, vm_name, ip):
     """
     Executes a list of shell commands.
-    Returns True if ALL commands return a 0 exit code (success),
-    or if the commands list is empty.
+    Returns True if ALL commands return a 0 exit code (success), or if the commands list is empty.
     """
     if not commands:
         return True
@@ -108,6 +116,7 @@ def check_only_if_conditions(commands, vm_name, ip):
     for cmd_template in commands:
         # Support substituting both ${ip} and ${name} in the command
         cmd = cmd_template.replace("${ip}", ip).replace("${name}", vm_name)
+
         try:
             result = subprocess.run(
                 cmd,
@@ -121,12 +130,12 @@ def check_only_if_conditions(commands, vm_name, ip):
             if result.returncode != 0:
                 logging.debug(f"Command failed with exit code {result.returncode}: {cmd}")
                 return False
-
         except Exception as e:
             logging.error(f"Error executing only_if command '{cmd}': {e}")
             return False
 
     return True
+
 
 def add_rewrite(adguard_url, auth, domain, ip, dry_run):
     """
@@ -138,14 +147,17 @@ def add_rewrite(adguard_url, auth, domain, ip, dry_run):
 
     url = f"{adguard_url.rstrip('/')}/control/rewrite/add"
     payload = {"domain": domain, "answer": ip}
+
     try:
         resp = requests.post(url, json=payload, auth=auth, timeout=10)
+
         if resp.status_code == 200:
             logging.info(f"Success: Added {domain} -> {ip}")
         else:
             logging.error(f"Failed to add {domain} -> {ip}. Status: {resp.status_code}, Error: {resp.text}")
     except requests.exceptions.RequestException as e:
         logging.error(f"Failed to reach AdGuard API during addition: {e}")
+
 
 def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
     """
@@ -157,6 +169,7 @@ def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
 
     url = f"{adguard_url.rstrip('/')}/control/rewrite/delete"
     payload = {"domain": domain, "answer": ip}
+
     try:
         resp = requests.post(url, json=payload, auth=auth, timeout=10)
         if resp.status_code == 200:
@@ -165,6 +178,7 @@ def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
             logging.error(f"Failed to delete {domain} -> {ip}. Status: {resp.status_code}")
     except requests.exceptions.RequestException as e:
         logging.error(f"Failed to reach AdGuard API during deletion: {e}")
+
 
 def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
     """
@@ -187,6 +201,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         return
 
     logging.info(f"Evaluating rule '{rule_name}'")
+
     matched_vms = [vm for vm in running_vms if pattern.search(vm)]
 
     if is_group:
@@ -212,7 +227,6 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         if args.prune:
             for stale_ip in current_ips - expected_ips:
                 delete_rewrite(adguard_url, auth, domain, stale_ip, args.dry_run)
-
     else:
         # INDIVIDUAL LOGIC (One IP per Domain)
         managed_domains = set()
@@ -324,6 +338,7 @@ def main():
 
     for rule in rules:
         process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args)
+
 
 if __name__ == "__main__":
     main()
