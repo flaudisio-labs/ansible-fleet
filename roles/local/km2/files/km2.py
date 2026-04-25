@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 import requests
 
@@ -46,39 +47,56 @@ def get_vm_ip(vm_name):
         logging.info(f"Using IP from cache for VM '{vm_name}'")
         return IP_CACHE[vm_name]
 
-    try:
-        result = subprocess.run(
-            ["virsh", "--quiet", "domifaddr", vm_name, "--source", "agent"],
-            capture_output=True, text=True, check=True
-        )
+    retry_max = 6
+    retry_count = 0
+    retry_sleep = 10
 
-        ignore_iface = re.compile(r"^(lo|docker.*|veth.*|br-.*|virbr.*|cni.*|flannel.*)$")
-        current_iface = None
+    while True:
+        try:
+            result = subprocess.run(
+                ["virsh", "--quiet", "domifaddr", "--domain", vm_name, "--source", "agent", "--full"],
+                capture_output=True, text=True, check=True
+            )
+            break
+        except subprocess.CalledProcessError:
+            retry_count += 1
 
-        for line in result.stdout.splitlines():
-            parts = line.split()
-            if len(parts) >= 3:
-                if parts[0] != "-":
-                    current_iface = parts[0]
+            if retry_count <= retry_max:
+                logging.warning(f"Could not fetch agent interfaces for '{vm_name}'. Retrying in {retry_sleep}s... [{retry_count}/{retry_max}]")
+                time.sleep(retry_sleep)
+                continue
 
-                proto = parts[-2]
-                addr_cidr = parts[-1]
+            logging.error(f"Could not fetch agent interfaces for '{vm_name}'.")
+            IP_CACHE[vm_name] = None
+            return None
 
-                if not current_iface or ignore_iface.match(current_iface):
-                    continue
+    ignore_ifaces = re.compile(r"^(lo|docker.*|veth.*|br-.*|virbr.*|cni.*|flannel.*)$")
+    current_iface = None
 
-                if proto == "ipv4":
-                    ip = addr_cidr.split("/")[0]
-                    IP_CACHE[vm_name] = ip
-                    return ip
+    for line in result.stdout.splitlines():
+        parts = line.split()
 
-        IP_CACHE[vm_name] = None
-        return None
+        if len(parts) < 3:
+            continue
 
-    except subprocess.CalledProcessError:
-        logging.warning(f"Could not fetch agent interfaces for {vm_name}.")
-        IP_CACHE[vm_name] = None
-        return None
+        if parts[0] != "-":
+            current_iface = parts[0]
+
+        proto = parts[-2]
+        cidr = parts[-1]
+
+        if not current_iface or ignore_ifaces.match(current_iface):
+            continue
+
+        if proto == "ipv4":
+            ip = cidr.split("/")[0]
+            logging.info(f"Fetched IP '{ip}' for VM '{vm_name}'")
+            IP_CACHE[vm_name] = ip
+            return ip
+
+    IP_CACHE[vm_name] = None
+    return None
+
 
 def get_existing_rewrites(adguard_url, auth):
     """
