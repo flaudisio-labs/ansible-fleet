@@ -180,6 +180,9 @@ km2_rules:
     # only_if:
     #   - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
 
+km2_libvirt_hook_enabled: true
+km2_libvirt_hook_dns_domain: vm.home.flaudisio.cloud
+
 # ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
