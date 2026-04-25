@@ -258,6 +258,38 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
                         if r_domain not in managed_domains:
                             delete_rewrite(adguard_url, auth, r_domain, r_ip, args.dry_run)
 
+
+def parse_args() -> argparse.Namespace:
+    """
+    Parse script arguments.
+    """
+    parser = argparse.ArgumentParser(description="Map running QEMU/KVM VM IPs to AdGuard Home rewrites via YAML.")
+
+    parser.add_argument("-c", "--config", default="/etc/km2.yaml", help="Path to config file")
+    parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
+    parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
+
+    return parser.parse_args()
+
+
+def load_config(config_path: str) -> dict:
+    """
+    Load script configuration.
+    """
+    if not os.path.exists(config_path):
+        logging.error(f"Config file not found: {config_path}")
+        sys.exit(1)
+
+    try:
+        with open(config_path, "r") as f:
+            config = yaml.safe_load(f)
+    except yaml.YAMLError as e:
+        logging.error(f"Failed to parse YAML file: {e}")
+        sys.exit(1)
+
+    return config
+
+
 def main():
     """
     Script entrypoint.
@@ -268,24 +300,8 @@ def main():
         datefmt="%Y-%m-%d %H:%M:%S"
     )
 
-    parser = argparse.ArgumentParser(description="Map running QEMU/KVM VM IPs to AdGuard Home rewrites via YAML.")
-
-    parser.add_argument("-c", "--config", default="/etc/km2.yaml", help="Path to config file")
-    parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
-    parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
-
-    args = parser.parse_args()
-
-    if not os.path.exists(args.config):
-        logging.error(f"Config file not found: {args.config}")
-        sys.exit(1)
-
-    try:
-        with open(args.config, "r") as f:
-            config = yaml.safe_load(f)
-    except yaml.YAMLError as e:
-        logging.error(f"Failed to parse YAML file: {e}")
-        sys.exit(1)
+    args = parse_args()
+    config = load_config(args.config)
 
     adguard_cfg = config.get("adguard", {})
     adguard_url = adguard_cfg.get("host")
