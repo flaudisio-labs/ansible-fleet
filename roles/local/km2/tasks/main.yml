@@ -14,7 +14,6 @@
     owner: root
     group: root
     mode: "0755"
-  when: km2_log_to_file | bool
 
 - name: Create logrotate configuration
   ansible.builtin.template:
@@ -24,7 +23,6 @@
     group: root
     mode: "0644"
     lstrip_blocks: true
-  when: km2_log_to_file | bool
 
 - name: Create config file
   ansible.builtin.template:
@@ -58,3 +56,28 @@
   ansible.builtin.systemd_service:
     name: "{{ km2_timer_name }}.timer"
     state: "{{ km2_timer_state }}"
+
+- name: Ensure libvirt hook directory exists
+  ansible.builtin.file:
+    path: "{{ km2_libvirt_hook_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: km2_libvirt_hook_enabled | bool
+
+- name: Create libvirt hook script
+  ansible.builtin.template:
+    src: libvirt/hook.sh.j2
+    dest: "{{ km2_libvirt_hook_dir }}/km2"
+    owner: root
+    group: root
+    mode: "0755"
+    lstrip_blocks: true
+  when: km2_libvirt_hook_enabled | bool
+
+- name: Ensure libvirt hook script is absent
+  ansible.builtin.file:
+    path: "{{ km2_libvirt_hook_dir }}/km2"
+    state: absent
+  when: not km2_libvirt_hook_enabled | bool

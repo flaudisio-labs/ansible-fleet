@@ -21,3 +21,4 @@ repos:
     rev: v0.1.30
     hooks:
       - id: shellcheck
+        exclude: \.j2$

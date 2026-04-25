@@ -299,6 +299,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Map running QEMU/KVM VM IPs to AdGuard Home rewrites via YAML.")
 
     parser.add_argument("-c", "--config", default="/etc/km2.yaml", help="Path to config file")
+    parser.add_argument("--hook", action="store_true", help="Enable libvirt hook mode")
+    parser.add_argument("--hook-args", help="Libvirt hook arguments")
+    parser.add_argument("--hook-dns-domain", default="vm.home.flaudisio.cloud", help="DNS domain for the VM passed via hook")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
     parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
 
@@ -345,10 +348,33 @@ def main():
         logging.error("Missing 'adguard.host' in the configuration file.")
         sys.exit(1)
 
-    rules = config.get("rules", [])
-    if not rules:
-        logging.warning("No 'rules' defined in the configuration file. Exiting.")
-        sys.exit(0)
+    rules = []
+
+    if args.hook and args.hook_args:
+        logging.info("Running in libvirt hook mode")
+
+        # Ref: https://libvirt.org/hooks.html#etc-libvirt-hooks-qemu
+        hook_args = args.hook_args.split(" ")
+        vm_name = hook_args[0]
+        action = hook_args[1]
+        status = hook_args[2]
+
+        if action == "started" and status == "begin":
+            rules.append({})
+            rules[0]["name"] = f"libvirt hook: {hook_args}"
+            rules[0]["filter"] = rf"^{vm_name}$"
+            rules[0]["record"] = f"{vm_name}.{args.hook_dns_domain}"
+        else:
+            logging.info(f"Ignoring event: {hook_args}")
+            sys.exit(0)
+    else:
+        logging.info("Running in config rules mode")
+
+        rules = config.get("rules", [])
+
+        if not rules:
+            logging.warning("No 'rules' defined in the configuration file. Exiting.")
+            sys.exit(0)
 
     auth = HTTPBasicAuth(adguard_user, adguard_pass) if adguard_user and adguard_pass else None
 

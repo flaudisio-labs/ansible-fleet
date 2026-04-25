@@ -6,7 +6,6 @@ km2_config_file: /etc/km2.yaml
 
 km2_log_dir: /var/log/km2
 km2_log_file: "{{ km2_log_dir }}/km2.log"
-km2_log_to_file: false
 
 km2_adguard_host: http://localhost:8080
 km2_adguard_user: ""
@@ -16,6 +15,11 @@ km2_rules: []
 
 km2_timer_name: km2
 km2_timer_state: "{{ km2_enabled | ternary('started', 'stopped') }}"
+km2_timer_log_to_file: false
 
 km2_timer_schedule: "*:0/5"
 km2_timer_timezone: America/Sao_Paulo
+
+km2_libvirt_hook_enabled: false
+km2_libvirt_hook_dir: /etc/libvirt/hooks/qemu.d
+km2_libvirt_hook_dns_domain: vm.example.com

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+
+COMMAND=(
+    {{ km2_script_path }} \
+    --config {{ km2_config_file }} \
+    --hook \
+    --hook-dns-domain "{{ km2_libvirt_hook_dns_domain }}" \
+    --hook-args "$*"
+)
+
+{
+    echo "+ ${COMMAND[*]}"
+    nohup "${COMMAND[@]}" &
+} >> "{{ km2_log_file }}" 2>&1
+
+exit 0
