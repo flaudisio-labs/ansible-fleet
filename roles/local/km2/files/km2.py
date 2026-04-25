@@ -87,7 +87,7 @@ def get_existing_rewrites(adguard_url, auth):
     url = f"{adguard_url.rstrip('/')}/control/rewrite/list"
 
     try:
-        response = requests.get(url, auth=auth, timeout=10)
+        response = requests.get(url, auth=auth, timeout=5)
         response.raise_for_status()
         data = response.json()
 
@@ -149,7 +149,7 @@ def add_rewrite(adguard_url, auth, domain, ip, dry_run):
     payload = {"domain": domain, "answer": ip}
 
     try:
-        resp = requests.post(url, json=payload, auth=auth, timeout=10)
+        resp = requests.post(url, json=payload, auth=auth, timeout=5)
 
         if resp.status_code == 200:
             logging.info(f"Success: Added {domain} -> {ip}")
@@ -171,7 +171,8 @@ def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
     payload = {"domain": domain, "answer": ip}
 
     try:
-        resp = requests.post(url, json=payload, auth=auth, timeout=10)
+        resp = requests.post(url, json=payload, auth=auth, timeout=5)
+
         if resp.status_code == 200:
             logging.info(f"Deleted rule: {domain} -> {ip}")
         else:
