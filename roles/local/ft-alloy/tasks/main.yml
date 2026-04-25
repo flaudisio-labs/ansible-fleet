@@ -9,7 +9,7 @@
     quiet: true
   loop: "{{ ft_alloy_custom_logs_targets }}"
   loop_control:
-    label: "{{ item.name | default('Unnamed item') }}"
+    label: "{{ item.path | default('Undefined path') }}"
 
 - name: Ensure blackbox config directory exists
   ansible.builtin.file:
