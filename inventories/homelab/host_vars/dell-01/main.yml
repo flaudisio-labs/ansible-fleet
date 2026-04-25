@@ -60,8 +60,10 @@ filesystem_mode: "0755"
 # firewall
 # ------------------------------------------------------------------------------
 
-# Avoid removing rules managed by libvirt on changes
+# Prevent removing rules managed by libvirt on changes
 firewall_flush_rules_and_chains: false
+
+firewall_log_dropped_packets: false
 
 firewall_allowed_tcp_ports:
   - 22
