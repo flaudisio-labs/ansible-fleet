@@ -23,3 +23,4 @@ km2_timer_timezone: America/Sao_Paulo
 km2_libvirt_hook_enabled: false
 km2_libvirt_hook_dir: /etc/libvirt/hooks/qemu.d
 km2_libvirt_hook_dns_domain: vm.example.com
+km2_libvirt_hook_enable_ip_fetch_retries: true

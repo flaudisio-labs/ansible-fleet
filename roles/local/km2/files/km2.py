@@ -39,7 +39,7 @@ def get_running_vms():
         sys.exit(1)
 
 
-def get_vm_ip(vm_name):
+def get_vm_ip(vm_name, enable_retries: False):
     """
     Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache.
     """
@@ -59,12 +59,13 @@ def get_vm_ip(vm_name):
             )
             break
         except subprocess.CalledProcessError:
-            retry_count += 1
+            if enable_retries:
+                retry_count += 1
 
-            if retry_count <= retry_max:
-                logging.warning(f"Could not fetch agent interfaces for '{vm_name}'. Retrying in {retry_sleep}s... [{retry_count}/{retry_max}]")
-                time.sleep(retry_sleep)
-                continue
+                if retry_count <= retry_max:
+                    logging.warning(f"Could not fetch agent interfaces for '{vm_name}'. Retrying in {retry_sleep}s... [{retry_count}/{retry_max}]")
+                    time.sleep(retry_sleep)
+                    continue
 
             logging.error(f"Could not fetch agent interfaces for '{vm_name}'.")
             IP_CACHE[vm_name] = None
@@ -229,7 +230,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         expected_ips = set()
 
         for vm in matched_vms:
-            ip = get_vm_ip(vm)
+            ip = get_vm_ip(vm, args.enable_ip_fetch_retries)
             if ip:
                 if check_only_if_conditions(only_if_cmds, vm, ip):
                     expected_ips.add(ip)
@@ -251,7 +252,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         managed_domains = set()
 
         for vm in matched_vms:
-            ip = get_vm_ip(vm)
+            ip = get_vm_ip(vm, args.enable_ip_fetch_retries)
             if not ip:
                 logging.warning(f"[{rule_name}] Skipped {vm}: No valid external IPv4 found.")
                 continue
@@ -302,6 +303,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--hook", action="store_true", help="Enable libvirt hook mode")
     parser.add_argument("--hook-args", help="Libvirt hook arguments")
     parser.add_argument("--hook-dns-domain", default="vm.home.flaudisio.cloud", help="DNS domain for the VM passed via hook")
+    parser.add_argument("--enable-ip-fetch-retries", action="store_true", help="Enable retries in VM IP fetching")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
     parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
 
