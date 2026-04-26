@@ -7,4 +7,7 @@ After=network.target
 [Service]
 Type=oneshot
 User=root
+{% if apt_metrics_update_pkg_lists | bool %}
+Environment=UPDATE_PKG_LISTS=1
+{% endif %}
 ExecStart={{ apt_metrics_script_path }} {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom

@@ -10,8 +10,17 @@
 
 set -eo pipefail
 
+: "${UPDATE_PKG_LISTS:=""}"
 : "${METRICS_PREFIX:="pkg"}"
 : "${APT_CHECK_PATH:="/lib/update-notifier/apt-check"}"
+
+function update_pkg_lists()
+{
+    DEBIAN_FRONTEND="noninteractive" apt-get --quiet --yes \
+        -o "Dpkg::Options::=--force-confdef" \
+        -o "Dpkg::Options::=--force-confold" \
+        update
+}
 
 function get_metrics()
 {
@@ -57,6 +66,10 @@ function get_metrics()
 
 function main()
 {
+    if [[ -n "$UPDATE_PKG_LISTS" ]] ; then
+        update_pkg_lists
+    fi
+
     local -r textfile_path="$1"
     local -r temp_file="/tmp/apt-metrics.$$"
 
