@@ -255,17 +255,18 @@ caddy_config: |
   # Monitoring
   http://alertmanager.home.flaudisio.cloud,
   http://alloy.home.flaudisio.cloud,
+  http://grafana-home.flaudisio.cloud,
   http://grafana.home.flaudisio.cloud,
   http://loki.home.flaudisio.cloud,
   http://prometheus.home.flaudisio.cloud
   {
     map {host} {upstream_port} {
-      ~^alertmanager\. 9093
-      ~^alloy\.        12345
-      ~^grafana\.      3000
-      ~^loki\.         3100
-      ~^prometheus\.   9090
-      default          8080
+      ~^alertmanager 9093
+      ~^alloy        12345
+      ~^grafana      3000
+      ~^loki         3100
+      ~^prometheus   9090
+      default        8080
     }
 
     reverse_proxy {
