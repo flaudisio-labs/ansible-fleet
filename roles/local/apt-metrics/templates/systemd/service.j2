@@ -7,6 +7,9 @@ After=network.target
 [Service]
 Type=oneshot
 User=root
+{% if apt_metrics_verbose | bool %}
+Environment=APT_METRICS_VERBOSE=1
+{% endif %}
 {% if apt_metrics_update_pkg_lists | bool %}
 Environment=APT_METRICS_UPDATE_PKG_LISTS=1
 {% endif %}

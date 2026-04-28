@@ -10,6 +10,7 @@
 
 set -eo pipefail
 
+: "${VERBOSE:="$APT_METRICS_VERBOSE"}"
 : "${SKIP_RUN:="$APT_METRICS_SKIP_RUN"}"
 : "${UPDATE_PKG_LISTS:="$APT_METRICS_UPDATE_PKG_LISTS"}"
 : "${METRICS_PREFIX:="${APT_METRICS_PREFIX:-"pkg"}"}"
@@ -17,7 +18,9 @@ set -eo pipefail
 
 function _msg()
 {
-    echo "$*" >&2
+    if [[ -n "$VERBOSE" ]] ; then
+        echo "[apt-metrics] $*" >&2
+    fi
 }
 
 function update_pkg_lists()
