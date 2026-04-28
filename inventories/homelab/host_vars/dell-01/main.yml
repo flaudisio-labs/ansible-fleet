@@ -239,6 +239,15 @@ caddy_config: |
     }
   }
 
+  # Semaphore
+  # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
+  http://semaphore.home.flaudisio.cloud
+  {
+    reverse_proxy cinder.home.flaudisio.cloud:17300 {
+      header_up X-Real-IP {client_ip}
+    }
+  }
+
   # Traefik dashboard
   http://traefik.home.flaudisio.cloud
   {
