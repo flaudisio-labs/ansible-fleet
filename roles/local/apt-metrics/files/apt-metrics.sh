@@ -10,9 +10,9 @@
 
 set -eo pipefail
 
-: "${UPDATE_PKG_LISTS:=""}"
-: "${METRICS_PREFIX:="pkg"}"
-: "${APT_CHECK_PATH:="/lib/update-notifier/apt-check"}"
+: "${UPDATE_PKG_LISTS:="$APT_METRICS_UPDATE_PKG_LISTS"}"
+: "${METRICS_PREFIX:="${APT_METRICS_PREFIX:-"pkg"}"}"
+: "${APT_CHECK_PATH:="${APT_METRICS_APT_CHECK_PATH:-"/lib/update-notifier/apt-check"}"}"
 
 function _msg()
 {
