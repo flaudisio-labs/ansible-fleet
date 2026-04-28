@@ -28,7 +28,7 @@ set -o pipefail
 
 function _msg()
 {
-    echo "$*" >&2
+    echo "[vault-keyring] $*" >&2
 }
 
 function _run()
@@ -79,7 +79,7 @@ function use_keyring()
 function main()
 {
     if [[ -n "$VAULT_DUMMY" ]] ; then
-        _msg "[vault-keyring] VAULT_DUMMY variable is defined, printing dummy string to stdout"
+        _msg "VAULT_DUMMY is defined, printing dummy string to stdout"
         echo "dummy"
         exit 0
     fi
@@ -90,6 +90,17 @@ function main()
             shift
         ;;
     esac
+
+    if [[ -n "$VAULT_DISABLE_KEYRING" ]] ; then
+        if [[ -z "$VAULT_PASSWORD" ]] ; then
+            _msg "Fatal: VAULT_DISABLE_KEYRING is defined but VAULT_PASSWORD is not defined"
+            exit 2
+        fi
+
+        _msg "VAULT_DISABLE_KEYRING variable is defined, printing VAULT_PASSWORD to stdout"
+        echo "$VAULT_PASSWORD"
+        exit 0
+    fi
 
     use_keyring "$@"
 }
