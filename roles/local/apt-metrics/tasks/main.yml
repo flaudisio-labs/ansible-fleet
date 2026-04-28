@@ -12,7 +12,7 @@
     group: root
     mode: "0755"
 
-- name: Create APT configuration file
+- name: Ensure APT configuration (when list updates are not enabled)
   ansible.builtin.template:
     src: apt/60apt-metrics.j2
     dest: /etc/apt/apt.conf.d/60apt-metrics
@@ -20,6 +20,13 @@
     group: root
     mode: "0644"
     lstrip_blocks: true
+  when: not apt_metrics_update_pkg_lists | bool
+
+- name: Remove APT configuration (when list updates are enabled)
+  ansible.builtin.file:
+    path: /etc/apt/apt.conf.d/60apt-metrics
+    state: absent
+  when: apt_metrics_update_pkg_lists | bool
 
 - name: Create systemd service and timer
   ansible.builtin.template:
