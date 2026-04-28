@@ -10,6 +10,7 @@
 
 set -eo pipefail
 
+: "${SKIP_RUN:="$APT_METRICS_SKIP_RUN"}"
 : "${UPDATE_PKG_LISTS:="$APT_METRICS_UPDATE_PKG_LISTS"}"
 : "${METRICS_PREFIX:="${APT_METRICS_PREFIX:-"pkg"}"}"
 : "${APT_CHECK_PATH:="${APT_METRICS_APT_CHECK_PATH:-"/lib/update-notifier/apt-check"}"}"
@@ -23,10 +24,12 @@ function update_pkg_lists()
 {
     _msg "Updating package lists"
 
-    DEBIAN_FRONTEND="noninteractive" apt-get --quiet --yes \
+    # Enable the skip flag to prevent locking errors if the script is called by
+    # APT's Post-Invoke hooks
+    APT_METRICS_SKIP_RUN="1" DEBIAN_FRONTEND="noninteractive" apt-get update \
+        --quiet --yes \
         -o "Dpkg::Options::=--force-confdef" \
-        -o "Dpkg::Options::=--force-confold" \
-        update
+        -o "Dpkg::Options::=--force-confold"
 }
 
 function get_metrics()
@@ -75,8 +78,12 @@ EOF
 
 function main()
 {
+    if [[ -n "$SKIP_RUN" ]] ; then
+        exit 0
+    fi
+
     if [[ -n "$UPDATE_PKG_LISTS" ]] ; then
-        update_pkg_lists || _msg "Error: could not update package lists"
+        update_pkg_lists || _msg "Warning: error updating package lists"
     fi
 
     local -r textfile_path="$1"
