@@ -20,11 +20,11 @@ set -o pipefail
 
 : "${DEBUG:=""}"
 
-: "${VAULT_DUMMY:=""}"
-: "${VAULT_PASSWORD:=""}"
-
+: "${VAULT_DISABLE_KEYRING:=""}"
 : "${KEYRING_SERVICE:="ansible-playbooks"}"
 : "${KEYRING_USERNAME:="ansible-vault-password"}"
+
+: "${VAULT_PASSWORD:=""}"
 
 function _msg()
 {
@@ -78,12 +78,6 @@ function use_keyring()
 
 function main()
 {
-    if [[ -n "$VAULT_DUMMY" ]] ; then
-        _msg "VAULT_DUMMY is defined, printing dummy string to stdout"
-        echo "dummy"
-        exit 0
-    fi
-
     case "$1" in
         -D|--debug)
             DEBUG=1
@@ -92,13 +86,14 @@ function main()
     esac
 
     if [[ -n "$VAULT_DISABLE_KEYRING" ]] ; then
-        if [[ -z "$VAULT_PASSWORD" ]] ; then
-            _msg "Fatal: VAULT_DISABLE_KEYRING is defined but VAULT_PASSWORD is not defined"
-            exit 2
+        if [[ -n "$VAULT_PASSWORD" ]] ; then
+            _msg "VAULT_DISABLE_KEYRING variable is defined, printing VAULT_PASSWORD to stdout"
+            echo "$VAULT_PASSWORD"
+        else
+            _msg "Warning: VAULT_DISABLE_KEYRING is defined but VAULT_PASSWORD is empty, printing dummy value"
+            echo "dummy-value"
         fi
 
-        _msg "VAULT_DISABLE_KEYRING variable is defined, printing VAULT_PASSWORD to stdout"
-        echo "$VAULT_PASSWORD"
         exit 0
     fi
 
