@@ -21,8 +21,8 @@ set -o pipefail
 : "${DEBUG:=""}"
 
 : "${VAULT_DISABLE_KEYRING:=""}"
-: "${KEYRING_SERVICE:="ansible-playbooks"}"
-: "${KEYRING_USERNAME:="ansible-vault-password"}"
+: "${VAULT_KEYRING_SERVICE:="ansible-playbooks"}"
+: "${VAULT_KEYRING_USERNAME:="ansible-vault-password"}"
 
 : "${VAULT_PASSWORD:=""}"
 
@@ -44,13 +44,13 @@ function use_keyring()
     if [[ ! -t 0 ]] ; then
         _msg "Saving password provided via stdin"
         password="$( < /dev/stdin )"
-        echo "$password" | _run keyring set "$KEYRING_SERVICE" "$KEYRING_USERNAME"
+        echo "$password" | _run keyring set "$VAULT_KEYRING_SERVICE" "$VAULT_KEYRING_USERNAME"
         exit $?
     fi
 
     case "$1" in
         ""|get)
-            if ! _run keyring get "$KEYRING_SERVICE" "$KEYRING_USERNAME" ; then
+            if ! _run keyring get "$VAULT_KEYRING_SERVICE" "$VAULT_KEYRING_USERNAME" ; then
                 _msg "Error: Vault password was not found on keyring or could not be fetched from it"
                 exit 1
             fi
@@ -64,10 +64,10 @@ function use_keyring()
                 exit 2
             fi
 
-            echo "$password" | _run keyring set "$KEYRING_SERVICE" "$KEYRING_USERNAME"
+            echo "$password" | _run keyring set "$VAULT_KEYRING_SERVICE" "$VAULT_KEYRING_USERNAME"
         ;;
         del|delete)
-            _run keyring del "$KEYRING_SERVICE" "$KEYRING_USERNAME"
+            _run keyring del "$VAULT_KEYRING_SERVICE" "$VAULT_KEYRING_USERNAME"
         ;;
         *)
             echo "Error: unknown option: $1" >&2
