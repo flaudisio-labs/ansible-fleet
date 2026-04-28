@@ -82,7 +82,8 @@ function main()
     local -r textfile_path="$1"
     local -r temp_file="/tmp/apt-metrics.$$"
 
-    trap 'rm -f -v -- "$temp_file"' EXIT
+    # shellcheck disable=SC2064
+    trap "rm -f -- '$temp_file'" EXIT
 
     _msg "Fetching metrics"
 
