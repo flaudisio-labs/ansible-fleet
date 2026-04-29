@@ -6,6 +6,15 @@ prometheus.remote_write "common" {
 }
 
 // LOKI RECEIVER
+loki.process "common_final" {
+  // Drop empty lines
+  stage.drop {
+    expression = "^\\s*$"
+  }
+
+  forward_to = [loki.write.common.receiver]
+}
+
 loki.write "common" {
   endpoint {
     url = "{{ ft_alloy_common_loki_endpoint_url }}"

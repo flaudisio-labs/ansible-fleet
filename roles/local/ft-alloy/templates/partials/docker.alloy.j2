@@ -154,8 +154,8 @@ loki.source.docker "local" {
   host    = "{{ ft_alloy_docker_host }}"
   targets = discovery.docker.local.targets
 
-  forward_to    = [loki.write.common.receiver]
   relabel_rules = discovery.relabel.docker.rules
+  forward_to    = [loki.process.common_final.receiver]
 
   labels = {
     instance = constants.hostname,
