@@ -3,7 +3,7 @@ loki.relabel "journal" {
 
   rule {
     source_labels = ["__journal__systemd_unit"]
-    regex         = "(.*)\\.service$"
+    regex         = "(.+)\\.service$"
     replacement   = "$1"
     target_label  = "app"
   }
@@ -39,8 +39,8 @@ loki.relabel "journal" {
 }
 
 loki.source.journal "journal" {
-  forward_to    = [loki.write.common.receiver]
   relabel_rules = loki.relabel.journal.rules
+  forward_to    = [loki.process.common_final.receiver]
 
   labels = {
     instance = constants.hostname,
