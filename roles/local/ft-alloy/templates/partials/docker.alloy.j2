@@ -87,8 +87,8 @@ discovery.docker "local" {
   host = "{{ ft_alloy_docker_host }}"
 }
 
-discovery.relabel "docker" {
-  targets = []
+loki.relabel "docker" {
+  forward_to = []
 
   // Base labels
   rule {
@@ -154,7 +154,7 @@ loki.source.docker "local" {
   host    = "{{ ft_alloy_docker_host }}"
   targets = discovery.docker.local.targets
 
-  relabel_rules = discovery.relabel.docker.rules
+  relabel_rules = loki.relabel.docker.rules
   forward_to    = [loki.process.common_final.receiver]
 
   labels = {
