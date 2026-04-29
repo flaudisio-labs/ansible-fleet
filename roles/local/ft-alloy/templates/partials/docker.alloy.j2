@@ -26,6 +26,7 @@ prometheus.relabel "docker" {
   // Docker Compose labels
   rule {
     source_labels = ["container_label_com_docker_compose_project"]
+    regex         = "(.+)"
     target_label  = "app"
   }
 
@@ -42,6 +43,7 @@ prometheus.relabel "docker" {
   // Nomad labels
   rule {
     source_labels = ["container_label_com_hashicorp_nomad_job_name"]
+    regex         = "(.+)"
     target_label  = "app"
   }
 
@@ -100,6 +102,7 @@ loki.relabel "docker" {
   // Docker Compose labels
   rule {
     source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    regex         = "(.+)"
     target_label  = "app"
   }
 
@@ -116,6 +119,7 @@ loki.relabel "docker" {
   // Nomad labels
   rule {
     source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
+    regex         = "(.+)"
     target_label  = "app"
   }
 

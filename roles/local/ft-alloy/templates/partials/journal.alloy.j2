@@ -3,7 +3,7 @@ loki.relabel "journal" {
 
   rule {
     source_labels = ["__journal__systemd_unit"]
-    regex         = "(.*)\\.service$"
+    regex         = "(.+)\\.service$"
     replacement   = "$1"
     target_label  = "app"
   }
