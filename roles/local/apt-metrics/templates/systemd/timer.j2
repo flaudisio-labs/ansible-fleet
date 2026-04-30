@@ -6,7 +6,7 @@ Description="Run apt-metrics regularly"
 [Timer]
 OnCalendar={{ apt_metrics_timer_schedule }} {{ apt_metrics_timer_timezone }}
 OnBootSec=5min
-RandomizedDelaySec=3min
+RandomizedDelaySec=10min
 Persistent=false
 
 [Install]
