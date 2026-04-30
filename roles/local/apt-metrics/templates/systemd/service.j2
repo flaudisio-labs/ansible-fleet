@@ -13,4 +13,4 @@ Environment=APT_METRICS_VERBOSE=1
 {% if apt_metrics_update_pkg_lists | bool %}
 Environment=APT_METRICS_UPDATE_PKG_LISTS=1
 {% endif %}
-ExecStart={{ apt_metrics_script_path }} {{ apt_metrics_node_exporter_textfile_dir }}/pkg.prom
+ExecStart={{ apt_metrics_script_path }} {{ apt_metrics_output_file }}

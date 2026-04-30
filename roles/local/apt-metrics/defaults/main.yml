@@ -2,6 +2,7 @@
 apt_metrics_script_path: /usr/local/bin/apt-metrics.sh
 
 apt_metrics_node_exporter_textfile_dir: /var/opt/node-exporter/textfile-collector
+apt_metrics_output_file: "{{ apt_metrics_node_exporter_textfile_dir }}/apt-metrics.prom"
 
 apt_metrics_verbose: true
 apt_metrics_update_pkg_lists: true
