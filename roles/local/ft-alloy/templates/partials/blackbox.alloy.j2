@@ -17,6 +17,11 @@ discovery.relabel "blackbox" {
   targets = prometheus.exporter.blackbox.default.targets
 
   rule {
+    target_label = "job"
+    replacement  = "blackbox"
+  }
+
+  rule {
     source_labels = ["__param_target"]
     target_label = "instance"
   }
@@ -29,11 +34,6 @@ discovery.relabel "blackbox" {
   rule {
     source_labels = ["__param_module"]
     target_label = "module"
-  }
-
-  rule {
-    target_label = "job"
-    replacement  = "blackbox"
   }
 }
 
