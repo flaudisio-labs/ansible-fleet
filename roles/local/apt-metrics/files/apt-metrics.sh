@@ -73,6 +73,7 @@ ${METRICS_PREFIX}_security_upgrades_pending ${security_pending}
 # HELP ${METRICS_PREFIX}_last_run_timestamp_seconds Last execution time in UNIX epoch
 # TYPE ${METRICS_PREFIX}_last_run_timestamp_seconds gauge
 ${METRICS_PREFIX}_last_run_timestamp_seconds ${timestamp}
+
 # HELP ${METRICS_PREFIX}_reboot_required Node reboot is required for software updates
 # TYPE ${METRICS_PREFIX}_reboot_required gauge
 ${METRICS_PREFIX}_reboot_required ${reboot_required}
@@ -97,11 +98,11 @@ function main()
 
     _msg "Fetching metrics"
 
-    get_metrics > "$temp_file"
+    # Remove empty lines
+    get_metrics | grep '.' > "$temp_file"
 
     if [[ -n "$textfile_path" ]] ; then
         _msg "Saving metrics to '$textfile_path'"
-
         mv "$temp_file" "$textfile_path"
     else
         cat "$temp_file"
