@@ -40,7 +40,7 @@ loki.relabel "journal" {
 
 loki.source.journal "journal" {
   relabel_rules = loki.relabel.journal.rules
-  forward_to    = [loki.process.common_final.receiver]
+  forward_to    = [loki.process.common_sanitizer.receiver]
 
   labels = {
     instance = constants.hostname,

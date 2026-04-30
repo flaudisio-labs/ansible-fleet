@@ -41,5 +41,5 @@ loki.source.file "caddy" {
     sync_period = "10s"
   }
 
-  forward_to = [loki.write.common.receiver]
+  forward_to = [loki.process.common_sanitizer.receiver]
 }

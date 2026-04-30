@@ -159,7 +159,7 @@ loki.source.docker "local" {
   targets = discovery.docker.local.targets
 
   relabel_rules = loki.relabel.docker.rules
-  forward_to    = [loki.process.common_final.receiver]
+  forward_to    = [loki.process.common_sanitizer.receiver]
 
   labels = {
     instance = constants.hostname,

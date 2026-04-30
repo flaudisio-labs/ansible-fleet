@@ -23,6 +23,6 @@ loki.source.file "custom_logs" {
     sync_period = "{{ ft_alloy_custom_logs_sync_period }}"
   }
 
-  forward_to = [loki.process.common_final.receiver]
+  forward_to = [loki.process.common_sanitizer.receiver]
 }
 {% endif %}

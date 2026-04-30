@@ -6,7 +6,7 @@ prometheus.remote_write "common" {
 }
 
 // LOKI RECEIVER
-loki.process "common_final" {
+loki.process "common_sanitizer" {
   // Drop empty lines
   stage.drop {
     expression = "^\\s*$"
