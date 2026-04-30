@@ -32,6 +32,6 @@
     - role: resticprofile
       tags: [resticprofile]
     - role: libvirt-exporter
-      tags: [libvirt-exporter]
+      tags: [monitoring, libvirt-exporter]
     - role: ft-alloy
       tags: [monitoring, alloy]
