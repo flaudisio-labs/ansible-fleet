@@ -13,8 +13,9 @@ set -eo pipefail
 : "${VERBOSE:="$APT_METRICS_VERBOSE"}"
 : "${SKIP_RUN:="$APT_METRICS_SKIP_RUN"}"
 : "${UPDATE_PKG_LISTS:="$APT_METRICS_UPDATE_PKG_LISTS"}"
-: "${METRICS_PREFIX:="${APT_METRICS_PREFIX:-"pkg"}"}"
 : "${APT_CHECK_PATH:="${APT_METRICS_APT_CHECK_PATH:-"/lib/update-notifier/apt-check"}"}"
+
+readonly NAMESPACE="pkg"
 
 function _msg()
 {
@@ -44,7 +45,7 @@ function get_metrics()
 
     # Available updates are written to stderr
     if ! apt_check_output="$( "$APT_CHECK_PATH" 2>&1 )" ; then
-        _msg "Fatal: error running '$APT_CHECK_PATH' command: ${apt_check_output}"
+        _msg "Fatal: error running '$APT_CHECK_PATH' command: $apt_check_output"
         exit 1
     fi
 
@@ -62,21 +63,21 @@ function get_metrics()
     reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
     cat <<EOF
-# HELP ${METRICS_PREFIX}_upgrades_pending System package pending updates
-# TYPE ${METRICS_PREFIX}_upgrades_pending gauge
-${METRICS_PREFIX}_upgrades_pending ${upgrades_pending}
+# HELP ${NAMESPACE}_upgrades_pending System package pending updates
+# TYPE ${NAMESPACE}_upgrades_pending gauge
+${NAMESPACE}_upgrades_pending ${upgrades_pending}
 
-# HELP ${METRICS_PREFIX}_security_upgrades_pending System package pending security updates
-# TYPE ${METRICS_PREFIX}_security_upgrades_pending gauge
-${METRICS_PREFIX}_security_upgrades_pending ${security_pending}
+# HELP ${NAMESPACE}_security_upgrades_pending System package pending security updates
+# TYPE ${NAMESPACE}_security_upgrades_pending gauge
+${NAMESPACE}_security_upgrades_pending ${security_pending}
 
-# HELP ${METRICS_PREFIX}_last_run_timestamp_seconds Last execution time in UNIX epoch
-# TYPE ${METRICS_PREFIX}_last_run_timestamp_seconds gauge
-${METRICS_PREFIX}_last_run_timestamp_seconds ${timestamp}
+# HELP ${NAMESPACE}_last_run_timestamp_seconds Last execution time in UNIX epoch
+# TYPE ${NAMESPACE}_last_run_timestamp_seconds gauge
+${NAMESPACE}_last_run_timestamp_seconds ${timestamp}
 
-# HELP ${METRICS_PREFIX}_reboot_required Node reboot is required for software updates
-# TYPE ${METRICS_PREFIX}_reboot_required gauge
-${METRICS_PREFIX}_reboot_required ${reboot_required}
+# HELP ${NAMESPACE}_reboot_required Node reboot is required for software updates
+# TYPE ${NAMESPACE}_reboot_required gauge
+${NAMESPACE}_reboot_required ${reboot_required}
 EOF
 }
 
