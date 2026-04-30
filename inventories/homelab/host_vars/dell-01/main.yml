@@ -220,8 +220,8 @@ caddy_config: |
   http://nomad.home.flaudisio.cloud
   {
     map {host} {upstream_port} {
-      ~^consul\. 8500
-      ~^nomad\.  4646
+      ~^consul 8500
+      ~^nomad  4646
     }
 
     reverse_proxy {
