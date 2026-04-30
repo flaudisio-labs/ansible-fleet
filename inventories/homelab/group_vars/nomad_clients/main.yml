@@ -79,9 +79,9 @@ alloy_systemd_override: |
   User=root
 
 ft_alloy_templates:
-  - livedebugging
   - node-exporter
-  - journal
   - process-exporter
+  - journal
   - custom-logs
+  - livedebugging
   - docker

@@ -330,11 +330,11 @@ ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 ft_alloy_libvirt_exporter_address: "{{ libvirt_exporter_web_listen_address }}"
 
 ft_alloy_templates:
-  - livedebugging
   - node-exporter
-  - journal
   - process-exporter
+  - journal
   - custom-logs
+  - livedebugging
   - caddy
   - libvirt
   - custom-scrapes

@@ -142,11 +142,11 @@ grafana_datasources:
 # ------------------------------------------------------------------------------
 
 ft_alloy_templates:
-  - livedebugging
   - node-exporter
-  - journal
   - process-exporter
+  - journal
   - custom-logs
+  - livedebugging
   - alloy
   - loki
   - blackbox

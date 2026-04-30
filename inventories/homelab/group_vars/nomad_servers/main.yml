@@ -60,6 +60,6 @@ nomad_telemetry_prometheus_metrics: true
 
 ft_alloy_templates:
   - node-exporter
-  - journal
   - process-exporter
+  - journal
   - custom-logs
