@@ -10,11 +10,6 @@
 {{ or $alert.Annotations.summary "(No summary)" | trimSpace }}
 
 {{ or $alert.Annotations.description "(No description)" | trimSpace }}
-
-<b>Details:</b>
-{{- range $alert.Labels.SortedPairs }}
-- <i>{{ .Name }}</i>: <code>{{ .Value }}</code>
-{{- end }}
 {{- end }}
 {{- end }}
 
