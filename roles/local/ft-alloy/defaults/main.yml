@@ -12,7 +12,9 @@ ft_alloy_addons:
 
 ft_alloy_templates:
   - node-exporter
+  - process-exporter
   - journal
+  - custom-logs
 
 ft_alloy_template_custom: ""
 
@@ -45,14 +47,23 @@ ft_alloy_consul_services_consul_server: localhost:8500
 ft_alloy_consul_services_consul_token: ""
 
 # custom-logs
-ft_alloy_custom_logs_targets: []
-# ft_alloy_custom_logs_targets:
-#   - path: /var/log/apt/*.log
-#     job_name: varlogs
-#     app: apt
-#   - path: /var/log/example-app/app.log
-#     job_name: example-app
-#     app: example-app
+ft_alloy_custom_logs_targets:
+  - path: /var/log/apt/*.log
+    job_name: varlogs
+    app: apt
+  - path: /var/log/unattended-upgrades/*.log
+    job_name: varlogs
+    app: unattended-upgrades
+  - path: /var/log/alternatives.log
+    job_name: varlogs
+    app: alternatives
+  - path: /var/log/auth.log
+    job_name: varlogs
+    app: auth
+  - path: /var/log/{dmesg,kern}.log
+    job_name: varlogs
+    app: kernel
+
 ft_alloy_custom_logs_sync_period: 10s
 
 # custom-scrapes
@@ -78,7 +89,7 @@ ft_alloy_loki_scrape_interval: 20s
 ft_alloy_loki_scrape_timeout: 5s
 
 # node-exporter
-ft_alloy_node_exporter_enable_textfile: false
+ft_alloy_node_exporter_enable_textfile: true
 ft_alloy_node_exporter_textfile_directory_path: /var/opt/node-exporter/textfile-collector
 ft_alloy_node_exporter_textfile_directory_owner: root
 ft_alloy_node_exporter_textfile_directory_group: root
