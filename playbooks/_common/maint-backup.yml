@@ -9,15 +9,15 @@
     - name: Run 'backup' command
       ansible.builtin.command: >
         resticprofile backup
-      tags: backup:run
+      tags: run
 
     - name: Run 'forget' command
       ansible.builtin.command: >
         resticprofile forget
-      tags: backup:forget
+      tags: forget
 
     - name: Run 'prune' command
       ansible.builtin.command: >
         resticprofile prune
       when: run_prune | bool
-      tags: backup:prune
+      tags: prune

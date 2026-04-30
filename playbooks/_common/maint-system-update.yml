@@ -14,11 +14,11 @@
         update_cache: true
         cache_valid_time: 3600
       when: ansible_facts.pkg_mgr == "apt"
-      tags: update:packages
+      tags: packages
 
     - name: Remove packages that are no longer required (APT)
       ansible.builtin.apt:
         autoremove: true
         purge: true
       when: ansible_facts.pkg_mgr == "apt"
-      tags: update:autoremove
+      tags: autoremove
