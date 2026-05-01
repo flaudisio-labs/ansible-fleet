@@ -1,23 +1,34 @@
 ---
 - name: Run backup tasks
   hosts: all
+  gather_facts: false
 
   vars:
     run_prune: false
 
   tasks:
-    - name: Run 'backup' command
+    - name: Check if resticprofile is available
+      ansible.builtin.shell: >
+        resticprofile version || true
+      register: _check_cmd
+      changed_when: false
+
+    - name: Run backup
       ansible.builtin.command: >
         resticprofile backup
+      when: _check_cmd.stdout != ""
       tags: run
 
-    - name: Run 'forget' command
+    - name: Apply retention policy
       ansible.builtin.command: >
-        resticprofile forget
-      tags: forget
+        resticprofile forget --compact
+      when: _check_cmd.stdout != ""
+      tags: policy
 
-    - name: Run 'prune' command
+    - name: Prune unreferenced data
       ansible.builtin.command: >
         resticprofile prune
-      when: run_prune | bool
+      when:
+        - _check_cmd.stdout != ""
+        - run_prune | bool
       tags: prune
