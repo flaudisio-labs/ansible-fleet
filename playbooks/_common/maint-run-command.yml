@@ -1,0 +1,23 @@
+---
+- name: Run arbitrary command
+  hosts: all
+  gather_facts: false
+
+  vars:
+    cmd: ""
+
+  tasks:
+    - name: Invoke command
+      ansible.builtin.shell:
+        cmd: "{{ cmd }}"
+      register: _output
+      when: cmd != ""
+
+    - name: Print output
+      ansible.builtin.debug:
+        msg: |
+          === STDERR ===
+          {{ _output.stderr }}
+          === STDOUT ===
+          {{ _output.stdout }}
+      when: cmd != ""
