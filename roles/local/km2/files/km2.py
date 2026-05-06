@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import json
 import logging
 import os
 import re
@@ -19,7 +20,7 @@ except ImportError:
     sys.exit(1)
 
 # Global IP cache to avoid querying virsh repeatedly for the same VM across multiple rules
-IP_CACHE = {}
+MACHINES = {}
 
 
 def get_running_vms():
@@ -33,19 +34,28 @@ def get_running_vms():
             ["virsh", "list", "--name", "--state-running"],
             capture_output=True, text=True, check=True
         )
-        return [name.strip() for name in result.stdout.splitlines() if name.strip()]
+        running_vms = [name.strip() for name in result.stdout.splitlines() if name.strip()]
     except subprocess.CalledProcessError as e:
         logging.error(f"Error executing virsh: {e.stderr}")
         sys.exit(1)
+
+    for name in running_vms:
+        MACHINES[name] = {}
+
+    return running_vms
 
 
 def get_vm_ip(vm_name, enable_retries: False):
     """
     Retrieves the IPv4 address of a VM using the qemu-guest-agent, utilizing a cache.
     """
-    if vm_name in IP_CACHE:
+    cached_ip = MACHINES[vm_name].get("ip_address")
+
+    if cached_ip is not None:
         logging.info(f"Using IP from cache for VM '{vm_name}'")
-        return IP_CACHE[vm_name]
+        return cached_ip
+
+    MACHINES[vm_name]["ip_address"] = None
 
     retry_max = 6
     retry_count = 0
@@ -68,11 +78,12 @@ def get_vm_ip(vm_name, enable_retries: False):
                     continue
 
             logging.error(f"Could not fetch agent interfaces for '{vm_name}'.")
-            IP_CACHE[vm_name] = None
-            return None
+            return
 
     ignore_ifaces = re.compile(r"^(lo|docker.*|veth.*|br-.*|virbr.*|cni.*|flannel.*)$")
     current_iface = None
+
+    vm_ip = None
 
     for line in result.stdout.splitlines():
         parts = line.split()
@@ -90,13 +101,12 @@ def get_vm_ip(vm_name, enable_retries: False):
             continue
 
         if proto == "ipv4":
-            ip = cidr.split("/")[0]
-            logging.info(f"Fetched IP '{ip}' for VM '{vm_name}'")
-            IP_CACHE[vm_name] = ip
-            return ip
+            vm_ip = cidr.split("/")[0]
+            logging.info(f"Fetched IP '{vm_ip}' for VM '{vm_name}'")
+            break
 
-    IP_CACHE[vm_name] = None
-    return None
+    MACHINES[vm_name]["ip_address"] = vm_ip
+    return vm_ip
 
 
 def get_existing_rewrites(adguard_url, auth):
@@ -124,7 +134,7 @@ def get_existing_rewrites(adguard_url, auth):
         sys.exit(1)
 
 
-def check_only_if_conditions(commands, vm_name, ip):
+def validate_only_if_conditions(commands, vm_name, ip):
     """
     Executes a list of shell commands.
     Returns True if ALL commands return a 0 exit code (success), or if the commands list is empty.
@@ -200,14 +210,26 @@ def delete_rewrite(adguard_url, auth, domain, ip, dry_run):
         logging.error(f"Failed to reach AdGuard API during deletion: {e}")
 
 
+def add_metadata(vm_name: str, rule: dict) -> None:
+    """
+    Add machine metadata to the global store.
+    """
+    MACHINES[vm_name].update(
+        {
+            "name": vm_name,
+            "tags": rule.get("tags", {}),
+        }
+    )
+
+
 def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
     """
     Processes a single YAML rule block.
     """
-    rule_name = rule.get("name", "Unnamed Rule")
+    rule_name = rule.get("name", "<Unnamed rule>")
     pattern_str = rule.get("filter", ".*")
-    record_template = rule.get("record", "")
-    is_group = rule.get("group", False)
+    record_template = rule.get("dns", {}).get("record", "")
+    is_grouped = rule.get("dns", {}).get("grouped", False)
     only_if_cmds = rule.get("only_if", [])
     prune = not args.no_prune
 
@@ -225,25 +247,29 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
 
     matched_vms = [vm for vm in running_vms if pattern.search(vm)]
 
-    if is_group:
+    if is_grouped:
         # GROUP LOGIC (Multiple IPs per Domain)
         domain = record_template
         expected_ips = set()
 
-        for vm in matched_vms:
-            ip = get_vm_ip(vm, args.enable_ip_fetch_retries)
-            if ip:
-                if check_only_if_conditions(only_if_cmds, vm, ip):
-                    expected_ips.add(ip)
-                else:
-                    logging.info(f"[{rule_name}] Skipped {vm}: only_if condition failed.")
-            else:
-                logging.warning(f"[{rule_name}] Skipped {vm}: No valid external IPv4 found.")
+        for vm_name in matched_vms:
+            vm_ip = get_vm_ip(vm_name, args.enable_ip_fetch_retries)
+
+            if not vm_ip:
+                logging.warning(f"[{rule_name}] Skipped {vm_name}: No valid external IPv4 found.")
+                continue
+
+            if not validate_only_if_conditions(only_if_cmds, vm_name, vm_ip):
+                logging.warning(f"[{rule_name}] Skipped {vm_name}: only_if condition failed.")
+                continue
+
+            add_metadata(vm_name, rule)
+            expected_ips.add(vm_ip)
 
         current_ips = set(r.get("answer") for r in existing_rewrites if r.get("domain") == domain)
 
-        for ip in expected_ips - current_ips:
-            add_rewrite(adguard_url, auth, domain, ip, args.dry_run)
+        for vm_ip in expected_ips - current_ips:
+            add_rewrite(adguard_url, auth, domain, vm_ip, args.dry_run)
 
         if prune:
             for stale_ip in current_ips - expected_ips:
@@ -252,29 +278,32 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         # INDIVIDUAL LOGIC (One IP per Domain)
         managed_domains = set()
 
-        for vm in matched_vms:
-            ip = get_vm_ip(vm, args.enable_ip_fetch_retries)
-            if not ip:
-                logging.warning(f"[{rule_name}] Skipped {vm}: No valid external IPv4 found.")
+        for vm_name in matched_vms:
+            vm_ip = get_vm_ip(vm_name, args.enable_ip_fetch_retries)
+
+            if not vm_ip:
+                logging.warning(f"[{rule_name}] Skipped {vm_name}: No valid external IPv4 found.")
                 continue
 
-            if not check_only_if_conditions(only_if_cmds, vm, ip):
-                logging.info(f"[{rule_name}] Skipped {vm}: only_if condition failed.")
+            if not validate_only_if_conditions(only_if_cmds, vm_name, vm_ip):
+                logging.warning(f"[{rule_name}] Skipped {vm_name}: only_if condition failed.")
                 continue
 
-            domain = record_template.replace("${name}", vm)
+            add_metadata(vm_name, rule)
+            domain = record_template.replace("${name}", vm_name)
             managed_domains.add(domain)
 
             current_ips = set(r.get("answer") for r in existing_rewrites if r.get("domain") == domain)
 
-            if ip not in current_ips:
-                add_rewrite(adguard_url, auth, domain, ip, args.dry_run)
+            if vm_ip not in current_ips:
+                add_rewrite(adguard_url, auth, domain, vm_ip, args.dry_run)
 
-            for wrong_ip in current_ips - {ip}:
+            for wrong_ip in current_ips - {vm_ip}:
                 delete_rewrite(adguard_url, auth, domain, wrong_ip, args.dry_run)
 
         if prune:
             escaped_template = re.escape(record_template)
+
             if r"\$\{name\}" in escaped_template:
                 regex_str = "^" + escaped_template.replace(r"\$\{name\}", r"(.*)") + "$"
             else:
@@ -294,6 +323,29 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
                             delete_rewrite(adguard_url, auth, r_domain, r_ip, args.dry_run)
 
 
+def dump_machines(filepath: str) -> None:
+    """
+    Output machines as JSON to stdout.
+    """
+    output = {
+        "instances": [],
+    }
+
+    [output["instances"].append(vm) for _, vm in MACHINES.items() if vm["ip_address"]]
+
+    if filepath == "-":
+        print(json.dumps(output, indent=2), file=sys.stdout)
+        return
+
+    try:
+        with open(filepath, "w") as fh:
+            json.dump(output, fh, indent=2)
+
+        logging.info(f"Output written to '{filepath}'")
+    except Exception as e:
+        logging.error(f"Failed to write JSON file: {e}")
+
+
 def parse_args() -> argparse.Namespace:
     """
     Parse script arguments.
@@ -307,6 +359,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--enable-ip-fetch-retries", action="store_true", help="Enable retries in VM IP fetching")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
     parser.add_argument("--no-prune", action="store_true", help="Do not delete AdGuard records for VMs that match a rule but are no longer running")
+    parser.add_argument("--json-out", help="Output machines as JSON to the specified file (or '-' to stdout)")
 
     return parser.parse_args()
 
@@ -386,6 +439,9 @@ def main():
 
     for rule in rules:
         process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args)
+
+    if args.json_out:
+        dump_machines(args.json_out)
 
 
 if __name__ == "__main__":
