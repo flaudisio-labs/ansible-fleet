@@ -102,6 +102,9 @@ utils_create_folders:
     owner: "1000"
     group: "1000"
     mode: "0700"
+  - path: "{{ filesystem_mountpoint }}/semaphore-exporter"
+    owner: "593"
+    group: "593"
   - path: "{{ filesystem_mountpoint }}/syncthing"
     owner: "1500"
     group: "1500"
@@ -115,6 +118,7 @@ nfs_exports:
   - "{{ filesystem_mountpoint }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/restic-server 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ filesystem_mountpoint }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
 
 # ------------------------------------------------------------------------------
