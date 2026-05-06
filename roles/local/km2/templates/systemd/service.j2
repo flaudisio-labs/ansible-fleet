@@ -10,7 +10,7 @@ User=root
 WorkingDirectory=/tmp
 ExecStart={{ km2_script_path }} \
   {% if km2_json_out != "" %}
-  --json-out {{ km2_json_out }}
+  --json-out {{ km2_json_out }} \
   {% endif %}
   --config {{ km2_config_file }}
 {% if km2_timer_log_to_file | bool %}
