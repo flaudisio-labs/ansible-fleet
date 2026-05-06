@@ -84,3 +84,21 @@ hashibackup_enable_retention_policy: true
 hashibackup_keep_last: 48  # Backups in the last 12 hours ((60 / 15) * 12)
 
 hashibackup_timer_schedule: "*:0/15"  # Every 15 minutes
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+# Required to read files in /var/lib/docker
+# https://github.com/grafana/alloy/issues/990
+alloy_systemd_override: |
+  [Service]
+  User=root
+
+ft_alloy_templates:
+  - node-exporter
+  - process-exporter
+  - journal
+  - custom-logs
+  - livedebugging
+  - docker

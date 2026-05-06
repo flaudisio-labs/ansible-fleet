@@ -20,3 +20,6 @@
       tags: [nomad]
     - role: hashibackup
       tags: [hashibackup]
+    - role: ft-alloy
+      tags: [monitoring, alloy]
+      when: _enable_alloy | default(true)

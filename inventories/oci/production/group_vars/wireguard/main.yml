@@ -3,6 +3,8 @@
 # firewall
 # ------------------------------------------------------------------------------
 
+firewall_log_dropped_packets: false
+
 firewall_allowed_tcp_ports:
   - 22
   - 80
@@ -42,6 +44,8 @@ wg_portal_web_site_title: Flaudísio Labs VPN - OCI
 wg_portal_core_admin_user: flaudisio@flaudisio.com
 wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
 
+wg_portal_statistics_listening_address: 127.0.0.1:8787
+
 wg_portal_mail_enabled: true
 wg_portal_mail_from: Flaudísio Labs VPN <vpn@prd.oci.flaudisio.cloud>
 wg_portal_mail_host: smtp.email.sa-saopaulo-1.oci.oraclecloud.com
@@ -60,3 +64,23 @@ caddy_config: |
   {{ wg_portal_web_external_url }} {
     reverse_proxy {{ wg_portal_web_listening_address }}
   }
+
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+ft_alloy_templates:
+  - node-exporter
+  - process-exporter
+  - journal
+  - custom-logs
+  - livedebugging
+  - custom-scrapes
+
+ft_alloy_custom_scrapes:
+  # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
+  - name: wireguard-portal
+    target: "{{ wg_portal_statistics_listening_address }}"
+    scrape_interval: 30s
+    scrape_timeout: 5s
+    job_name: wireguard-portal

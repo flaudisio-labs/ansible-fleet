@@ -1,0 +1,3 @@
+---
+# Note: for some reason, fleet-03 'VM.Standard.E2.1.Micro' instance shape cannot handle I/O throughput
+_enable_alloy: false
