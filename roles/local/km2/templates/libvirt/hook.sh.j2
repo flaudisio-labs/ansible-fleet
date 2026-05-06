@@ -2,13 +2,13 @@
 # {{ ansible_managed }}
 
 COMMAND=(
-    {{ km2_script_path }} \
-    --config {{ km2_config_file }} \
+    {{ km2_script_path }}
+    --config {{ km2_config_file }}
     {% if km2_libvirt_hook_enable_ip_fetch_retries | bool %}
-    --enable-ip-fetch-retries \
+    --enable-ip-fetch-retries
     {% endif %}
-    --hook \
-    --hook-dns-domain "{{ km2_libvirt_hook_dns_domain }}" \
+    --hook
+    --hook-dns-domain "{{ km2_libvirt_hook_dns_domain }}"
     --hook-args "$*"
 )
 
