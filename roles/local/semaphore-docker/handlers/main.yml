@@ -1,0 +1,7 @@
+---
+- name: Restart containers
+  community.docker.docker_compose_v2:
+    project_name: "{{ semaphore_install_name }}"
+    project_src: "{{ semaphore_install_dir }}"
+    state: restarted
+  listen: semaphore - restart containers
