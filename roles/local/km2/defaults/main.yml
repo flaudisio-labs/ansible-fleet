@@ -11,6 +11,23 @@ km2_adguard_host: http://localhost:8080
 km2_adguard_user: ""
 km2_adguard_pass: ""
 
+# km2_rules:
+#   - name: All VMs
+#     filter: .*
+#     dns:
+#       record: ${name}.vm.prod.example.com
+#     tags:
+#       environment: production
+#   - name: Web servers
+#     filter: ^(web|nginx)-
+#     dns:
+#       record: web-servers.prod.example.com
+#       grouped: true
+#     tags:
+#       environment: production
+#       instance-group: web-servers
+#     only_if:
+#       - curl --fail --max-time 3 http://${ip}
 km2_rules: []
 
 km2_timer_name: km2
@@ -24,3 +41,5 @@ km2_libvirt_hook_enabled: false
 km2_libvirt_hook_dir: /etc/libvirt/hooks/qemu.d
 km2_libvirt_hook_dns_domain: vm.example.com
 km2_libvirt_hook_enable_ip_fetch_retries: true
+
+km2_json_out: ""

@@ -8,8 +8,11 @@ After=network.target libvirtd.service
 Type=oneshot
 User=root
 WorkingDirectory=/tmp
-# Use --prune to keep AdGuard clean automatically
-ExecStart={{ km2_script_path }} --config {{ km2_config_file }} --prune
+ExecStart={{ km2_script_path }} \
+  {% if km2_json_out != "" %}
+  --json-out {{ km2_json_out }}
+  {% endif %}
+  --config {{ km2_config_file }}
 {% if km2_timer_log_to_file | bool %}
 StandardOutput=append:{{ km2_log_file }}
 StandardError=append:{{ km2_log_file }}

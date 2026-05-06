@@ -108,7 +108,7 @@ class InventoryModule(BaseInventoryPlugin):
                                results)
 
         for instance in instances:
-            hostname = instance.get("hostname")
+            hostname = instance.get("name")
             ip_address = instance.get("ip_address")
             tags = instance.get("tags", {})
 
