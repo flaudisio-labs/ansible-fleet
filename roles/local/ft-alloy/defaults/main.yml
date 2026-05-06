@@ -20,7 +20,11 @@ ft_alloy_template_custom: ""
 
 # common
 ft_alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
+ft_alloy_common_prometheus_username: ""
+ft_alloy_common_prometheus_password: ""
 ft_alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
+ft_alloy_common_loki_username: ""
+ft_alloy_common_loki_password: ""
 
 # alloy
 ft_alloy_alloy_scrape_interval: 20s
