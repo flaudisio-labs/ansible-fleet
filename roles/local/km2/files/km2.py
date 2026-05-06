@@ -209,6 +209,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
     record_template = rule.get("record", "")
     is_group = rule.get("group", False)
     only_if_cmds = rule.get("only_if", [])
+    prune = not args.no_prune
 
     if not record_template:
         logging.warning(f"Rule '{rule_name}' is missing a 'record' template. Skipping.")
@@ -244,7 +245,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
         for ip in expected_ips - current_ips:
             add_rewrite(adguard_url, auth, domain, ip, args.dry_run)
 
-        if args.prune:
+        if prune:
             for stale_ip in current_ips - expected_ips:
                 delete_rewrite(adguard_url, auth, domain, stale_ip, args.dry_run)
     else:
@@ -272,7 +273,7 @@ def process_rule(rule, running_vms, existing_rewrites, adguard_url, auth, args):
             for wrong_ip in current_ips - {ip}:
                 delete_rewrite(adguard_url, auth, domain, wrong_ip, args.dry_run)
 
-        if args.prune:
+        if prune:
             escaped_template = re.escape(record_template)
             if r"\$\{name\}" in escaped_template:
                 regex_str = "^" + escaped_template.replace(r"\$\{name\}", r"(.*)") + "$"
@@ -305,7 +306,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--hook-dns-domain", default="vm.home.flaudisio.cloud", help="DNS domain for the VM passed via hook")
     parser.add_argument("--enable-ip-fetch-retries", action="store_true", help="Enable retries in VM IP fetching")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying AdGuard Home")
-    parser.add_argument("--prune", action="store_true", help="Delete AdGuard records for VMs that match a rule but are no longer running")
+    parser.add_argument("--no-prune", action="store_true", help="Do not delete AdGuard records for VMs that match a rule but are no longer running")
 
     return parser.parse_args()
 
