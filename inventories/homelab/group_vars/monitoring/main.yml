@@ -244,6 +244,17 @@ ft_alloy_blackbox_targets:
     address: 8.8.4.4:443
     module: tcp
 
+  # Internet - Ubuntu repositories
+  - name: ubuntu-repo-1
+    address: ubuntu.c3sl.ufpr.br:80
+    module: tcp
+  - name: ubuntu-repo-2
+    address: esm.ubuntu.com:443
+    module: tcp
+  - name: ubuntu-repo-3
+    address: security.ubuntu.com:80
+    module: tcp
+
 ft_alloy_custom_scrapes:
   # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
   - name: adguard
