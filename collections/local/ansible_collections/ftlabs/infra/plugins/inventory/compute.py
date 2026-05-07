@@ -94,18 +94,16 @@ class InventoryModule(BaseInventoryPlugin):
         group_tags = self.get_option("group_tags")
         filter_tags = self.get_option("filter_tags")
 
-        results = api_data.get("instances")
+        instances = api_data.get("instances")
 
-        if len(filter_tags) == 0:
-            instances = results
-        else:
+        if len(filter_tags) > 0:
             # The filter() call below is equivalent to:
             # instances = [
-            #     i for i in results if self._filter_by_tags(i, filter_tags)
+            #     i for i in instances if self._filter_by_tags(i, filter_tags)
             # ]
             # Ref: https://stackoverflow.com/a/34610018
             instances = filter(lambda i: self._filter_by_tags(i, filter_tags),
-                               results)
+                               instances)
 
         for instance in instances:
             hostname = instance.get("name")
