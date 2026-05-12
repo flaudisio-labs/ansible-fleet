@@ -15,8 +15,8 @@
       tags: [utils]
     - role: geerlingguy.nfs
       tags: [nfs]
-    - role: adguard-home
-      tags: [adguard-home]
+    - role: adguardhome
+      tags: [adguardhome]
     - role: wg-portal
       tags: [wg-portal]
     - role: kvm

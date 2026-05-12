@@ -7,6 +7,11 @@
     group: root
     mode: "0755"
 
+- name: Ensure legacy file is absent
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d/disabled-by-adguard-home.conf
+    state: absent
+
 - name: Create systemd-resolved config file
   ansible.builtin.copy:
     content: |
@@ -14,18 +19,18 @@
       [Resolve]
       DNS=127.0.0.1
       DNSStubListener=no
-    dest: /etc/systemd/resolved.conf.d/disabled-by-adguard-home.conf
+    dest: /etc/systemd/resolved.conf.d/disabled-by-adguardhome.conf
     owner: root
     group: root
     mode: "0644"
-  notify: adguard-home - restart systemd-resolved
+  notify: adguardhome - restart systemd-resolved
 
 - name: Create resolv.conf symlink
   ansible.builtin.file:
     src: /run/systemd/resolve/stub-resolv.conf
     dest: /etc/resolv.conf
     state: link
-  notify: adguard-home - restart systemd-resolved
+  notify: adguardhome - restart systemd-resolved
 
 - name: Flush handlers to ensure systemd-resolved is disabled
   ansible.builtin.meta: flush_handlers

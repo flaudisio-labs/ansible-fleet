@@ -3,19 +3,19 @@
   ansible.builtin.import_tasks: disable-systemd-resolved.yml
   when:
     - ansible_facts.service_mgr == "systemd"
-    - adguard_home_disable_systemd_resolved | bool
+    - adguardhome_disable_systemd_resolved | bool
 
-- name: Check if version {{ adguard_home_version }} is installed
+- name: Check if version {{ adguardhome_version }} is installed
   ansible.builtin.shell: >
-    {{ adguard_home_bin_path }} --version || true
+    {{ adguardhome_bin_path }} --version || true
   register: _check_version
   changed_when: false
 
 - name: Install binary
   ansible.builtin.unarchive:
     remote_src: true
-    src: "{{ adguard_home_dl_url }}"
-    dest: "{{ adguard_home_bin_path | dirname }}"
+    src: "{{ adguardhome_dl_url }}"
+    dest: "{{ adguardhome_bin_path | dirname }}"
     extra_opts:
       - --transform
       - s/.*\///
@@ -25,8 +25,8 @@
     group: root
     mode: "0755"
   when:
-    - ("version v" ~ adguard_home_version) not in _check_version.stdout
-  notify: adguard-home - restart service
+    - ("version v" ~ adguardhome_version) not in _check_version.stdout
+  notify: adguardhome - restart service
 
 - name: Ensure data directories exist
   ansible.builtin.file:
@@ -36,8 +36,8 @@
     group: root
     mode: "0700"
   loop:
-    - "{{ adguard_home_config_dir }}"
-    - "{{ adguard_home_work_dir }}"
+    - "{{ adguardhome_config_dir }}"
+    - "{{ adguardhome_work_dir }}"
 
 - name: Create service file
   ansible.builtin.template:
@@ -47,8 +47,8 @@
     group: root
     mode: "0644"
   notify:
-    - adguard-home - systemd daemon-reload
-    - adguard-home - restart service
+    - adguardhome - systemd daemon-reload
+    - adguardhome - restart service
 
 - name: Ensure service is running
   ansible.builtin.service:
