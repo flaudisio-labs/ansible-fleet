@@ -5,6 +5,13 @@
 
 base_hostname: "{{ inventory_hostname }}"
 
+# Ensure consistency of explicit package versions
+base_apt_pin_versions:
+  - package: grafana
+    version: "{{ grafana_version }}"
+  - package: loki
+    version: "{{ loki_version }}"
+
 # ------------------------------------------------------------------------------
 # resticprofile
 # ------------------------------------------------------------------------------
@@ -108,7 +115,7 @@ prometheus_alert_rules:
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 13.0.1
+grafana_version: 13.0.1-01
 
 grafana_ini:
   server:

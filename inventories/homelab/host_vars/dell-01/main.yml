@@ -45,6 +45,19 @@ netplan_configuration: |
         forward-delay: 4
 
 # ------------------------------------------------------------------------------
+# ubuntu-pro
+# ------------------------------------------------------------------------------
+
+ubuntu_pro_enabled: true
+ubuntu_pro_token: "{{ vault_ubuntu_pro_token }}"
+ubuntu_pro_upgrade_all_packages: true
+
+ubuntu_pro_enable_services:
+  - esm-apps
+  - esm-infra
+  - livepatch
+
+# ------------------------------------------------------------------------------
 # filesystem
 # ------------------------------------------------------------------------------
 
@@ -122,12 +135,10 @@ nfs_exports:
   - "{{ filesystem_mountpoint }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
 
 # ------------------------------------------------------------------------------
-# adguard-home
+# adguardhome
 # ------------------------------------------------------------------------------
 
-adguard_home_disable_systemd_resolved: true
-
-adguard_home_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
+adguardhome_disable_systemd_resolved: true
 
 # ------------------------------------------------------------------------------
 # wg-portal
@@ -357,7 +368,6 @@ awscli_version: 2.34.34
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
-  - "{{ adguard_home_data_dir }}/conf"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/n8n/n8n-data"
   - "{{ filesystem_mountpoint }}/n8n/pg-backups"

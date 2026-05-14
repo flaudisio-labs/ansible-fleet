@@ -82,6 +82,23 @@ ft_alloy_custom_scrapes: []
 # docker
 ft_alloy_docker_host: unix:///var/run/docker.sock
 
+# journal
+ft_alloy_journal_default_unit_types:
+  - automount
+  - device
+  - mount
+  - path
+  - scope
+  - service
+  - slice
+  - socket
+  - swap
+  - target
+  - timer
+
+ft_alloy_journal_exclude_unit_types:
+  - scope
+
 # libvirt
 ft_alloy_libvirt_exporter_address: localhost:9177
 ft_alloy_libvirt_scrape_interval: 10s
