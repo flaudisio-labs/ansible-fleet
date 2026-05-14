@@ -28,16 +28,42 @@
     - ("version v" ~ adguardhome_version) not in _check_version.stdout
   notify: adguardhome - restart service
 
+- name: Ensure system group exists
+  ansible.builtin.group:
+    name: "{{ adguardhome_group }}"
+    system: true
+    state: present
+
+- name: Ensure system user exists
+  ansible.builtin.user:
+    name: "{{ adguardhome_user }}"
+    group: "{{ adguardhome_group }}"
+    system: true
+    shell: /usr/sbin/nologin
+    state: present
+
 - name: Ensure data directories exist
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: root
-    group: root
+    owner: "{{ adguardhome_user }}"
+    group: "{{ adguardhome_group }}"
     mode: "0700"
   loop:
     - "{{ adguardhome_config_dir }}"
     - "{{ adguardhome_work_dir }}"
+
+- name: Ensure ownership of data files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ adguardhome_user }}"
+    group: "{{ adguardhome_group }}"
+    recurse: true
+  loop:
+    - "{{ adguardhome_config_dir }}"
+    - "{{ adguardhome_work_dir }}"
+  notify: adguardhome - restart service
 
 - name: Create service file
   ansible.builtin.template:

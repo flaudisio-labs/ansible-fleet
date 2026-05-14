@@ -8,6 +8,9 @@ adguardhome_dl_url: >-
 
 adguardhome_bin_path: /usr/local/bin/AdGuardHome
 
+adguardhome_user: adguardhome
+adguardhome_group: "{{ adguardhome_user }}"
+
 adguardhome_data_dir: /var/opt/AdGuardHome
 adguardhome_config_dir: "{{ adguardhome_data_dir }}/conf"
 adguardhome_work_dir: "{{ adguardhome_data_dir }}/work"
