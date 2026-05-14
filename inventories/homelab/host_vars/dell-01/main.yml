@@ -127,8 +127,6 @@ nfs_exports:
 
 adguardhome_disable_systemd_resolved: true
 
-adguardhome_data_dir: "{{ filesystem_mountpoint }}/adguardhome"
-
 # ------------------------------------------------------------------------------
 # wg-portal
 # ------------------------------------------------------------------------------
@@ -357,7 +355,6 @@ awscli_version: 2.34.34
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
-  - "{{ adguardhome_data_dir }}/conf"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/n8n/n8n-data"
   - "{{ filesystem_mountpoint }}/n8n/pg-backups"
