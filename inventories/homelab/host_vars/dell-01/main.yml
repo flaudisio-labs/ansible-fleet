@@ -45,6 +45,19 @@ netplan_configuration: |
         forward-delay: 4
 
 # ------------------------------------------------------------------------------
+# ubuntu-pro
+# ------------------------------------------------------------------------------
+
+ubuntu_pro_enabled: true
+ubuntu_pro_token: "{{ vault_ubuntu_pro_token }}"
+ubuntu_pro_upgrade_all_packages: true
+
+ubuntu_pro_enable_services:
+  - esm-apps
+  - esm-infra
+  - livepatch
+
+# ------------------------------------------------------------------------------
 # filesystem
 # ------------------------------------------------------------------------------
 

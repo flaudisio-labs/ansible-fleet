@@ -7,6 +7,8 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: ubuntu-pro
+      tags: [ubuntu-pro]
     - role: filesystem
       tags: [filesystem]
     - role: geerlingguy.firewall
