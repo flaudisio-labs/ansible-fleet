@@ -59,6 +59,13 @@ base_apk_packages:
   - vim
   - zip
 
+# base_apt_pin_versions:
+#   - package: alloy
+#     version: 1.16.1
+#   - package: nginx
+#     version: 1.24.0-*
+base_apt_pin_versions: []
+
 base_enable_automatic_updates: true
 
 base_sudo_users: []

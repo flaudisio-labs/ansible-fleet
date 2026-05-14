@@ -18,3 +18,19 @@
     name: "{{ (base_apt_remove_packages + base_apt_remove_extra_packages) | unique }}"
     state: absent
     purge: true
+
+- name: Configure version pinnings
+  ansible.builtin.template:
+    src: apt/version-pinning.j2
+    dest: /etc/apt/preferences.d/ansible-version-pinning
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  when: base_apt_pin_versions | length > 0
+
+- name: Ensure version pinning configuration is absent
+  ansible.builtin.file:
+    path: /etc/apt/preferences.d/ansible-version-pinning
+    state: absent
+  when: base_apt_pin_versions | length == 0
