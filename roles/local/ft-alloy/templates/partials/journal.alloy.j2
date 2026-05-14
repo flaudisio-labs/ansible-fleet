@@ -1,3 +1,7 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+{% set __enabled_unit_types = ft_alloy_journal_default_unit_types | difference(ft_alloy_journal_exclude_unit_types) | sort | unique %}
+
 loki.relabel "journal" {
   forward_to = []
 
@@ -15,14 +19,14 @@ loki.relabel "journal" {
 
   rule {
     source_labels = ["__journal__systemd_unit"]
-    regex         = "(.*)\\.(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)$"
+    regex         = "(.*)\\.({{ __enabled_unit_types | join("|") }})$"
     replacement   = "$1"
     target_label  = "unit_name"
   }
 
   rule {
     source_labels = ["__journal__systemd_unit"]
-    regex         = "(.*)\\.(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)$"
+    regex         = "(.*)\\.({{ __enabled_unit_types | join("|") }})$"
     replacement   = "$2"
     target_label  = "unit_type"
   }
