@@ -11,8 +11,7 @@ adguardhome_bin_path: /usr/local/bin/AdGuardHome
 adguardhome_user: adguardhome
 adguardhome_group: "{{ adguardhome_user }}"
 
-adguardhome_data_dir: /var/opt/AdGuardHome
-adguardhome_config_dir: "{{ adguardhome_data_dir }}/conf"
-adguardhome_work_dir: "{{ adguardhome_data_dir }}/work"
+adguardhome_config_dir: /etc/adguardhome
+adguardhome_work_dir: /var/opt/adguardhome
 
 adguardhome_disable_systemd_resolved: false
