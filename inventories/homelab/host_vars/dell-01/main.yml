@@ -99,7 +99,10 @@ firewall_additional_rules:
 # ------------------------------------------------------------------------------
 
 utils_create_folders:
-  - "{{ filesystem_mountpoint }}/infra-api/v1"
+  - path: "{{ filesystem_mountpoint }}/acme-oci/workspace"
+    owner: "800"
+    group: "800"
+    mode: "0700"
   - path: "{{ filesystem_mountpoint }}/downloads"
     owner: "1000"
     group: "1000"
@@ -107,6 +110,7 @@ utils_create_folders:
     owner: "555"
     group: "555"
     mode: "0700"
+  - "{{ filesystem_mountpoint }}/infra-api/v1"
   - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
     owner: "1000"
     group: "1000"
@@ -127,6 +131,7 @@ utils_create_folders:
 # ------------------------------------------------------------------------------
 
 nfs_exports:
+  - "{{ filesystem_mountpoint }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
@@ -368,6 +373,7 @@ awscli_version: 2.34.34
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
+  - "{{ filesystem_mountpoint }}/acme-oci/workspace"
   - "{{ filesystem_mountpoint }}/hashibackup"
   - "{{ filesystem_mountpoint }}/n8n/n8n-data"
   - "{{ filesystem_mountpoint }}/n8n/pg-backups"
