@@ -222,6 +222,9 @@ ft_alloy_blackbox_targets:
   - name: github-api
     address: https://api.github.com
     module: http_2xx
+  - name: gitlab-api
+    address: https://gitlab.com/api/v4/projects
+    module: http_2xx
   - name: mise-versions
     address: https://mise-versions.jdx.dev/tools/terraform.toml
     module: http_2xx
