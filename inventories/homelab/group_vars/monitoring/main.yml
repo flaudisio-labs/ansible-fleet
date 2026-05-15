@@ -230,20 +230,20 @@ ft_alloy_blackbox_targets:
     module: http_2xx
 
   # Internet - TCP
-  - name: google
-    address: www.google.com:443
-    module: tcp
-  - name: google-drive
-    address: drive.google.com:443
-    module: tcp
   - name: aws-s3-us-east-1
     address: s3.us-east-1.amazonaws.com:443
     module: tcp
   - name: aws-s3-us-east-2
     address: s3.us-east-2.amazonaws.com:443
     module: tcp
+  - name: google
+    address: www.google.com:443
+    module: tcp
+  - name: google-drive
+    address: drive.google.com:443
+    module: tcp
 
-  # Internet - TCP (DNS DoH)
+  # Internet - TCP (DNS/DoH)
   - name: cloudflare-dns-1
     address: 1.1.1.1:443
     module: tcp
@@ -258,13 +258,16 @@ ft_alloy_blackbox_targets:
     module: tcp
 
   # Internet - Ubuntu repositories
-  - name: ubuntu-repo-1
+  - name: ubuntu-repo-br-archive
+    address: br.archive.ubuntu.com:80
+    module: tcp
+  - name: ubuntu-repo-c3sl
     address: ubuntu.c3sl.ufpr.br:80
     module: tcp
-  - name: ubuntu-repo-2
+  - name: ubuntu-repo-esm
     address: esm.ubuntu.com:443
     module: tcp
-  - name: ubuntu-repo-3
+  - name: ubuntu-repo-security
     address: security.ubuntu.com:80
     module: tcp
 
