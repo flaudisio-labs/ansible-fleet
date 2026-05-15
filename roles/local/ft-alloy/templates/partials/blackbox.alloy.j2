@@ -17,6 +17,12 @@ discovery.relabel "blackbox" {
   targets = prometheus.exporter.blackbox.default.targets
 
   rule {
+    source_labels = ["job"]
+    regex         = "integrations/blackbox/(.+)"
+    target_label  = "name"
+  }
+
+  rule {
     target_label = "job"
     replacement  = "blackbox"
   }
