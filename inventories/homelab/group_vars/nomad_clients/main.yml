@@ -47,7 +47,7 @@ consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.1
+nomad_version: 2.0.0
 
 nomad_region: global
 nomad_datacenter: dc1

@@ -33,7 +33,7 @@ consul_telemetry_prometheus_retention_time: 24h
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.1
+nomad_version: 2.0.0
 
 nomad_region: global
 nomad_datacenter: dc1
