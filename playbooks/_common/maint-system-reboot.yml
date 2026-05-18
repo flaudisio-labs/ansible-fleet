@@ -8,7 +8,7 @@
     reboot_timeout: 600
 
   vars_prompt:
-    - name: confirm_reboot
+    - name: confirm_run
       prompt: Reboot nodes (y/n)?
       default: "n"
       private: false
@@ -24,10 +24,10 @@
           to reboot and respond to a test command.
 
           If it fails, you probably lost connection to the host.
-      when: (confirm_reboot | lower) in ["y", "yes"]
+      when: confirm_run | bool
       run_once: true
 
     - name: Reboot node
       ansible.builtin.reboot:
         reboot_timeout: "{{ reboot_timeout }}"
-      when: confirm_reboot in ["yes", "y"]
+      when: confirm_run | bool
