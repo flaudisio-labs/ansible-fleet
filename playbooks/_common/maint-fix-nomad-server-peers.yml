@@ -1,0 +1,49 @@
+---
+- name: Fix Nomad server peers
+  hosts: nomad_servers
+  gather_facts: false
+
+  vars:
+    nomad_data_dir: /var/opt/nomad/data
+
+  vars_prompt:
+    - name: confirm_run
+      prompt: |-
+        !!! WARNING: this operation will BREAK a multi-server setup !!!
+        Do you REALLY want to run? (y/n)
+      default: "n"
+      private: false
+
+  tasks:
+    - name: Gather facts
+      ansible.builtin.setup:
+      when: confirm_run | bool
+
+    - name: Get node ID
+      ansible.builtin.slurp:
+        src: "{{ nomad_data_dir }}/server/node-id"
+      register: _nomad_node_id
+      when: confirm_run | bool
+
+    - name: Create peers file
+      ansible.builtin.copy:
+        content: |
+          [
+            {
+              "id": "{{ _nomad_node_id['content'] | b64decode }}",
+              "address": "{{ ansible_facts.default_ipv4.address }}:4647",
+              "non_voter": false
+            }
+          ]
+        dest: "{{ nomad_data_dir }}/server/raft/peers.json"
+        owner: nomad
+        group: nomad
+        mode: "0644"
+      notify: Restart Nomad
+      when: confirm_run | bool
+
+  handlers:
+    - name: Restart Nomad
+      ansible.builtin.service:
+        name: nomad
+        state: restarted
