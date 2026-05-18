@@ -23,7 +23,7 @@ docker_users:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 1.22.6
+consul_version: 1.22.7
 
 consul_datacenter: dc1
 
@@ -47,7 +47,7 @@ consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 1.11.3
+nomad_version: 2.0.0
 
 nomad_region: global
 nomad_datacenter: dc1
