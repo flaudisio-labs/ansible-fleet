@@ -1,7 +1,7 @@
 ---
 # Refs:
-# - https://samber.github.io/awesome-prometheus-alerts/blackbox-exporter
-# - https://samber.github.io/awesome-prometheus-alerts/rules#blackbox
+# - https://samber.github.io/awesome-prometheus-alerts/blackbox-exporter/
+# - https://samber.github.io/awesome-prometheus-alerts/rules/basic-resource-monitoring/blackbox/
 groups:
   - name: BlackboxExporter
     rules:

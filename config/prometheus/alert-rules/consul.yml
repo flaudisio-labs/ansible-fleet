@@ -1,6 +1,6 @@
 ---
 # Refs:
-# - https://samber.github.io/awesome-prometheus-alerts/rules#consul
+# - https://samber.github.io/awesome-prometheus-alerts/rules/orchestrators/consul/
 # - https://developer.hashicorp.com/consul/docs/reference/agent/telemetry
 # - https://github.com/prometheus/consul_exporter#useful-queries
 groups:

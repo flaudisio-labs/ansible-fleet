@@ -2,6 +2,47 @@
 
 ## Prometheus
 
+### Queries
+
+Grouping:
+
+```ini
+count(node_systemd_unit_state)
+count(node_systemd_unit_state) by (job)
+count(node_systemd_unit_state) by (instance)
+count(node_systemd_unit_state) by (instance, name)
+
+count(namedprocess_namegroup_states) by (instance)
+count(namedprocess_namegroup_states) by (instance, groupname)
+count(namedprocess_namegroup_states{groupname="alloy"}) by (instance, groupname)
+
+sum(namedprocess_namegroup_states) by (instance, groupname)
+sum(namedprocess_namegroup_states{groupname="alloy"}) by (instance, groupname)
+
+group(namedprocess_namegroup_states{groupname="alloy"}) by (instance, groupname)
+```
+
+### Checking cardinality
+
+TSDB status: http://prometheus.home.flaudisio.cloud/tsdb-status
+
+```ini
+# Series count per metric or job
+count({__name__!=""}) by (__name__)
+count({__name__!=""}) by (job)
+
+# Label cardinality
+# To find the number of unique metric values for a specific label (e.g. 'job'):
+count(node_systemd_unit_state) by (job)
+count(node_systemd_unit_state) by (instance)
+
+# Total ingested series
+# To see how many series are being scraped across all jobs:
+sum(scrape_samples_scraped)
+sum(scrape_samples_scraped) by (job)
+sum(scrape_samples_scraped) by (instance, job)
+```
+
 ### Remove metrics
 
 By job labels:
