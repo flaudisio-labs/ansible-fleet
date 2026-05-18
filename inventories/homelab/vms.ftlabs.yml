@@ -2,8 +2,6 @@
 plugin: ftlabs.infra.compute
 api_endpoint: http://infra-api.home.flaudisio.cloud
 group_tags:
-  - environment
   - instance-group
-# filter_tags:
-#   instance-group: nomad-server
-#   # running: "true"
+filter_tags:
+  instance-type: vm

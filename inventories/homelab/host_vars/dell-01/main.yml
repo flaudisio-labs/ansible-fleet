@@ -192,13 +192,14 @@ km2_rules:
     dns:
       record: ${name}.vm.home.flaudisio.cloud
     tags:
-      instance-group: instances
+      instance-type: vm
   - name: Monitoring
     filter: ^monitoring-
     dns:
       record: monitoring.home.flaudisio.cloud
       grouped: true
     tags:
+      instance-type: vm
       instance-group: monitoring
   - name: Nomad servers
     filter: ^nomad-server-
@@ -206,6 +207,7 @@ km2_rules:
       record: nomad-servers.home.flaudisio.cloud
       grouped: true
     tags:
+      instance-type: vm
       instance-group: nomad-servers
   - name: Nomad clients
     filter: ^nomad-client-
@@ -213,6 +215,7 @@ km2_rules:
       record: nomad-clients.home.flaudisio.cloud
       grouped: true
     tags:
+      instance-type: vm
       instance-group: nomad-clients
     # only_if:
     #   - curl -f -m 3 http://${ip}:8090/ping  # Traefik API entrypoint
