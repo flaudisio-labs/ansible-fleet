@@ -51,6 +51,19 @@ nomad_server_join_retry_interval: 15s
 
 nomad_server_memory_oversubscription_enabled: true
 
+# Limits
+nomad_limits_https_handshake_timeout: 5s
+nomad_limits_http_max_conns_per_client: 100
+nomad_limits_rpc_handshake_timeout: 5s
+nomad_limits_rpc_max_conns_per_client: 100
+
+# Telemetry
+nomad_telemetry_collection_interval: 1s
+nomad_telemetry_disable_hostname: false
+nomad_telemetry_publish_allocation_metrics: false
+nomad_telemetry_publish_node_metrics: false
+nomad_telemetry_prometheus_metrics: false
+
 # Garbage collection
 nomad_server_acl_token_gc_threshold: 1h
 nomad_server_batch_eval_gc_threshold: 24h
@@ -90,19 +103,6 @@ nomad_plugin_docker_gc_dangling_containers_dry_run: false
 nomad_plugin_docker_gc_dangling_containers_period: 5m
 nomad_plugin_docker_gc_dangling_containers_creation_grace: 5m
 nomad_plugin_docker_volumes_enabled: true
-
-# Limits
-nomad_limits_https_handshake_timeout: 5s
-nomad_limits_http_max_conns_per_client: 100
-nomad_limits_rpc_handshake_timeout: 5s
-nomad_limits_rpc_max_conns_per_client: 100
-
-# Telemetry
-nomad_telemetry_collection_interval: 1s
-nomad_telemetry_disable_hostname: false
-nomad_telemetry_publish_allocation_metrics: false
-nomad_telemetry_publish_node_metrics: false
-nomad_telemetry_prometheus_metrics: false
 
 # CNI plugins
 
