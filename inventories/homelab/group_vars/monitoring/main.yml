@@ -293,9 +293,3 @@ ft_alloy_custom_scrapes:
     scrape_interval: 30s
     scrape_timeout: 5s
     job_name: n8n
-  # Ref: https://docs.n8n.io/hosting/configuration/configuration-examples/prometheus/
-  - name: semaphore
-    target: semaphore-exporter.app.flaudisio.cloud
-    scrape_interval: 30s
-    scrape_timeout: 5s
-    job_name: semaphore
