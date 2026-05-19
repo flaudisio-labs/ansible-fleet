@@ -119,6 +119,8 @@ grafana_version: 13.0.1-01
 
 grafana_ini:
   server:
+    http_addr: 0.0.0.0
+    http_port: 3000
     root_url: http://grafana.home.flaudisio.cloud
   security:
     admin_user: admin
@@ -126,6 +128,9 @@ grafana_ini:
   analytics:
     enabled: false
     reporting_enabled: false
+  metrics:
+    enabled: true
+    interval_seconds: 10
 
 grafana_datasources:
   - name: Prometheus
@@ -267,6 +272,12 @@ ft_alloy_blackbox_targets:
     module: tcp
 
 ft_alloy_custom_scrapes:
+  # Ref: https://grafana.com/docs/grafana/latest/setup-grafana/set-up-grafana-monitoring/
+  - name: grafana
+    target: localhost:{{ grafana_ini.server.http_port }}
+    scrape_interval: 20s
+    scrape_timeout: 2s
+    job_name: grafana
   # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
   - name: adguard
     target: adguard-exporter.app.flaudisio.cloud
