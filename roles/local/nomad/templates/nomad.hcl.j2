@@ -109,8 +109,9 @@ server {
 client {
   enabled = true
 
-  {% if nomad_node_pool != "" %}
-  node_pool = "{{ nomad_node_pool }}"
+  {% if nomad_client_node_pool != "" %}
+  node_pool = "{{ nomad_client_node_pool }}"
+  {% endif %}
   {% endif %}
 
   server_join {

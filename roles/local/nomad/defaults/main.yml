@@ -76,7 +76,7 @@ nomad_server_job_gc_interval: 5m
 nomad_server_job_gc_threshold: 4h
 nomad_server_node_gc_threshold: 24h
 
-nomad_node_pool: ""
+nomad_client_node_pool: ""
 
 nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 
