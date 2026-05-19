@@ -78,6 +78,11 @@ nomad_server_node_gc_threshold: 24h
 
 nomad_client_node_pool: ""
 
+nomad_client_cpu_total_compute: 0
+nomad_client_memory_total_mb: 0
+nomad_client_disk_total_mb: 0
+nomad_client_disk_free_mb: 0
+
 nomad_client_host_volumes_dir: /var/opt/nomad-volumes
 
 # nomad_client_host_volumes:

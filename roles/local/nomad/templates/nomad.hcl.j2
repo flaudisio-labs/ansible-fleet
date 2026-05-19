@@ -112,6 +112,18 @@ client {
   {% if nomad_client_node_pool != "" %}
   node_pool = "{{ nomad_client_node_pool }}"
   {% endif %}
+
+  {% if nomad_client_cpu_total_compute > 0 %}
+  cpu_total_compute = {{ nomad_client_cpu_total_compute }}
+  {% endif %}
+  {% if nomad_client_memory_total_mb > 0 %}
+  memory_total_mb = {{ nomad_client_memory_total_mb }}
+  {% endif %}
+  {% if nomad_client_disk_total_mb > 0 %}
+  disk_total_mb = {{ nomad_client_disk_total_mb }}
+  {% endif %}
+  {% if nomad_client_disk_free_mb > 0 %}
+  disk_free_mb = {{ nomad_client_disk_free_mb }}
   {% endif %}
 
   server_join {
