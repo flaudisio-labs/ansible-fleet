@@ -126,8 +126,6 @@ grafana_ini:
   analytics:
     enabled: false
     reporting_enabled: false
-  feature_toggles:
-    dashboardNewLayouts: true
 
 grafana_datasources:
   - name: Prometheus
