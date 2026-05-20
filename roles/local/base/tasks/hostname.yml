@@ -7,5 +7,5 @@
   ansible.builtin.blockinfile:
     path: /etc/hosts
     marker: "### {mark} Ansible - baseline - hostname ###"
-    block: "{{ ansible_facts.default_ipv4.address }} {{ base_hostname }} {{ base_hostname.split('.')[0] }}"
+    block: 127.0.1.1 {{ [base_hostname, base_hostname.split('.')[0]] | unique | join(" ") }}
     state: present
