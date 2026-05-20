@@ -3,8 +3,6 @@
 # base
 # ------------------------------------------------------------------------------
 
-base_hostname: "{{ inventory_hostname }}"
-
 # Ensure consistency of explicit package versions
 base_apt_pin_versions:
   - package: grafana
