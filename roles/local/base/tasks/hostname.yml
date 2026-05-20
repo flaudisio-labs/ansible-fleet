@@ -3,6 +3,12 @@
   ansible.builtin.hostname:
     name: "{{ base_hostname.split('.')[0] }}"
 
+- name: Ensure conflicting config is absent in /etc/hosts
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: ^127.0.1.1\t.*
+    state: absent
+
 - name: Set hostname in /etc/hosts
   ansible.builtin.blockinfile:
     path: /etc/hosts
