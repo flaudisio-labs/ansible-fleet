@@ -84,3 +84,4 @@ ft_alloy_custom_scrapes:
     scrape_interval: 30s
     scrape_timeout: 5s
     job_name: wireguard-portal
+    instance: "{{ inventory_hostname }}"
