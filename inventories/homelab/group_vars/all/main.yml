@@ -1,5 +1,15 @@
 ---
 # ------------------------------------------------------------------------------
+# Common
+# ------------------------------------------------------------------------------
+
+__common_monitoring_admin_user: "{{ vault_common_monitoring_admin_user }}"
+__common_monitoring_admin_password: "{{ vault_common_monitoring_admin_password }}"
+
+__common_monitoring_machines_user: "{{ vault_common_monitoring_machines_user }}"
+__common_monitoring_machines_password: "{{ vault_common_monitoring_machines_password }}"
+
+# ------------------------------------------------------------------------------
 # Ansible
 # ------------------------------------------------------------------------------
 
@@ -65,3 +75,5 @@ ft_alloy_common_prometheus_username: "{{ vault_ft_alloy_common_prometheus_userna
 ft_alloy_common_prometheus_password: "{{ vault_ft_alloy_common_prometheus_password }}"
 
 ft_alloy_common_loki_endpoint_url: http://loki.home.flaudisio.cloud/loki/api/v1/push
+ft_alloy_common_loki_username: "{{ vault_ft_alloy_common_loki_username }}"
+ft_alloy_common_loki_password: "{{ vault_ft_alloy_common_loki_password }}"
