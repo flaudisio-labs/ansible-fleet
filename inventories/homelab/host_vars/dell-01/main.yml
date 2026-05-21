@@ -227,6 +227,7 @@ km2_json_out: "{{ filesystem_mountpoint }}/infra-api/v1/instances.json"
 # caddy
 # ------------------------------------------------------------------------------
 
+# yamllint disable rule:line-length
 caddy_config: |
   # Global options
   # https://caddyserver.com/docs/caddyfile/options
@@ -323,16 +324,27 @@ caddy_config: |
   http://alloy.home.flaudisio.cloud,
   http://grafana-home.flaudisio.cloud,
   http://grafana.home.flaudisio.cloud,
+  http://loki-home.flaudisio.cloud,
   http://loki.home.flaudisio.cloud,
+  http://prometheus-home.flaudisio.cloud,
   http://prometheus.home.flaudisio.cloud
   {
-    map {host} {upstream_port} {
-      ~^alertmanager 9093
-      ~^alloy        12345
-      ~^grafana      3000
-      ~^loki         3100
-      ~^prometheus   9090
-      default        8080
+    map {host}       {upstream_port} {needs_auth} {
+      ~^alertmanager 9093            0
+      ~^alloy        12345           0
+      ~^loki         3100            1
+      ~^grafana      3000            0
+      ~^prometheus   9090            1
+      default        8080            0
+    }
+
+    @needs-auth {
+      vars {needs_auth} 1
+    }
+
+    basic_auth @needs-auth {
+      {{ __common_monitoring_admin_user }} {{ __common_monitoring_admin_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
+      {{ __common_monitoring_machines_user }} {{ __common_monitoring_machines_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
     }
 
     reverse_proxy {
@@ -362,6 +374,7 @@ caddy_config: |
       }
     }
   }
+# yamllint enable rule:line-length
 
 # ------------------------------------------------------------------------------
 # awscli
