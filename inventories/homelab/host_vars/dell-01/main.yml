@@ -332,7 +332,7 @@ caddy_config: |
       ~^alloy        12345           0
       ~^loki         3100            1
       ~^grafana      3000            0
-      ~^prometheus   9090            0
+      ~^prometheus   9090            1
       default        8080            0
     }
 
