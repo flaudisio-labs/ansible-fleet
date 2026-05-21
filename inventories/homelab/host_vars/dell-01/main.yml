@@ -324,7 +324,9 @@ caddy_config: |
   http://alloy.home.flaudisio.cloud,
   http://grafana-home.flaudisio.cloud,
   http://grafana.home.flaudisio.cloud,
+  http://loki-home.flaudisio.cloud,
   http://loki.home.flaudisio.cloud,
+  http://prometheus-home.flaudisio.cloud,
   http://prometheus.home.flaudisio.cloud
   {
     map {host}       {upstream_port} {needs_auth} {
