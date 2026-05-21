@@ -86,6 +86,11 @@ prometheus_version: 3.11.3
 
 prometheus_web_external_url: http://prometheus.home.flaudisio.cloud
 
+prometheus_web_config:
+  basic_auth_users: "{{ vault_prometheus_basic_auth_users }}"
+  tls_server_config: {}
+  http_server_config: {}
+
 prometheus_config_flags_extra:
   web.enable-admin-api:
   web.enable-remote-write-receiver:
@@ -134,7 +139,11 @@ grafana_datasources:
   - name: Prometheus
     type: prometheus
     url: http://localhost:9090
-    basicAuth: false
+    access: proxy
+    basicAuth: true
+    basicAuthUser: "{{ vault_grafana_ds_prometheus_basic_auth_user }}"
+    secureJsonData:
+      basicAuthPassword: "{{ vault_grafana_ds_prometheus_basic_auth_password }}"
     isDefault: true
     editable: false
   - name: Loki
