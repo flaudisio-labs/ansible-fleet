@@ -21,5 +21,12 @@ prometheus.relabel "{{ component_name }}" {
     target_label = "job"
     replacement  = "{{ config.job_name | default(config.name) }}"
   }
+
+  {% if config.instance is defined %}
+  rule {
+    target_label = "instance"
+    replacement  = "{{ config.instance }}"
+  }
+  {% endif %}
 }
 {% endfor %}
