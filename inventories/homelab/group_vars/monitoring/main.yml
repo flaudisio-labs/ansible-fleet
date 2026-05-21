@@ -211,7 +211,7 @@ ft_alloy_blackbox_targets:
     address: https://pwpush.flaudisio.com
     module: http_2xx
   - name: sync
-    address: https://sync.flaudisio.com
+    address: https://sync.flaudisio.com/rest/noauth/health
     module: http_2xx
   - name: transfer
     address: https://transfer.flaudisio.com
