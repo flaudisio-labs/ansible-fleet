@@ -199,6 +199,14 @@ km2_rules:
     tags:
       instance-type: vm
       instance-group: monitoring
+  - name: Monitoring agents
+    filter: ^monitoring-agent-
+    dns:
+      record: monitoring-agents.home.flaudisio.cloud
+      grouped: true
+    tags:
+      instance-type: vm
+      instance-group: monitoring-agents
   - name: Nomad servers
     filter: ^nomad-server-
     dns:

@@ -1,0 +1,7 @@
+---
+- name: Deploy monitoring agents
+  hosts: monitoring_agents
+
+  roles:
+    - role: base
+      tags: [base]
