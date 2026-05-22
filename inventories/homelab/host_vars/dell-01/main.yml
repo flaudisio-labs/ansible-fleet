@@ -191,11 +191,6 @@ km2_rules:
       record: ${name}.vm.home.flaudisio.cloud
     tags:
       instance-type: vm
-  - name: Monitoring (legacy)
-    filter: ^monitoring-[0-9]+$
-    dns:
-      record: monitoring.home.flaudisio.cloud
-      grouped: true
   - name: Monitoring servers
     filter: ^monitoring-(server-|[0-9]+)
     dns:
@@ -342,13 +337,13 @@ caddy_config: |
   http://prometheus-home.flaudisio.cloud,
   http://prometheus.home.flaudisio.cloud
   {
-    map {host}       {upstream_port} {needs_auth} {
-      ~^alertmanager 9093            0
-      ~^alloy        12345           0
-      ~^loki         3100            1
-      ~^grafana      3000            0
-      ~^prometheus   9090            1
-      default        8080            0
+    map {host}       {upstream_port} {upstream_pool} {needs_auth} {
+      ~^alertmanager 9093            servers         0
+      ~^alloy        12345           agents          0
+      ~^grafana      3000            servers         0
+      ~^loki         3100            servers         1
+      ~^prometheus   9090            servers         1
+      default        8080            servers         0
     }
 
     @needs-auth {
@@ -362,7 +357,7 @@ caddy_config: |
 
     reverse_proxy {
       dynamic a {
-        name     monitoring.home.flaudisio.cloud
+        name     monitoring-{upstream_pool}.home.flaudisio.cloud
         port     {upstream_port}
         refresh  1m
         versions ipv4
