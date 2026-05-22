@@ -1,0 +1,9 @@
+---
+- name: Deploy monitoring agents
+  hosts: monitoring_agents
+
+  roles:
+    - role: base
+      tags: [base]
+    - role: ft-alloy
+      tags: [monitoring, alloy]

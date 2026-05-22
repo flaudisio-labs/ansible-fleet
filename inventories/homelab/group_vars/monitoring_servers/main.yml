@@ -133,14 +133,14 @@ grafana_ini:
 grafana_datasources:
   - name: Prometheus
     type: prometheus
-    url: http://localhost:9090
+    url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}
     access: proxy
     basicAuth: false
     isDefault: true
     editable: false
   - name: Loki
     type: loki
-    url: http://localhost:3100
+    url: http://localhost:{{ loki_http_listen_port }}
     access: proxy
     basicAuth: false
     isDefault: false
@@ -155,120 +155,13 @@ ft_alloy_templates:
   - process-exporter
   - journal
   - custom-logs
-  - livedebugging
-  - alloy
   - loki
-  - blackbox
-  - consul-exporter
-  - consul-services
-  - nomad
-  - speedtest
   - custom-scrapes
 
-ft_alloy_common_prometheus_endpoint_url: http://localhost:9090/api/v1/write
-ft_alloy_common_loki_endpoint_url: http://localhost:3100/loki/api/v1/push
+ft_alloy_common_prometheus_endpoint_url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}/api/v1/write
+ft_alloy_common_loki_endpoint_url: http://localhost:{{ loki_http_listen_port }}/loki/api/v1/push
 
-ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
-
-ft_alloy_consul_services_consul_server: http://consul.home.flaudisio.cloud
-ft_alloy_consul_services_consul_token: "{{ vault_ft_alloy_consul_services_consul_token }}"
-
-ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
-ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
-
-ft_alloy_loki_address: localhost:3100  # TODO: reuse 'ft_alloy_common_loki_endpoint_url'
-
-ft_alloy_speedtest_exporter_address: speedtest-exporter.app.flaudisio.cloud
-ft_alloy_speedtest_speed_scrape_interval: 60m
-ft_alloy_speedtest_speed_scrape_timeout: 90s
-
-ft_alloy_consul_services:
-  - cloudflared
-
-ft_alloy_blackbox_targets:
-  # FTLabs - homelab
-  - name: huawei-wifi-be3-02
-    address: 192.168.3.2:80
-    module: tcp
-  - name: lb-01
-    address: lb-01.home.flaudisio.cloud:80
-    module: tcp
-  - name: consul
-    address: http://consul.home.flaudisio.cloud/v1/status/leader
-    module: http_2xx
-  - name: nomad
-    address: http://nomad.home.flaudisio.cloud/v1/status/leader
-    module: http_2xx
-  - name: traefik
-    address: http://traefik.home.flaudisio.cloud/ping
-    module: http_2xx
-
-  # FTLabs - external
-  - name: gotify
-    address: https://gotify.flaudisio.com
-    module: http_2xx
-  - name: pwpush
-    address: https://pwpush.flaudisio.com
-    module: http_2xx
-  - name: sync
-    address: https://sync.flaudisio.com/rest/noauth/health
-    module: http_2xx
-  - name: transfer
-    address: https://transfer.flaudisio.com
-    module: http_2xx
-
-  # Internet - HTTP
-  - name: g1
-    address: https://g1.globo.com
-    module: http_2xx
-  - name: mise-versions
-    address: https://mise-versions.jdx.dev/tools/terraform.toml
-    module: http_2xx
-
-  # Internet - TCP
-  - name: aws-s3-us-east-1
-    address: s3.us-east-1.amazonaws.com:443
-    module: tcp
-  - name: aws-s3-us-east-2
-    address: s3.us-east-2.amazonaws.com:443
-    module: tcp
-  - name: github-api
-    address: api.github.com:443
-    module: tcp
-  - name: google
-    address: www.google.com:443
-    module: tcp
-  - name: google-drive
-    address: drive.google.com:443
-    module: tcp
-
-  # Internet - TCP (DNS/DoH)
-  - name: cloudflare-dns-1
-    address: 1.0.0.1:443
-    module: tcp
-  - name: cloudflare-dns-2
-    address: 1.1.1.1:443
-    module: tcp
-  - name: google-dns-1
-    address: 8.8.4.4:443
-    module: tcp
-  - name: google-dns-2
-    address: 8.8.8.8:443
-    module: tcp
-
-  # Internet - Ubuntu repositories
-  - name: ubuntu-repo-br-archive
-    address: br.archive.ubuntu.com:80
-    module: tcp
-  - name: ubuntu-repo-c3sl
-    address: ubuntu.c3sl.ufpr.br:80
-    module: tcp
-  - name: ubuntu-repo-esm
-    address: esm.ubuntu.com:443
-    module: tcp
-  - name: ubuntu-repo-security
-    address: security.ubuntu.com:80
-    module: tcp
+ft_alloy_loki_address: localhost:{{ loki_http_listen_port }}
 
 ft_alloy_custom_scrapes:
   # Ref: https://grafana.com/docs/grafana/latest/setup-grafana/set-up-grafana-monitoring/
@@ -277,27 +170,3 @@ ft_alloy_custom_scrapes:
     scrape_interval: 20s
     scrape_timeout: 2s
     job_name: grafana
-  # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
-  - name: adguard
-    target: adguard-exporter.app.flaudisio.cloud
-    scrape_interval: 10s
-    scrape_timeout: 2s
-    job_name: adguard
-  # Ref: https://doc.traefik.io/traefik/reference/install-configuration/observability/metrics/#prometheus
-  - name: traefik
-    target: traefik.home.flaudisio.cloud
-    scrape_interval: 10s
-    scrape_timeout: 2s
-    job_name: traefik
-  # Ref: https://github.com/restic/rest-server#prometheus-support-and-grafana-dashboard
-  - name: restic-server
-    target: restic-server.home.flaudisio.cloud
-    scrape_interval: 20s
-    scrape_timeout: 2s
-    job_name: restic-server
-  # Ref: https://docs.n8n.io/hosting/configuration/configuration-examples/prometheus/
-  - name: n8n
-    target: n8n.app.flaudisio.cloud
-    scrape_interval: 30s
-    scrape_timeout: 5s
-    job_name: n8n

@@ -1,6 +1,6 @@
 ---
-- name: Deploy monitoring hosts
-  hosts: monitoring
+- name: Deploy monitoring servers
+  hosts: monitoring_servers
 
   vars:
     alertmanager_template_files:
