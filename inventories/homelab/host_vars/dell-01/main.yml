@@ -191,14 +191,19 @@ km2_rules:
       record: ${name}.vm.home.flaudisio.cloud
     tags:
       instance-type: vm
-  - name: Monitoring
-    filter: ^monitoring-
+  - name: Monitoring (legacy)
+    filter: ^monitoring-[0-9]+$
     dns:
       record: monitoring.home.flaudisio.cloud
       grouped: true
+  - name: Monitoring servers
+    filter: ^monitoring-(server-|[0-9]+)
+    dns:
+      record: monitoring-servers.home.flaudisio.cloud
+      grouped: true
     tags:
       instance-type: vm
-      instance-group: monitoring
+      instance-group: monitoring-servers
   - name: Monitoring agents
     filter: ^monitoring-agent-
     dns:
