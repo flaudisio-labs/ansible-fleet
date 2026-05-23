@@ -1,17 +1,17 @@
 # Playbooks
 
-This directory contains the playbooks used for provisioning servers and applications. They are organized in subfolders
-according to the targets' cloud providers. Example:
+This directory contains Ansible playbooks used for machine provisioning. They are organized in subfolders
+according to targets' providers or playbook types. Example:
 
-```
-inventories/
-└ oci/
-  └ production/
-    └ wireguard.ini
-
+```text
 playbooks/
-└ oci/
-  └ wireguard.yml
+├── homelab/
+│   └── nomad-servers.yml
+├── maintenance/
+│   ├── debug-vars.yml
+│   └── maint-system-update.yml
+└── oci/
+    └── wireguard.yml
 ```
 
 ## Playbook naming system
@@ -19,15 +19,16 @@ playbooks/
 Playbook filenames may use one of the predefined prefixes below:
 
 | Prefix | Description |
-|--------|-------------|
+| ------ | ----------- |
 | `adhoc-*` | One-off playbooks that can be used on the CLI or in Semaphore. These are typically for basic tasks. |
-| `maint-*` | Playbooks for maintenance tasks (e.g. Ansible setup and system updates). |
 | `debug-*` | Playbooks for debugging tasks (e.g. variable dumping). |
+| `maint-*` | Playbooks for maintenance tasks (e.g. Ansible setup and system updates). |
 
 ## Related links
 
 Inspiration:
 
-- https://wiki.rockylinux.org/team/infrastructure/awx_scm_guidelines/#playbook-naming-system
+- https://infra.rocky.page/guidelines/awx_scm_guidelines/
+- https://infra.rocky.page/guidelines/awx_scm_guidelines/#playbook-naming-system
 - https://git.resf.org/infrastructure/ansible-ops-management
 - https://github.com/rocky-linux/infrastructure/tree/main/ansible/playbooks
