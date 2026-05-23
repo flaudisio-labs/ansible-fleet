@@ -16,7 +16,7 @@ playbooks/
 
 ## Playbook naming system
 
-Playbook filenames may use one of the predefined prefixes below:
+Playbook filenames _may_ use one of the predefined prefixes below:
 
 | Prefix | Description |
 | ------ | ----------- |

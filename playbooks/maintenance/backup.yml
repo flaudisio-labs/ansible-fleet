@@ -1,5 +1,5 @@
 ---
-- name: Run backup tasks
+- name: Run system backup tasks
   hosts: all
   gather_facts: false
   serial: "{{ run_serial | default(omit) }}"
