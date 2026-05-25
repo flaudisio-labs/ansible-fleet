@@ -314,19 +314,6 @@ caddy_config: |
     }
   }
 
-  # Traefik dashboard
-  http://traefik.home.flaudisio.cloud
-  {
-    reverse_proxy {
-      dynamic a {
-        name     nomad-clients.home.flaudisio.cloud
-        port     8090 # Traefik API entrypoint
-        refresh  1m
-        versions ipv4
-      }
-    }
-  }
-
   # Monitoring
   http://alertmanager.home.flaudisio.cloud,
   http://alloy.home.flaudisio.cloud,
@@ -367,33 +354,37 @@ caddy_config: |
     }
   }
 
+  (nomad_clients_upstream) {
+    dynamic a {
+      name     nomad-clients.home.flaudisio.cloud
+      port     {args[0]}
+      refresh  1m
+      versions ipv4
+    }
+  }
+
+  http://traefik.home.flaudisio.cloud {
+    reverse_proxy {
+      import nomad_clients_upstream 8090 # Traefik API entrypoint
+    }
+  }
+
   http://pwpush.flaudisio.com {
     reverse_proxy {
       # Enforce origin URL to match PwPush base URL config
       header_up X-Forwarded-Proto https
 
-      dynamic a {
-        name     nomad-clients.home.flaudisio.cloud
-        port     80 # Traefik web entrypoint
-        refresh  1m
-        versions ipv4
-      }
+      import nomad_clients_upstream 80
     }
   }
 
-  # Applications
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
   http://*.app.flaudisio.cloud,
   http://*.home.flaudisio.cloud
   {
     reverse_proxy {
-      dynamic a {
-        name     nomad-clients.home.flaudisio.cloud
-        port     80 # Traefik web entrypoint
-        refresh  1m
-        versions ipv4
-      }
+      import nomad_clients_upstream 80 # Traefik web entrypoint
     }
   }
 # yamllint enable rule:line-length
