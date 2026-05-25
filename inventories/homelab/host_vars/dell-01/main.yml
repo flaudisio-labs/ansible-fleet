@@ -367,6 +367,20 @@ caddy_config: |
     }
   }
 
+  http://pwpush.flaudisio.com {
+    reverse_proxy {
+      # Enforce origin URL to match PwPush base URL config
+      header_up X-Forwarded-Proto https
+
+      dynamic a {
+        name     nomad-clients.home.flaudisio.cloud
+        port     80 # Traefik web entrypoint
+        refresh  1m
+        versions ipv4
+      }
+    }
+  }
+
   # Applications
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
