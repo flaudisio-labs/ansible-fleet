@@ -13,7 +13,7 @@
   tasks:
     - name: Remove directories
       ansible.builtin.shell: >
-        rm {{ rm_args }} -- '{{ semaphore_tmp_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}
+        rm {{ rm_args }} -- '{{ semaphore_tmp_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}*
       register: _output
 
     - name: Print output
