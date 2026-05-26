@@ -6,18 +6,20 @@
   vars:
     semaphore_tmp_dir: "{{ lookup('ansible.builtin.env', 'SEMAPHORE_TMP_PATH', default='/tmp/semaphore') }}"
     project_id: "*"
+    repository_id: "*"
+    template_id: "*"
+    rm_args: -rf
 
   tasks:
-    - name: Find project directories
-      ansible.builtin.find:
-        paths: "{{ semaphore_tmp_dir }}"
-        patterns: project_{{ project_id }}
-        file_type: directory
-        recurse: false
-      register: found_dirs
+    - name: Remove directories
+      ansible.builtin.shell: >
+        rm {{ rm_args }} -- '{{ semaphore_tmp_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}
+      register: _output
 
-    - name: Remove project directories
-      ansible.builtin.file:
-        path: "{{ item.path }}"
-        state: absent
-      loop: "{{ found_dirs.files }}"
+    - name: Print output
+      ansible.builtin.debug:
+        msg: |
+          === STDERR ===
+          {{ _output.stderr }}
+          === STDOUT ===
+          {{ _output.stdout }}
