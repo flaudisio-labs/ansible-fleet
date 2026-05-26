@@ -11,15 +11,11 @@ ft_alloy_templates:
   - livedebugging
   - blackbox
   - consul-exporter
-  - consul-services
   - nomad
   - speedtest
   - custom-scrapes
 
 ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
-
-ft_alloy_consul_services_consul_server: http://consul.home.flaudisio.cloud
-ft_alloy_consul_services_consul_token: "{{ vault_ft_alloy_consul_services_consul_token }}"
 
 ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
 ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
@@ -27,9 +23,6 @@ ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 ft_alloy_speedtest_exporter_address: speedtest-exporter.app.flaudisio.cloud
 ft_alloy_speedtest_speed_scrape_interval: 60m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
-
-ft_alloy_consul_services:
-  - cloudflared
 
 ft_alloy_blackbox_targets:
   # FTLabs - homelab
@@ -121,6 +114,9 @@ ft_alloy_custom_scrapes:
   - name: adguard
     target: adguard-exporter.app.flaudisio.cloud
     scrape_interval: 10s
+  # Ref: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/metrics/#prometheus-metrics
+  - name: cloudflared
+    target: cloudflared.app.flaudisio.cloud
   # Ref: https://doc.traefik.io/traefik/reference/install-configuration/observability/metrics/#prometheus
   - name: traefik
     target: traefik.home.flaudisio.cloud
