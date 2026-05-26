@@ -11,7 +11,7 @@ prometheus.scrape "{{ component_name }}" {
   forward_to = [prometheus.relabel.{{ component_name }}.receiver]
 
   scrape_interval = "{{ config.scrape_interval | default("20s") }}"
-  scrape_timeout  = "{{ config.scrape_timeout | default("5s") }}"
+  scrape_timeout  = "{{ config.scrape_timeout | default("3s") }}"
 }
 
 prometheus.relabel "{{ component_name }}" {

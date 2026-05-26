@@ -76,7 +76,7 @@ ft_alloy_custom_scrapes: []
 #   - name: my-app
 #     target: my-app.example.com
 #     scrape_interval: 20s # Optional
-#     scrape_timeout: 5s   # Optional
+#     scrape_timeout: 3s   # Optional
 #     job_name: my-app     # Optional
 
 # docker
