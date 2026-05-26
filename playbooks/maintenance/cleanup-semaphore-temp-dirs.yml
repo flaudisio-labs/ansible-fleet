@@ -1,0 +1,23 @@
+---
+- name: Cleanup Semaphore temporary directories
+  hosts: all
+  gather_facts: false
+
+  vars:
+    semaphore_tmp_dir: "{{ lookup('ansible.builtin.env', 'SEMAPHORE_TMP_PATH', default='/tmp/semaphore') }}"
+    project_id: "*"
+
+  tasks:
+    - name: Find project directories
+      ansible.builtin.find:
+        paths: "{{ semaphore_tmp_dir }}"
+        patterns: project_{{ project_id }}
+        file_type: directory
+        recurse: false
+      register: found_dirs
+
+    - name: Remove project directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ found_dirs.files }}"
