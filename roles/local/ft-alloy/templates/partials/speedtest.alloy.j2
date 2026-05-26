@@ -1,6 +1,8 @@
 // METRICS
 // Ref: https://github.com/billimek/prometheus-speedtest-exporter/blob/master/README.md#prometheus-configuration
 prometheus.scrape "speedtest_speed" {
+  job_name = "speedtest-speed"
+
   targets = [
     {"__address__" = "{{ ft_alloy_speedtest_exporter_address }}"},
   ]
@@ -14,15 +16,17 @@ prometheus.scrape "speedtest_speed" {
   scrape_timeout  = "{{ ft_alloy_speedtest_speed_scrape_timeout }}"
 }
 
-prometheus.scrape "speedtest_exporter" {
+prometheus.scrape "speedtest_script_exporter" {
+  job_name = "speedtest-script-exporter"
+
   targets = [
     {"__address__" = "{{ ft_alloy_speedtest_exporter_address }}"},
   ]
 
   forward_to = [prometheus.relabel.speedtest.receiver]
 
-  scrape_interval = "{{ ft_alloy_speedtest_exporter_scrape_interval }}"
-  scrape_timeout  = "{{ ft_alloy_speedtest_exporter_scrape_timeout }}"
+  scrape_interval = "{{ ft_alloy_speedtest_script_scrape_interval }}"
+  scrape_timeout  = "{{ ft_alloy_speedtest_script_scrape_timeout }}"
 }
 
 prometheus.relabel "speedtest" {
@@ -31,10 +35,5 @@ prometheus.relabel "speedtest" {
   rule {
     target_label = "instance"
     replacement  = constants.hostname
-  }
-
-  rule {
-    target_label = "job"
-    replacement  = "speedtest"
   }
 }

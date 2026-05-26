@@ -128,5 +128,5 @@ ft_alloy_process_exporter_scrape_timeout: 2s
 ft_alloy_speedtest_exporter_address: 10.0.0.1:9469
 ft_alloy_speedtest_speed_scrape_interval: 30m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
-ft_alloy_speedtest_exporter_scrape_interval: 20s
-ft_alloy_speedtest_exporter_scrape_timeout: 5s
+ft_alloy_speedtest_script_scrape_interval: 20s
+ft_alloy_speedtest_script_scrape_timeout: 5s
