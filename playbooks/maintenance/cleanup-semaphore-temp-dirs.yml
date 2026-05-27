@@ -4,7 +4,7 @@
   gather_facts: false
 
   vars:
-    semaphore_tmp_dir: "{{ lookup('ansible.builtin.env', 'SEMAPHORE_TMP_PATH', default='/tmp/semaphore') }}"
+    target_dir: "{{ lookup('ansible.builtin.env', 'SEMAPHORE_TMP_PATH', default='/tmp/semaphore') }}"
     project_id: "*"
     repository_id: "*"
     template_id: "*"
@@ -12,14 +12,17 @@
 
   tasks:
     - name: Remove directories
-      ansible.builtin.shell: >
-        rm {{ rm_args }} -- '{{ semaphore_tmp_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}*
+      ansible.builtin.shell: |
+        echo "+ ls -lhd -- {{ rm_path }}"
+        ls -lhd -- {{ rm_path }} || true
+
+        echo "+ rm {{ rm_args }} -- {{ rm_path }}"
+        rm {{ rm_args }} -- {{ rm_path }} 2>&1
+      vars:
+        rm_path: "'{{ target_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}*"
       register: _output
 
     - name: Print output
       ansible.builtin.debug:
         msg: |
-          === STDERR ===
-          {{ _output.stderr }}
-          === STDOUT ===
           {{ _output.stdout }}
