@@ -56,7 +56,7 @@ function check_int()
 {
     [[ "$1" =~ ^[0-9]+$ ]] && return 0
 
-    _msg "Warning: '$1' is not a positive integer"
+    _msg "Error: '$1' is not a positive number"
     return 1
 }
 
@@ -83,7 +83,7 @@ function get_metrics()
     reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
     cat <<EOF
-# HELP ${NAMESPACE}_upgrades_available Number of available system package upgrades
+# HELP ${NAMESPACE}_upgrades_available Number of available package upgrades
 # TYPE ${NAMESPACE}_upgrades_available gauge
 ${NAMESPACE}_upgrades_available{type="total"} ${total_upgrades}
 ${NAMESPACE}_upgrades_available{type="security"} ${security_upgrades}
