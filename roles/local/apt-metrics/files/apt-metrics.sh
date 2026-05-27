@@ -36,6 +36,22 @@ function update_pkg_lists()
         -o "Dpkg::Options::=--force-confold"
 }
 
+function run_apt_check()
+{
+    local output
+
+    _msg "Running apt-check"
+
+    # Available updates are written to stderr
+    if ! output="$( "$APT_CHECK_PATH" 2>&1 )" ; then
+        _msg "Fatal: error running '$APT_CHECK_PATH' command: $output"
+        exit 1
+    fi
+
+    # Filter out error messages
+    grep -E '^[0-9]+;.*' <<< "$output"
+}
+
 function check_int()
 {
     [[ "$1" =~ ^[0-9]+$ ]] && return 0
@@ -47,27 +63,16 @@ function check_int()
 function get_metrics()
 {
     local apt_check_output
-    local sanitized_output
-
-    _msg "Running apt-check"
-
-    # Available updates are written to stderr
-    if ! apt_check_output="$( "$APT_CHECK_PATH" 2>&1 )" ; then
-        _msg "Fatal: error running '$APT_CHECK_PATH' command: $apt_check_output"
-        exit 1
-    fi
-
-    # Filter out error messages
-    sanitized_output="$( grep -E '^[0-9]+;.*' <<< "$apt_check_output" )"
-
     local total_upgrades
     local security_upgrades
     local standard_upgrades
     local timestamp
     local reboot_required
 
-    total_upgrades="$( cut -d ';' -f 1 <<< "$sanitized_output" )"
-    security_upgrades="$( cut -d ';' -f 2 <<< "$sanitized_output" )"
+    apt_check_output="$( run_apt_check )"
+
+    total_upgrades="$( cut -d ';' -f 1 <<< "$apt_check_output" )"
+    security_upgrades="$( cut -d ';' -f 2 <<< "$apt_check_output" )"
     standard_upgrades="$(( total_upgrades - security_upgrades ))"
 
     check_int "$total_upgrades" || total_upgrades="-1"
