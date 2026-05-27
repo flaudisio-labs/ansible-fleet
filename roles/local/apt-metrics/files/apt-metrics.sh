@@ -85,15 +85,9 @@ function get_metrics()
     cat <<EOF
 # HELP ${NAMESPACE}_upgrades_available Number of available system package upgrades
 # TYPE ${NAMESPACE}_upgrades_available gauge
+${NAMESPACE}_upgrades_available{type="total"} ${total_upgrades}
+${NAMESPACE}_upgrades_available{type="security"} ${security_upgrades}
 ${NAMESPACE}_upgrades_available{type="standard"} ${standard_upgrades}
-
-# HELP ${NAMESPACE}_upgrades_pending System package pending updates
-# TYPE ${NAMESPACE}_upgrades_pending gauge
-${NAMESPACE}_upgrades_pending ${total_upgrades}
-
-# HELP ${NAMESPACE}_security_upgrades_pending System package pending security updates
-# TYPE ${NAMESPACE}_security_upgrades_pending gauge
-${NAMESPACE}_security_upgrades_pending ${security_upgrades}
 
 # HELP ${NAMESPACE}_last_run_timestamp_seconds Last execution time in UNIX epoch
 # TYPE ${NAMESPACE}_last_run_timestamp_seconds gauge
