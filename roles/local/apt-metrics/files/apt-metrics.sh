@@ -36,6 +36,14 @@ function update_pkg_lists()
         -o "Dpkg::Options::=--force-confold"
 }
 
+function check_int()
+{
+    [[ "$1" =~ ^[0-9]+$ ]] && return 0
+
+    _msg "Warning: '$1' is not a positive integer"
+    return 1
+}
+
 function get_metrics()
 {
     local apt_check_output
@@ -52,24 +60,35 @@ function get_metrics()
     # Filter out error messages
     sanitized_output="$( grep -E '^[0-9]+;.*' <<< "$apt_check_output" )"
 
-    local upgrades_pending
-    local security_pending
+    local total_upgrades
+    local security_upgrades
+    local standard_upgrades
     local timestamp
     local reboot_required
 
-    upgrades_pending="$( cut -d ';' -f 1 <<< "$sanitized_output" )"
-    security_pending="$( cut -d ';' -f 2 <<< "$sanitized_output" )"
+    total_upgrades="$( cut -d ';' -f 1 <<< "$sanitized_output" )"
+    security_upgrades="$( cut -d ';' -f 2 <<< "$sanitized_output" )"
+    standard_upgrades="$(( total_upgrades - security_upgrades ))"
+
+    check_int "$total_upgrades" || total_upgrades="-1"
+    check_int "$security_upgrades" || security_upgrades="-1"
+    check_int "$standard_upgrades" || standard_upgrades="-1"
+
     timestamp="$( date +%s )"
     reboot_required="$( [[ -f /run/reboot-required ]] && echo "1" || echo "0" )"
 
     cat <<EOF
+# HELP ${NAMESPACE}_upgrades_available Number of available system package upgrades
+# TYPE ${NAMESPACE}_upgrades_available gauge
+${NAMESPACE}_upgrades_available{type="standard"} ${standard_upgrades}
+
 # HELP ${NAMESPACE}_upgrades_pending System package pending updates
 # TYPE ${NAMESPACE}_upgrades_pending gauge
-${NAMESPACE}_upgrades_pending ${upgrades_pending}
+${NAMESPACE}_upgrades_pending ${total_upgrades}
 
 # HELP ${NAMESPACE}_security_upgrades_pending System package pending security updates
 # TYPE ${NAMESPACE}_security_upgrades_pending gauge
-${NAMESPACE}_security_upgrades_pending ${security_pending}
+${NAMESPACE}_security_upgrades_pending ${security_upgrades}
 
 # HELP ${NAMESPACE}_last_run_timestamp_seconds Last execution time in UNIX epoch
 # TYPE ${NAMESPACE}_last_run_timestamp_seconds gauge
