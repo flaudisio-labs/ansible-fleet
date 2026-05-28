@@ -3,9 +3,9 @@ hashibackup_enabled: true
 
 hashibackup_script_path: /usr/local/bin/hashibackup
 hashibackup_config_file: /etc/hashibackup.env
+hashibackup_data_dir: /var/opt/hashibackup
 hashibackup_log_dir: /var/log/hashibackup
 hashibackup_log_file: "{{ hashibackup_log_dir }}/hashibackup.log"
-hashibackup_data_dir: /var/opt/hashibackup
 
 hashibackup_products:
   - consul
@@ -21,6 +21,7 @@ hashibackup_keep_last: 30
 
 hashibackup_timer_name: hashibackup
 hashibackup_timer_state: "{{ hashibackup_enabled | ternary('started', 'stopped') }}"
+hashibackup_timer_log_to_file: false
 
 # Ref: https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Calendar%20Events
 # Simulate:
