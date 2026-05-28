@@ -2,7 +2,7 @@
 
 Playbooks for provisioning servers using Ansible.
 
-## Usage
+## Setup
 
 1. Install [mise-en-place](https://mise.jdx.dev/installing-mise.html).
 
@@ -26,14 +26,37 @@ Playbooks for provisioning servers using Ansible.
     mise run vault:password
     ```
 
-1. Configure any required SSH keys and run Ansible against hosts. Example:
+## Running Ansible
+
+1. If necessary, configure SSH keys:
 
     ```bash
-    export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/oci/production.pem
+    export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/oci/production
+    ```
 
+1. Use the `run` helper to enter a shell with Ansible enabled:
+
+    ```bash
+    ./run shell
+    ```
+
+1. Run Ansible:
+
+    ```bash
     ansible all -i inventories/oci/production/servers.ini -m ping
 
     ansible-playbook -i inventories/oci/production/servers.ini playbooks/oci/fleet.yml
+    ```
+
+1. (Alternative) You can also run Ansible using the helper as a "wrapper":
+
+    ```bash
+    # Defaults to 'ansible-playbook [args]'
+    ./run -i inventories/oci/production/servers.ini playbooks/oci/fleet.yml
+
+    # Ansible commands are supported as well
+    ./run ansible all -i inventories/oci/production/servers.ini -m ping
+    ./run ansible-vault edit inventories/oci/production/group_vars/all/vault.yml
     ```
 
 ## Cleanup
