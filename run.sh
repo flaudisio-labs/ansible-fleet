@@ -2,16 +2,25 @@
 
 set -eo pipefail
 
-CMD=( "$@" )
+function _run()
+{
+    echo "+ $*" >&2
+    exec "$@"
+}
 
-if [[ "$1" != ansible* ]] ; then
-    CMD=( ansible-playbook "$@" )
-fi
+function main()
+{
+    if [[ -z "$1" || "$1" == "shell" ]] ; then
+        _run mise exec -- "$SHELL"
+    fi
 
-if ! command -v ansible > /dev/null ; then
-    CMD=( mise exec -- "${CMD[@]}" )
-fi
+    local cmd=( "$@" )
 
-echo "+ ${CMD[*]}" >&2
+    [[ "$1" == ansible* ]] || cmd=( ansible-playbook "$@" )
 
-exec "${CMD[@]}"
+    command -v ansible &> /dev/null || cmd=( mise exec -- "${cmd[@]}" )
+
+    _run "${cmd[@]}"
+}
+
+main "$@"
