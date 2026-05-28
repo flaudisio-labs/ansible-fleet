@@ -18,7 +18,9 @@ function main()
 
     local cmd=( "$@" )
 
-    [[ "$1" != ansible* ]] && cmd=( ansible-playbook "$@" )
+    if [[ "$1" != ansible* ]] ; then
+        cmd=( ansible-playbook "$@" )
+    fi
 
     command -v ansible &> /dev/null || cmd=( mise exec -- "${cmd[@]}" )
 
