@@ -30,9 +30,6 @@ resticprofile_enable_schedules:
 
 consul_version: 2.0.0
 
-# TODO: migrate to new default directory
-consul_data_dir: /var/opt/consul
-
 consul_node_type: server
 consul_server_ui_enabled: true
 
@@ -57,9 +54,6 @@ nomad_version: 2.0.2
 
 nomad_region: sp1
 nomad_datacenter: dc1
-
-# TODO: migrate to new default directory
-nomad_data_dir: /var/opt/nomad
 
 nomad_enable_server: true
 nomad_enable_client: true
