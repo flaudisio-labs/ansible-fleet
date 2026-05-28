@@ -36,11 +36,6 @@ run = [
   "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
 
-[tasks.venv-activate]
-description = "Print the virtualenv activation command"
-run = "echo source '{{ vars.VENV_DIR }}/bin/activate'"
-quiet = true
-
 [tasks.release]
 description = "Update Git repositories, mirrors and upload artifacts"
 run = [

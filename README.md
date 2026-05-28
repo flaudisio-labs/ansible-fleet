@@ -18,12 +18,6 @@ Playbooks for provisioning servers using Ansible.
     mise run install
     ```
 
-1. Enable the virtualenv:
-
-    ```bash
-    eval $( mise run venv-activate )
-    ```
-
 1. Configure the Ansible Vault password:
 
     ```bash
@@ -37,9 +31,9 @@ Playbooks for provisioning servers using Ansible.
     ```bash
     export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/oci/production.pem
 
-    ansible all -i inventories/oci/production/fleet.ini -m ping
+    ansible all -i inventories/oci/production/servers.ini -m ping
 
-    ansible-playbook -i inventories/oci/production/fleet.ini playbooks/oci/fleet.yml
+    ansible-playbook -i inventories/oci/production/servers.ini playbooks/oci/fleet.yml
     ```
 
 ## Cleanup
