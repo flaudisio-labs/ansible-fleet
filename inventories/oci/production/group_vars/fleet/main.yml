@@ -28,7 +28,7 @@ resticprofile_enable_schedules:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 1.22.7
+consul_version: 2.0.0
 
 # TODO: migrate to new default directory
 consul_data_dir: /var/opt/consul
@@ -53,7 +53,7 @@ consul_gossip_key: "{{ vault_consul_gossip_key }}"
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.0
+nomad_version: 2.0.2
 
 nomad_region: sp1
 nomad_datacenter: dc1
