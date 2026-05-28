@@ -8,6 +8,8 @@
       tags: [base]
     - role: iptables
       tags: [iptables]
+    - role: utils
+      tags: [utils]
     - role: restic
       tags: [restic]
     - role: resticprofile
@@ -18,8 +20,6 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
-    - role: hashibackup
-      tags: [hashibackup]
     - role: ft-alloy
       tags: [monitoring, alloy]
       when: _enable_alloy | default(true)
