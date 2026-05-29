@@ -16,6 +16,7 @@ groups:
 
       - alert: NomadJobLost
         expr: nomad_nomad_job_summary_lost > 0
+        for: 2m
         labels:
           severity: warning
         annotations:
