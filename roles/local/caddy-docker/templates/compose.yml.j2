@@ -16,7 +16,7 @@ services:
     networks:
       - caddy
     extra_hosts:
-      - "docker-host.internal:{{ ansible_facts.default_ipv4.address }}"
+      - "docker-host.internal:{{ ansible_facts['default_ipv4']['address'] }}"
 
 networks:
   caddy:

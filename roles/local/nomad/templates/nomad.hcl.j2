@@ -10,7 +10,7 @@ data_dir = "{{ nomad_data_dir }}"
 
 disable_update_check = true
 
-{% if ansible_facts.distribution == "Alpine" %}
+{% if ansible_facts["distribution"] == "Alpine" %}
 # On Alpine, logging is handled by supervise-daemon so disable Syslog to avoid double logging.
 # Ref: https://git.alpinelinux.org/aports/tree/community/nomad/server.hcl?h=3.18-stable
 enable_syslog = false

@@ -1,7 +1,7 @@
 ---
 wg_portal_version: 2.2.3
 
-wg_portal_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
+wg_portal_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
 wg_portal_dl_url: https://github.com/h44z/wg-portal/releases/download/v{{ wg_portal_version }}/wg-portal_linux_{{ wg_portal_dl_arch }}
 

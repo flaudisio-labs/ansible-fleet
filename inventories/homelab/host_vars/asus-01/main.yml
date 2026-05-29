@@ -79,7 +79,7 @@ firewall_allowed_udp_ports:
   - "62880"  # TODO: site-to-site VPN tests
 
 firewall_additional_rules:
-  - iptables -t nat -A POSTROUTING -o {{ ansible_facts.default_ipv4.interface }} -j MASQUERADE
+  - iptables -t nat -A POSTROUTING -o {{ ansible_facts['default_ipv4']['interface'] }} -j MASQUERADE
 
 # ------------------------------------------------------------------------------
 # wireguard

@@ -1,7 +1,7 @@
 ---
 - name: Set variable for Alpine major version
   ansible.builtin.set_fact:
-    _base_alpine_major_version: "{{ ansible_facts.distribution_version.split('.')[:2] | join('.') }}"
+    _base_alpine_major_version: "{{ ansible_facts['distribution_version'].split('.')[:2] | join('.') }}"
 
 - name: Configure apk repository
   ansible.builtin.copy:

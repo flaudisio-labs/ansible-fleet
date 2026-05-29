@@ -11,7 +11,7 @@ vigil_port: 13980
 
 vigil_log_level: error
 
-vigil_workers: "{{ ansible_facts.processor_nproc }}"
+vigil_workers: "{{ ansible_facts['processor_nproc'] }}"
 
 vigil_manager_token: ChangeMe!123
 vigil_reporter_token: ChangeMe!123

@@ -1,7 +1,7 @@
 ---
 adguardhome_version: 0.107.76
 
-adguardhome_dl_arch: "{{ 'arm64' if ansible_facts.architecture == 'aarch64' else 'amd64' }}"
+adguardhome_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
 adguardhome_dl_url: >-
   https://github.com/AdguardTeam/AdGuardHome/releases/download/v{{ adguardhome_version }}/AdGuardHome_linux_{{ adguardhome_dl_arch }}.tar.gz

@@ -19,7 +19,7 @@ base_hostname: "{{ inventory_hostname }}"
 __rp_repo_root: "{{ lookup('ansible.builtin.pipe', 'git rev-parse --show-toplevel') }}"
 __rp_templates_dir: "{{ __rp_repo_root }}/config/resticprofile/templates"
 
-__rp_hostname: "{{ ansible_facts.hostname.split('.')[0] }}"
+__rp_hostname: "{{ ansible_facts['hostname'].split('.')[0] }}"
 
 __rp_backblaze_bucket: fcorp-backups-oracle
 __rp_backblaze_endpoint: s3.us-west-002.backblazeb2.com

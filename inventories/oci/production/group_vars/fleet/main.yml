@@ -53,7 +53,7 @@ consul_retry_join_hosts:
 
 # Avoid errors with multiple private IPs (e.g. when Docker is installed)
 consul_bind_addr: >-
-  {{ '{{' }} GetInterfaceIP \"{{ ansible_facts.default_ipv4.interface }}\" {{ '}}' }}
+  {{ '{{' }} GetInterfaceIP \"{{ ansible_facts['default_ipv4']['interface'] }}\" {{ '}}' }}
 
 consul_gossip_key: "{{ vault_consul_gossip_key }}"
 

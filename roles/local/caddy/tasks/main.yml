@@ -2,14 +2,14 @@
 - name: Gather package facts
   ansible.builtin.package_facts:
     manager: auto
-  when: ansible_facts.packages is not defined
+  when: ansible_facts['packages'] is not defined
   tags: caddy:install
 
 - name: Install package
   ansible.builtin.apt:
     deb: "{{ caddy_package_url }}"
     state: present
-  when: caddy_version not in ansible_facts.packages["caddy"] | default([]) | map(attribute="version")
+  when: caddy_version not in ansible_facts['packages']['caddy'] | default([]) | map(attribute='version')
   tags: caddy:install
 
 - name: Ensure log directory exists
