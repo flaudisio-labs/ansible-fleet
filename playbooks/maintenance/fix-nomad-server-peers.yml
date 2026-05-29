@@ -31,7 +31,7 @@
           [
             {
               "id": "{{ _nomad_node_id['content'] | b64decode }}",
-              "address": "{{ ansible_facts.default_ipv4.address }}:4647",
+              "address": "{{ ansible_facts['default_ipv4']['address'] }}:4647",
               "non_voter": false
             }
           ]
