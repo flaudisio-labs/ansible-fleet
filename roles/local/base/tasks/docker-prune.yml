@@ -7,11 +7,6 @@
     group: root
     mode: "0755"
 
-- name: Remove legacy docker-prune cron job
-  ansible.builtin.file:
-    path: /etc/cron.d/docker-prune
-    state: absent
-
 - name: Create systemd service and timer
   ansible.builtin.template:
     src: docker-prune/{{ item }}.j2

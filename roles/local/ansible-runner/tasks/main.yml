@@ -22,12 +22,6 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: ansible-runner:init
 
-- name: Ensure legacy cron job is absent
-  ansible.builtin.file:
-    path: /etc/cron.d/ansible-runner
-    state: absent
-  tags: ansible-runner:timer
-
 - name: Create systemd service and timer
   ansible.builtin.template:
     src: systemd/{{ item }}.j2

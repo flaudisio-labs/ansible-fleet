@@ -7,11 +7,6 @@
     group: root
     mode: "0755"
 
-- name: Ensure legacy file is absent
-  ansible.builtin.file:
-    path: /etc/systemd/resolved.conf.d/disabled-by-adguard-home.conf
-    state: absent
-
 - name: Create systemd-resolved config file
   ansible.builtin.copy:
     content: |

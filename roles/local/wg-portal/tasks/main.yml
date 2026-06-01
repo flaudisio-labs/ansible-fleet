@@ -41,12 +41,6 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: wg-portal:config
 
-- name: Ensure legacy environment file is absent
-  ansible.builtin.file:
-    path: /etc/wg-portal.env
-    state: absent
-  tags: wg-portal:config
-
 - name: Create service file
   ansible.builtin.template:
     src: systemd/wg-portal.service.j2
