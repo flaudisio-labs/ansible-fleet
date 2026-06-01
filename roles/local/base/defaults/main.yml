@@ -38,6 +38,7 @@ base_apt_packages:
 base_apt_extra_packages: []
 
 base_apt_remove_packages:
+  - command-not-found
   - motd-news-config
 
 base_apt_remove_extra_packages: []

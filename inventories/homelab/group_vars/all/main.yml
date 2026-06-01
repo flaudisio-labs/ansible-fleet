@@ -22,9 +22,6 @@ ansible_become: true
 
 base_hostname: "{{ inventory_hostname }}"
 
-base_apt_remove_extra_packages:
-  - command-not-found
-
 # ------------------------------------------------------------------------------
 # resticprofile
 # ------------------------------------------------------------------------------
