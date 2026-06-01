@@ -1,9 +1,7 @@
 ---
 - name: Include systemd-resolved tasks
   ansible.builtin.import_tasks: disable-systemd-resolved.yml
-  when:
-    - ansible_facts["service_mgr"] == "systemd"
-    - adguardhome_disable_systemd_resolved | bool
+  when: adguardhome_disable_systemd_resolved | bool
 
 - name: Check if version {{ adguardhome_version }} is installed
   ansible.builtin.shell: >
