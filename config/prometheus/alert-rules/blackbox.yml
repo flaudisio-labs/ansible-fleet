@@ -11,17 +11,17 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Probe failed for {{ $labels.instance }}
+          summary: Probe failed
           description: |
             {{ $labels.module | toUpper }} probes are failing for target {{ $labels.instance }}
 
-      - alert: BlackboxHTTPProbeFailure
+      - alert: BlackboxHTTPStatusError
         expr: probe_http_status_code <= 199 OR probe_http_status_code >= 400
         for: 5m
         labels:
           severity: critical
         annotations:
-          summary: HTTP status error for {{ $labels.instance }}
+          summary: HTTP status error
           description: |
             HTTP requests to {{ $labels.instance }} returned status code {{ $value }}
 
@@ -31,35 +31,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Slow probes for {{ $labels.instance }}
+          summary: Slow probes
           description: |
             {{ $labels.module | toUpper }} probes are tooking more than 1s to complete for target {{ $labels.instance }}.
-
-            - Current average duration: {{ $value | humanizeDuration }}
-            - Threshold: 1s
-
-      - alert: BlackboxSlowProbeICMP
-        expr: avg_over_time(probe_icmp_duration_seconds[1m]) > 1
-        for: 10m
-        labels:
-          severity: warning
-        annotations:
-          summary: Slow ICMP probes for {{ $labels.instance }}
-          description: |
-            ICMP probes are tooking more than 1s to complete for target {{ $labels.instance }}
-
-            - Current average duration: {{ $value | humanizeDuration }}
-            - Threshold: 1s
-
-      - alert: BlackboxSlowProbeHTTP
-        expr: avg_over_time(probe_http_duration_seconds[1m]) > 1
-        for: 10m
-        labels:
-          severity: warning
-        annotations:
-          summary: Slow HTTP probes for {{ $labels.instance }}
-          description: |
-            HTTP probes are tooking more than 1s to complete for target {{ $labels.instance }}
 
             - Current average duration: {{ $value | humanizeDuration }}
             - Threshold: 1s
@@ -70,7 +44,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: SSL certificate expiring soon for {{ $labels.instance }}
+          summary: SSL certificate expiring soon
           description: |
             The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
 
@@ -80,7 +54,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: SSL certificate expiring VERY soon for {{ $labels.instance }}
+          summary: SSL certificate expiring VERY soon
           description: |
             The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
 
@@ -93,6 +67,6 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SSL certificate expired for {{ $labels.instance }}
+          summary: SSL certificate expired
           description: |
             The SSL certificate of {{ $labels.instance }} has expired.
