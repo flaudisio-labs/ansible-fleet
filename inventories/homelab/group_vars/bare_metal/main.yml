@@ -9,3 +9,6 @@ base_apt_extra_packages:
   - iptraf-ng
   - lm-sensors
   - tree
+
+base_sudo_users:
+  - ubuntu

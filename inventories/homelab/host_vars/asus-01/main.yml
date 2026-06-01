@@ -3,9 +3,6 @@
 # base
 # ------------------------------------------------------------------------------
 
-base_sudo_users:
-  - ubuntu
-
 base_configure_logind: true
 
 base_logind_parameters:
