@@ -22,15 +22,28 @@ base_bashrc_system_config: |
 base_bashrc_user_prune_regexp: "^(HISTCONTROL|HISTSIZE|HISTFILESIZE|HISTTIMEFORMAT)"
 
 base_apt_packages:
+  - bash-completion
+  - bsdextrautils
   - bzip2
   - cron
+  - ethtool
   - file
   - git
   - htop
+  - iputils-ping
+  - iputils-tracepath
+  - jq
   - logrotate
+  - lshw
+  - lsof
   - make
+  - mtr-tiny
+  - netcat-openbsd
+  - psmisc
   - rsync
   - rsyslog
+  - time
+  - tmux
   - unzip
   - vim
   - zip
