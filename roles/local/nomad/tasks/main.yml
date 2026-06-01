@@ -1,8 +1,9 @@
 ---
 - name: Check if Nomad {{ nomad_version }} is installed
-  ansible.builtin.shell: nomad version || true
+  ansible.builtin.command: nomad version
   register: _check_version
   changed_when: false
+  failed_when: false
   tags: nomad:install
 
 - name: Install binary

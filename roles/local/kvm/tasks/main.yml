@@ -1,9 +1,10 @@
 ---
 - name: Check if processor supports virtualization
-  ansible.builtin.shell: >
-    grep -E --count '(vmx|svm)' /proc/cpuinfo || true
-  changed_when: false
+  ansible.builtin.command: >
+    grep -E --count '(vmx|svm)' /proc/cpuinfo
   register: _check_cpuinfo
+  changed_when: false
+  failed_when: false
   tags: kvm:install
 
 - name: Fail if processor does not support virtualization

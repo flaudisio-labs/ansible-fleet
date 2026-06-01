@@ -14,15 +14,16 @@
   tags: wireguard:config
 
 - name: Check if configuration is managed by WG Portal
-  ansible.builtin.shell: >
-    grep -q -- '-WGP-' '{{ wireguard_config_file }}' ; echo $?
+  ansible.builtin.command: >
+    grep -q -- '-WGP-' '{{ wireguard_config_file }}'
   changed_when: false
+  failed_when: _wg_config_grep.rc >= 2
   register: _wg_config_grep
   tags: wireguard:config
 
 - name: Determine if the configuration file should be managed
   ansible.builtin.set_fact:
-    _wg_manage_config: "{{ (not _wg_config_check.stat.exists) or (_wg_config_grep.stdout == '1') }}"
+    _wg_manage_config: "{{ (not _wg_config_check.stat.exists) or (_wg_config_grep.rc == 1) }}"
   tags: wireguard:config
 
 - name: Run configuration tasks
