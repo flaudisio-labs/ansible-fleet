@@ -1,9 +1,15 @@
 ---
+- name: Populate service facts
+  ansible.builtin.service_facts:
+  listen: base - restart cron
+  when: ansible_facts['services'] is not defined
+
 - name: Restart cron
   ansible.builtin.service:
     name: cron
     state: restarted
   listen: base - restart cron
+  when: "'cron.service' in ansible_facts['services']"
 
 - name: Restart systemd-logind
   ansible.builtin.service:
