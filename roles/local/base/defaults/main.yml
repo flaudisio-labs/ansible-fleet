@@ -55,23 +55,6 @@ base_apt_remove_packages:
 
 base_apt_remove_extra_packages: []
 
-base_apk_packages:
-  - bash
-  - bash-completion
-  - bzip2
-  - coreutils
-  - gcompat
-  - git
-  - grep
-  - htop
-  - jq
-  - sed
-  - sudo
-  - tar
-  - tzdata
-  - vim
-  - zip
-
 # base_apt_pin_versions:
 #   - package: alloy
 #     version: 1.16.1

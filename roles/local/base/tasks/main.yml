@@ -16,22 +16,14 @@
 
 - name: Include bashrc tasks
   ansible.builtin.import_tasks: bashrc.yml
-  when: ansible_facts["distribution"] != "Alpine"
   tags: base:bashrc
 
-- name: Include tasks for Alpine packages
-  ansible.builtin.import_tasks: packages-Alpine.yml
-  when: ansible_facts["distribution"] == "Alpine"
-  tags: base:packages
-
-- name: Include tasks for Ubuntu packages
-  ansible.builtin.import_tasks: packages-Ubuntu.yml
-  when: ansible_facts["distribution"] == "Ubuntu"
+- name: Include package tasks
+  ansible.builtin.import_tasks: packages.yml
   tags: base:packages
 
 - name: Include APT auto-update tasks
   ansible.builtin.import_tasks: apt-auto-updates.yml
-  when: ansible_facts["pkg_mgr"] == "apt"
   tags: base:apt-auto-updates
 
 - name: Configure sudoers
@@ -53,13 +45,9 @@
     state: present
   notify: base - restart systemd-logind
   loop: "{{ base_logind_parameters }}"
-  when:
-    - ansible_facts["service_mgr"] == "systemd"
-    - base_configure_logind | bool
+  when: base_configure_logind | bool
   tags: base:logind
 
 - name: Include docker-prune tasks
   ansible.builtin.import_tasks: docker-prune.yml
-  # TODO: add support to Alpine
-  when: ansible_facts["distribution"] != "Alpine"
   tags: base:docker-prune
