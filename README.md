@@ -43,20 +43,20 @@ Playbooks for provisioning servers using Ansible.
 1. Run Ansible:
 
     ```bash
-    ansible all -i inventories/oci/production/servers.ini -m ping
+    ansible all -i inventories/oci/servers.ini -m ping
 
-    ansible-playbook -i inventories/oci/production/servers.ini playbooks/oci/fleet.yml
+    ansible-playbook -i inventories/oci/servers.ini playbooks/oci/fleet.yml
     ```
 
 1. (Alternative) You can also run Ansible using the helper as a "wrapper":
 
     ```bash
     # Defaults to 'ansible-playbook [args]'
-    ./run -i inventories/oci/production/servers.ini playbooks/oci/fleet.yml
+    ./run -i inventories/oci/servers.ini playbooks/oci/fleet.yml
 
     # Ansible commands are supported as well
-    ./run ansible all -i inventories/oci/production/servers.ini -m ping
-    ./run ansible-vault edit inventories/oci/production/group_vars/all/vault.yml
+    ./run ansible all -i inventories/oci/servers.ini -m ping
+    ./run ansible-vault edit inventories/oci/group_vars/all/vault.yml
     ```
 
 ## Cleanup
