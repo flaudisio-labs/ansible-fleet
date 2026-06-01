@@ -15,8 +15,7 @@
 
   tasks:
     - name: Show instructions
-      local_action:
-        module: ansible.builtin.debug
+      ansible.builtin.debug:
         msg: |
           ATTENTION: rebooting nodes
 
@@ -26,6 +25,7 @@
           If it fails, you probably lost connection to the host.
       when: confirm_run | bool
       run_once: true
+      delegate_to: localhost
 
     - name: Reboot node
       ansible.builtin.reboot:
