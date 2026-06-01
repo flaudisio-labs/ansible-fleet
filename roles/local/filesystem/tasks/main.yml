@@ -58,8 +58,8 @@
 - name: Fetch device UUID
   ansible.builtin.command: >
     blkid -s UUID -o value '{{ filesystem_partition }}'
-  changed_when: false
   register: _blkid_cmd
+  changed_when: false
   tags: filesystem:mount
 
 - name: Mount partition
