@@ -73,7 +73,7 @@ nomad_use_consul: true
 
 nomad_bootstrap_expect: 3
 
-nomad_server_job_gc_threshold: 12h
+nomad_server_job_gc_threshold: 14h
 
 nomad_plugin_docker_allow_privileged: true
 
