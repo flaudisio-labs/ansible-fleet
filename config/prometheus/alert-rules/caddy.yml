@@ -6,12 +6,12 @@ groups:
   - name: Caddy
     rules:
       - alert: CaddyIsDown
-        expr: up{job="caddy"} == 0
+        expr: up{job=~"^caddy.*"} == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: Is down
+          summary: Caddy is down
           description: |
             Caddy has been down for more than 1 minute on instance {{ $labels.instance }}.
 
@@ -21,7 +21,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Upstream is down
+          summary: Caddy upstream is down
           description: |
             Caddy reverse proxy upstream {{ $labels.upstream }} is unhealthy for more than 1 minute.
 
