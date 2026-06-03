@@ -423,5 +423,4 @@ ft_alloy_custom_scrapes:
     target: "{{ wg_portal_statistics_listening_address }}"
     scrape_interval: 30s
     scrape_timeout: 5s
-    job_name: wireguard-portal
     instance: "{{ inventory_hostname }}"
