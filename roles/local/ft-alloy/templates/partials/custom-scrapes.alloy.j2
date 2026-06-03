@@ -28,5 +28,12 @@ prometheus.relabel "{{ component_name }}" {
     replacement  = "{{ config.instance }}"
   }
   {% endif %}
+
+  {% for key, value in (config.labels | default({})).items() %}
+  rule {
+    target_label = "{{ key }}"
+    replacement  = "{{ value }}"
+  }
+  {% endfor %}
 }
 {% endfor %}
