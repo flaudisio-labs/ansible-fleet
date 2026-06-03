@@ -89,31 +89,38 @@ firewall_additional_rules:
 # utils
 # ------------------------------------------------------------------------------
 
+__nfs_base_dir: /srv/nfs
+__infra_api_base_dir: /var/opt/infra-api
+
 utils_create_folders:
-  - path: "{{ filesystem_mountpoint }}/acme-oci/workspace"
+  - path: "{{ __nfs_base_dir }}/acme-oci/workspace"
     owner: "800"
     group: "800"
     mode: "0700"
   - path: "{{ filesystem_mountpoint }}/downloads"
     owner: "1000"
     group: "1000"
-  - path: "{{ filesystem_mountpoint }}/hashibackup"
+  - path: "{{ __nfs_base_dir }}/hashibackup"
     owner: "555"
     group: "555"
     mode: "0700"
-  - "{{ filesystem_mountpoint }}/infra-api/v1"
-  - path: "{{ filesystem_mountpoint }}/n8n/n8n-data"
+  - "{{ __infra_api_base_dir }}/v1"
+  - path: "{{ __nfs_base_dir }}/n8n/n8n-data"
     owner: "1000"
     group: "1000"
     mode: "0700"
-  - path: "{{ filesystem_mountpoint }}/n8n/pg-backups"
+  - path: "{{ __nfs_base_dir }}/n8n/pg-backups"
     owner: "1000"
     group: "1000"
     mode: "0700"
-  - path: "{{ filesystem_mountpoint }}/semaphore-exporter"
+  - path: "{{ filesystem_mountpoint }}/restic-server"
+    owner: "1000"
+    group: "1000"
+    mode: "0700"
+  - path: "{{ __nfs_base_dir }}/semaphore-exporter"
     owner: "593"
     group: "593"
-  - path: "{{ filesystem_mountpoint }}/syncthing"
+  - path: "{{ __nfs_base_dir }}/syncthing"
     owner: "1500"
     group: "1500"
 
@@ -122,13 +129,13 @@ utils_create_folders:
 # ------------------------------------------------------------------------------
 
 nfs_exports:
-  - "{{ filesystem_mountpoint }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ filesystem_mountpoint }}/restic-server 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ filesystem_mountpoint }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
 
 # ------------------------------------------------------------------------------
 # adguardhome
@@ -222,7 +229,7 @@ km2_rules:
 km2_libvirt_hook_enabled: true
 km2_libvirt_hook_dns_domain: vm.home.flaudisio.cloud
 
-km2_json_out: "{{ filesystem_mountpoint }}/infra-api/v1/instances.json"
+km2_json_out: "{{ __infra_api_base_dir }}/v1/instances.json"
 
 # ------------------------------------------------------------------------------
 # caddy
@@ -265,7 +272,7 @@ caddy_config: |
 
   # Infrastructure API
   http://infra-api.home.flaudisio.cloud {
-    root * {{ filesystem_mountpoint }}/infra-api
+    root * {{ __infra_api_base_dir }}
     file_server browse
 
     header Content-Type  application/json
@@ -393,11 +400,11 @@ awscli_version: 2.34.34
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
-  - "{{ filesystem_mountpoint }}/acme-oci/workspace"
-  - "{{ filesystem_mountpoint }}/hashibackup"
-  - "{{ filesystem_mountpoint }}/n8n/n8n-data"
-  - "{{ filesystem_mountpoint }}/n8n/pg-backups"
-  - "{{ filesystem_mountpoint }}/syncthing/config"
+  - "{{ __nfs_base_dir }}/acme-oci/workspace"
+  - "{{ __nfs_base_dir }}/hashibackup"
+  - "{{ __nfs_base_dir }}/n8n/n8n-data"
+  - "{{ __nfs_base_dir }}/n8n/pg-backups"
+  - "{{ __nfs_base_dir }}/syncthing/config"
 
 # ------------------------------------------------------------------------------
 # alloy
