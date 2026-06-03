@@ -1,0 +1,32 @@
+---
+# Ref: https://github.com/vremenar/semaphore-prometheus-exporter/#exposed-metrics
+groups:
+  - name: Semaphore
+    rules:
+      - alert: SemaphoreTaskStarting
+        expr: semaphore_task_info{status="starting"} > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Semaphore task is not starting
+          description: |
+            Semaphore task {{ $labels.task_id }} is in 'starting' status for more than 2 minutes on instance '{{ $labels.instance }}'.
+
+            Task message: {{ or $labels.message "(Undefined)" }}
+
+            URL: {{ $labels.base_url }}/project/{{ $labels.project_id }}/templates/{{ $labels.template_id }}/tasks?t={{ $labels.task_id }}
+
+      - alert: SemaphoreTaskWaiting
+        expr: semaphore_task_info{status="waiting"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Semaphore task waiting for too long
+          description: |
+            Semaphore task {{ $labels.task_id }} is in 'waiting' status for more than 2 minutes on instance '{{ $labels.instance }}'.
+
+            Task message: {{ or $labels.message "(Undefined)" }}
+
+            URL: {{ $labels.base_url }}/project/{{ $labels.project_id }}/templates/{{ $labels.template_id }}/tasks?t={{ $labels.task_id }}
