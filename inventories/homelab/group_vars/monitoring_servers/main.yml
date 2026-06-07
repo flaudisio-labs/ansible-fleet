@@ -35,7 +35,7 @@ loki_limits_config:
 # alertmanager
 # ------------------------------------------------------------------------------
 
-alertmanager_version: 0.32.1
+alertmanager_version: 0.32.2
 
 alertmanager_config_flags_extra:
   data.retention: 120h
