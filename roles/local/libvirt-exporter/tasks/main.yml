@@ -21,7 +21,7 @@
     group: root
     mode: "0755"
   when:
-    - ("version " ~ libvirt_exporter_version ~ " ") not in _check_version.stdout
+    - ("version " ~ libvirt_exporter_version ~ " ") not in _check_version.stderr
   notify: libvirt-exporter - restart service
 
 - name: Create service file
