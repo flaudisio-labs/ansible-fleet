@@ -47,7 +47,7 @@ ft_alloy_blackbox_targets:
     address: https://gotify.flaudisio.com
     module: http_2xx
   - name: pwpush
-    address: https://pwpush.flaudisio.com
+    address: https://pwpush.flaudisio.com/up
     module: http_2xx
   - name: sync
     address: https://sync.flaudisio.com/rest/noauth/health
