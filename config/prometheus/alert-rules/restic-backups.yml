@@ -5,36 +5,29 @@ groups:
   - name: ResticBackups
     rules:
       - alert: ResticBackupFailed
-        expr: resticprofile_backup_status == 2
+        expr: resticprofile_backup_status == 0
         labels:
-          severity: critical
+          severity: warning
         annotations:
-          summary: Restic backup failed
+          summary: restic backup failed
           description: |
-            restic backup failed host {{ $labels.instance }} reported warning state.
-
-            Profile: {{ $labels.profile }}
+            Backup of profile '{{ $labels.profile }}' failed on host '{{ $labels.instance }}'
 
       - alert: ResticBackupWarning
         expr: resticprofile_backup_status == 1
         labels:
           severity: warning
         annotations:
-          summary: Restic backup warning
+          summary: restic backup warning
           description: |
-            restic backup from host {{ $labels.instance }} reported 'warning' status.
-
-            Profile: {{ $labels.profile }}
+            Backup of profile '{{ $labels.profile }}' returned 'warning' status on host '{{ $labels.instance }}'
 
       - alert: ResticBackupsMissing
         expr: (time() - resticprofile_backup_time_seconds) / 3600 > 3
         labels:
           severity: warning
         annotations:
-          summary: Node is not running backups
+          summary: restic backups not running
           description: |
-            Host {{ $labels.instance }} has not run restic backups in the last 3 hours.
-
-            Last run: {{ $value }} hours ago.
-
-            Profile: {{ $labels.profile }}
+            Profile '{{ $labels.profile }}' on host '{{ $labels.instance }}' has not run any backups in the last 3 hours.
+            The last run was {{ $value }} hours ago.
