@@ -1,0 +1,40 @@
+---
+# Refs:
+# - https://creativeprojects.github.io/resticprofile/monitoring/prometheus/index.html
+groups:
+  - name: ResticBackups
+    rules:
+      - alert: ResticBackupFailed
+        expr: resticprofile_backup_status == 2
+        labels:
+          severity: critical
+        annotations:
+          summary: Restic backup failed
+          description: |
+            restic backup failed host {{ $labels.instance }} reported warning state.
+
+            Profile: {{ $labels.profile }}
+
+      - alert: ResticBackupWarning
+        expr: resticprofile_backup_status == 1
+        labels:
+          severity: warning
+        annotations:
+          summary: Restic backup warning
+          description: |
+            restic backup from host {{ $labels.instance }} reported 'warning' status.
+
+            Profile: {{ $labels.profile }}
+
+      - alert: ResticBackupsMissing
+        expr: (time() - resticprofile_backup_time_seconds) / 3600 > 3
+        labels:
+          severity: warning
+        annotations:
+          summary: Node is not running backups
+          description: |
+            Host {{ $labels.instance }} has not run restic backups in the last 3 hours.
+
+            Last run: {{ $value }} hours ago.
+
+            Profile: {{ $labels.profile }}
