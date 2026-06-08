@@ -6,5 +6,5 @@ filesystem_force_create_partition: false
 
 filesystem_mountpoint: ""  # /mnt
 filesystem_owner: root
-filesystem_group: root
+filesystem_group: "{{ filesystem_owner }}"
 filesystem_mode: "0755"

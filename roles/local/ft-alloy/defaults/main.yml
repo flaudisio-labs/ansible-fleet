@@ -113,7 +113,7 @@ ft_alloy_loki_scrape_timeout: 5s
 ft_alloy_node_exporter_enable_textfile: true
 ft_alloy_node_exporter_textfile_directory_path: /var/opt/node-exporter/textfile-collector
 ft_alloy_node_exporter_textfile_directory_owner: root
-ft_alloy_node_exporter_textfile_directory_group: root
+ft_alloy_node_exporter_textfile_directory_group: "{{ ft_alloy_node_exporter_textfile_directory_owner }}"
 ft_alloy_node_exporter_textfile_directory_mode: "0755"
 
 # nomad

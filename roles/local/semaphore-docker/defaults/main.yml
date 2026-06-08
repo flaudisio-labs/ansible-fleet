@@ -8,7 +8,7 @@ semaphore_server_image_tag: 2.17.38
 semaphore_install_name: semaphore
 semaphore_install_dir: /opt/{{ semaphore_install_name }}
 semaphore_install_owner: root
-semaphore_install_group: root
+semaphore_install_group: "{{ semaphore_install_owner }}"
 semaphore_volume_base_dir: /var/opt/{{ semaphore_install_name }}
 
 semaphore_port: 3000
