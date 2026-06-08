@@ -33,6 +33,9 @@ resticprofile_config_templates:
   - "{{ __rp_templates_dir }}/excludes.txt.j2"
   - "{{ __rp_templates_dir }}/profiles.yaml.j2"
 
+# Metrics
+__rp_prometheus_save_to_file: "{{ ft_alloy_node_exporter_textfile_directory_path }}/resticprofile.{{ '{{ .Profile.Name }}' }}.prom"
+
 # ------------------------------------------------------------------------------
 # docker
 # ------------------------------------------------------------------------------
