@@ -1,5 +1,5 @@
 ---
-- name: Cleanup Semaphore temporary directories
+- name: Cleanup Semaphore cache
   hosts: all
   gather_facts: false
 
@@ -11,7 +11,7 @@
     rm_args: -rf
 
   tasks:
-    - name: Remove directories
+    - name: Remove cache directories
       ansible.builtin.shell: |
         echo "+ ls -lhd -- {{ rm_path }}"
         ls -lhd -- {{ rm_path }} || true
