@@ -10,10 +10,10 @@ global:
   restic-lock-retry-after: 1m
   restic-stale-lock-age: 12h
   schedule-defaults:
-    ignore-on-battery-less-than: 30
-    permission: system
     after-network-online: true
+    ignore-on-battery-less-than: 30
     lock-wait: 15m
+    permission: system
 
 .base:
   lock: /tmp/resticprofile.{{ '{{ .Profile.Name }}' }}.lock
