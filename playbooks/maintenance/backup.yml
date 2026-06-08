@@ -9,10 +9,11 @@
 
   tasks:
     - name: Check if resticprofile is available
-      ansible.builtin.shell: >
-        resticprofile version || true
+      ansible.builtin.command: >
+        resticprofile version
       register: _check_cmd
       changed_when: false
+      failed_when: false
 
     - name: Run backup
       ansible.builtin.command: >
