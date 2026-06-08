@@ -1,5 +1,6 @@
 ---
-# Ref: https://github.com/vremenar/semaphore-prometheus-exporter/#exposed-metrics
+# Refs:
+# - https://github.com/vremenar/semaphore-prometheus-exporter/#exposed-metrics
 groups:
   - name: Semaphore
     rules:
