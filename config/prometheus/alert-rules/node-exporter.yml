@@ -4,36 +4,6 @@
 groups:
   - name: NodeExporter
     rules:
-      - alert: HostPackageUpgradesPending
-        expr: min_over_time(pkg_upgrades_available{type="standard"}[5d]) > 0
-        for: 0m
-        labels:
-          severity: warning
-        annotations:
-          summary: Node has pending package upgrades
-          description: |
-            Host {{ $labels.instance }} has package upgrades pending for more than 5 days.
-
-      - alert: HostSecurityUpgradesPending
-        expr: min_over_time(pkg_upgrades_available{type="security"}[3d]) > 0
-        for: 0m
-        labels:
-          severity: warning
-        annotations:
-          summary: Node has pending security upgrades
-          description: |
-            Host {{ $labels.instance }} has security upgrades pending for more than 3 days.
-
-      - alert: HostRebootRequired
-        expr: min_over_time(pkg_reboot_required[7d]) > 0
-        for: 0m
-        labels:
-          severity: warning
-        annotations:
-          summary: Node reboot required
-          description: |
-            Host {{ $labels.instance }} must be rebooted to apply package upgrades.
-
       - alert: HostRebooted
         # The query compares the current boot time with the state 10 minutes ago to ensure the alert fires correctly
         expr: |
