@@ -42,6 +42,11 @@ global:
       headers:
         - name: Content-Type
           value: application/json
+    {% if __rp_prometheus_node_exporter_textfile_dir | default("") != "" %}
+    # TODO: generate stats after success?
+    # run-after:
+    #   - resticprofile-stats {{ '{{ .Profile.Name }}' }} {{ __rp_prometheus_node_exporter_textfile_dir }}/resticprofile-stats.{{ '{{ .Profile.Name }}' }}.prom
+    {% endif %}
   forget: &forget
     # Behavior
     # compact: true
