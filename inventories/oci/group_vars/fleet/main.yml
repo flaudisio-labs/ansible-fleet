@@ -31,9 +31,6 @@ __rp_extra_backup_dirs:
   - "{{ nomad_data_dir }}/server/keystore"
   - /var/opt/hashibackup
 
-resticprofile_enable_schedules:
-  - default
-
 # ------------------------------------------------------------------------------
 # consul
 # ------------------------------------------------------------------------------
