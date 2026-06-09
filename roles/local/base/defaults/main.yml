@@ -4,7 +4,7 @@ base_hostname: ""
 # base_hosts_config: |
 #   10.0.0.1   foo.example.com
 #   10.0.2.20  another.example.com  another
-base_hosts_config: "# No default configuration"
+base_hosts_config: ""
 
 # base_hosts_file_remove:
 #   - ^192\.168

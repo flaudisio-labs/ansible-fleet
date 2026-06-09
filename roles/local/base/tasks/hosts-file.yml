@@ -1,10 +1,10 @@
 ---
-- name: Add the defined configuration to /etc/hosts
+- name: Configure /etc/hosts
   ansible.builtin.blockinfile:
     path: /etc/hosts
     marker: "### {mark} Ansible - baseline - hosts-file ###"
     block: "{{ base_hosts_config }}"
-    state: present
+    state: "{{ (base_hosts_config != '') | ternary('present', 'absent') }}"
 
 - name: Remove defined lines from /etc/hosts
   ansible.builtin.lineinfile:
