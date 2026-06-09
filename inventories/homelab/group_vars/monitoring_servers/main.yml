@@ -5,6 +5,8 @@
 
 # Ensure consistency of explicit package versions
 base_apt_pin_versions:
+  - package: alloy
+    version: "{{ ft_alloy_alloy_version }}*"
   - package: grafana
     version: "{{ grafana_version }}"
   - package: loki
