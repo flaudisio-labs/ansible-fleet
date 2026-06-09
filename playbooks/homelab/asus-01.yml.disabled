@@ -9,23 +9,3 @@
       tags: [netplan]
     - role: filesystem
       tags: [filesystem]
-    - role: geerlingguy.firewall
-      tags: [firewall]
-    - role: wireguard
-      tags: [wireguard]
-    - role: wg-portal
-      tags: [wg-portal]
-    - role: restic
-      tags: [restic]
-    - role: wrestic
-      tags: [wrestic]
-    - role: resticprofile
-      tags: [resticprofile]
-    - role: utils
-      tags: [utils]
-    - role: geerlingguy.nfs
-      tags: [nfs]
-    - role: kvm
-      tags: [kvm]
-    - role: caddy
-      tags: [caddy]
