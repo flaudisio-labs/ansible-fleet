@@ -49,7 +49,7 @@ resticprofile_enable_schedules:
   - default
 
 # Metrics
-__rp_prometheus_save_to_file: "{{ ft_alloy_node_exporter_textfile_directory_path }}/resticprofile.{{ '{{ .Profile.Name }}' }}.prom"
+__rp_prometheus_node_exporter_textfile_dir: "{{ ft_alloy_node_exporter_textfile_directory_path }}"
 
 # ------------------------------------------------------------------------------
 # docker

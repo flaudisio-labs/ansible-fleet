@@ -64,8 +64,8 @@ global:
 
 default:
   inherit: backblaze
-  {% if __rp_prometheus_save_to_file | default("") != "" %}
-  prometheus-save-to-file: {{ __rp_prometheus_save_to_file }}
+  {% if __rp_prometheus_node_exporter_textfile_dir | default("") != "" %}
+  prometheus-save-to-file: {{ __rp_prometheus_node_exporter_textfile_dir }}/resticprofile.{{ '{{ .Profile.Name }}' }}.prom
   {% endif %}
 
 backblaze:
@@ -78,7 +78,7 @@ backblaze:
     {% endif %}
     # Tip: systemd-analyze calendar --iterations 3 '<schedule>'
     schedule: "*:30"
-    {% if (__rp_prometheus_save_to_file | default("") != "") and (__rp_backup_extended_status | default(false) | bool) %}
+    {% if (__rp_prometheus_node_exporter_textfile_dir | default("") != "") and (__rp_backup_extended_status | default(false) | bool) %}
     extended-status: true
     {% endif %}
   forget:
