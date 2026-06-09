@@ -3,15 +3,18 @@
   ansible.builtin.hostname:
     name: "{{ base_hostname.split('.')[0] }}"
 
+- name: Remove legacy blocks from /etc/hosts
+  ansible.builtin.blockinfile:
+    path: /etc/hosts
+    marker: "{{ item }}"
+    state: absent
+  loop:
+    - "### {mark} Managed by Ansible ###"
+    - "### {mark} Ansible - baseline - hostname ###"
+
 - name: Ensure conflicting config is absent in /etc/hosts
   ansible.builtin.lineinfile:
     path: /etc/hosts
-    regexp: ^127.0.1.1\t.*
-    state: absent
-
-- name: Set hostname in /etc/hosts
-  ansible.builtin.blockinfile:
-    path: /etc/hosts
-    marker: "### {mark} Ansible - baseline - hostname ###"
-    block: 127.0.1.1 {{ [base_hostname, base_hostname.split('.')[0]] | unique | join(" ") }}
+    regexp: ^127\.0\.1\.1.*
+    line: 127.0.1.1 {{ [base_hostname, base_hostname.split('.')[0]] | unique | join(" ") }}
     state: present
