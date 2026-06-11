@@ -1,7 +1,7 @@
 [tools]
 consul = "1.22"
 doppler = "3"
-python = "3.13"
+python = "3.13.13"
 shellcheck = "0.11"
 uv = "latest"
 
