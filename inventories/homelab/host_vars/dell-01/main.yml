@@ -164,17 +164,18 @@ wg_portal_statistics_listening_address: 127.0.0.1:8787
 # kvm
 # ------------------------------------------------------------------------------
 
-# NOTE: the default network has been MANUALLY disabled in the host to avoid
-# conflicts with AdGuardHome.
-# Command: `virsh net-autostart --disable --network default`
-# TODO: implement in the Ansible role.
-
 kvm_install_server_packages: true
 kvm_install_virt_manager: false
 kvm_install_client_utilities: false
 
 kvm_users:
   - ubuntu
+
+kvm_libvirt_manage_networks: true
+
+# Disable default libvirt network to avoid dnsmasq conflicts with AdGuard
+kvm_libvirt_disable_networks:
+  - default
 
 # ------------------------------------------------------------------------------
 # km2
