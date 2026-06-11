@@ -17,14 +17,14 @@
       tags: [utils]
     - role: geerlingguy.nfs
       tags: [nfs]
-    - role: adguardhome
-      tags: [adguardhome]
     - role: wg-portal
       tags: [wg-portal]
     - role: kvm
       tags: [kvm]
     - role: km2
       tags: [km2]
+    - role: adguardhome
+      tags: [adguardhome]
     - role: caddy
       tags: [caddy]
     - role: aws-cli
