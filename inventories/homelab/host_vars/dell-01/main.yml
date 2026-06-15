@@ -426,6 +426,12 @@ ft_alloy_templates:
   - custom-scrapes
 
 ft_alloy_custom_scrapes:
+  # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
+  - name: smartctl
+    target: "{{ smartctl_exporter_web_listen_address }}"
+    scrape_interval: 70s
+    scrape_timeout: 5s
+    instance: "{{ inventory_hostname }}"
   # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
   - name: wireguard-portal
     target: "{{ wg_portal_statistics_listening_address }}"

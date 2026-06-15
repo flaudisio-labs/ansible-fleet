@@ -35,5 +35,7 @@
       tags: [resticprofile]
     - role: libvirt-exporter
       tags: [monitoring, libvirt-exporter]
+    - role: smartctl-exporter
+      tags: [monitoring, smartctl-exporter]
     - role: ft-alloy
       tags: [monitoring, alloy]
