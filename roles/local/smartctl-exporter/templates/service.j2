@@ -1,0 +1,29 @@
+# {{ ansible_managed }}
+# Ref: https://github.com/prometheus-community/smartctl_exporter/blob/master/systemd/smartctl_exporter.service
+
+[Unit]
+Description=smartctl exporter service
+After=network-online.target
+
+[Service]
+Type=simple
+PIDFile=/run/smartctl-exporter.pid
+User=root
+Group=root
+ExecStart={{ smartctl_exporter_bin_path }} \
+  --web.listen-address={{ smartctl_exporter_web_listen_address }} \
+  --web.telemetry-path={{ smartctl_exporter_web_telemetry_path }} \
+  --smartctl.interval={{ smartctl_exporter_smartctl_interval }} \
+  --smartctl.rescan={{ smartctl_exporter_smartctl_rescan }} \
+  {% for flag in smartctl_exporter_config_flags_extra %}
+  {{ flag }} \
+  {% endfor %}
+  --log.level={{ smartctl_exporter_log_level }} \
+  --log.format={{ smartctl_exporter_log_format }}
+SyslogIdentifier=smartctl-exporter
+Restart=on-failure
+RemainAfterExit=no
+RestartSec=100ms
+
+[Install]
+WantedBy=multi-user.target

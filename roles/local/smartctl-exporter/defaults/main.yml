@@ -1,0 +1,23 @@
+---
+smartctl_exporter_version: 0.14.0
+
+smartctl_exporter_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+
+smartctl_exporter_dl_url: >-
+  https://github.com/prometheus-community/smartctl_exporter/releases/download/v{{ smartctl_exporter_version }}/smartctl_exporter-{{ smartctl_exporter_version }}.linux-{{ smartctl_exporter_dl_arch }}.tar.gz
+
+smartctl_exporter_bin_path: /usr/local/bin/smartctl-exporter
+
+smartctl_exporter_web_listen_address: 127.0.0.1:9633
+smartctl_exporter_web_telemetry_path: /metrics
+
+smartctl_exporter_smartctl_interval: 60s
+smartctl_exporter_smartctl_rescan: 10m
+
+smartctl_exporter_log_level: info
+smartctl_exporter_log_format: logfmt
+
+# smartctl_exporter_config_flags_extra:
+#   - --smartctl.device-include="^/dev/(sd[a-z]|nvme[0-9])"
+#   - --no-smartctl.scan
+smartctl_exporter_config_flags_extra: []

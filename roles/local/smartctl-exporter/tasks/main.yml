@@ -1,0 +1,48 @@
+---
+- name: Ensure smartmontools is installed
+  ansible.builtin.package:
+    name: smartmontools
+    state: present
+
+- name: Check if version {{ smartctl_exporter_version }} is installed
+  ansible.builtin.command: >
+    {{ smartctl_exporter_bin_path }} --version
+  register: _check_version
+  changed_when: false
+  failed_when: false
+
+- name: Install binary
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "{{ smartctl_exporter_dl_url }}"
+    dest: "{{ smartctl_exporter_bin_path | dirname }}"
+    extra_opts:
+      - --transform
+      - s/.*_exporter$/{{ smartctl_exporter_bin_path | basename }}/
+      - --wildcards
+    include:
+      - "*/smartctl_exporter"
+    owner: root
+    group: root
+    mode: "0755"
+  when:
+    - ("version " ~ smartctl_exporter_version ~ " ") not in _check_version.stderr
+  notify: smartctl-exporter - restart service
+
+- name: Create service file
+  ansible.builtin.template:
+    src: service.j2
+    dest: /etc/systemd/system/smartctl-exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify:
+    - smartctl-exporter - systemd daemon-reload
+    - smartctl-exporter - restart service
+
+- name: Ensure service is running
+  ansible.builtin.service:
+    name: smartctl-exporter
+    state: started
+    enabled: true

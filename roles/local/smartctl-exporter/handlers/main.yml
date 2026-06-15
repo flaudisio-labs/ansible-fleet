@@ -1,0 +1,11 @@
+---
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: smartctl-exporter - systemd daemon-reload
+
+- name: Restart exporter
+  ansible.builtin.service:
+    name: smartctl-exporter
+    state: restarted
+  listen: smartctl-exporter - restart service
