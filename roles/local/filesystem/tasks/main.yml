@@ -33,9 +33,7 @@
     device: "{{ filesystem_device }}"
     number: "{{ filesystem_partition | replace(filesystem_device, '') }}"
     state: present
-  when:
-    - filesystem_device != ""
-    - not (ansible_facts["mounts"] | selectattr("device", "==", filesystem_partition))
+  when: not (ansible_facts["mounts"] | selectattr("device", "==", filesystem_partition))
   tags: filesystem:partition
 
 - name: Create filesystem on partition
