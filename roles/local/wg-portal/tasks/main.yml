@@ -48,6 +48,7 @@
     owner: root
     group: root
     mode: "0644"
+    lstrip_blocks: true
   notify:
     - wg-portal - systemd daemon-reload
     - wg-portal - restart service

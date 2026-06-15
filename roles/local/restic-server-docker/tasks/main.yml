@@ -24,6 +24,7 @@
     owner: root
     group: "{{ restic_server_gid }}"
     mode: "0640"
+    lstrip_blocks: true
   no_log: "{{ ansible_verbosity < 3 }}"
   notify: restic-server - restart container
   tags: restic-server:config

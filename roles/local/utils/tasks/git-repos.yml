@@ -15,6 +15,7 @@
     owner: "{{ item.owner | default('root') }}"
     group: "{{ item.group | default('root') }}"
     mode: "0755"
+    lstrip_blocks: true
   loop: "{{ utils_git_init_bare_repos }}"
   loop_control:
     label: "{{ item.path | default(item) }}/hooks/post-update"

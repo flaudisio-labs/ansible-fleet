@@ -22,6 +22,7 @@
     owner: root
     group: root
     mode: "0644"
+    lstrip_blocks: true
   notify: atlantis - restart container
   tags: atlantis:config
 

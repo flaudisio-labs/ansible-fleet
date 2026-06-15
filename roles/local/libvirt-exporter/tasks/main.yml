@@ -31,6 +31,7 @@
     owner: root
     group: root
     mode: "0644"
+    lstrip_blocks: true
   notify:
     - libvirt-exporter - systemd daemon-reload
     - libvirt-exporter - restart service

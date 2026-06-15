@@ -30,6 +30,7 @@
     owner: root
     group: root
     mode: "0600"
+    lstrip_blocks: true
   notify: vigil - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: vigil:config
