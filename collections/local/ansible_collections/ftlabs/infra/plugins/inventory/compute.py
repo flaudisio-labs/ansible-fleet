@@ -33,31 +33,38 @@ options:
       precedence over `api_endpoint`
     required: false
     type: string
-  group_tags:
-    description: A list of tag names to be used as inventory groups
-    required: false
-    type: list
-    default: []
   filter_tags:
     description: A dict of tag key/values to filter instances
     required: false
     type: dict
     default: {}
+  group_tags:
+    description: A list of tag names to be used as inventory groups
+    required: false
+    type: list
+    default: []
+  groups:
+    description: A list of static groups to include all instances
+    required: false
+    type: list
+    default: []
 """
 
 EXAMPLES = """
 # Basic usage
 plugin: ftlabs.infra.compute
 
-# Create inventory groups using tag values. Also, only return instances which
-# have ALL the defined filter tags
+# Filter instances by tags, then create inventory groups using their tag keys.
+# Also, add all filtered hosts to the 'homelab' group.
 plugin: ftlabs.infra.compute
-group_tags:
-  - environment
-  - service-name
 filter_tags:
   service-name: nomad-server
   environment: production
+group_tags:
+  - environment
+  - service-name
+groups:
+  - homelab
 
 # Custom API endpoint
 plugin: ftlabs.infra.compute
@@ -91,7 +98,6 @@ class InventoryModule(BaseInventoryPlugin):
             api_url = f"{api_endpoint}/v1/instances"
             api_data = self._load_data_from_api(api_url)
 
-        group_tags = self.get_option("group_tags")
         filter_tags = self.get_option("filter_tags")
 
         instances = api_data.get("instances")
@@ -105,15 +111,28 @@ class InventoryModule(BaseInventoryPlugin):
             instances = filter(lambda i: self._filter_by_tags(i, filter_tags),
                                instances)
 
+        static_group_names = [self._sanitize_group_name(g) for g in self.get_option("groups")]
+
+        # Register static groups in inventory
+        for group in static_group_names:
+            self.inventory.add_group(group)
+
+        group_tags = self.get_option("group_tags")
+
         for instance in instances:
             hostname = instance.get("name")
             ip_address = instance.get("ip_address")
-            tags = instance.get("tags", {})
 
+            # Add instance to the global inventory pool
             self.inventory.add_host(hostname)
             self.inventory.set_variable(hostname, "ansible_host", ip_address)
 
-            for key, value in tags.items():
+            # Add instance to static groups
+            for group in static_group_names:
+                self.inventory.add_child(group, hostname)
+
+            # Add instance to defined group tags
+            for key, value in instance.get("tags", {}).items():
                 if key not in group_tags:
                     continue
 
