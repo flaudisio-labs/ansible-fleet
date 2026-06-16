@@ -1,0 +1,105 @@
+---
+# Refs:
+# - https://samber.github.io/awesome-prometheus-alerts/rules/basic-resource-monitoring/s-m-a-r-t-device-monitoring/
+groups:
+  - name: Smartctl
+    rules:
+      - alert: SmartDeviceTemperatureWarning
+        expr: |
+          (
+            avg_over_time(smartctl_device_temperature{temperature_type="current"}[5m])
+            unless on (instance, device) smartctl_device_temperature{temperature_type="drive_trip"}
+          ) > 60
+        labels:
+          severity: warning
+        annotations:
+          summary: SMART device temperature warning
+          description: |
+            Device temperature warning on {{ $labels.instance }} - device {{ $labels.device }} is over 60°C.
+
+            Current temperature: {{ $value }}°C
+
+      - alert: SmartDeviceTemperatureCritical
+        expr: |
+          (
+            max_over_time(smartctl_device_temperature{temperature_type="current"}[5m])
+            unless on (instance, device) smartctl_device_temperature{temperature_type="drive_trip"}
+          ) > 70
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART device temperature is critical
+          description: |
+            Device temperature critical on {{ $labels.instance }} - device {{ $labels.device }} is over 70°C.
+
+            Current temperature: {{ $value }}°C
+
+      - alert: SmartDeviceTemperatureOverTripValue
+        expr: |
+          max_over_time(smartctl_device_temperature{temperature_type="current"}[10m])
+          >=
+          on (device, instance) smartctl_device_temperature{temperature_type="drive_trip"}
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART device temperature over trip value
+          description: |
+            Device temperature over trip value on {{ $labels.instance }}, device {{ $labels.device }}.
+
+            Current temperature: {{ $value }}
+
+      - alert: SmartDeviceTemperatureNearingTripValue
+        expr: |
+          max_over_time(smartctl_device_temperature{temperature_type="current"}[10m])
+          >=
+          on (device, instance) (smartctl_device_temperature{temperature_type="drive_trip"} * .80)
+        labels:
+          severity: warning
+        annotations:
+          summary: SMART device temperature nearing trip value
+          description: |
+            Device temperature at 80% of trip value on {{ $labels.instance }}, device {{ $labels.device }}.
+
+            Current value: {{ $value }}
+
+      - alert: SmartDeviceUnhealthy
+        expr: smartctl_device_smart_status != 1
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART device is unhealthy
+          description: |
+            Device has a SMART status failure on {{ $labels.instance }}, device {{ $labels.device }}.
+
+            Current value: {{ $value }}
+
+      - alert: SmartCriticalWarning
+        expr: smartctl_device_critical_warning > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART device critical warning
+          description: |
+            Disk controller has critical warning on {{ $labels.instance }}, device {{ $labels.device }}.
+
+            Current value: {{ $value }}
+
+      - alert: SmartMediaErrors
+        expr: smartctl_device_media_errors > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART media errors
+          description: |
+            Disk controller detected media errors on {{ $labels.instance }}, device {{ $labels.device }}.
+
+            Detected errors: {{ $value }}
+
+      - alert: SmartDeviceWearOut
+        expr: smartctl_device_available_spare < smartctl_device_available_spare_threshold
+        labels:
+          severity: critical
+        annotations:
+          summary: SMART device is wearing out
+          description: |
+            Device is wearing out on {{ $labels.instance }}, device {{ $labels.device }}.
