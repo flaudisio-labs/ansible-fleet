@@ -9,7 +9,7 @@ from ansible.plugins.inventory import BaseInventoryPlugin
 DOCUMENTATION = """
 author: Flaudísio Tolentino (flaudisio@gmail.com)
 name: compute
-short_description: Flaudísio's Infrastructure inventory source
+short_description: FTLabs' Compute inventory source
 description:
   - Uses a YAML configuration file with a valid YAML extension.
 requirements:
@@ -19,7 +19,7 @@ options:
     description: Token to ensure this is a source file for the `compute` plugin
     required: true
     type: string
-    choices: [compute, ftlabs.infra.compute]
+    choices: [compute, ftlabs, ftlabs.infra.compute]
   api_endpoint:
     description: The API endpoint
     required: false
