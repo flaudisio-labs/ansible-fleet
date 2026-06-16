@@ -119,7 +119,7 @@ class InventoryModule(BaseInventoryPlugin):
 
                 group = self._sanitize_group_name(value)
                 self.inventory.add_group(group)
-                self.inventory.add_host(hostname, group)
+                self.inventory.add_child(group, hostname)
 
     def _load_data_from_file(self, filepath: str) -> dict:
         with open(filepath) as fh:
