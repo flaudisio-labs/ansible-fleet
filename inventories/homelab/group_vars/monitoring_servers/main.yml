@@ -158,16 +158,8 @@ ft_alloy_templates:
   - journal
   - custom-logs
   - loki
-  - custom-scrapes
 
 ft_alloy_common_prometheus_endpoint_url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}/api/v1/write
 ft_alloy_common_loki_endpoint_url: http://localhost:{{ loki_http_listen_port }}/loki/api/v1/push
 
 ft_alloy_loki_address: localhost:{{ loki_http_listen_port }}
-
-ft_alloy_custom_scrapes:
-  # Ref: https://grafana.com/docs/grafana/latest/setup-grafana/set-up-grafana-monitoring/
-  - name: grafana
-    target: localhost:{{ grafana_ini.server.http_port }}
-    scrape_interval: 20s
-    scrape_timeout: 2s
