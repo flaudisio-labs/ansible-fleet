@@ -1,7 +1,7 @@
 ---
 plugin: ftlabs.infra.compute
 api_endpoint: http://infra-api.home.flaudisio.cloud
-group_tags:
-  - instance-group
 filter_tags:
   instance-type: vm
+group_tags:
+  - instance-group
