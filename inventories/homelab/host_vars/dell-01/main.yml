@@ -379,6 +379,13 @@ caddy_config: |
     }
   }
 
+  # TODO: merge with general rule and Nomad clients
+  http://play.flaudisio.com,
+  http://jellyfin.app.flaudisio.cloud
+  {
+    reverse_proxy hp-01.home.flaudisio.cloud:8096
+  }
+
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
   http://*.app.flaudisio.cloud,
