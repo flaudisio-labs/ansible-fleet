@@ -23,8 +23,6 @@ docker_users:
 
 consul_version: 2.0.0
 
-consul_datacenter: dc1
-
 consul_node_type: client
 consul_client_addr: 127.0.0.1
 
@@ -32,23 +30,11 @@ consul_client_addr: 127.0.0.1
 consul_bind_addr: >-
   {{ '{{' }} GetInterfaceIP \"{{ ansible_facts['default_ipv4']['interface'] }}\" {{ '}}' }}
 
-consul_gossip_key: "{{ vault_consul_gossip_key }}"
-
-consul_retry_join_hosts:
-  - nomad-servers.home.flaudisio.cloud
-
-consul_acl_enabled: true
-consul_acl_tokens_default: "{{ vault_consul_acl_tokens_default }}"
-consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
-
 # ------------------------------------------------------------------------------
 # nomad
 # ------------------------------------------------------------------------------
 
 nomad_version: 2.0.3
-
-nomad_region: global
-nomad_datacenter: dc1
 
 nomad_enable_server: false
 nomad_enable_client: true
@@ -56,15 +42,7 @@ nomad_enable_client: true
 nomad_use_consul: true
 nomad_consul_token: "{{ vault_nomad_consul_tokens['clients'] }}"
 
-nomad_acl_enabled: true
-
 nomad_plugin_docker_allow_privileged: true
-
-# Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics
-nomad_telemetry_disable_hostname: true
-nomad_telemetry_publish_allocation_metrics: true
-nomad_telemetry_publish_node_metrics: true
-nomad_telemetry_prometheus_metrics: true
 
 # ------------------------------------------------------------------------------
 # alloy
@@ -81,5 +59,4 @@ ft_alloy_templates:
   - process-exporter
   - journal
   - custom-logs
-  - livedebugging
   - docker
