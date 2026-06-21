@@ -15,3 +15,7 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
+    - role: smartctl-exporter
+      tags: [monitoring, smartctl-exporter]
+    - role: ft-alloy
+      tags: [monitoring, alloy]

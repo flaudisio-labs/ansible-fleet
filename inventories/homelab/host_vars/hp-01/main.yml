@@ -67,3 +67,28 @@ nomad_plugin_docker_allow_privileged: true
 
 nomad_client_node_pool: media-servers
 
+# ------------------------------------------------------------------------------
+# alloy
+# ------------------------------------------------------------------------------
+
+# Required to read files in /var/lib/docker
+# https://github.com/grafana/alloy/issues/990
+alloy_systemd_override: |
+  [Service]
+  User=root
+
+ft_alloy_templates:
+  - node-exporter
+  - process-exporter
+  - journal
+  - custom-logs
+  - docker
+  - custom-scrapes
+
+ft_alloy_custom_scrapes:
+  # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
+  - name: smartctl
+    target: "{{ smartctl_exporter_web_listen_address }}"
+    scrape_interval: 70s
+    scrape_timeout: 5s
+    instance: "{{ inventory_hostname }}"
