@@ -15,8 +15,7 @@ groups:
             Nomad job {{ $labels.exported_job }} has failed on instance {{ $labels.instance }}.
 
       - alert: NomadJobLost
-        expr: nomad_nomad_job_summary_lost > 0
-        for: 2m
+        expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
         labels:
           severity: warning
         annotations:
