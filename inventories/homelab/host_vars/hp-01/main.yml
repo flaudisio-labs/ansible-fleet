@@ -34,23 +34,23 @@ utils_create_folders:
     owner: root
     group: root
   - path: /storage/jellyfin/cache
-    owner: "1500"
-    group: "1500"
+    owner: "1000"
+    group: "1000"
     mode: "0700"
   - path: /storage/jellyfin/config
-    owner: "1500"
-    group: "1500"
+    owner: "1000"
+    group: "1000"
     mode: "0700"
   - path: /storage/jellyfin/data
-    owner: "1500"
-    group: "1500"
+    owner: "1000"
+    group: "1000"
     mode: "0700"
-  - path: /storage/media/movies
-    owner: "1500"
-    group: "1500"
+  - path: /storage/media/filmes
+    owner: "1000"
+    group: "1000"
   - path: /storage/media/series
-    owner: "1500"
-    group: "1500"
+    owner: "1000"
+    group: "1000"
 
 # ------------------------------------------------------------------------------
 # consul
