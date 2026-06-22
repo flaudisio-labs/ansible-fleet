@@ -1,5 +1,9 @@
 #jinja2: lstrip_blocks: True, trim_blocks: True
 
+livedebugging {
+  enabled = {{ ft_alloy_enable_livedebugging | bool | string | lower }}
+}
+
 // BEGIN common
 {{ lookup('ansible.builtin.template', 'core/common.alloy.j2') | trim }}
 // END common

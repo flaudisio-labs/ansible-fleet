@@ -10,6 +10,8 @@ ft_alloy_dry_run: false
 ft_alloy_addons:
   - apt-metrics
 
+ft_alloy_enable_livedebugging: false
+
 ft_alloy_templates:
   - node-exporter
   - process-exporter
