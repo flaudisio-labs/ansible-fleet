@@ -17,7 +17,6 @@ netplan_configuration: |
     enp1s0:
       dhcp4: true
       dhcp6: true
-      optional: true
   wifis:
     wlx7c3d090000c4:
       dhcp4: true
