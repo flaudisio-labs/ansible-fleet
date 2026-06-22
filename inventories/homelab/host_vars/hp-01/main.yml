@@ -51,6 +51,13 @@ utils_create_folders:
   - path: /storage/media/series
     owner: "1000"
     group: "1000"
+  - path: /storage/qbittorrent/config
+    owner: "1000"
+    group: "1000"
+    mode: "0700"
+  - path: /storage/qbittorrent/downloads
+    owner: "1000"
+    group: "1000"
 
 # ------------------------------------------------------------------------------
 # consul
