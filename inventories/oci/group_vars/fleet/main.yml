@@ -84,10 +84,11 @@ alloy_systemd_override: |
   [Service]
   User=root
 
+ft_alloy_enable_livedebugging: true
+
 ft_alloy_templates:
   - node-exporter
   - process-exporter
   - journal
   - custom-logs
-  - livedebugging
   - docker

@@ -426,7 +426,6 @@ ft_alloy_templates:
   - process-exporter
   - journal
   - custom-logs
-  - livedebugging
   - caddy
   - libvirt
   - custom-scrapes

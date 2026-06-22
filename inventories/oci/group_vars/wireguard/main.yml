@@ -66,12 +66,13 @@ caddy_config: |
 # alloy
 # ------------------------------------------------------------------------------
 
+ft_alloy_enable_livedebugging: true
+
 ft_alloy_templates:
   - node-exporter
   - process-exporter
   - journal
   - custom-logs
-  - livedebugging
   - custom-scrapes
 
 ft_alloy_custom_scrapes:
