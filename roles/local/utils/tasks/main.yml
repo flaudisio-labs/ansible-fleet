@@ -4,7 +4,7 @@
     path: "{{ item.path | default(item) }}"
     state: directory
     owner: "{{ item.owner | default(omit) }}"
-    group: "{{ item.group | default(omit) }}"
+    group: "{{ item.group | default(item.owner) | default(omit) }}"
     mode: "{{ item.mode | default(omit) }}"
   loop: "{{ utils_create_folders }}"
   loop_control:
