@@ -29,35 +29,39 @@ netplan_configuration: |
 # utils
 # ------------------------------------------------------------------------------
 
+__storage_dir: /storage
+
 utils_create_folders:
-  - path: /storage
+  - path: "{{ __storage_dir }}"
     owner: root
-    group: root
-  - path: /storage/jellyfin/cache
+  # Filebrowser
+  - path: "{{ __storage_dir }}/filebrowser-media/config"
     owner: "1000"
-    group: "1000"
     mode: "0700"
-  - path: /storage/jellyfin/config
+  - path: "{{ __storage_dir }}/filebrowser-media/database"
     owner: "1000"
-    group: "1000"
     mode: "0700"
-  - path: /storage/jellyfin/data
+  # Jellyfin
+  - path: "{{ __storage_dir }}/jellyfin/cache"
     owner: "1000"
-    group: "1000"
     mode: "0700"
-  - path: /storage/library/movies
+  - path: "{{ __storage_dir }}/jellyfin/config"
     owner: "1000"
-    group: "1000"
-  - path: /storage/library/series
-    owner: "1000"
-    group: "1000"
-  - path: /storage/qbittorrent/config
-    owner: "1000"
-    group: "1000"
     mode: "0700"
-  - path: /storage/qbittorrent/downloads
+  - path: "{{ __storage_dir }}/jellyfin/data"
     owner: "1000"
-    group: "1000"
+    mode: "0700"
+  # Media library
+  - path: "{{ __storage_dir }}/library/movies"
+    owner: "1000"
+  - path: "{{ __storage_dir }}/library/series"
+    owner: "1000"
+  # qBittorrent
+  - path: "{{ __storage_dir }}/qbittorrent/config"
+    owner: "1000"
+    mode: "0700"
+  - path: "{{ __storage_dir }}/qbittorrent/downloads"
+    owner: "1000"
 
 # ------------------------------------------------------------------------------
 # consul
