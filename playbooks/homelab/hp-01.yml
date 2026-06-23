@@ -15,6 +15,10 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
+    - role: restic
+      tags: [restic]
+    - role: resticprofile
+      tags: [resticprofile]
     - role: smartctl-exporter
       tags: [monitoring, smartctl-exporter]
     - role: ft-alloy

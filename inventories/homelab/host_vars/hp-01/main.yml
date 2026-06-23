@@ -117,3 +117,13 @@ ft_alloy_custom_scrapes:
     scrape_interval: 70s
     scrape_timeout: 5s
     instance: "{{ inventory_hostname }}"
+
+# ------------------------------------------------------------------------------
+# resticprofile
+# ------------------------------------------------------------------------------
+
+__rp_extra_backup_dirs:
+  - "{{ __storage_dir }}/filebrowser-media/config"
+  - "{{ __storage_dir }}/filebrowser-media/database"
+  - "{{ __storage_dir }}/jellyfin/config"
+  - "{{ __storage_dir }}/qbittorrent/config"
