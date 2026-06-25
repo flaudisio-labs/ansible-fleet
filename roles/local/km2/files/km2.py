@@ -419,7 +419,7 @@ def main():
             rules.append({})
             rules[0]["name"] = f"libvirt hook: {hook_args}"
             rules[0]["filter"] = rf"^{vm_name}$"
-            rules[0]["record"] = f"{vm_name}.{args.hook_dns_domain}"
+            rules[0]["dns"] = {"record": f"{vm_name}.{args.hook_dns_domain}"}
         else:
             logging.info(f"Ignoring event: {hook_args}")
             sys.exit(0)
