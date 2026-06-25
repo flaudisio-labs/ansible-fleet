@@ -49,12 +49,13 @@
   tags: base:logind
 
 - name: Configure MOTd
-  ansible.builtin.copy:
-    src: update-motd.d/99-ansible
+  ansible.builtin.template:
+    src: update-motd.d/99-ansible.j2
     dest: /etc/update-motd.d/99-z-ansible
     owner: root
     group: root
     mode: "0755"
+    lstrip_blocks: true
   tags: base:motd
 
 - name: Include docker-prune tasks
