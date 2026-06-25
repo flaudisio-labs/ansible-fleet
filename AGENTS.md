@@ -31,13 +31,39 @@ scripts/              # Helper scripts
    - **Inventory overrides**: `inventories/<env>/group_vars/<group>/main.yml`
    - **Host overrides**: `inventories/<env>/host_vars/<host>/main.yml`
 
-2. **Edit the file** and run lint:
+2. **Discover the latest version** -- for version bumps, check the upstream GitHub releases API:
+
+   ```python
+   # Use webfetch to get the latest release
+   webfetch("https://api.github.com/repos/<org>/<repo>/releases/latest")
+   # The tag_name field (e.g. "v3.7.3") contains the latest version
+   ```
+
+3. **Edit the file**:
+
+   ```bash
+   # Edit the relevant main.yml to set the new version
+   ```
+
+4. **Lint**:
 
    ```bash
    mise run pre-commit
    ```
 
-3. **Rollout via Semaphore** -- use the MCP tools to find the right template:
+   Pre-existing lint failures in unrelated files do not block deployment; focus on yamllint passing.
+
+5. **Commit and push** -- Semaphore pulls from the `main` branch, so changes must be committed and pushed before rollout:
+
+   ```bash
+   git add <path-to-edited-file>
+   git commit -m "chore: bump <component> to <version>"
+   git push
+   ```
+
+   Pre-commit hooks run automatically on `git commit`. If they fail, fix the issues and retry.
+
+6. **Rollout via Semaphore** -- use the MCP tools to find the right template:
 
    ```python
    # Discover available templates
@@ -45,12 +71,13 @@ scripts/              # Helper scripts
 
    # Match by playbook path, e.g. playbooks/homelab/monitoring-servers.yml
    # Then run the matching template
+   # IMPORTANT: changes must be committed and pushed first (step 5)
    semaphore_run_task(project_id=1, template_id=<id>, environment_id=2)
    ```
 
    Use `params={"tags": ["<tag>"]}` to limit the run to a specific role/tag.
 
-4. **Monitor**: `semaphore_get_task(1, <task_id>)`, `semaphore_get_task_output(1, <task_id>)`
+7. **Monitor**: `semaphore_get_task(1, <task_id>)`, `semaphore_get_task_output(1, <task_id>)`
 
 ## Version location reference
 
