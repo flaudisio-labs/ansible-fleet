@@ -24,6 +24,31 @@ collections/          # Ansible collections (public/ + local/)
 scripts/              # Helper scripts
 ```
 
+## Commit conventions
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`
+
+**Types:** `chore`, `fix`, `feat`, `docs`, `refactor`, `revert`
+
+**Scope rules:**
+
+- Role changes: `roles/<component>` (e.g., `roles/km2`, `roles/nomad`)
+- Inventory/group changes: `homelab`, `homelab/<host>`, `homelab/monitoring`, `oci`
+- Config/tooling: `mise`, `pre-commit`, `requirements`
+
+**Version bumps** use `chore` and must NOT include the `v` prefix:
+
+| Good | Bad |
+|------|-----|
+| `chore(homelab/monitoring): bump Grafana to 13.0.3` | `bump Grafana to v13.0.3` |
+| `chore(roles/ft-alloy): bump Alloy to 1.17.0` | `bump Alloy to v1.17.0` |
+
+**Other examples:**
+
+- `fix(roles/km2): hook mode rule missing nested dns.record path`
+- `refactor(roles/ft-alloy): move livedebugging config to variable`
+- `revert: bump loki back to 3.7.2`
+
 ## Making infrastructure changes
 
 1. **Find the variable** -- versions and config live in:
@@ -57,7 +82,7 @@ scripts/              # Helper scripts
 
    ```bash
    git add <path-to-edited-file>
-   git commit -m "chore: bump <component> to <version>"
+   git commit -m "type(scope): description"  # see Commit conventions above
    git push
    ```
 
