@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "prometheus": {
+      "type": "remote",
+      "url": "http://localhost:8077/mcp"
+    },
+    "semaphore": {
+      "type": "remote",
+      "url": "http://localhost:9500/mcp"
+    }
+  }
+}
