@@ -37,9 +37,14 @@ scripts/              # Helper scripts
    mise run pre-commit
    ```
 
-3. **Rollout via Semaphore** -- find the right template, then:
+3. **Rollout via Semaphore** -- use the MCP tools to find the right template:
 
    ```python
+   # Discover available templates
+   semaphore_list_templates(1)
+
+   # Match by playbook path, e.g. playbooks/homelab/monitoring-servers.yml
+   # Then run the matching template
    semaphore_run_task(project_id=1, template_id=<id>, environment_id=2)
    ```
 
@@ -47,30 +52,10 @@ scripts/              # Helper scripts
 
 4. **Monitor**: `semaphore_get_task(1, <task_id>)`, `semaphore_get_task_output(1, <task_id>)`
 
-## Semaphore reference
-
-- **Project**: Labs (id=1)
-- **Environment**: Labs - default (id=2)
-
-| Template | Playbook | Hosts |
-|----------|----------|-------|
-| Home - dell-01 (id=3) | `playbooks/homelab/dell-01.yml` | dell-01 (bare metal KVM/NFS/DNS) |
-| Home - hp-01 (id=17) | `playbooks/homelab/hp-01.yml` | hp-01 (bare metal Nomad client) |
-| Home - nomad-servers (id=5) | `playbooks/homelab/nomad-servers.yml` | nomad_servers VMs |
-| Home - nomad-clients (id=6) | `playbooks/homelab/nomad-clients.yml` | nomad_clients VMs |
-| Home - monitoring-servers (id=4) | `playbooks/homelab/monitoring-servers.yml` | monitoring_servers VMs |
-| Home - monitoring-agents (id=13) | `playbooks/homelab/monitoring-agents.yml` | monitoring_agents VMs |
-| OCI - fleet (id=7) | `playbooks/oci/fleet.yml` | 3-instance Consul+Nomad cluster |
-| OCI - wireguard (id=8) | `playbooks/oci/wireguard.yml` | WireGuard VPN server |
-| Maint - Ping (id=1) | `playbooks/maintenance/ping.yml` | all |
-| Maint - Update system (id=2) | `playbooks/maintenance/system-update.yml` | all |
-| Maint - Reboot system (id=11) | `playbooks/maintenance/system-reboot.yml` | all |
-| Maint - Backup system (id=9) | `playbooks/maintenance/backup.yml` | all |
-| Maint - Run command (id=10) | `playbooks/maintenance/run-command.yml` | all |
-| Homelab - Fix Nomad peers (id=12) | `playbooks/maintenance/fix-nomad-server-peers.yml` | nomad_servers |
-| Semaphore - Cleanup cache (id=14) | `playbooks/maintenance/cleanup-semaphore-cache.yml` | localhost |
-
 ## Version location reference
+
+Versions follow a consistent pattern: `roles/local/<component>/defaults/main.yml` holds the default,
+and `inventories/<env>/group_vars/<group>/main.yml` overrides it for specific environments.
 
 ### Core infrastructure (HashiCorp)
 
