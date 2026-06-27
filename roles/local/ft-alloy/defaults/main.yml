@@ -122,6 +122,21 @@ ft_alloy_node_exporter_textfile_directory_mode: "0755"
 ft_alloy_nomad_consul_server: localhost:8500
 ft_alloy_nomad_consul_token: ""
 
+# openmeteo
+ft_alloy_openmeteo_exporter_address: localhost:7979
+ft_alloy_openmeteo_weather_base_url: https://api.open-meteo.com/v1/forecast
+ft_alloy_openmeteo_airquality_base_url: https://air-quality-api.open-meteo.com/v1/air-quality
+ft_alloy_openmeteo_timezone: America/Sao_Paulo
+ft_alloy_openmeteo_scrape_interval: 1m
+ft_alloy_openmeteo_scrape_timeout: 15s
+
+# Ref: https://open-meteo.com/en/docs
+# ft_alloy_openmeteo_cities:
+#   - name: Curitiba
+#     latitude: "-25.4278"
+#     longitude: "-49.2731"
+ft_alloy_openmeteo_cities: []
+
 # process-exporter
 ft_alloy_process_exporter_scrape_interval: 10s
 ft_alloy_process_exporter_scrape_timeout: 2s

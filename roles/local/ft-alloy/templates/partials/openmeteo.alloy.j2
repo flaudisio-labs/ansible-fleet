@@ -1,0 +1,99 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+declare "openmeteo_city" {
+  argument "name" {
+    comment  = "City name. Used as the 'location' label on metrics"
+  }
+
+  argument "latitude" {
+    comment  = "Latitude coordinate (decimal degrees)"
+  }
+
+  argument "longitude" {
+    comment  = "Longitude coordinate (decimal degrees)"
+  }
+
+  argument "timezone" {
+    optional = true
+    comment  = "Timezone for the Open-Meteo API (IANA format)"
+    default  = "{{ ft_alloy_openmeteo_timezone }}"
+  }
+
+  argument "job_name" {
+    comment  = "The job name"
+  }
+
+  argument "forward_to" {
+    comment  = "Prometheus metrics receiver"
+  }
+
+  prometheus.scrape "weather" {
+    job_name = argument.job_name.value
+
+    targets = [
+      {
+        __address__ = "{{ ft_alloy_openmeteo_exporter_address }}",
+        location    = argument.name.value,
+      },
+    ]
+
+    metrics_path = "/probe"
+    params = {
+      module = ["openmeteo_weather"],
+      target = [
+        "{{ ft_alloy_openmeteo_weather_base_url }}" +
+        "?latitude=" + string.format("%g", argument.latitude.value) +
+        "&longitude=" + string.format("%g", argument.longitude.value) +
+        "&timezone=" + string.format("%s", argument.timezone.value) +
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m," +
+        "precipitation,precipitation_probability,rain,showers,snowfall," +
+        "cloud_cover,pressure_msl,surface_pressure,wind_speed_10m," +
+        "wind_direction_10m,wind_gusts_10m,is_day,weather_code",
+      ],
+    }
+
+    forward_to = [argument.forward_to.value]
+
+    scrape_interval = "{{ ft_alloy_openmeteo_scrape_interval }}"
+    scrape_timeout  = "{{ ft_alloy_openmeteo_scrape_timeout }}"
+  }
+
+  prometheus.scrape "airquality" {
+    job_name = argument.job_name.value
+
+    targets = [
+      {
+        __address__ = "{{ ft_alloy_openmeteo_exporter_address }}",
+        location    = argument.name.value,
+      },
+    ]
+
+    metrics_path = "/probe"
+    params = {
+      module = ["openmeteo_airquality"],
+      target = [
+        "{{ ft_alloy_openmeteo_airquality_base_url }}" +
+        "?latitude=" + string.format("%g", argument.latitude.value) +
+        "&longitude=" + string.format("%g", argument.longitude.value) +
+        "&timezone=" + string.format("%s", argument.timezone.value) +
+        "&current=european_aqi,pm2_5,pm10,carbon_monoxide,nitrogen_dioxide," +
+        "ozone,sulphur_dioxide,uv_index",
+      ],
+    }
+
+    forward_to = [argument.forward_to.value]
+
+    scrape_interval = "{{ ft_alloy_openmeteo_scrape_interval }}"
+    scrape_timeout  = "{{ ft_alloy_openmeteo_scrape_timeout }}"
+  }
+}
+
+{% for city in ft_alloy_openmeteo_cities %}
+openmeteo_city "{{ city.name | community.general.unicode_normalize("NFKD") | regex_replace("[\\u0300-\\u036f]", "") | lower | regex_replace("[ -]", "_") }}" {
+  name       = "{{ city.name }}"
+  latitude   = {{ city.latitude }}
+  longitude  = {{ city.longitude }}
+  job_name   = "{{ city.job_name | default("openmeteo") }}"
+  forward_to = prometheus.remote_write.common.receiver
+}
+{% endfor %}
