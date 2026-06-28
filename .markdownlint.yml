@@ -20,6 +20,8 @@ line-length:
   code_block_line_length: 100
   strict: false
 no-bare-urls: false
+no-duplicate-heading:
+  siblings_only: true
 no-trailing-punctuation:
   punctuation: ".,;:。，；：！？"  # Note: '!' and '?' are allowed
 single-title:
