@@ -38,10 +38,7 @@ declare "openmeteo_city" {
           "?latitude=" + string.format("%g", argument.latitude.value) +
           "&longitude=" + string.format("%g", argument.longitude.value) +
           "&timezone=" + string.format("%s", argument.timezone.value) +
-          "&current=temperature_2m,apparent_temperature,relative_humidity_2m," +
-          "precipitation,precipitation_probability,rain,showers,snowfall," +
-          "cloud_cover,pressure_msl,surface_pressure,wind_speed_10m," +
-          "wind_direction_10m,wind_gusts_10m,is_day,weather_code",
+          "&current={{ ft_alloy_openmeteo_weather_vars | join(",") }}",
         location = argument.name.value,
       },
       {
@@ -51,8 +48,7 @@ declare "openmeteo_city" {
           "?latitude=" + string.format("%g", argument.latitude.value) +
           "&longitude=" + string.format("%g", argument.longitude.value) +
           "&timezone=" + string.format("%s", argument.timezone.value) +
-          "&current=european_aqi,pm2_5,pm10,carbon_monoxide,nitrogen_dioxide," +
-          "ozone,sulphur_dioxide,uv_index",
+          "&current={{ ft_alloy_openmeteo_airquality_vars | join(",") }}",
         location = argument.name.value,
       },
     ]
