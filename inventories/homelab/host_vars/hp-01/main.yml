@@ -34,6 +34,13 @@ __storage_dir: /storage
 utils_create_folders:
   - path: "{{ __storage_dir }}"
     owner: root
+  # Media library
+  - path: "{{ __storage_dir }}/library/downloads"
+    owner: "1000"
+  - path: "{{ __storage_dir }}/library/movies"
+    owner: "1000"
+  - path: "{{ __storage_dir }}/library/series"
+    owner: "1000"
   # Filebrowser
   - path: "{{ __storage_dir }}/filebrowser-media/config"
     owner: "1000"
@@ -51,17 +58,10 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/jellyfin/data"
     owner: "1000"
     mode: "0700"
-  # Media library
-  - path: "{{ __storage_dir }}/library/movies"
-    owner: "1000"
-  - path: "{{ __storage_dir }}/library/series"
-    owner: "1000"
   # qBittorrent
   - path: "{{ __storage_dir }}/qbittorrent/config"
     owner: "1000"
     mode: "0700"
-  - path: "{{ __storage_dir }}/qbittorrent/downloads"
-    owner: "1000"
 
 # ------------------------------------------------------------------------------
 # docker
