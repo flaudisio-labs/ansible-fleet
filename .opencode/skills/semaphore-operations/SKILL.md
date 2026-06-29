@@ -91,3 +91,27 @@ Some playbooks support Ansible tags. Pass via `params={"tags": ["<tag>"]}`:
 ```text
 base → netplan/filesystem → docker → consul → nomad → ft-alloy
 ```
+
+## Common Rollout Sequences
+
+These are canned sequences for full-stack deployments. Run each template one at a
+time, in order; stop on the first failure.
+
+When the user asks to "deploy all homelab instances" or "deploy all Home tasks",
+match the "Home -" templates below (not bare-metal hostnames — hp-01, dell-01,
+etc. are individual host playbooks within this set).
+
+| Sequence | Order | Template name | Template ID |
+|----------|-------|---------------|-------------|
+| Homelab | 1 | Home - dell-01 | 3 |
+|          | 2 | Home - nomad-servers | 5 |
+|          | 3 | Home - nomad-clients | 6 |
+|          | 4 | Home - hp-01 | 17 |
+|          | 5 | Home - monitoring-servers | 4 |
+|          | 6 | Home - monitoring-agents | 13 |
+| OCI      | 1 | OCI - fleet | 7 |
+|          | 2 | OCI - wireguard | 8 |
+
+The fields `environment_id=2`, `playbook`, and `inventory_id` are already baked
+into each template — no overrides needed. If a template ID has changed, fall
+back to matching by name via `semaphore_list_templates`.
