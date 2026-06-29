@@ -3,7 +3,7 @@
   "mcp": {
     "prometheus": {
       "type": "remote",
-      "url": "http://localhost:8077/mcp"
+      "url": "http://prometheus-mcp.app.flaudisio.cloud/mcp"
     },
     "semaphore": {
       "type": "remote",
