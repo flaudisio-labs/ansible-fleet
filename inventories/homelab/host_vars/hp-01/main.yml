@@ -32,7 +32,14 @@ netplan_configuration: |
 __storage_dir: /storage
 
 utils_create_folders:
+  - path: /etc/luks-keys
+    owner: root
+    mode: "0700"
+  # Internal storage
   - path: "{{ __storage_dir }}"
+    owner: root
+  # External storage
+  - path: /external-storage/storage-01
     owner: root
   # Media library
   - path: "{{ __storage_dir }}/library/downloads"
@@ -62,6 +69,21 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/qbittorrent/config"
     owner: "1000"
     mode: "0700"
+
+utils_disks:
+  - name: storage-01
+    crypttab:
+      device: UUID=d3d364ab-4c0e-4309-966c-9401004dde9e
+      key_file: /etc/luks-keys/storage-01.luks-key.dat
+      opts: luks,nofail
+    mount:
+      path: /external-storage/storage-01
+      src: UUID=d3d364ab-4c0e-4309-966c-9401004dde9e
+      fstype: ext4
+      opts: defaults,nofail,x-systemd.automount
+      boot: false
+      dump: "0"
+      passno: "2"
 
 # ------------------------------------------------------------------------------
 # docker
