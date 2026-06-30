@@ -18,3 +18,31 @@
 - name: Include tasks for downloads
   ansible.builtin.import_tasks: downloads.yml
   tags: utils:downloads
+
+- name: Configure crypttab for defined disks
+  community.general.crypttab:
+    name: "{{ item.name }}"
+    backing_device: "{{ item.crypttab.device }}"
+    password: "{{ item.crypttab.key_file }}"
+    opts: "{{ item.crypttab.opts }}"
+    state: "{{ item.crypttab.state | default('present') }}"
+  loop: "{{ utils_disks | selectattr('crypttab', 'defined') | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: utils:disks
+
+- name: Mount defined disks
+  ansible.posix.mount:
+    path: "{{ item.mount.path }}"
+    src: "{{ item.mount.src }}"
+    fstype: "{{ item.mount.fstype }}"
+    opts: "{{ item.mount.opts | default('defaults') }}"
+    dump: "{{ item.mount.dump | default('0') }}"
+    passno: "{{ item.mount.passno | default('2') }}"
+    boot: "{{ item.mount.boot | default(omit) }}"
+    state: "{{ item.mount.state | default('mounted') }}"
+  loop: "{{ utils_disks | selectattr('mount', 'defined') | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  tags: utils:disks
