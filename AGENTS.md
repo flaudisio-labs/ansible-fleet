@@ -88,33 +88,15 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 
    Pre-commit hooks run automatically on `git commit`. If they fail, fix the issues and retry.
 
-6. **Rollout via Semaphore** -- use the MCP tools to find the right template:
+6. **Rollout via Semaphore** -- load the semaphore-operations skill and follow it:
 
    ```python
-   # Discover available templates
-   semaphore_list_templates(1)
-
-   # Match by playbook path, e.g. playbooks/homelab/monitoring-servers.yml
-   # Then run the matching template
-   # IMPORTANT: changes must be committed and pushed first (step 5)
+   # The skill handles template discovery, inventory resolution, and monitoring.
+   # Changes must be committed and pushed first (step 5).
    semaphore_run_task(project_id=1, template_id=<id>, environment_id=2)
    ```
 
    Use `params={"tags": ["<tag>"]}` to limit the run to a specific role/tag.
-
-7. **Monitor** the task until it completes:
-
-   ```bash
-   # Poll status with a delay between checks — do NOT call semaphore_get_task in a tight loop.
-   semaphore_get_task(1, <task_id>)
-   sleep 15  # wait before next poll
-   semaphore_get_task(1, <task_id>)
-   ```
-
-   Only fetch raw output on completion or failure — it is too large for routine polling.
-
-   When finished, get the full output: `semaphore_get_task_raw_output(1, <task_id>)`
-   On failure: `semaphore_analyze_task_failure(1, <task_id>)`
 
 ## Version location reference
 

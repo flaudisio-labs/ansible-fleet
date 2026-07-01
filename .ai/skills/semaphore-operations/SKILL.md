@@ -49,7 +49,18 @@ These thoughts mean STOP — you are about to violate Semaphore-First:
 
 4. **Run**: `semaphore_run_task(project_id=1, template_id=..., inventory_id=..., limit="<host>", follow=True)`
 
-5. **Monitor**: `semaphore_get_task(1, id)` → on error: `semaphore_analyze_task_failure(1, id)`
+5. **Monitor** with a delay between polls — do not hammer the API:
+
+   ```bash
+   semaphore_get_task(1, <task_id>)
+   sleep 15  # wait before next poll
+   semaphore_get_task(1, <task_id>)
+   ```
+
+   Fetch raw output only on completion or failure — it is too large for routine polling.
+
+   On success: `semaphore_get_task_raw_output(1, <task_id>)`
+   On failure: `semaphore_analyze_task_failure(1, <task_id>)`
 
 ## Inventory Resolution
 
