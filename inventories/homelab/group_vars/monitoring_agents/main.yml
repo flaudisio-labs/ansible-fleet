@@ -137,6 +137,9 @@ ft_alloy_custom_scrapes:
   - name: traefik
     target: traefik.home.flaudisio.cloud
     scrape_interval: 10s
+  # Ref: https://github.com/esanchezm/prometheus-qbittorrent-exporter#metrics
+  - name: qbittorrent
+    target: qbittorrent-exporter.app.flaudisio.cloud
   # Ref: https://github.com/restic/rest-server#prometheus-support-and-grafana-dashboard
   - name: restic-server
     target: restic-server.home.flaudisio.cloud
