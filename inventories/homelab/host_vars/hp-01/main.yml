@@ -75,17 +75,17 @@ utils_create_folders:
 utils_disks:
   - name: storage-01
     crypttab:
-      device: UUID=d3d364ab-4c0e-4309-966c-9401004dde9e
+      device: UUID=11a5202f-a5cd-4521-8363-06960dc7a5aa
       key_file: /etc/luks-keys/storage-01.luks-key.dat
       opts: luks,nofail
     mount:
       path: /external-storage/storage-01
-      src: UUID=d3d364ab-4c0e-4309-966c-9401004dde9e
+      src: /dev/mapper/storage-01
       fstype: ext4
-      opts: defaults,nofail,x-systemd.automount
-      boot: false
+      opts: defaults,nofail,x-systemd.device-timeout=10s
+      boot: true
       dump: "0"
-      passno: "2"
+      passno: "0"
 
 # ------------------------------------------------------------------------------
 # docker
