@@ -102,7 +102,19 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 
    Use `params={"tags": ["<tag>"]}` to limit the run to a specific role/tag.
 
-7. **Monitor**: `semaphore_get_task(1, <task_id>)`, `semaphore_get_task_output(1, <task_id>)`
+7. **Monitor** the task until it completes:
+
+   ```bash
+   # Poll status with a delay between checks — do NOT call semaphore_get_task in a tight loop.
+   semaphore_get_task(1, <task_id>)
+   sleep 15  # wait before next poll
+   semaphore_get_task(1, <task_id>)
+   ```
+
+   Only fetch raw output on completion or failure — it is too large for routine polling.
+
+   When finished, get the full output: `semaphore_get_task_raw_output(1, <task_id>)`
+   On failure: `semaphore_analyze_task_failure(1, <task_id>)`
 
 ## Version location reference
 
