@@ -29,6 +29,7 @@
   loop: "{{ utils_disks | selectattr('crypttab', 'defined') | list }}"
   loop_control:
     label: "{{ item.name }}"
+  notify: utils - systemd daemon-reload
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: utils:disks
 
@@ -45,4 +46,5 @@
   loop: "{{ utils_disks | selectattr('mount', 'defined') | list }}"
   loop_control:
     label: "{{ item.name }}"
+  notify: utils - systemd daemon-reload
   tags: utils:disks
