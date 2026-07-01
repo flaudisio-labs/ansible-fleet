@@ -17,13 +17,15 @@ netplan_configuration: |
     enp1s0:
       dhcp4: true
       dhcp6: true
-  wifis:
-    wlx7c3d090000c4:
-      dhcp4: true
-      dhcp6: true
-      access-points:
-        "{{ vault_netplan_wifi_ssid }}":
-          password: "{{ vault_netplan_wifi_password }}"
+  # TODO: configure host to prevent the following log messages:
+  # wlx7c3d090000c4: WNM: Disassociation Imminent - Disassociation Timer 0
+  # wifis:
+  #   wlx7c3d090000c4:
+  #     dhcp4: true
+  #     dhcp6: true
+  #     access-points:
+  #       "{{ vault_netplan_wifi_ssid }}":
+  #         password: "{{ vault_netplan_wifi_password }}"
 
 # ------------------------------------------------------------------------------
 # utils
