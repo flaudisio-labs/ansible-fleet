@@ -115,9 +115,14 @@ IFS=';' read -r monit_user monit_pass <<< "$(
 Finally, call the API:
 
 ```bash
+start_epoch="$( date -d '7 days ago' +'%s' )"
+
 # Delete records
 curl -v -X POST -g -u "${monit_user}:${monit_pass}" \
-  'http://loki.home.flaudisio.cloud/loki/api/v1/delete?query={job="systemd_journal"}&start=1743794009'
+  "http://loki.home.flaudisio.cloud/loki/api/v1/delete?query={job=\"systemd_journal\"}&start=${start_epoch}"
+
+curl -v -X POST -g -u "${monit_user}:${monit_pass}" \
+  "http://loki.home.flaudisio.cloud/loki/api/v1/delete?query={job=\"docker\",name=~\"cloudflared-5649c319.*\"}&start=${start_epoch}"
 
 # Check pending deletions
 curl -X GET -u "${monit_user}:${monit_pass}" \
