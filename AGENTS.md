@@ -96,8 +96,6 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
    semaphore_run_task(project_id=1, template_id=<id>, environment_id=2)
    ```
 
-   Use `params={"tags": ["<tag>"]}` to limit the run to a specific role/tag.
-
 ## Version location reference
 
 Versions follow a consistent pattern: `roles/local/<component>/defaults/main.yml` holds the default,
@@ -163,19 +161,6 @@ base -> netplan/filesystem -> docker -> consul -> nomad -> ft-alloy
 ```
 
 Monitoring depends on the monitoring servers being up for Alloy agents to push to.
-
-## Tags
-
-Most playbooks support Ansible tags to limit execution scope. Common tags:
-
-- Playbook-specific: `loki`, `prometheus`, `grafana`, `consul`, `nomad`, `alloy`, `base`, `restic`, `caddy`, `adguardhome`
-- `monitoring` covers Prometheus + Loki + Alertmanager + Grafana
-
-Example: deploy only Loki on monitoring servers:
-
-```python
-semaphore_run_task(1, 4, environment_id=2, params={"tags": ["loki"]})
-```
 
 ## Security
 

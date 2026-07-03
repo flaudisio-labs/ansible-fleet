@@ -90,13 +90,6 @@ Templates with `survey_vars` need values passed via the `environment` param:
 | Maint - Ping | `{"run_serial": "5"}` |
 | Maint - Update | `{"run_serial": "2"}` |
 
-## Tags
-
-Some playbooks support Ansible tags. Pass via `params={"tags": ["<tag>"]}`:
-
-- `monitoring` covers loki, prometheus, alertmanager, grafana
-- Individual: `loki`, `prometheus`, `grafana`, `consul`, `nomad`, `alloy`, `base`, `restic`, `caddy`, `adguardhome`
-
 ## Deployment Order (from scratch)
 
 ```text
