@@ -241,18 +241,6 @@ groups:
 
             Current value: {{ $value | humanizePercentage }}
 
-      - alert: HostUnusualDiskIO
-        expr: rate(node_disk_io_time_seconds_total[5m]) > 0.8
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: Unusual disk I/O on {{ $labels.instance }}
-          description: |
-            Disk usage is > 80%. Check storage for issues or increase IOPS capabilities. Check storage for issues.
-
-            Current value: {{ $value | humanizePercentage }}
-
       # x2 context switches is an arbitrary number.
       # The alert threshold depends on the nature of the application.
       # Please read: https://github.com/samber/awesome-prometheus-alerts/issues/58
