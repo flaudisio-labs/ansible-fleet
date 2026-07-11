@@ -71,6 +71,10 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/qbittorrent/config"
     owner: "1000"
     mode: "0700"
+  # Watcharr
+  - path: "{{ __storage_dir }}/watcharr/data"
+    owner: "1000"
+    mode: "0700"
 
 utils_disks:
   - name: storage-01
@@ -158,3 +162,4 @@ __rp_extra_backup_dirs:
   - "{{ __storage_dir }}/filebrowser-media/database"
   - "{{ __storage_dir }}/jellyfin/config"
   - "{{ __storage_dir }}/qbittorrent/config"
+  - "{{ __storage_dir }}/watcharr/data"
