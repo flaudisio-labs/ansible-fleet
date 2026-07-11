@@ -22,7 +22,6 @@ netplan_configuration: |
   renderer: networkd
   ethernets:
     enp2s0:
-      optional: true
       dhcp4: true
       dhcp6: true
   wifis:
@@ -34,13 +33,20 @@ netplan_configuration: |
           password: "{{ vault_netplan_wifi_password }}"
 
 # ------------------------------------------------------------------------------
-# filesystem
+# alloy
 # ------------------------------------------------------------------------------
 
-filesystem_device: /dev/sdb
-filesystem_partition: /dev/sdb1
-filesystem_fstype: ext4
-filesystem_mountpoint: /storage
-filesystem_owner: root
-filesystem_group: root
-filesystem_mode: "0755"
+ft_alloy_templates:
+  - node-exporter
+  - process-exporter
+  - journal
+  - custom-logs
+  - custom-scrapes
+
+ft_alloy_custom_scrapes:
+  # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
+  - name: smartctl
+    target: "{{ smartctl_exporter_web_listen_address }}"
+    scrape_interval: 70s
+    scrape_timeout: 5s
+    instance: "{{ inventory_hostname }}"

@@ -7,5 +7,7 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
-    - role: filesystem
-      tags: [filesystem]
+    - role: smartctl-exporter
+      tags: [monitoring, smartctl-exporter]
+    - role: ft-alloy
+      tags: [monitoring, alloy]
