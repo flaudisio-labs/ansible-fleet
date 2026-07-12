@@ -2,7 +2,7 @@
 - name: Install LXD via snap
   community.general.snap:
     name: lxd
-    channel: stable
+    channel: 6/stable
     state: present
   tags: lxd:install
 
