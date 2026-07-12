@@ -1,0 +1,4 @@
+---
+lxd_init_options: "--minimal"
+lxd_enable_ui: false
+lxd_users: []
