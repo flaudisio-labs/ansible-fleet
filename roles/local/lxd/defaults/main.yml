@@ -1,4 +1,7 @@
 ---
+lxd_run_init: false
+lxd_init_args: --minimal
+
 lxd_config: {}
 
 lxd_users: []

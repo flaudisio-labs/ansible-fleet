@@ -8,42 +8,39 @@
 
 - name: Check if LXD is already initialized
   ansible.builtin.stat:
-    path: /var/snap/lxd/common/lxd/unix.socket
-  register: _lxd_socket
+    path: /var/snap/lxd/common/lxd/storage-pools/default
+  register: _lxd_default_pool
+  when: lxd_run_init | bool
   tags: lxd:config
 
-- name: Generate LXD preseed configuration
-  ansible.builtin.template:
-    src: preseed.yaml.j2
-    dest: /tmp/lxd-preseed.yaml
+- name: Initialize LXD
+  ansible.builtin.command: >
+    lxd init {{ lxd_init_args }}
+  when:
+    - lxd_run_init | bool
+    - not _lxd_default_pool.stat.exists
+  tags: lxd:config
+
+- name: Generate LXD core config API payload
+  ansible.builtin.copy:
+    content: '{{ {"config": lxd_config} | to_nice_json(indent=2) }}'
+    dest: /tmp/lxd-api-payload.json
     owner: root
     group: root
     mode: "0600"
-  when:
-    - not _lxd_socket.stat.exists
-    - lxd_config | length > 0
-  tags: lxd:config
-
-- name: Initialize LXD from preseed
-  ansible.builtin.command:
-    cmd: lxd init --preseed < /tmp/lxd-preseed.yaml
-  when:
-    - not _lxd_socket.stat.exists
-    - lxd_config | length > 0
-  tags: lxd:config
-
-- name: Apply LXD core configuration via API
-  ansible.builtin.shell:
-    cmd: >-
-      curl -s --unix-socket {{ _lxd_socket.stat.path }}
-      -X PUT
-      -H "Content-Type: application/json"
-      -d '{{ {"config": lxd_config} | to_json }}'
-      http://localhost/1.0
-  when:
-    - _lxd_socket.stat.exists
-    - lxd_config | length > 0
   changed_when: false
+  when: lxd_config | length > 0
+  tags: lxd:config
+
+- name: Apply LXD core config via API
+  ansible.builtin.command: >
+    curl --fail -m 5 -sS --unix-socket /var/snap/lxd/common/lxd/unix.socket
+    -X PATCH
+    -H 'Content-Type: application/json'
+    -d @/tmp/lxd-api-payload.json
+    http://localhost/1.0
+  changed_when: false
+  when: lxd_config | length > 0
   tags: lxd:config
 
 - name: Add users to lxd group
