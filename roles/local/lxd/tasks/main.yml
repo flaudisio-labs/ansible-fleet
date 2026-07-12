@@ -12,16 +12,38 @@
   register: _lxd_socket
   tags: lxd:config
 
-- name: Initialize LXD
-  ansible.builtin.command: >
-    lxd init {{ lxd_init_options }}
-  when: not _lxd_socket.stat.exists
+- name: Generate LXD preseed configuration
+  ansible.builtin.template:
+    src: preseed.yaml.j2
+    dest: /tmp/lxd-preseed.yaml
+    owner: root
+    group: root
+    mode: "0600"
+  when:
+    - not _lxd_socket.stat.exists
+    - lxd_config | length > 0
   tags: lxd:config
 
-- name: Enable LXD UI
+- name: Initialize LXD from preseed
   ansible.builtin.command:
-    cmd: lxc config set core.https_address 127.0.0.1:8443
-  when: lxd_enable_ui | bool
+    cmd: lxd init --preseed < /tmp/lxd-preseed.yaml
+  when:
+    - not _lxd_socket.stat.exists
+    - lxd_config | length > 0
+  tags: lxd:config
+
+- name: Apply LXD core configuration via API
+  ansible.builtin.shell:
+    cmd: >-
+      curl -s --unix-socket {{ _lxd_socket.stat.path }}
+      -X PUT
+      -H "Content-Type: application/json"
+      -d '{{ {"config": lxd_config} | to_json }}'
+      http://localhost/1.0
+  when:
+    - _lxd_socket.stat.exists
+    - lxd_config | length > 0
+  changed_when: false
   tags: lxd:config
 
 - name: Add users to lxd group
