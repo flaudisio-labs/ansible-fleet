@@ -7,6 +7,8 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: lxd
+      tags: [lxd]
     - role: smartctl-exporter
       tags: [monitoring, smartctl-exporter]
     - role: ft-alloy

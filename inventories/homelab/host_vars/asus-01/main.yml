@@ -12,6 +12,8 @@ base_logind_parameters:
 # netplan
 # ------------------------------------------------------------------------------
 
+# Note: Netplan does not support try mode when configuring bridges
+netplan_enable_try_mode: false
 netplan_try_timeout: 10
 
 netplan_remove_existing_config: true
@@ -22,8 +24,8 @@ netplan_configuration: |
   renderer: networkd
   ethernets:
     enp2s0:
-      dhcp4: true
-      dhcp6: true
+      dhcp4: false
+      dhcp6: false
   wifis:
     wlp3s0:
       dhcp4: true
@@ -31,6 +33,26 @@ netplan_configuration: |
       access-points:
         "{{ vault_netplan_wifi_ssid }}":
           password: "{{ vault_netplan_wifi_password }}"
+  bridges:
+    br0:
+      macaddress: {{ vault_netplan_br0_macaddress }}
+      interfaces:
+      - enp2s0
+      dhcp4: true
+      dhcp6: true
+      parameters:
+        stp: true
+        forward-delay: 4
+
+# ------------------------------------------------------------------------------
+# lxd
+# ------------------------------------------------------------------------------
+
+lxd_config:
+  core.https_address: 0.0.0.0:8443
+
+lxd_users:
+  - ubuntu
 
 # ------------------------------------------------------------------------------
 # alloy
