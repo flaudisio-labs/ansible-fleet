@@ -17,12 +17,6 @@ Double-check the related documentation and upgrade paths:
 
 ## Upgrade servers
 
-Disable `ansible-runner` executions:
-
-```bash
-ansible all -i inventories/example/nomad-servers.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
-```
-
 Change version of servers in `inventories/example/group_vars/nomad_servers/main.yml`:
 
 ```yaml
@@ -31,6 +25,7 @@ consul_version: 1.21.3
 
 Double-check if all raft peers are OK and find out the leader:
 
+<!-- markdownlint-disable line-length -->
 ```console
 $ ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul operator raft list-peers ; echo .'
 nomad-server-02 | CHANGED | rc=0 >>
@@ -41,6 +36,7 @@ nomad-server-03  03db1d15-4647-09af-e2cb-44649f902427  192.168.1.113:8300  follo
 .
 ...omitted
 ```
+<!-- markdownlint-enable line-length -->
 
 The leader agent **must be left last**. In this example, it's the `nomad-server-02` node.
 
@@ -81,21 +77,12 @@ consul_version: 1.21.3
 For each client node, run a similar process of servers:
 
 ```bash
-ansible all -i inventories/example/nomad-clients.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
-
 ansible-playbook -i inventories/example/nomad-clients.ini playbooks/nomad-clients.yml -t consul --diff -l nomad-client-01
 
 ansible all -i inventories/example/nomad-servers.ini -m shell -a 'consul members ; echo .'
 ```
 
 ## Post-upgrade steps
-
-Re-enable `ansible-runner`:
-
-```bash
-ansible all -i inventories/example/nomad-servers.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
-ansible all -i inventories/example/nomad-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
-```
 
 Update the [mise.toml file](https://github.com/flaudisio-labs/nomad-config-live/blob/main/mise.toml) accordingly in
 Nomad Configuration Live repository.

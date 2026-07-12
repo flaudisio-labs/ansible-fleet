@@ -67,17 +67,6 @@ To remove the Ansible virtualenv and downloaded collections/roles, run:
 mise run clean
 ```
 
-## Bootstrapping new servers
-
-New servers need only the `python3` executable. For continuous configuration, the [ansible-runner script](scripts/ansible-runner.sh)
-should be configured on nodes by using one or more of the following methods:
-
-1. [Packer](_docs/ansible-runner-examples/packer-build.sh) - see the [Golden Images](https://github.com/flaudisio-labs/golden-images)
-   repository
-1. [User data](_docs/ansible-runner-examples/user-data.sh) - see the [Terraform Catalog](https://github.com/flaudisio-labs/terraform-service-catalog)
-   repository
-1. [Ansible role](roles/local/ansible-runner)
-
 ## License
 
 © 2023 Flaudísio Tolentino

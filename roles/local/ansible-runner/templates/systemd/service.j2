@@ -1,7 +1,0 @@
-[Unit]
-Description="Ansible Runner"
-
-[Service]
-Type=oneshot
-Environment=DISABLE_OUTPUT_REDIRECT=1
-ExecStart={{ ansible_runner_bin_path }} --cron

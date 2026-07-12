@@ -20,6 +20,10 @@ _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 description = "Run pre-commit"
 run = "pre-commit run --all-files --color always"
 
+[tasks.git-push]
+description = "Push the current branch and related tags"
+run = "git push --follow-tags origin HEAD"
+
 [tasks.clean]
 description = "Remove Ansible installation artifacts (virtualenv, external collections, external roles, etc)"
 run = [
@@ -34,15 +38,6 @@ run = [
   "uv pip install -r requirements.txt",
   "ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
   "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
-]
-
-[tasks.release]
-description = "Update Git repositories, mirrors and upload artifacts"
-run = [
-  "git push --follow-tags origin HEAD",
-  "git push --mirror '{{ vars.RELEASES_REPO_URL }}'",
-  "rsync -avhP --chmod=D755,F644 ./scripts/ansible-runner.sh '{{ vars.RELEASES_SSH_BASE }}/ansible-runner/current.sh'",
-  "rsync -avhP --delete --chmod=D755,F644 '{{ vars.PEX_DIST_DIR }}/' '{{ vars.RELEASES_SSH_BASE }}/ansible-playbook/'",
 ]
 
 [tasks."vault:password"]

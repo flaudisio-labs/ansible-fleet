@@ -17,7 +17,7 @@ hr-style:
 line-length:
   line_length: 130
   heading_line_length: 80
-  code_block_line_length: 100
+  code_block_line_length: 130
   strict: false
 no-bare-urls: false
 no-duplicate-heading:

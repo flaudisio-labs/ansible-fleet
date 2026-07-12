@@ -16,12 +16,6 @@ Double-check the related documentation and upgrade paths:
 
 ## Upgrade servers
 
-Disable `ansible-runner` executions:
-
-```bash
-ansible all -i inventories/example/nomad-servers.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
-```
-
 Change version of servers in `inventories/example/group_vars/nomad_servers/main.yml`:
 
 ```yaml
@@ -81,8 +75,6 @@ nomad_version: 1.10.3
 For each client node, run a similar process of servers:
 
 ```bash
-ansible all -i inventories/example/nomad-clients.ini -m shell -a 'touch /etc/ansible-runner/skip-run'
-
 ansible-playbook -i inventories/example/nomad-clients.ini playbooks/nomad-clients.yml -t nomad --diff -l nomad-client-01
 
 ansible all -i inventories/example/nomad-clients.ini -m shell -a 'nomad agent-info ; echo .'
@@ -91,13 +83,6 @@ ansible all -i inventories/example/nomad-servers.ini -m shell -a 'nomad node sta
 ```
 
 ## Post-upgrade steps
-
-Re-enable `ansible-runner`:
-
-```bash
-ansible all -i inventories/example/nomad-servers.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
-ansible all -i inventories/example/nomad-clients.ini -m shell -a 'rm -fv /etc/ansible-runner/skip-run'
-```
 
 Update the [mise.toml file](https://github.com/flaudisio-labs/nomad-config-live/blob/main/mise.toml) accordingly in
 Nomad Configuration Live repository.
