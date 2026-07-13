@@ -3,7 +3,7 @@
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 2.0.1
+consul_version: 2.0.2
 
 consul_node_type: server
 consul_server_bootstrap_expect: 1
@@ -13,7 +13,7 @@ consul_server_rejoin_age_max: 4320h
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.3
+nomad_version: 2.0.4
 
 nomad_enable_server: true
 nomad_enable_client: false

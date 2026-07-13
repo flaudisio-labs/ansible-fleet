@@ -21,7 +21,7 @@ docker_users:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 2.0.1
+consul_version: 2.0.2
 
 consul_node_type: client
 consul_client_addr: 127.0.0.1
@@ -34,7 +34,7 @@ consul_bind_addr: >-
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.3
+nomad_version: 2.0.4
 
 nomad_enable_server: false
 nomad_enable_client: true
