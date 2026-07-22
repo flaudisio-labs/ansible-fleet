@@ -22,7 +22,7 @@ groups:
           description: |
             Backup of profile '{{ $labels.profile }}' returned 'warning' status on host '{{ $labels.instance }}'
 
-      - alert: ResticBackupsMissing
+      - alert: ResticBackupMissing
         expr: (time() - resticprofile_backup_time_seconds) / 3600 > 3
         labels:
           severity: warning
