@@ -19,7 +19,7 @@ groups:
             Host {{ $labels.instance }} has rebooted in the last 10 minutes.
 
       - alert: HostOutOfMemory
-        expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 < 25
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < .15
         for: 2m
         labels:
           severity: warning
@@ -29,7 +29,7 @@ groups:
             The available memory on host {{ $labels.instance }} is below the defined threshold.
 
             - Available memory: {{ $value | humanizePercentage }}
-            - Threshold: 25%
+            - Threshold: 15%
 
       - alert: HostMemoryUnderPressure
         expr: rate(node_vmstat_pgmajfault[5m]) > 1000
