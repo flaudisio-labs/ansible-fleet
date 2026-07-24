@@ -67,6 +67,10 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/jellyfin/data"
     owner: "1000"
     mode: "0700"
+  # Autobrr
+  - path: "{{ __storage_dir }}/autobrr/config"
+    owner: "1000"
+    mode: "0700"
   # qBittorrent
   - path: "{{ __storage_dir }}/qbittorrent/config"
     owner: "1000"
@@ -158,6 +162,7 @@ ft_alloy_custom_scrapes:
 # ------------------------------------------------------------------------------
 
 __rp_extra_backup_dirs:
+  - "{{ __storage_dir }}/autobrr/config"
   - "{{ __storage_dir }}/filebrowser-media/config"
   - "{{ __storage_dir }}/filebrowser-media/database"
   - "{{ __storage_dir }}/jellyfin/config"
