@@ -84,8 +84,8 @@ groups:
 
       - alert: HostLowDiskSpace
         expr: |
-          node_filesystem_size_bytes <= 53687091200
-          and (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .10
+          (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .10
+          and node_filesystem_size_bytes <= 53687091200
           and on (instance, device, mountpoint) node_filesystem_readonly == 0
         for: 2m
         labels:
@@ -96,13 +96,13 @@ groups:
             Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
             10% of available space and disk size is < 50 GiB.
 
-            - Available space: {{ $value | humanize1024 }}B
+            - Available space: {{ $value | humanizePercentage }}
             - Threshold: 10%
 
       - alert: HostLowDiskSpace
         expr: |
-          node_filesystem_size_bytes > 53687091200
-          and (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .05
+          (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .05
+          and node_filesystem_size_bytes > 53687091200
           and on (instance, device, mountpoint) node_filesystem_readonly == 0
         for: 2m
         labels:
@@ -113,7 +113,7 @@ groups:
             Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
             5% of available space and disk size is > 50 GiB.
 
-            - Available space: {{ $value | humanize1024 }}B
+            - Available space: {{ $value | humanizePercentage }}
             - Threshold: 5%
 
       - alert: HostDiskMayFillIn24Hours
