@@ -385,6 +385,22 @@ caddy_config: |
     reverse_proxy hp-01.home.flaudisio.cloud:8096
   }
 
+  # TODO: find a better solution for this proxy
+  http://cldproxy.flaudisio.com
+  {
+    @validate-header {
+      header X-FTLabs-Token "{{ vault_caddy_cldproxy_token }}"
+    }
+
+    route {
+      reverse_proxy @validate-header {
+        import nomad_clients_upstream 80
+      }
+
+      respond "Unauthorized" 401
+    }
+  }
+
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
   http://*.app.flaudisio.cloud,
