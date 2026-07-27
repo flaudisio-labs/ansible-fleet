@@ -12,7 +12,13 @@
     - "### {mark} Managed by Ansible ###"
     - "### {mark} Ansible - baseline - hostname ###"
 
-- name: Ensure conflicting config is absent in /etc/hosts
+- name: Ensure duplicated config is absent in /etc/hosts
+  ansible.builtin.replace:
+    path: /etc/hosts
+    regexp: ^127\.0\.1\.1\t+.*\n?
+    replace: ""
+
+- name: Configure hostname in /etc/hosts
   ansible.builtin.lineinfile:
     path: /etc/hosts
     regexp: ^127\.0\.1\.1.*
