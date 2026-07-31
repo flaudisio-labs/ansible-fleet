@@ -84,7 +84,7 @@ alertmanager_route:
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_version: 3.13.1
+prometheus_version: 3.13.2
 
 prometheus_web_external_url: http://prometheus.home.flaudisio.cloud
 
