@@ -82,7 +82,7 @@ groups:
             - Current rate: {{ $value | humanizePercentage }}
             - Threshold: 80%
 
-      - alert: HostLowDiskSpace
+      - alert: HostLowDiskSpacePercentage
         expr: |
           (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .10
           and node_filesystem_size_bytes <= 53687091200
@@ -99,7 +99,7 @@ groups:
             - Available space: {{ $value | humanizePercentage }}
             - Threshold: 10%
 
-      - alert: HostLowDiskSpace
+      - alert: HostLowDiskSpacePercentage
         expr: |
           (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .05
           and node_filesystem_size_bytes > 53687091200
@@ -115,6 +115,41 @@ groups:
 
             - Available space: {{ $value | humanizePercentage }}
             - Threshold: 5%
+
+      - alert: HostLowDiskSpaceAbsolute
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} < 3221225472
+          and node_filesystem_size_bytes > 3221225472
+          and node_filesystem_size_bytes < 21474836480
+          and on (instance, device, mountpoint) node_filesystem_readonly == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Low available disk space on host {{ $labels.instance }}
+          description: |
+            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
+            3 GiB of available space and disk size is < 20 GiB.
+
+            - Available space: {{ $value | humanize1024 }}
+            - Threshold: 3 GiB
+
+      - alert: HostLowDiskSpaceAbsolute
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} < 5368709120
+          and node_filesystem_size_bytes >= 21474836480
+          and on (instance, device, mountpoint) node_filesystem_readonly == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Low available disk space on host {{ $labels.instance }}
+          description: |
+            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
+            5 GiB of available space and disk size is >= 20 GiB.
+
+            - Available space: {{ $value | humanize1024 }}
+            - Threshold: 5 GiB
 
       - alert: HostDiskMayFillIn24Hours
         expr: |
