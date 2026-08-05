@@ -23,7 +23,7 @@ __rp_extra_backup_dirs:
 # loki
 # ------------------------------------------------------------------------------
 
-loki_version: 3.7.2
+loki_version: 3.7.5
 
 loki_compactor:
   retention_enabled: true
