@@ -15,6 +15,10 @@ base_apt_extra_packages:
 # ------------------------------------------------------------------------------
 
 utils_create_folders:
+  - path: /var/opt/downloads
+    owner: "1001"
+    group: "1001"
+    mode: "0755"
   - path: /var/opt/hashibackup
     owner: "555"
     group: "555"
