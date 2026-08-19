@@ -23,6 +23,9 @@ utils_create_folders:
     owner: "555"
     group: "555"
     mode: "0700"
+  - path: /var/opt/watcharr/data
+    owner: "1001"
+    mode: "0700"
 
 # ------------------------------------------------------------------------------
 # resticprofile
@@ -34,6 +37,7 @@ __rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 __rp_extra_backup_dirs:
   - "{{ nomad_data_dir }}/server/keystore"
   - /var/opt/hashibackup
+  - /var/opt/watcharr/data
 
 # ------------------------------------------------------------------------------
 # consul
