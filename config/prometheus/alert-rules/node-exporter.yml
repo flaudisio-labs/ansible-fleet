@@ -12,7 +12,8 @@ groups:
           (time() - 600 - (node_boot_time_seconds offset 10m) > 600)
         for: 0m
         labels:
-          severity: warning
+          severity: info
+          fire-once: "true"
         annotations:
           summary: Node has rebooted
           description: |
@@ -366,6 +367,7 @@ groups:
         for: 0m
         labels:
           severity: warning
+          fire-once: "true"
         annotations:
           summary: OOM kill detected on host {{ $labels.instance }}
           description: |
@@ -376,6 +378,7 @@ groups:
         for: 0m
         labels:
           severity: info
+          fire-once: "true"
         annotations:
           summary: EDAC Correctable Errors detected on host {{ $labels.instance }}
           description: |

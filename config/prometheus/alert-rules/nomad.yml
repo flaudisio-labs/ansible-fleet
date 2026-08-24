@@ -9,6 +9,7 @@ groups:
         expr: increase(nomad_nomad_job_summary_failed[5m]) > 0
         labels:
           severity: warning
+          fire-once: "true"
         annotations:
           summary: Nomad job failed
           description: |
@@ -18,6 +19,7 @@ groups:
         expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
         labels:
           severity: warning
+          fire-once: "true"
         annotations:
           summary: Nomad job lost
           description: |
