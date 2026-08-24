@@ -248,17 +248,18 @@ caddy_config: |
   # Global options
   # https://caddyserver.com/docs/caddyfile/options
   {
-    # https://caddyserver.com/docs/caddyfile/options#metrics
     metrics
 
-    # https://caddyserver.com/docs/caddyfile/options#email
+    # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
+    # AdGuard Home wildcard rewrite (*.app.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
+    cert_issuer acme {
+      dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+      resolvers 1.1.1.1 8.8.8.8
+      # Let's Encrypt staging CA while testing - uncomment for tests
+      # dir https://acme-staging-v02.api.letsencrypt.org/directory
+    }
+
     email fcorp+letsencrypt@flaudisio.com
-
-    # DNS-01 challenge for all sites (wildcard + internal-only domains)
-    acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-
-    # Let's Encrypt staging CA while testing; remove to switch to production
-    acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
 
     log {
       output file {{ caddy_log_dir }}/access.log {
