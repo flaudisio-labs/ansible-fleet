@@ -13,7 +13,7 @@ consul_server_rejoin_age_max: 4320h
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.4
+nomad_version: 2.0.5
 
 nomad_enable_server: true
 nomad_enable_client: false

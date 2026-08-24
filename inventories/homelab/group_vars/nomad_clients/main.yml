@@ -34,7 +34,7 @@ consul_bind_addr: >-
 # nomad
 # ------------------------------------------------------------------------------
 
-nomad_version: 2.0.4
+nomad_version: 2.0.5
 
 nomad_enable_server: false
 nomad_enable_client: true
