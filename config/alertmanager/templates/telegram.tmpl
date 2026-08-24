@@ -2,7 +2,11 @@
 {{- range $idx, $alert := . }}
 {{- "\n" }}
 {{- if eq $alert.Status "firing" }}
+{{- if eq $alert.Labels.severity "info" }}
+ℹ️ INFO ℹ️
+{{- else }}
 🔥 FIRING 🔥
+{{- end }}
 {{- else }}
 ✅ RESOLVED ✅
 {{- end }}
