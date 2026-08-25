@@ -145,7 +145,7 @@ ft_alloy_custom_scrapes:
     target: qbittorrent-exporter.app.flaudisio.cloud
   # Ref: https://github.com/restic/rest-server#prometheus-support-and-grafana-dashboard
   - name: restic-server
-    target: restic-server.home.flaudisio.cloud
+    target: restic-server.app.flaudisio.cloud
   # Ref: https://docs.n8n.io/hosting/configuration/configuration-examples/prometheus/
   - name: n8n
     target: n8n.app.flaudisio.cloud
