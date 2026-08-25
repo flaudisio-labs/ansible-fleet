@@ -17,9 +17,9 @@ ft_alloy_templates:
   - openmeteo
   - custom-scrapes
 
-ft_alloy_consul_exporter_server: http://consul.home.flaudisio.cloud
+ft_alloy_consul_exporter_server: https://consul.home.flaudisio.cloud
 
-ft_alloy_nomad_consul_server: http://consul.home.flaudisio.cloud
+ft_alloy_nomad_consul_server: https://consul.home.flaudisio.cloud
 ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
 ft_alloy_speedtest_exporter_address: speedtest-exporter.app.flaudisio.cloud
@@ -35,13 +35,13 @@ ft_alloy_blackbox_targets:
     address: lb-01.home.flaudisio.cloud:80
     module: tcp
   - name: consul
-    address: http://consul.home.flaudisio.cloud/v1/status/leader
+    address: https://consul.home.flaudisio.cloud/v1/status/leader
     module: http_2xx
   - name: nomad
-    address: http://nomad.home.flaudisio.cloud/v1/status/leader
+    address: https://nomad.home.flaudisio.cloud/v1/status/leader
     module: http_2xx
   - name: traefik
-    address: http://traefik.home.flaudisio.cloud/ping
+    address: https://traefik.home.flaudisio.cloud/ping
     module: http_2xx
 
   # FTLabs - external
