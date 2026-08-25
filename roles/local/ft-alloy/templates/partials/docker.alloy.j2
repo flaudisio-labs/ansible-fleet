@@ -99,6 +99,16 @@ loki.relabel "docker" {
 
   // Base labels
   rule {
+    replacement  = constants.hostname
+    target_label = "instance"
+  }
+
+  rule {
+    replacement  = "docker"
+    target_label = "job"
+  }
+
+  rule {
     source_labels = ["__meta_docker_container_name"]
     regex         = "/(.+)"
     target_label  = "name"
@@ -165,9 +175,4 @@ loki.source.docker "local" {
 
   relabel_rules = loki.relabel.docker.rules
   forward_to    = [loki.process.common_sanitizer.receiver]
-
-  labels = {
-    instance = constants.hostname,
-    job      = "docker",
-  }
 }
