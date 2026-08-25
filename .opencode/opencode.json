@@ -3,7 +3,7 @@
   "mcp": {
     "prometheus": {
       "type": "remote",
-      "url": "http://prometheus-mcp.app.flaudisio.cloud/mcp"
+      "url": "https://prometheus-mcp.app.flaudisio.cloud/mcp",
     },
     "semaphore": {
       "type": "remote",

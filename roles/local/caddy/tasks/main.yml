@@ -1,35 +1,74 @@
 ---
-- name: Gather package facts
-  ansible.builtin.package_facts:
-    manager: auto
-  when: ansible_facts['packages'] is not defined
+- name: Check if version {{ caddy_version }} is installed
+  ansible.builtin.command: >
+    {{ caddy_bin_path }} version
+  register: _check_version
+  changed_when: false
+  failed_when: false
   tags: caddy:install
 
-- name: Install package
-  ansible.builtin.apt:
-    deb: "{{ caddy_package_url }}"
-    state: present
-  when: caddy_version not in ansible_facts['packages']['caddy'] | default([]) | map(attribute='version')
+- name: Install binary
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "{{ caddy_dl_url }}"
+    dest: "{{ caddy_bin_path | dirname }}"
+    include:
+      - caddy
+    owner: root
+    group: root
+    mode: "0755"
+  when:
+    - ("v" ~ caddy_version ~ " ") not in _check_version.stdout
+  notify: caddy - restart service
   tags: caddy:install
+
+- name: Ensure Caddy system group exists
+  ansible.builtin.group:
+    name: "{{ caddy_group }}"
+    system: true
+  tags: caddy:install
+
+- name: Ensure Caddy system user exists
+  ansible.builtin.user:
+    name: "{{ caddy_user }}"
+    group: "{{ caddy_group }}"
+    system: true
+    create_home: true
+    home: /var/lib/caddy
+    shell: /usr/sbin/nologin
+  tags: caddy:install
+
+- name: Check if www-data group exists
+  ansible.builtin.getent:
+    database: group
+    key: www-data
+    fail_key: false
+  tags: caddy:install
+
+- name: Add Caddy user to www-data group
+  ansible.builtin.user:
+    name: "{{ caddy_user }}"
+    groups: www-data
+    append: true
+  when: ansible_facts.getent_group["www-data"] is defined
+  tags: caddy:install
+
+- name: Ensure config directory exists
+  ansible.builtin.file:
+    path: "{{ caddy_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  tags: caddy:config
 
 - name: Ensure log directory exists
   ansible.builtin.file:
     path: "{{ caddy_log_dir }}"
     state: directory
-    owner: caddy
-    group: caddy
+    owner: "{{ caddy_user }}"
+    group: "{{ caddy_group }}"
     mode: "0755"
-  tags: caddy:config
-
-- name: Configure Caddyfile
-  ansible.builtin.copy:
-    content: "{{ caddy_config }}"
-    dest: /etc/caddy/Caddyfile
-    owner: root
-    group: root
-    mode: "0644"
-    validate: caddy validate --adapter caddyfile --config %s
-  notify: caddy - restart service
   tags: caddy:config
 
 - name: Find existing log files
@@ -42,10 +81,46 @@
 - name: Ensure correct permissions for log files
   ansible.builtin.file:
     path: "{{ item }}"
-    owner: caddy
-    group: caddy
+    owner: "{{ caddy_user }}"
+    group: "{{ caddy_group }}"
     state: file
   loop: "{{ _found_log_files.files | map(attribute='path') }}"
+  tags: caddy:config
+
+- name: Create config file
+  ansible.builtin.copy:
+    content: "{{ caddy_config }}"
+    dest: "{{ caddy_config_file }}"
+    owner: root
+    group: "{{ caddy_group }}"
+    mode: "0640"
+    validate: "{{ caddy_bin_path }} validate --adapter {{ caddy_config_adapter }} --config %s --envfile {{ caddy_env_file }}"
+  notify: caddy - restart service
+  tags: caddy:config
+
+- name: Create environment file
+  ansible.builtin.template:
+    src: caddy.env.j2
+    dest: "{{ caddy_env_file }}"
+    owner: root
+    group: "{{ caddy_group }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: caddy - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: caddy:config
+
+- name: Configure systemd service
+  ansible.builtin.template:
+    src: caddy.service.j2
+    dest: /etc/systemd/system/caddy.service
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify:
+    - caddy - reload systemd
+    - caddy - restart service
   tags: caddy:config
 
 - name: Ensure service is running

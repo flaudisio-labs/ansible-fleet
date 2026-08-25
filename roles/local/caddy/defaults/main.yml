@@ -1,12 +1,25 @@
 ---
 caddy_version: 2.11.4
 
-caddy_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+caddy_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
-caddy_package_url: >-
-  https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_package_arch }}.deb
+caddy_dl_url: >-
+  https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
+
+caddy_bin_path: /usr/local/bin/caddy
+
+caddy_user: caddy
+caddy_group: "{{ caddy_user }}"
 
 caddy_log_dir: /var/log/caddy
+
+caddy_config_dir: /etc/caddy
+caddy_config_file: "{{ caddy_config_dir }}/Caddyfile"
+caddy_config_adapter: caddyfile
+caddy_config_flags_extra: {}
+
+caddy_env_file: "{{ caddy_config_dir }}/.env"
+caddy_env_vars: {}
 
 caddy_config: |
   :80 {

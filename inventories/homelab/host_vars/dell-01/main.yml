@@ -144,7 +144,7 @@ wg_portal_install_wireguard: true
 wg_portal_enable_ip_forward: true
 
 wg_portal_web_listening_address: 127.0.0.1:8123
-wg_portal_web_external_url: http://vpn.home.flaudisio.cloud
+wg_portal_web_external_url: https://vpn.home.flaudisio.cloud
 wg_portal_web_site_company_name: Flaudísio Labs
 wg_portal_web_site_title: Flaudísio Labs VPN - Homelab
 
@@ -235,13 +235,31 @@ adguardhome_disable_systemd_resolved: true
 # caddy
 # ------------------------------------------------------------------------------
 
+caddy_version: 2.11.4
+
+caddy_dl_url: >-
+  https://dl-1.flaudisio.com/caddy/{{ caddy_version }}/caddy-cloudflare_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
+
+caddy_env_vars:
+  CLOUDFLARE_API_TOKEN: "{{ vault_caddy_cloudflare_api_token }}"
+
 # yamllint disable rule:line-length
 caddy_config: |
   # Global options
   # https://caddyserver.com/docs/caddyfile/options
   {
-    # https://caddyserver.com/docs/caddyfile/options#metrics
     metrics
+
+    # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
+    # AdGuard Home wildcard rewrite (*.app.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
+    cert_issuer acme {
+      dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+      resolvers 1.1.1.1 8.8.8.8
+      # Let's Encrypt staging CA while testing - uncomment for tests
+      # dir https://acme-staging-v02.api.letsencrypt.org/directory
+    }
+
+    email fcorp+letsencrypt@flaudisio.com
 
     log {
       output file {{ caddy_log_dir }}/access.log {
@@ -264,14 +282,14 @@ caddy_config: |
   }
 
   # Downloads
-  http://downloads.home.flaudisio.cloud
+  https://downloads.home.flaudisio.cloud
   {
     root * {{ filesystem_mountpoint }}/downloads
     file_server browse
   }
 
   # Infrastructure API
-  http://infra-api.home.flaudisio.cloud {
+  https://infra-api.home.flaudisio.cloud {
     root * {{ __infra_api_base_dir }}
     file_server browse
 
@@ -285,8 +303,8 @@ caddy_config: |
   }
 
   # Consul & Nomad
-  http://consul.home.flaudisio.cloud,
-  http://nomad.home.flaudisio.cloud
+  https://consul.home.flaudisio.cloud,
+  https://nomad.home.flaudisio.cloud
   {
     map {host} {upstream_port} {
       ~^consul 8500
@@ -307,7 +325,7 @@ caddy_config: |
 
   # Semaphore
   # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
-  http://semaphore.home.flaudisio.cloud
+  https://semaphore.home.flaudisio.cloud
   {
     reverse_proxy cinder.home.flaudisio.cloud:17300 {
       header_up X-Real-IP {client_ip}
@@ -315,14 +333,14 @@ caddy_config: |
   }
 
   # Monitoring
-  http://alertmanager.home.flaudisio.cloud,
-  http://alloy.home.flaudisio.cloud,
-  http://grafana-home.flaudisio.cloud,
-  http://grafana.home.flaudisio.cloud,
-  http://loki-home.flaudisio.cloud,
-  http://loki.home.flaudisio.cloud,
-  http://prometheus-home.flaudisio.cloud,
-  http://prometheus.home.flaudisio.cloud
+  https://alertmanager.home.flaudisio.cloud,
+  https://alloy.home.flaudisio.cloud,
+  https://grafana-home.flaudisio.cloud,
+  https://grafana.home.flaudisio.cloud,
+  https://loki-home.flaudisio.cloud,
+  https://loki.home.flaudisio.cloud,
+  https://prometheus-home.flaudisio.cloud,
+  https://prometheus.home.flaudisio.cloud
   {
     map {host}       {upstream_port} {upstream_pool} {needs_auth} {
       ~^alertmanager 9093            servers         0
@@ -363,48 +381,26 @@ caddy_config: |
     }
   }
 
-  http://traefik.home.flaudisio.cloud {
+  https://traefik.home.flaudisio.cloud {
     reverse_proxy {
       import nomad_clients_upstream 8090 # Traefik API entrypoint
     }
   }
 
-  http://pwpush.flaudisio.com {
-    reverse_proxy {
-      # Enforce origin URL to match PwPush base URL config
-      header_up X-Forwarded-Proto https
-
-      import nomad_clients_upstream 80
-    }
-  }
-
-  # TODO: merge with general rule and Nomad clients
-  http://play.flaudisio.com,
-  http://jellyfin.app.flaudisio.cloud
-  {
-    reverse_proxy hp-01.home.flaudisio.cloud:8096
-  }
-
-  # TODO: find a better solution for this proxy
-  http://cldproxy.flaudisio.com
-  {
-    @validate-header {
-      header X-FTLabs-Token "{{ vault_caddy_cldproxy_token }}"
-    }
-
-    route {
-      reverse_proxy @validate-header {
-        import nomad_clients_upstream 80
-      }
-
-      respond "Unauthorized" 401
-    }
-  }
-
+  # Redirect all HTTP to HTTPS
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
   http://*.app.flaudisio.cloud,
   http://*.home.flaudisio.cloud
+  {
+    redir https://{host}{uri}
+  }
+
+  # Catch-all HTTPS → Nomad clients (Traefik web entrypoint)
+  https://*.flaudisio.com,
+  https://*.flaudisio.cloud,
+  https://*.app.flaudisio.cloud,
+  https://*.home.flaudisio.cloud
   {
     reverse_proxy {
       import nomad_clients_upstream 80 # Traefik web entrypoint

@@ -1,4 +1,9 @@
 ---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: caddy - reload systemd
+
 - name: Restart Caddy
   ansible.builtin.service:
     name: caddy
