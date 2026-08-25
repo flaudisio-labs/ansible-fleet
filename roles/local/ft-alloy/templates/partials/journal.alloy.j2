@@ -6,6 +6,16 @@ loki.relabel "journal" {
   forward_to = []
 
   rule {
+    replacement  = constants.hostname
+    target_label = "instance"
+  }
+
+  rule {
+    replacement  = "journal"
+    target_label = "job"
+  }
+
+  rule {
     source_labels = ["__journal__systemd_unit"]
     regex         = "(.+)\\.service$"
     replacement   = "$1"
@@ -45,11 +55,6 @@ loki.relabel "journal" {
 loki.source.journal "journal" {
   relabel_rules = loki.relabel.journal.rules
   forward_to    = [loki.process.common_sanitizer.receiver]
-
-  labels = {
-    instance = constants.hostname,
-    job      = "journal",
-  }
 
   max_age = "24h"
 }
