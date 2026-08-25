@@ -1,13 +1,31 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "prometheus": {
+      "mode": "subagent",
+      "permission": {
+        "prometheus_*": "allow"
+      }
+    },
+    "semaphore": {
+      "mode": "subagent",
+      "permission": {
+        "semaphore_*": "allow"
+      }
+    }
+  },
   "mcp": {
     "prometheus": {
       "type": "remote",
-      "url": "https://prometheus-mcp.app.flaudisio.cloud/mcp",
+      "url": "https://prometheus-mcp.app.flaudisio.cloud/mcp"
     },
     "semaphore": {
       "type": "remote",
       "url": "http://localhost:9500/mcp"
     }
+  },
+  "permission": {
+    "prometheus_*": "deny",
+    "semaphore_*": "deny"
   }
 }
