@@ -83,6 +83,10 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/open-webui/data"
     owner: root
     mode: "0700"
+  # Open Terminal
+  - path: "{{ __storage_dir }}/open-terminal/workspace"
+    owner: "1000"
+    mode: "0700"
 
 utils_disks:
   - name: storage-01
