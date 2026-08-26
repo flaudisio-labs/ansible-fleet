@@ -172,7 +172,7 @@ __rp_extra_includes:
   - "{{ __storage_dir }}/jellyfin/config"
   - "{{ __storage_dir }}/qbittorrent/config"
   - "{{ __storage_dir }}/watcharr/data"
-  - "{{ __storage_dir }}/open-webui"
+  - "{{ __storage_dir }}/open-webui/data"
 
 __rp_extra_excludes:
-  - "{{ __storage_dir }}/open-webui/cache"
+  - "{{ __storage_dir }}/open-webui/data/cache"
