@@ -251,7 +251,7 @@ caddy_config: |
     metrics
 
     # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
-    # AdGuard Home wildcard rewrite (*.app.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
+    # AdGuard Home wildcard rewrite (*.home.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
     cert_issuer acme {
       dns cloudflare {env.CLOUDFLARE_API_TOKEN}
       resolvers 1.1.1.1 8.8.8.8
@@ -390,7 +390,6 @@ caddy_config: |
   # Redirect all HTTP to HTTPS
   http://*.flaudisio.com,
   http://*.flaudisio.cloud,
-  http://*.app.flaudisio.cloud,
   http://*.home.flaudisio.cloud
   {
     redir https://{host}{uri}
@@ -399,7 +398,6 @@ caddy_config: |
   # Catch-all HTTPS → Nomad clients (Traefik web entrypoint)
   https://*.flaudisio.com,
   https://*.flaudisio.cloud,
-  https://*.app.flaudisio.cloud,
   https://*.home.flaudisio.cloud
   {
     reverse_proxy {
