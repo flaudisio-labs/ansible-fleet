@@ -34,7 +34,7 @@ utils_create_folders:
 __rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
 __rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
 
-__rp_extra_backup_dirs:
+__rp_extra_includes:
   - "{{ nomad_data_dir }}/server/keystore"
   - /var/opt/hashibackup
   - /var/opt/watcharr/data

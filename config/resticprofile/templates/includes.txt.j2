@@ -4,6 +4,6 @@
 /home
 /root
 
-{% for dir in __rp_extra_backup_dirs | default([]) %}
-{{ dir }}
+{% for path in __rp_extra_includes | default([]) %}
+{{ path }}
 {% endfor %}

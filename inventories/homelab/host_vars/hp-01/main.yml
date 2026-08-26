@@ -161,7 +161,7 @@ ft_alloy_custom_scrapes:
 # resticprofile
 # ------------------------------------------------------------------------------
 
-__rp_extra_backup_dirs:
+__rp_extra_includes:
   - "{{ __storage_dir }}/autobrr/config"
   - "{{ __storage_dir }}/filebrowser-media/config"
   - "{{ __storage_dir }}/filebrowser-media/database"

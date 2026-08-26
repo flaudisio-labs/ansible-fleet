@@ -416,7 +416,7 @@ awscli_version: 2.34.34
 # resticprofile
 # ------------------------------------------------------------------------------
 
-__rp_extra_backup_dirs:
+__rp_extra_includes:
   - "{{ __nfs_base_dir }}/acme-oci/workspace"
   - "{{ __nfs_base_dir }}/hashibackup"
   - "{{ __nfs_base_dir }}/n8n/n8n-data"

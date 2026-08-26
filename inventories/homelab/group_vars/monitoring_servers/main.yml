@@ -16,7 +16,7 @@ base_apt_pin_versions:
 # resticprofile
 # ------------------------------------------------------------------------------
 
-__rp_extra_backup_dirs:
+__rp_extra_includes:
   - "{{ grafana_ini_default.paths.data }}"
 
 # ------------------------------------------------------------------------------
