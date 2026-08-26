@@ -39,3 +39,7 @@ restic-ignored/
 /root/.local/pipx
 /root/.local/share
 /root/.local/var
+
+{% for path in __rp_extra_excludes | default([]) %}
+{{ path }}
+{% endfor %}
