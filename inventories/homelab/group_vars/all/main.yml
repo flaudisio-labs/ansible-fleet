@@ -58,6 +58,11 @@ __rp_prometheus_node_exporter_textfile_dir: "{{ ft_alloy_node_exporter_textfile_
 docker_install_compose_plugin: false
 docker_install_compose: false
 
+docker_daemon_options:
+  # The Docker userland proxy (docker-proxy) is a legacy background process to handle traffic routing. Modern Linux systems
+  # utilize native hairpin NAT via iptables, making the userland proxy redundant, inefficient, and a potential security risk
+  userland-proxy: false
+
 # ------------------------------------------------------------------------------
 # consul
 # ------------------------------------------------------------------------------
