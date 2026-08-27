@@ -48,6 +48,9 @@ ft_alloy_blackbox_targets:
   - name: claude-proxy-1
     address: https://cldproxy-1.flaudisio.com/health
     module: http_2xx
+  - name: claude-proxy-2
+    address: https://cldproxy-2.flaudisio.com/health
+    module: http_2xx
   - name: gotify
     address: https://gotify.flaudisio.com
     module: http_2xx
