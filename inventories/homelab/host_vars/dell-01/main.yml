@@ -242,6 +242,10 @@ caddy_dl_url: >-
 
 caddy_env_vars:
   CLOUDFLARE_API_TOKEN: "{{ vault_caddy_cloudflare_api_token }}"
+  MONITORING_ADMIN_USER: "{{ __common_monitoring_admin_user }}"
+  MONITORING_ADMIN_PASS: "{{ __common_monitoring_admin_password | password_hash(hashtype='bcrypt', salt='abcdefghijklmnopqrstuv') }}"
+  MONITORING_MACHINES_USER: "{{ __common_monitoring_machines_user }}"
+  MONITORING_MACHINES_PASS: "{{ __common_monitoring_machines_password | password_hash(hashtype='bcrypt', salt='abcdefghijklmnopqrstuv') }}"
 
 # Ref: https://caddyserver.com/docs/caddyfile/options
 caddy_global_config: |
@@ -267,7 +271,6 @@ caddy_global_config: |
     }
   }
 
-# yamllint disable rule:line-length
 caddy_sites:
   # https://caddyserver.com/docs/caddyfile/directives/metrics
   metrics: |
@@ -350,8 +353,8 @@ caddy_sites:
       }
 
       basic_auth @needs-auth {
-        {{ __common_monitoring_admin_user }} {{ __common_monitoring_admin_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
-        {{ __common_monitoring_machines_user }} {{ __common_monitoring_machines_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
+        {env.MONITORING_ADMIN_USER} {env.MONITORING_ADMIN_PASS}
+        {env.MONITORING_MACHINES_USER} {env.MONITORING_MACHINES_PASS}
       }
 
       reverse_proxy {
@@ -398,7 +401,6 @@ caddy_sites:
         import nomad_clients_upstream 80 # Traefik web entrypoint
       }
     }
-# yamllint enable rule:line-length
 
 # ------------------------------------------------------------------------------
 # awscli
