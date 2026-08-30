@@ -12,12 +12,12 @@ User={{ caddy_user }}
 Group={{ caddy_group }}
 ExecStart={{ caddy_bin_path }} run \
   --config {{ caddy_config_file }} \
-  {% for flag in caddy_config_flags_extra %}
+  {% for flag in caddy_service_start_flags_extra %}
   {{ flag }} \
   {% endfor %}
   --envfile {{ caddy_env_file }}
 ExecReload={{ caddy_bin_path }} reload --config {{ caddy_config_file }} --force
-TimeoutStopSec=30s
+TimeoutStopSec={{ caddy_service_timeout_stop_sec }}
 LimitNOFILE=1048576
 PrivateTmp=true
 ProtectSystem=full

@@ -16,7 +16,9 @@ caddy_log_dir: /var/log/caddy
 caddy_config_dir: /etc/caddy
 caddy_config_file: "{{ caddy_config_dir }}/Caddyfile"
 caddy_config_adapter: caddyfile
-caddy_config_flags_extra: {}
+
+caddy_service_start_flags_extra: {}
+caddy_service_timeout_stop_sec: 10s
 
 caddy_env_file: "{{ caddy_config_dir }}/.env"
 caddy_env_vars: {}
