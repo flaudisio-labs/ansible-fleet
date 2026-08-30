@@ -243,167 +243,161 @@ caddy_dl_url: >-
 caddy_env_vars:
   CLOUDFLARE_API_TOKEN: "{{ vault_caddy_cloudflare_api_token }}"
 
+# Ref: https://caddyserver.com/docs/caddyfile/options
+caddy_global_config: |
+  # https://caddyserver.com/docs/metrics
+  metrics
+
+  # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
+  # AdGuard Home wildcard rewrite (*.home.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
+  cert_issuer acme {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    resolvers 1.1.1.1 8.8.8.8
+    # Let's Encrypt staging CA while testing - uncomment for tests
+    # dir https://acme-staging-v02.api.letsencrypt.org/directory
+  }
+
+  email fcorp+letsencrypt@flaudisio.com
+
+  log {
+    output file {{ caddy_log_dir }}/access.log {
+      mode      0644  # Must be readable for the Alloy user
+      roll_size 50MiB
+      roll_keep 3
+    }
+  }
+
 # yamllint disable rule:line-length
-caddy_config: |
-  # Global options
-  # https://caddyserver.com/docs/caddyfile/options
-  {
-    metrics
-
-    # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
-    # AdGuard Home wildcard rewrite (*.home.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
-    cert_issuer acme {
-      dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-      resolvers 1.1.1.1 8.8.8.8
-      # Let's Encrypt staging CA while testing - uncomment for tests
-      # dir https://acme-staging-v02.api.letsencrypt.org/directory
+caddy_sites:
+  # https://caddyserver.com/docs/caddyfile/directives/metrics
+  metrics: |
+    :2019 {
+      metrics /metrics
     }
+  wireguard-portal: |
+    {{ wg_portal_web_external_url }}
+    {
+      reverse_proxy {{ wg_portal_web_listening_address }}
+    }
+  downloads: |
+    https://downloads.home.flaudisio.cloud
+    {
+      root * {{ filesystem_mountpoint }}/downloads
+      file_server browse
+    }
+  infra-api: |
+    https://infra-api.home.flaudisio.cloud {
+      root * {{ __infra_api_base_dir }}
+      file_server browse
 
-    email fcorp+letsencrypt@flaudisio.com
+      header Content-Type  application/json
+      header Cache-Control "no-store, no-cache, must-revalidate"
 
-    log {
-      output file {{ caddy_log_dir }}/access.log {
-        mode      0644  # Must be readable for the Alloy user
-        roll_size 50MiB
-        roll_keep 3
+      header Access-Control-Allow-Origin  *
+      header Access-Control-Allow-Methods "GET, OPTIONS"
+
+      try_files {path}.json {path}
+    }
+  consul-and-nomad: |
+    https://consul.home.flaudisio.cloud,
+    https://nomad.home.flaudisio.cloud
+    {
+      map {host} {upstream_port} {
+        ~^consul 8500
+        ~^nomad  4646
+      }
+
+      reverse_proxy {
+        dynamic a {
+          name     nomad-servers.home.flaudisio.cloud
+          port     {upstream_port}
+          refresh  1m
+          versions ipv4
+        }
+
+        lb_policy cookie
       }
     }
-  }
-
-  :2019 {
-    # https://caddyserver.com/docs/caddyfile/directives/metrics
-    metrics /metrics
-  }
-
-  # WireGuard Portal
-  {{ wg_portal_web_external_url }}
-  {
-    reverse_proxy {{ wg_portal_web_listening_address }}
-  }
-
-  # Downloads
-  https://downloads.home.flaudisio.cloud
-  {
-    root * {{ filesystem_mountpoint }}/downloads
-    file_server browse
-  }
-
-  # Infrastructure API
-  https://infra-api.home.flaudisio.cloud {
-    root * {{ __infra_api_base_dir }}
-    file_server browse
-
-    header Content-Type  application/json
-    header Cache-Control "no-store, no-cache, must-revalidate"
-
-    header Access-Control-Allow-Origin  *
-    header Access-Control-Allow-Methods "GET, OPTIONS"
-
-    try_files {path}.json {path}
-  }
-
-  # Consul & Nomad
-  https://consul.home.flaudisio.cloud,
-  https://nomad.home.flaudisio.cloud
-  {
-    map {host} {upstream_port} {
-      ~^consul 8500
-      ~^nomad  4646
+  semaphore: |
+    # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
+    https://semaphore.home.flaudisio.cloud
+    {
+      reverse_proxy cinder.home.flaudisio.cloud:17300 {
+        header_up X-Real-IP {client_ip}
+      }
     }
+  monitoring: |
+    https://alertmanager.home.flaudisio.cloud,
+    https://alloy.home.flaudisio.cloud,
+    https://grafana-home.flaudisio.cloud,
+    https://grafana.home.flaudisio.cloud,
+    https://loki-home.flaudisio.cloud,
+    https://loki.home.flaudisio.cloud,
+    https://prometheus-home.flaudisio.cloud,
+    https://prometheus.home.flaudisio.cloud
+    {
+      map {host}       {upstream_port} {upstream_pool} {needs_auth} {
+        ~^alertmanager 9093            servers         0
+        ~^alloy        12345           agents          0
+        ~^grafana      3000            servers         0
+        ~^loki         3100            servers         1
+        ~^prometheus   9090            servers         1
+        default        8080            servers         0
+      }
 
-    reverse_proxy {
+      @needs-auth {
+        vars {needs_auth} 1
+      }
+
+      basic_auth @needs-auth {
+        {{ __common_monitoring_admin_user }} {{ __common_monitoring_admin_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
+        {{ __common_monitoring_machines_user }} {{ __common_monitoring_machines_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
+      }
+
+      reverse_proxy {
+        dynamic a {
+          name     monitoring-{upstream_pool}.home.flaudisio.cloud
+          port     {upstream_port}
+          refresh  1m
+          versions ipv4
+        }
+
+        lb_policy cookie
+      }
+    }
+  nomad-clients: |
+    (nomad_clients_upstream) {
       dynamic a {
-        name     nomad-servers.home.flaudisio.cloud
-        port     {upstream_port}
+        name     nomad-clients.home.flaudisio.cloud
+        port     {args[0]}
         refresh  1m
         versions ipv4
       }
-
-      lb_policy cookie
-    }
-  }
-
-  # Semaphore
-  # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
-  https://semaphore.home.flaudisio.cloud
-  {
-    reverse_proxy cinder.home.flaudisio.cloud:17300 {
-      header_up X-Real-IP {client_ip}
-    }
-  }
-
-  # Monitoring
-  https://alertmanager.home.flaudisio.cloud,
-  https://alloy.home.flaudisio.cloud,
-  https://grafana-home.flaudisio.cloud,
-  https://grafana.home.flaudisio.cloud,
-  https://loki-home.flaudisio.cloud,
-  https://loki.home.flaudisio.cloud,
-  https://prometheus-home.flaudisio.cloud,
-  https://prometheus.home.flaudisio.cloud
-  {
-    map {host}       {upstream_port} {upstream_pool} {needs_auth} {
-      ~^alertmanager 9093            servers         0
-      ~^alloy        12345           agents          0
-      ~^grafana      3000            servers         0
-      ~^loki         3100            servers         1
-      ~^prometheus   9090            servers         1
-      default        8080            servers         0
     }
 
-    @needs-auth {
-      vars {needs_auth} 1
-    }
-
-    basic_auth @needs-auth {
-      {{ __common_monitoring_admin_user }} {{ __common_monitoring_admin_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
-      {{ __common_monitoring_machines_user }} {{ __common_monitoring_machines_password | password_hash(hashtype="bcrypt", salt="abcdefghijklmnopqrstuv") }}
-    }
-
-    reverse_proxy {
-      dynamic a {
-        name     monitoring-{upstream_pool}.home.flaudisio.cloud
-        port     {upstream_port}
-        refresh  1m
-        versions ipv4
+    https://traefik.home.flaudisio.cloud {
+      reverse_proxy {
+        import nomad_clients_upstream 8090 # Traefik API entrypoint
       }
-
-      lb_policy cookie
     }
-  }
 
-  (nomad_clients_upstream) {
-    dynamic a {
-      name     nomad-clients.home.flaudisio.cloud
-      port     {args[0]}
-      refresh  1m
-      versions ipv4
+    # Redirect all HTTP to HTTPS
+    http://*.flaudisio.com,
+    http://*.flaudisio.cloud,
+    http://*.home.flaudisio.cloud
+    {
+      redir https://{host}{uri}
     }
-  }
 
-  https://traefik.home.flaudisio.cloud {
-    reverse_proxy {
-      import nomad_clients_upstream 8090 # Traefik API entrypoint
+    # Catch-all HTTPS → Nomad clients (Traefik web entrypoint)
+    https://*.flaudisio.com,
+    https://*.flaudisio.cloud,
+    https://*.home.flaudisio.cloud
+    {
+      reverse_proxy {
+        import nomad_clients_upstream 80 # Traefik web entrypoint
+      }
     }
-  }
-
-  # Redirect all HTTP to HTTPS
-  http://*.flaudisio.com,
-  http://*.flaudisio.cloud,
-  http://*.home.flaudisio.cloud
-  {
-    redir https://{host}{uri}
-  }
-
-  # Catch-all HTTPS → Nomad clients (Traefik web entrypoint)
-  https://*.flaudisio.com,
-  https://*.flaudisio.cloud,
-  https://*.home.flaudisio.cloud
-  {
-    reverse_proxy {
-      import nomad_clients_upstream 80 # Traefik web entrypoint
-    }
-  }
 # yamllint enable rule:line-length
 
 # ------------------------------------------------------------------------------
