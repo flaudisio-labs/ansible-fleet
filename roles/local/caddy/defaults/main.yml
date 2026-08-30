@@ -21,7 +21,17 @@ caddy_config_flags_extra: {}
 caddy_env_file: "{{ caddy_config_dir }}/.env"
 caddy_env_vars: {}
 
-caddy_config: |
-  :80 {
-    respond "It works!"
+caddy_global_config: |
+  log {
+    output file {{ caddy_log_dir }}/access.log {
+      mode      0600
+      roll_size 10MiB
+      roll_keep 3
+    }
   }
+
+caddy_sites:
+  default: |
+    :80 {
+      respond "It works!"
+    }

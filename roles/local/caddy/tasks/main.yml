@@ -88,12 +88,13 @@
   tags: caddy:config
 
 - name: Create config file
-  ansible.builtin.copy:
-    content: "{{ caddy_config }}"
+  ansible.builtin.template:
+    src: Caddyfile.j2
     dest: "{{ caddy_config_file }}"
     owner: root
     group: "{{ caddy_group }}"
     mode: "0640"
+    lstrip_blocks: true
     validate: "{{ caddy_bin_path }} validate --adapter {{ caddy_config_adapter }} --config %s --envfile {{ caddy_env_file }}"
   notify: caddy - restart service
   tags: caddy:config
