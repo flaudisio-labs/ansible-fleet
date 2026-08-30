@@ -249,6 +249,8 @@ caddy_env_vars:
 
 # Ref: https://caddyserver.com/docs/caddyfile/options
 caddy_global_config: |
+  grace_period 5s
+
   # https://caddyserver.com/docs/metrics
   metrics
 
