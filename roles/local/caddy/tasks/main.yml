@@ -87,18 +87,6 @@
   loop: "{{ _found_log_files.files | map(attribute='path') }}"
   tags: caddy:config
 
-- name: Create config file
-  ansible.builtin.template:
-    src: Caddyfile.j2
-    dest: "{{ caddy_config_file }}"
-    owner: root
-    group: "{{ caddy_group }}"
-    mode: "0640"
-    lstrip_blocks: true
-    validate: "{{ caddy_bin_path }} validate --adapter {{ caddy_config_adapter }} --config %s --envfile {{ caddy_env_file }}"
-  notify: caddy - restart service
-  tags: caddy:config
-
 - name: Create environment file
   ansible.builtin.template:
     src: caddy.env.j2
@@ -109,6 +97,18 @@
     lstrip_blocks: true
   notify: caddy - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
+  tags: caddy:config
+
+- name: Create config file
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: "{{ caddy_config_file }}"
+    owner: root
+    group: "{{ caddy_group }}"
+    mode: "0640"
+    lstrip_blocks: true
+    validate: "{{ caddy_bin_path }} validate --adapter {{ caddy_config_adapter }} --config %s --envfile {{ caddy_env_file }}"
+  notify: caddy - restart service
   tags: caddy:config
 
 - name: Configure systemd service
