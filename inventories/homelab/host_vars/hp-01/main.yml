@@ -88,20 +88,20 @@ utils_create_folders:
     owner: "1000"
     mode: "0700"
 
-utils_disks:
-  - name: storage-01
-    crypttab:
-      device: UUID=11a5202f-a5cd-4521-8363-06960dc7a5aa
-      key_file: /etc/luks-keys/storage-01.luks-key.dat
-      opts: luks,nofail
-    mount:
-      path: /external-storage/storage-01
-      src: /dev/mapper/storage-01
-      fstype: ext4
-      opts: defaults,nofail,x-systemd.device-timeout=10s
-      boot: true
-      dump: "0"
-      passno: "0"
+# utils_disks:
+#   - name: storage-01
+#     crypttab:
+#       device: UUID=11a5202f-a5cd-4521-8363-06960dc7a5aa
+#       key_file: /etc/luks-keys/storage-01.luks-key.dat
+#       opts: luks,nofail
+#     mount:
+#       path: /external-storage/storage-01
+#       src: /dev/mapper/storage-01
+#       fstype: ext4
+#       opts: defaults,nofail,x-systemd.device-timeout=10s
+#       boot: true
+#       dump: "0"
+#       passno: "0"
 
 # ------------------------------------------------------------------------------
 # docker
