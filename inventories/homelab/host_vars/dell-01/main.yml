@@ -254,7 +254,7 @@ caddy_global_config: |
   # https://caddyserver.com/docs/metrics
   metrics
 
-  # 'cert_issuer' is used here instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
+  # 'cert_issuer' is used instead of 'acme_ca'/'acme_dns' so the 'resolvers' directive can override the internal
   # AdGuard Home wildcard rewrite (*.home.flaudisio.cloud), which shadows the '_acme-challenge' TXT records
   cert_issuer acme {
     dns cloudflare {env.CLOUDFLARE_API_TOKEN}
@@ -285,13 +285,13 @@ caddy_sites:
       reverse_proxy {{ wg_portal_web_listening_address }}
     }
   downloads: |
-    https://downloads.home.flaudisio.cloud
+    downloads.home.flaudisio.cloud
     {
       root * {{ filesystem_mountpoint }}/downloads
       file_server browse
     }
   infra-api: |
-    https://infra-api.home.flaudisio.cloud {
+    infra-api.home.flaudisio.cloud {
       root * {{ __infra_api_base_dir }}
       file_server browse
 
@@ -304,8 +304,8 @@ caddy_sites:
       try_files {path}.json {path}
     }
   consul-and-nomad: |
-    https://consul.home.flaudisio.cloud,
-    https://nomad.home.flaudisio.cloud
+    consul.home.flaudisio.cloud,
+    nomad.home.flaudisio.cloud
     {
       map {host} {upstream_port} {
         ~^consul 8500
@@ -325,21 +325,21 @@ caddy_sites:
     }
   semaphore: |
     # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
-    https://semaphore.home.flaudisio.cloud
+    semaphore.home.flaudisio.cloud
     {
       reverse_proxy cinder.home.flaudisio.cloud:17300 {
         header_up X-Real-IP {client_ip}
       }
     }
   monitoring: |
-    https://alertmanager.home.flaudisio.cloud,
-    https://alloy.home.flaudisio.cloud,
-    https://grafana-home.flaudisio.cloud,
-    https://grafana.home.flaudisio.cloud,
-    https://loki-home.flaudisio.cloud,
-    https://loki.home.flaudisio.cloud,
-    https://prometheus-home.flaudisio.cloud,
-    https://prometheus.home.flaudisio.cloud
+    alertmanager.home.flaudisio.cloud,
+    alloy.home.flaudisio.cloud,
+    grafana-home.flaudisio.cloud,
+    grafana.home.flaudisio.cloud,
+    loki-home.flaudisio.cloud,
+    loki.home.flaudisio.cloud,
+    prometheus-home.flaudisio.cloud,
+    prometheus.home.flaudisio.cloud
     {
       map {host}       {upstream_port} {upstream_pool} {needs_auth} {
         ~^alertmanager 9093            servers         0
@@ -380,24 +380,16 @@ caddy_sites:
       }
     }
 
-    https://traefik.home.flaudisio.cloud {
+    traefik.home.flaudisio.cloud {
       reverse_proxy {
         import nomad_clients_upstream 8090 # Traefik API entrypoint
       }
     }
 
-    # Redirect all HTTP to HTTPS
-    http://*.flaudisio.com,
-    http://*.flaudisio.cloud,
-    http://*.home.flaudisio.cloud
-    {
-      redir https://{host}{uri}
-    }
-
-    # Catch-all HTTPS → Nomad clients (Traefik web entrypoint)
-    https://*.flaudisio.com,
-    https://*.flaudisio.cloud,
-    https://*.home.flaudisio.cloud
+    # Catch-all -> Nomad clients
+    *.flaudisio.com,
+    *.flaudisio.cloud,
+    *.home.flaudisio.cloud
     {
       reverse_proxy {
         import nomad_clients_upstream 80 # Traefik web entrypoint
