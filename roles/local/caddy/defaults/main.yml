@@ -23,7 +23,10 @@ caddy_service_timeout_stop_sec: 10s
 caddy_env_file: "{{ caddy_config_dir }}/.env"
 caddy_env_vars: {}
 
+# Tip: 'grace_period' should be lower than 'caddy_service_timeout_stop_sec'
 caddy_global_config: |
+  grace_period 5s
+
   log {
     output file {{ caddy_log_dir }}/access.log {
       mode      0600
