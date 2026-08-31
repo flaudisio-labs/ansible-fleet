@@ -1,4 +1,20 @@
 ---
+# utils_disks:
+#   - name: my-disk
+#     crypttab:
+#       device: UUID=691ac055-e508-4dc9-bddd-3756c5c72b42
+#       key_file: /root/keys/my-disk.key
+#       opts: luks,nofail
+#     mount:
+#       path: /external-storage/my-disk
+#       src: UUID=691ac055-e508-4dc9-bddd-3756c5c72b42
+#       fstype: ext4
+#       opts: defaults,nofail,x-systemd.automount
+#       boot: false
+#       dump: "0"
+#       passno: "2"
+utils_disks: []
+
 # utils_create_folders:
 #   - /var/some/folder
 #   - path: /var/another/folder
@@ -27,19 +43,3 @@ utils_git_init_bare_repos: []
 #     dest: downloads/example.tar.gz
 #     sha256: 720398907e2739d17367c440083f61e24669ceaf5ebd228d72f52e9b2fdcc1eb
 utils_downloads_files: []
-
-# utils_disks:
-#   - name: my-disk
-#     crypttab:
-#       device: UUID=691ac055-e508-4dc9-bddd-3756c5c72b42
-#       key_file: /root/keys/my-disk.key
-#       opts: luks,nofail
-#     mount:
-#       path: /external-storage/my-disk
-#       src: UUID=691ac055-e508-4dc9-bddd-3756c5c72b42
-#       fstype: ext4
-#       opts: defaults,nofail,x-systemd.automount
-#       boot: false
-#       dump: "0"
-#       passno: "2"
-utils_disks: []

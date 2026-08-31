@@ -1,24 +1,4 @@
 ---
-- name: Create folders
-  ansible.builtin.file:
-    path: "{{ item.path | default(item) }}"
-    state: directory
-    owner: "{{ item.owner | default(omit) }}"
-    group: "{{ item.group | default(item.owner) | default(omit) }}"
-    mode: "{{ item.mode | default(omit) }}"
-  loop: "{{ utils_create_folders }}"
-  loop_control:
-    label: "{{ item.path | default(item) }}"
-  tags: utils:create-folders
-
-- name: Include tasks for Git repos
-  ansible.builtin.import_tasks: git-repos.yml
-  tags: utils:git-repos
-
-- name: Include tasks for downloads
-  ansible.builtin.import_tasks: downloads.yml
-  tags: utils:downloads
-
 - name: Configure crypttab for defined disks
   community.general.crypttab:
     name: "{{ item.name }}"
@@ -48,3 +28,23 @@
     label: "{{ item.name }}"
   notify: utils - systemd daemon-reload
   tags: utils:disks
+
+- name: Create folders
+  ansible.builtin.file:
+    path: "{{ item.path | default(item) }}"
+    state: directory
+    owner: "{{ item.owner | default(omit) }}"
+    group: "{{ item.group | default(item.owner) | default(omit) }}"
+    mode: "{{ item.mode | default(omit) }}"
+  loop: "{{ utils_create_folders }}"
+  loop_control:
+    label: "{{ item.path | default(item) }}"
+  tags: utils:create-folders
+
+- name: Include tasks for Git repos
+  ansible.builtin.import_tasks: git-repos.yml
+  tags: utils:git-repos
+
+- name: Include tasks for downloads
+  ansible.builtin.import_tasks: downloads.yml
+  tags: utils:downloads
