@@ -373,17 +373,6 @@ groups:
           description: |
             An OOM kill was detected on host {{ $labels.instance }}.
 
-      - alert: HostZombieProcesses
-        expr: node_processes_state{state="Z"} > 0
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: Zombie processes detected on host {{ $labels.instance }}
-          description: |
-            Host {{ $labels.instance }} has {{ $value }} zombie process(es). A zombie is a child
-            whose parent failed to reap it; if they accumulate they can exhaust the PID table.
-
       - alert: HostEDACCorrectableErrorsDetected
         expr: increase(node_edac_correctable_errors_total[1m]) > 0
         for: 0m

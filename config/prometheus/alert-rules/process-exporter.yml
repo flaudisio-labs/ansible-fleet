@@ -20,3 +20,15 @@ groups:
             Check for hung storage or kernel-level stalls.
 
             Current stuck process(es): {{ $value }}
+
+      - alert: HostZombieProcesses
+        expr: namedprocess_namegroup_states{state="Zombie"} > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Zombie processes detected on host {{ $labels.instance }}
+          description: |
+            Process group "{{ $labels.groupname }}" on host {{ $labels.instance }} has
+            {{ $value }} zombie process(es). A zombie is a child whose parent failed to reap it;
+            if they accumulate they can exhaust the PID table.
