@@ -1,0 +1,22 @@
+---
+# Refs:
+# - https://github.com/ncabatoff/process-exporter/blob/master/README.md#group-metrics
+groups:
+  - name: ProcessExporter
+    rules:
+      - alert: HostProcessStuckInDState
+        # D-state (uninterruptible sleep) is normally transient; a process stuck there for
+        # 10+ minutes usually indicates hung storage or a kernel-level stall.
+        # process-exporter maps D-state to the "Waiting" state label.
+        expr: namedprocess_namegroup_states{state="Waiting"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Process stuck in D-state on host {{ $labels.instance }}
+          description: |
+            Process group "{{ $labels.groupname }}" on host {{ $labels.instance }} has had
+            process(es) stuck in uninterruptible sleep (D-state) for more than 10 minutes.
+            Check for hung storage or kernel-level stalls.
+
+            Current stuck process(es): {{ $value }}
