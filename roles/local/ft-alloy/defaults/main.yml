@@ -124,11 +124,11 @@ ft_alloy_nomad_consul_token: ""
 
 # openmeteo
 # Ref: https://open-meteo.com/en/docs
+ft_alloy_openmeteo_cities: []
 # ft_alloy_openmeteo_cities:
 #   - name: Curitiba
 #     latitude: "-25.4278"
 #     longitude: "-49.2731"
-ft_alloy_openmeteo_cities: []
 
 ft_alloy_openmeteo_exporter_address: localhost:7979
 ft_alloy_openmeteo_weather_base_url: https://api.open-meteo.com/v1/forecast
@@ -138,6 +138,7 @@ ft_alloy_openmeteo_timezone: America/Sao_Paulo
 ft_alloy_openmeteo_weather_vars:
   - apparent_temperature
   - cloud_cover
+  - dew_point_2m
   - is_day
   - precipitation
   - precipitation_probability
