@@ -280,13 +280,11 @@ caddy_sites:
       metrics /metrics
     }
   wireguard-portal: |
-    {{ wg_portal_web_external_url }}
-    {
+    {{ wg_portal_web_external_url }} {
       reverse_proxy {{ wg_portal_web_listening_address }}
     }
   downloads: |
-    downloads.home.flaudisio.cloud
-    {
+    downloads.home.flaudisio.cloud {
       root * {{ filesystem_mountpoint }}/downloads
       file_server browse
     }
@@ -325,8 +323,7 @@ caddy_sites:
     }
   semaphore: |
     # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
-    semaphore.home.flaudisio.cloud
-    {
+    semaphore.home.flaudisio.cloud {
       reverse_proxy cinder.home.flaudisio.cloud:17300 {
         header_up X-Real-IP {client_ip}
       }
