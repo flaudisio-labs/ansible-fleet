@@ -57,10 +57,11 @@ wg_portal_mail_password: "{{ vault_wg_portal_mail_password }}"
 # caddy
 # ------------------------------------------------------------------------------
 
-caddy_config: |
-  {{ wg_portal_web_external_url }} {
-    reverse_proxy {{ wg_portal_web_listening_address }}
-  }
+caddy_sites:
+  wireguard-portal: |
+    {{ wg_portal_web_external_url }} {
+      reverse_proxy {{ wg_portal_web_listening_address }}
+    }
 
 # ------------------------------------------------------------------------------
 # alloy
