@@ -131,6 +131,8 @@ grafana_ini:
   metrics:
     enabled: true
     interval_seconds: 10
+  auth.anonymous:
+    hide_version: true
 
 grafana_datasources:
   - name: Prometheus
