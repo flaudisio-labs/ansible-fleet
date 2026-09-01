@@ -332,14 +332,11 @@ caddy_sites:
       }
     }
   monitoring: |
-    alertmanager.home.flaudisio.cloud,
-    alloy.home.flaudisio.cloud,
-    grafana-home.flaudisio.cloud,
-    grafana.home.flaudisio.cloud,
-    loki-home.flaudisio.cloud,
-    loki.home.flaudisio.cloud,
-    prometheus-home.flaudisio.cloud,
-    prometheus.home.flaudisio.cloud
+    alertmanager.flaudisio.cloud,
+    alloy.flaudisio.cloud,
+    grafana.flaudisio.cloud,
+    loki.flaudisio.cloud,
+    prometheus.flaudisio.cloud
     {
       map {host}       {upstream_port} {upstream_pool} {needs_auth} {
         ~^alertmanager 9093            servers         0
