@@ -33,15 +33,28 @@ netplan_configuration: |
 
 __storage_dir: /storage
 
+utils_disks:
+  - name: storage-03
+    crypttab:
+      # LUKS partition (e.g. /dev/sda1), NOT a /dev/mapper/xxx device - run 'blkid | grep crypto_LUKS'
+      device: UUID=cfccd64a-d8bb-45f3-a47c-a6b0df7a4e66
+      key_file: /etc/luks-keys/storage-03.luks-key.dat
+      opts: luks,nofail
+    mount:
+      path: /external-storage/storage-03
+      src: /dev/mapper/storage-03
+      fstype: ext4
+      opts: defaults,nofail,x-systemd.device-timeout=10s
+      boot: true
+      dump: "0"
+      passno: "0"
+
 utils_create_folders:
   - path: /etc/luks-keys
     owner: root
     mode: "0700"
   # Internal storage
   - path: "{{ __storage_dir }}"
-    owner: root
-  # External storage
-  - path: /external-storage/storage-01
     owner: root
   # Media library
   - path: "{{ __storage_dir }}/library/downloads"
@@ -87,21 +100,6 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/open-terminal/workspace"
     owner: "1000"
     mode: "0700"
-
-# utils_disks:
-#   - name: storage-01
-#     crypttab:
-#       device: UUID=11a5202f-a5cd-4521-8363-06960dc7a5aa
-#       key_file: /etc/luks-keys/storage-01.luks-key.dat
-#       opts: luks,nofail
-#     mount:
-#       path: /external-storage/storage-01
-#       src: /dev/mapper/storage-01
-#       fstype: ext4
-#       opts: defaults,nofail,x-systemd.device-timeout=10s
-#       boot: true
-#       dump: "0"
-#       passno: "0"
 
 # ------------------------------------------------------------------------------
 # docker
