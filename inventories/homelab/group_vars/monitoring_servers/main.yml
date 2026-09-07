@@ -115,7 +115,7 @@ prometheus_alert_rules:
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 13.2.0
+grafana_version: 13.2.1
 
 grafana_ini:
   server:
