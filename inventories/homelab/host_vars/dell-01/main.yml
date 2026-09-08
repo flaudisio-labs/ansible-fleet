@@ -79,7 +79,6 @@ firewall_allowed_tcp_ports:
 
 firewall_allowed_udp_ports:
   - 53  # AdGuard DNS
-  - 51820  # WireGuard
 
 firewall_additional_rules:
   - iptables -t nat -A POSTROUTING -o {{ ansible_facts['default_ipv4']['interface'] }} -j MASQUERADE
@@ -135,23 +134,6 @@ nfs_exports:
   - "{{ __nfs_base_dir }}/restic-server/repos 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ __nfs_base_dir }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ __nfs_base_dir }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-
-# ------------------------------------------------------------------------------
-# wg-portal
-# ------------------------------------------------------------------------------
-
-wg_portal_install_wireguard: true
-wg_portal_enable_ip_forward: true
-
-wg_portal_web_listening_address: 127.0.0.1:8123
-wg_portal_web_external_url: https://vpn.home.flaudisio.cloud
-wg_portal_web_site_company_name: Flaudísio Labs
-wg_portal_web_site_title: Flaudísio Labs VPN - Homelab
-
-wg_portal_core_admin_user: flaudisio.tolentino
-wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
-
-wg_portal_statistics_listening_address: 127.0.0.1:8787
 
 # ------------------------------------------------------------------------------
 # kvm
@@ -278,10 +260,6 @@ caddy_sites:
   metrics: |
     :2019 {
       metrics /metrics
-    }
-  wireguard-portal: |
-    {{ wg_portal_web_external_url }} {
-      reverse_proxy {{ wg_portal_web_listening_address }}
     }
   downloads: |
     downloads.home.flaudisio.cloud {
@@ -429,11 +407,5 @@ ft_alloy_custom_scrapes:
   - name: smartctl
     target: "{{ smartctl_exporter_web_listen_address }}"
     scrape_interval: 70s
-    scrape_timeout: 5s
-    instance: "{{ inventory_hostname }}"
-  # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
-  - name: wireguard-portal
-    target: "{{ wg_portal_statistics_listening_address }}"
-    scrape_interval: 30s
     scrape_timeout: 5s
     instance: "{{ inventory_hostname }}"

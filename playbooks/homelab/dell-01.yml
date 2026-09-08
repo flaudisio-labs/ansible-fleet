@@ -17,8 +17,6 @@
       tags: [utils]
     - role: geerlingguy.nfs
       tags: [nfs]
-    - role: wg-portal
-      tags: [wg-portal]
     - role: kvm
       tags: [kvm]
     - role: km2
