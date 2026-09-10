@@ -64,10 +64,7 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/library/series"
     owner: "1000"
   # Media Browser
-  - path: "{{ __storage_dir }}/media-browser/config"
-    owner: "1000"
-    mode: "0700"
-  - path: "{{ __storage_dir }}/media-browser/database"
+  - path: "{{ __storage_dir }}/media-browser/data"
     owner: "1000"
     mode: "0700"
   # Jellyfin
@@ -169,8 +166,7 @@ ft_alloy_custom_scrapes:
 
 __rp_extra_includes:
   - "{{ __storage_dir }}/autobrr/config"
-  - "{{ __storage_dir }}/media-browser/config"
-  - "{{ __storage_dir }}/media-browser/database"
+  - "{{ __storage_dir }}/media-browser/data"
   - "{{ __storage_dir }}/jellyfin/config"
   - "{{ __storage_dir }}/qbittorrent/config"
   - "{{ __storage_dir }}/watcharr/data"
