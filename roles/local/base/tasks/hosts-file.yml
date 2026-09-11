@@ -13,8 +13,12 @@
     state: absent
   loop: "{{ base_hosts_file_remove }}"
 
+- name: Read /etc/hosts
+  ansible.builtin.slurp:
+    src: /etc/hosts
+  register: hosts_file
+
 - name: Collapse duplicated empty lines in /etc/hosts
-  ansible.builtin.shell:
-    cmd: |
-      sed -i -E ':a;N;$!ba;s/\n{3,}/\n\n/g' /etc/hosts
-  changed_when: false
+  ansible.builtin.copy:
+    dest: /etc/hosts
+    content: "{{ hosts_file.content | b64decode | regex_replace('\\n{3,}', '\\n\\n') }}"
