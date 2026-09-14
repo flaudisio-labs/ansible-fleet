@@ -29,6 +29,7 @@ groups:
         for: 0m
         labels:
           severity: warning
+          fire-once: "true"
         annotations:
           summary: Node reboot required
           description: |
