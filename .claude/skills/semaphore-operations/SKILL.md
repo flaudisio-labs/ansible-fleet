@@ -113,8 +113,8 @@ etc. are individual host playbooks within this set).
 |          | 4 | Deploy - hp-01 | 17 |
 |          | 5 | Deploy - monitoring-servers | 4 |
 |          | 6 | Deploy - monitoring-agents | 13 |
-| OCI      | 1 | OCI - fleet | 7 |
-|          | 2 | OCI - wireguard | 8 |
+| OCI      | 1 | Deploy - fleet | 7 |
+|          | 2 | Deploy - wireguard | 8 |
 
 The fields `environment_id=2`, `playbook`, and `inventory_id` are already baked
 into each template — no overrides needed. If a template ID has changed, fall
