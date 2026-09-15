@@ -74,9 +74,6 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/jellyfin/config"
     owner: "1000"
     mode: "0700"
-  - path: "{{ __storage_dir }}/jellyfin/data"
-    owner: "1000"
-    mode: "0700"
   # Autobrr
   - path: "{{ __storage_dir }}/autobrr/config"
     owner: "1000"
