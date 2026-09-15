@@ -40,12 +40,12 @@ These thoughts mean STOP — you are about to violate Semaphore-First:
 1. **Discover**: `semaphore_list_templates(1)` + `semaphore_list_inventory(1)`
 
 2. **Match** user intent to a template by name/playbook — look for host name (e.g., "hp-01"
-   → "Home - hp-01") or operation keyword ("update", "ping", "reboot", "backup", "run command").
+   → "Deploy - hp-01") or operation keyword ("update", "ping", "reboot", "backup", "run command").
 
 3. **Resolve inventory**:
    - If the template's default inventory uses path `inventories/localhost/` and the target is a
      remote host → override with the correct inventory
-   - Host-level templates like `Home - X` already have the right inventory
+   - Host-level templates like `Deploy - X` already have the right inventory
 
 4. **Run**: `semaphore_run_task(project_id=1, template_id=..., inventory_id=..., limit="<host>", follow=True)`
 
@@ -101,18 +101,18 @@ base → netplan/filesystem → docker → consul → nomad → ft-alloy
 These are canned sequences for full-stack deployments. Run each template one at a
 time, in order; stop on the first failure.
 
-When the user asks to "deploy all homelab instances" or "deploy all Home tasks",
-match the "Home -" templates below (not bare-metal hostnames — hp-01, dell-01,
+When the user asks to "deploy all homelab instances" or "deploy all homelab tasks",
+match the "Deploy -" templates below (not bare-metal hostnames — hp-01, dell-01,
 etc. are individual host playbooks within this set).
 
 | Sequence | Order | Template name | Template ID |
 |----------|-------|---------------|-------------|
-| Homelab | 1 | Home - dell-01 | 3 |
-|          | 2 | Home - nomad-servers | 5 |
-|          | 3 | Home - nomad-clients | 6 |
-|          | 4 | Home - hp-01 | 17 |
-|          | 5 | Home - monitoring-servers | 4 |
-|          | 6 | Home - monitoring-agents | 13 |
+| Homelab | 1 | Deploy - dell-01 | 3 |
+|          | 2 | Deploy - nomad-servers | 5 |
+|          | 3 | Deploy - nomad-clients | 6 |
+|          | 4 | Deploy - hp-01 | 17 |
+|          | 5 | Deploy - monitoring-servers | 4 |
+|          | 6 | Deploy - monitoring-agents | 13 |
 | OCI      | 1 | OCI - fleet | 7 |
 |          | 2 | OCI - wireguard | 8 |
 
