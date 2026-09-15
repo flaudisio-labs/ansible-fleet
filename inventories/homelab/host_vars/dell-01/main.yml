@@ -299,6 +299,10 @@ caddy_sites:
         lb_policy cookie
       }
     }
+  cinder-oc: |
+    cinder-oc.home.flaudisio.cloud {
+      reverse_proxy cinder.home.flaudisio.cloud:4096
+    }
   semaphore: |
     # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
     semaphore.home.flaudisio.cloud {
