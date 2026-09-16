@@ -54,6 +54,7 @@ declare "openmeteo_city" {
     ]
 
     metrics_path = "/probe"
+    scheme       = "{{ ft_alloy_openmeteo_exporter_scheme }}"
 
     forward_to = [argument.forward_to.value]
 

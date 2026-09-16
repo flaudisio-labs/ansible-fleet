@@ -9,6 +9,7 @@ prometheus.scrape "speedtest_speed" {
 
   metrics_path = "/probe"
   params       = { script = ["speedtest"] }
+  scheme       = "{{ ft_alloy_speedtest_exporter_scheme }}"
 
   forward_to = [prometheus.relabel.speedtest.receiver]
 
@@ -22,6 +23,8 @@ prometheus.scrape "speedtest_script_exporter" {
   targets = [
     {"__address__" = "{{ ft_alloy_speedtest_exporter_address }}"},
   ]
+
+  scheme = "{{ ft_alloy_speedtest_exporter_scheme }}"
 
   forward_to = [prometheus.relabel.speedtest.receiver]
 

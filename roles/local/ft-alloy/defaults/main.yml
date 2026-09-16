@@ -132,6 +132,7 @@ ft_alloy_openmeteo_cities: []
 #     longitude: "-49.2731"
 
 ft_alloy_openmeteo_exporter_address: localhost:7979
+ft_alloy_openmeteo_exporter_scheme: http
 ft_alloy_openmeteo_weather_base_url: https://api.open-meteo.com/v1/forecast
 ft_alloy_openmeteo_airquality_base_url: https://air-quality-api.open-meteo.com/v1/air-quality
 ft_alloy_openmeteo_timezone: America/Sao_Paulo
@@ -174,6 +175,7 @@ ft_alloy_process_exporter_scrape_timeout: 2s
 
 # speedtest
 ft_alloy_speedtest_exporter_address: 10.0.0.1:9469
+ft_alloy_speedtest_exporter_scheme: http
 ft_alloy_speedtest_speed_scrape_interval: 30m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
 ft_alloy_speedtest_script_scrape_interval: 20s
