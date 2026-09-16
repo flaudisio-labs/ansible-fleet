@@ -23,6 +23,7 @@ ft_alloy_nomad_consul_server: https://consul.home.flaudisio.cloud
 ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
 
 ft_alloy_speedtest_exporter_address: speedtest-exporter.home.flaudisio.cloud
+ft_alloy_speedtest_exporter_scheme: https
 ft_alloy_speedtest_speed_scrape_interval: 60m
 ft_alloy_speedtest_speed_scrape_timeout: 90s
 
@@ -118,6 +119,7 @@ ft_alloy_blackbox_targets:
     module: tcp
 
 ft_alloy_openmeteo_exporter_address: openmeteo-exporter.home.flaudisio.cloud
+ft_alloy_openmeteo_exporter_scheme: https
 
 # Ref: https://open-meteo.com/en/docs
 ft_alloy_openmeteo_cities:
