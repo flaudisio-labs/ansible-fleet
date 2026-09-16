@@ -135,17 +135,22 @@ ft_alloy_custom_scrapes:
   # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
   - name: adguard
     target: adguard-exporter.home.flaudisio.cloud
+    scheme: https
     scrape_interval: 10s
   # Ref: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/metrics/#prometheus-metrics
   - name: cloudflared
     target: cloudflared.home.flaudisio.cloud
+    scheme: https
   # Ref: https://doc.traefik.io/traefik/reference/install-configuration/observability/metrics/#prometheus
   - name: traefik
     target: traefik.home.flaudisio.cloud
+    scheme: https
     scrape_interval: 10s
   # Ref: https://github.com/esanchezm/prometheus-qbittorrent-exporter#metrics
   - name: qbittorrent
     target: qbittorrent-exporter.home.flaudisio.cloud
+    scheme: https
   # Ref: https://github.com/restic/rest-server#prometheus-support-and-grafana-dashboard
   - name: restic-server
     target: restic-server.home.flaudisio.cloud
+    scheme: https
