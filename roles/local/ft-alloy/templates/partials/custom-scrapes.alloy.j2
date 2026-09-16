@@ -12,6 +12,9 @@ prometheus.scrape "{{ component_name }}" {
 
   scrape_interval = "{{ config.scrape_interval | default("20s") }}"
   scrape_timeout  = "{{ config.scrape_timeout | default("3s") }}"
+  {% if config.scheme is defined %}
+  scheme          = "{{ config.scheme }}"
+  {% endif %}
 }
 
 prometheus.relabel "{{ component_name }}" {

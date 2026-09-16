@@ -77,6 +77,7 @@ ft_alloy_custom_scrapes: []
 # ft_alloy_custom_scrapes:
 #   - name: my-app
 #     target: my-app.example.com
+#     scheme: https        # Optional, defaults to http
 #     scrape_interval: 20s # Optional
 #     scrape_timeout: 3s   # Optional
 #     job_name: my-app     # Optional
