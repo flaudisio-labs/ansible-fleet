@@ -60,30 +60,6 @@ filesystem_group: root
 filesystem_mode: "0755"
 
 # ------------------------------------------------------------------------------
-# firewall
-# ------------------------------------------------------------------------------
-
-# Prevent removing rules managed by libvirt on changes
-firewall_flush_rules_and_chains: false
-
-firewall_log_dropped_packets: false
-
-firewall_allowed_tcp_ports:
-  - 22
-  - 53  # AdGuard DNS
-  - 80
-  - 443
-  - 2049  # NFS v4
-  - 8087  # AdGuard HTTP
-  - 12345  # Alloy
-
-firewall_allowed_udp_ports:
-  - 53  # AdGuard DNS
-
-firewall_additional_rules:
-  - iptables -t nat -A POSTROUTING -o {{ ansible_facts['default_ipv4']['interface'] }} -j MASQUERADE
-
-# ------------------------------------------------------------------------------
 # utils
 # ------------------------------------------------------------------------------
 
