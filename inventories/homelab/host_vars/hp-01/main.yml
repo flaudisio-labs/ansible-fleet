@@ -91,6 +91,9 @@ utils_create_folders:
     owner: root
     mode: "0700"
   # Open Terminal
+  - path: "{{ __storage_dir }}/open-terminal/skills"
+    owner: "1000"
+    mode: "0700"
   - path: "{{ __storage_dir }}/open-terminal/workspace"
     owner: "1000"
     mode: "0700"
