@@ -1,31 +1,33 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "agent": {
+  "agents": {
     "prometheus": {
       "mode": "subagent",
-      "permission": {
-        "prometheus_*": "allow"
-      }
+      "permissions": [
+        { "action": "prometheus_*", "resource": "*", "effect": "allow" }
+      ]
     },
     "semaphore": {
       "mode": "subagent",
-      "permission": {
-        "semaphore_*": "allow"
-      }
+      "permissions": [
+        { "action": "semaphore_*", "resource": "*", "effect": "allow" }
+      ]
     }
   },
   "mcp": {
-    "prometheus": {
-      "type": "remote",
-      "url": "https://prometheus-mcp.home.flaudisio.cloud/mcp"
-    },
-    "semaphore": {
-      "type": "remote",
-      "url": "http://localhost:9500/mcp"
+    "servers": {
+      "prometheus": {
+        "type": "remote",
+        "url": "https://prometheus-mcp.home.flaudisio.cloud/mcp"
+      },
+      "semaphore": {
+        "type": "remote",
+        "url": "http://localhost:9500/mcp"
+      }
     }
   },
-  "permission": {
-    "prometheus_*": "deny",
-    "semaphore_*": "deny"
-  }
+  "permissions": [
+    { "action": "prometheus_*", "resource": "*", "effect": "deny" },
+    { "action": "semaphore_*", "resource": "*", "effect": "deny" }
+  ]
 }
