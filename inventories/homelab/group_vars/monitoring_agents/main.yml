@@ -80,6 +80,9 @@ ft_alloy_blackbox_targets:
   - name: aws-s3-us-east-2
     address: s3.us-east-2.amazonaws.com:443
     module: tcp
+  - name: b2-us-west-002
+    address: s3.us-west-002.backblazeb2.com:443
+    module: tcp
   - name: github-api
     address: api.github.com:443
     module: tcp
