@@ -193,7 +193,7 @@ adguardhome_disable_systemd_resolved: true
 # caddy
 # ------------------------------------------------------------------------------
 
-caddy_version: 2.11.4
+caddy_version: 2.11.6
 
 caddy_dl_url: >-
   https://dl-1.flaudisio.com/caddy/{{ caddy_version }}/caddy-cloudflare_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
