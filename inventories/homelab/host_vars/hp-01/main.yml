@@ -175,6 +175,8 @@ __rp_extra_includes:
   - "{{ __storage_dir }}/qbittorrent/config"
   - "{{ __storage_dir }}/watcharr/data"
   - "{{ __storage_dir }}/open-webui/data"
+  - "{{ __storage_dir }}/open-terminal/skills"
+  - "{{ __storage_dir }}/open-terminal/workspace"
   - "{{ __storage_dir }}/oikb/data"
 
 __rp_extra_excludes:
