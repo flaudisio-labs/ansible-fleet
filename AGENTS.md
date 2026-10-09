@@ -6,9 +6,26 @@ To make a change, edit the relevant config file, lint it, then rollout via Semap
 ## Setup
 
 ```bash
-mise install          # Install Python, uv, shellcheck, etc.
-mise run install      # Install Ansible + Galaxy deps
+mise install                                 # Tools (Python, uv, shellcheck, ...)
+mise run install                             # Ansible + Galaxy roles/collections
+doppler login && mise run vault:password     # Store Ansible Vault password in keyring
 ```
+
+`roles/public/` and `collections/public/` are git-ignored and created by `mise run install`.
+
+## Running Ansible
+
+Ansible lives inside the `mise` environment, so `ansible-playbook` is not on `PATH` by default:
+
+```bash
+./run shell                                            # shell with the mise env loaded
+./run -i inventories/oci/servers.ini playbooks/oci/fleet.yml   # wraps ansible-playbook
+./run ansible all -i ... -m ping                       # wrap any other ansible binary
+```
+
+`ansible.cfg` sets `roles_path=roles/public:roles/local`,
+`collections_path=collections/public:collections/local`, and
+`vault_password_file=scripts/vault-keyring.sh` (reads the keyring set by `mise run vault:password`).
 
 ## Repository structure
 
@@ -18,9 +35,9 @@ playbooks/            # Ansible playbooks
   oci/                # Oracle Cloud deployments
   maintenance/        # Operational tasks (ping, reboot, backup, etc.)
 inventories/          # Hosts + group_vars/host_vars (some vault-encrypted)
-roles/local/          # Custom Ansible roles (one per component)
-config/               # Prometheus alert rules
-collections/          # Ansible collections (public/ + local/)
+roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
+config/               # Prometheus alert rules, Alertmanager + resticprofile templates
+collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
 scripts/              # Helper scripts
 ```
 
@@ -88,13 +105,9 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 
    Prek hooks run automatically on `git commit`. If they fail, fix the issues and retry.
 
-6. **Rollout via Semaphore** -- load the semaphore-operations skill and follow it:
-
-   ```python
-   # The skill handles template discovery, inventory resolution, and monitoring.
-   # Changes must be committed and pushed first (step 5).
-   semaphore_run_task(project_id=1, template_id=<id>, environment_id=2)
-   ```
+6. **Rollout via Semaphore** -- load the `semaphore-operations` skill
+   (`.opencode/skills/semaphore-operations/`) and follow it. It discovers templates and
+   inventories dynamically; never hardcode template IDs. Changes must be pushed first (step 5).
 
 ## Version location reference
 
