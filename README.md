@@ -59,6 +59,14 @@ Playbooks for provisioning servers using Ansible.
     ./run ansible-vault edit inventories/oci/group_vars/all/vault.yml
     ```
 
+## Lint
+
+To run the linters (yamllint, shellcheck, markdownlint, ...) over the repository:
+
+```bash
+mise run lint
+```
+
 ## Cleanup
 
 To remove the Ansible virtualenv and downloaded collections/roles, run:
