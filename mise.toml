@@ -15,9 +15,9 @@ RELEASES_REPO_URL = "ubuntu@git.home.flaudisio.cloud:/storage/git/ansible-playbo
 [env]
 _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 
-[tasks.pre-commit]
-description = "Run pre-commit"
-run = "pre-commit run --all-files --color always"
+[tasks.lint]
+description = "Run lint"
+run = "prek run --all-files --color always"
 
 [tasks.git-push]
 description = "Push the current branch and related tags"

@@ -34,7 +34,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 
 - Role changes: `roles/<component>` (e.g., `roles/km2`, `roles/nomad`)
 - Inventory/group changes: `homelab`, `homelab/<host>`, `homelab/monitoring`, `oci`
-- Config/tooling: `mise`, `pre-commit`, `requirements`
+- Config/tooling: `mise`, `prek`, `requirements`
 
 **Version bumps** use `chore` and must NOT include the `v` prefix:
 
@@ -73,7 +73,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 4. **Lint**:
 
    ```bash
-   mise run pre-commit
+   mise run lint
    ```
 
    Pre-existing lint failures in unrelated files do not block deployment; focus on yamllint passing.
@@ -86,7 +86,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
    git push
    ```
 
-   Pre-commit hooks run automatically on `git commit`. If they fail, fix the issues and retry.
+   Prek hooks run automatically on `git commit`. If they fail, fix the issues and retry.
 
 6. **Rollout via Semaphore** -- load the semaphore-operations skill and follow it:
 
@@ -167,4 +167,4 @@ Monitoring depends on the monitoring servers being up for Alloy agents to push t
 - **Vault**: `ansible-vault` encrypts all `vault.yml` files. Password via Doppler.
 - **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, vault passwords
 - **Tokens**: passed via env vars, never committed to files
-- **Pre-commit** enforces: yamllint, shellcheck, no private keys, no merge conflicts
+- **Prek** enforces: yamllint, shellcheck, no private keys, no merge conflicts
