@@ -101,6 +101,10 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/oikb/data"
     owner: "1000"
     mode: "0700"
+  # Vikunja
+  - path: "{{ __storage_dir }}/vikunja-app/files"
+    owner: "1000"
+    mode: "0700"
 
 # ------------------------------------------------------------------------------
 # docker
@@ -178,6 +182,7 @@ __rp_extra_includes:
   - "{{ __storage_dir }}/open-terminal/home-user/*/skills"
   - "{{ __storage_dir }}/open-terminal/workspace"
   - "{{ __storage_dir }}/oikb/data"
+  - "{{ __storage_dir }}/vikunja-app/files"
 
 __rp_extra_excludes:
   - "{{ __storage_dir }}/open-webui/data/cache"
