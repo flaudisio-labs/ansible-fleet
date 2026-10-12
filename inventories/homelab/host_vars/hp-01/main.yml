@@ -97,6 +97,9 @@ utils_create_folders:
   - path: "{{ __storage_dir }}/open-terminal/workspace"
     owner: "1000"
     mode: "0700"
+  - path: "{{ __storage_dir }}/open-terminal/mise"
+    owner: "1000"
+    mode: "0700"
   # oikb
   - path: "{{ __storage_dir }}/oikb/data"
     owner: "1000"
