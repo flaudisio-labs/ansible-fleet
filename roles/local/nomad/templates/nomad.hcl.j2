@@ -142,6 +142,12 @@ client {
   }
   {% endfor %}
 
+  {% if nomad_client_use_client_consul_token | bool %}
+  template {
+    use_client_consul_token = true
+  }
+  {% endif %}
+
   cni_path       = "{{ nomad_client_cni_path }}"
   cni_config_dir = "{{ nomad_client_cni_config_dir }}"
 

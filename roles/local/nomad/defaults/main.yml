@@ -97,6 +97,11 @@ nomad_client_cni_config_dir: "{{ nomad_cni_plugins_current_dir }}/config"
 
 nomad_client_metadata: {}
 
+# Allow task templates to use the Nomad client agent's Consul token when the
+# workload has no Consul identity configured
+# Ref: https://developer.hashicorp.com/nomad/docs/configuration/client#use_client_consul_token
+nomad_client_use_client_consul_token: false
+
 # Docker
 nomad_plugin_docker_allow_privileged: false
 nomad_plugin_docker_disable_log_collection: false
