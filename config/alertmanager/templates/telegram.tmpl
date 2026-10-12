@@ -12,8 +12,10 @@
 {{- end }}
 
 {{ or $alert.Annotations.summary "(No summary)" | trimSpace }}
+{{- if eq $alert.Status "firing" }}
 
 {{ or $alert.Annotations.description "(No description)" | trimSpace }}
+{{- end }}
 {{- end }}
 {{- end }}
 
