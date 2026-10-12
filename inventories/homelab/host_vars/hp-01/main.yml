@@ -140,6 +140,8 @@ nomad_consul_token: "{{ vault_nomad_consul_tokens['clients'] }}"
 
 nomad_plugin_docker_allow_privileged: true
 
+nomad_client_node_pool: hp-01
+
 # ------------------------------------------------------------------------------
 # alloy
 # ------------------------------------------------------------------------------
