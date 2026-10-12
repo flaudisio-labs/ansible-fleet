@@ -90,6 +90,8 @@ nomad_datacenter: dc1
 
 nomad_acl_enabled: true
 
+nomad_client_use_client_consul_token: true
+
 # Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics
 nomad_telemetry_disable_hostname: true
 nomad_telemetry_publish_allocation_metrics: true

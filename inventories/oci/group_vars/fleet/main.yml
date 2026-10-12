@@ -76,6 +76,8 @@ nomad_enable_client: true
 
 nomad_use_consul: true
 
+nomad_client_use_client_consul_token: true
+
 nomad_bootstrap_expect: 3
 
 nomad_server_job_gc_threshold: 14h
