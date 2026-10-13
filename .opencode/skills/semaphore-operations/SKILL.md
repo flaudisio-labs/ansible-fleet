@@ -10,7 +10,7 @@ description: Use when the user asks to deploy, update, configure, ping, reboot, 
 All infrastructure operations go through **Semaphore** via MCP tools. Discover templates and
 inventories dynamically — never hardcode IDs.
 
-Constants: `project_id=1` (Labs), `environment_id=2` (Production)
+Constants: `project_id=1` (Labs), `environment_id=2` (`Labs - default`)
 
 ## Core Rule: Semaphore-First
 
@@ -64,17 +64,18 @@ These thoughts mean STOP — you are about to violate Semaphore-First:
 
 ## Inventory Resolution
 
-Maintenance templates (`Maint - Update system`, `Maint - Ping`, `Maint - Run command`,
-`Maint - Reboot system`, `Maint - Backup system`) default to the `localhost` inventory.
-Override when targeting remote hosts.
+Maintenance templates (`Maint - Ping`, `Maint - Run command`, `Maint - Reboot system`,
+`Maint - Backup system`, and `Maint - Update hosts` #2) default to the `localhost` inventory.
+Override when targeting remote hosts — except `Maint - Update hosts` #25 and #26, which are
+copies already bound to the homelab and OCI inventories.
 
 Derive the correct inventory by inspecting each inventory's path field:
 
 | Inventory path | Hosts |
 |----------------|-------|
-| `inventories/homelab/` (bare-metal.ini) | hp-01, dell-01 |
+| `inventories/homelab/` (bare-metal.ini) | asus-01, dell-01, hp-01 |
 | `inventories/homelab/vms.ftlabs.yml` | nomad-*, monitoring-* |
-| `inventories/oci/` | OCI hosts |
+| `inventories/oci/` (servers.ini) | fleet-*, wireguard-01 |
 
 Check `task_params.allow_override_inventory` on the template to confirm override is permitted.
 
@@ -84,11 +85,14 @@ Templates with `survey_vars` need values passed via the `environment` param:
 
 | Template | Survey vars |
 |----------|-------------|
-| Maint - Reboot | `{"confirm_run": "yes"}` |
-| Maint - Backup | `{"run_serial": "5", "run_prune": "1"}` |
-| Maint - Run command | `{"cmd": "uname -a"}` |
-| Maint - Ping | `{"run_serial": "5"}` |
-| Maint - Update | `{"run_serial": "2"}` |
+| Maint - Reboot system (#11) | `{"confirm_run": "yes", "run_serial": "1", "reboot_timeout": "600"}` |
+| Maint - Backup system (#9) | `{"run_serial": "5", "run_prune": "1"}` |
+| Maint - Run command (#10) | `{"cmd": "uname -a"}` |
+| Maint - Ping (#1) | `{"run_serial": "5", "pause_secs": "0"}` |
+| Maint - Update hosts (#2, #25, #26) | `{"run_serial": "2"}` |
+| Maint - Fix Nomad server peers (#12) | `{"confirm_run": "no"}` — required; only `yes` runs |
+| Semaphore - Cleanup cache (#14) | `project_id`, `repository_id`, `template_id`, `rm_args` |
+| dell-01 - filesyncer (#15, #16) | `{"cmd": "~/scripts/filesyncer.sh <mode> --delete"}` |
 
 ## Deployment Order (from scratch)
 
@@ -113,8 +117,13 @@ etc. are individual host playbooks within this set).
 |          | 4 | Deploy - hp-01 | 17 |
 |          | 5 | Deploy - monitoring-servers | 4 |
 |          | 6 | Deploy - monitoring-agents | 13 |
+|          | 7 | Deploy - asus-01 | 24 |
 | OCI      | 1 | Deploy - fleet | 7 |
 |          | 2 | Deploy - wireguard | 8 |
+
+`Deploy - asus-01` is an independent LXD host — step 7 has no ordering constraint against
+steps 1–6. The LXC playbooks (`lxc-servers.yml`, `lxc-instances.yml`) have no Semaphore
+templates yet, so they cannot be rolled out through Semaphore.
 
 The fields `environment_id=2`, `playbook`, and `inventory_id` are already baked
 into each template — no overrides needed. If a template ID has changed, fall
