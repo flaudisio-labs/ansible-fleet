@@ -1,6 +1,10 @@
 ---
 name: semaphore-operations
-description: Use when the user asks to deploy, update, configure, ping, reboot, backup, check status, manage, or run commands on any host or group in the homelab or OCI infrastructure. Also use when specific hosts are mentioned (hp-01, dell-01, nomad-*, monitoring-*) or infrastructure categories (bare metal, VMs, monitoring, Nomad, OCI). Use instead of exploring repository files for operational tasks.
+description: >-
+  Use when deploying, pinging, rebooting, backing up, updating, checking status, managing or
+  running commands on any host or group in the homelab or OCI infrastructure, and when specific
+  hosts are mentioned (hp-01, dell-01, asus-01, nomad-*, monitoring-*). Use instead of exploring
+  repository files for operations on those hosts.
 ---
 
 # Semaphore Operations
