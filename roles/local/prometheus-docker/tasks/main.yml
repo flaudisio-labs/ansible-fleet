@@ -34,6 +34,7 @@
     owner: "{{ prometheus_uid }}"
     group: "{{ prometheus_gid }}"
     mode: "0644"
+    lstrip_blocks: true
   notify: prometheus - restart container
   tags: prometheus:config
 
@@ -44,6 +45,7 @@
     owner: "{{ prometheus_uid }}"
     group: "{{ prometheus_gid }}"
     mode: "0644"
+    lstrip_blocks: true
   notify: prometheus - restart container
   tags: prometheus:config
 
