@@ -60,6 +60,33 @@
   notify: prometheus - restart container
   tags: prometheus:config
 
+- name: Find existing custom alert rule files
+  ansible.builtin.find:
+    paths: "{{ prometheus_install_dir }}/config/rules"
+    patterns:
+      - "*.yml"
+      - "*.yaml"
+    excludes:
+      - ansible-managed.yml
+    file_type: file
+  register: __prometheus_rule_files_present
+  tags: prometheus:config
+
+- name: Remove custom alert rule files no longer configured
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ __prometheus_rule_files_present.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: (item.path | basename) not in __prometheus_rule_files_desired
+  vars:
+    __prometheus_rule_files_desired: >-
+      {{ prometheus_alert_rules_files
+         | map('ansible.builtin.fileglob') | flatten | map('basename') | list }}
+  notify: prometheus - restart container
+  tags: prometheus:config
+
 - name: Create Docker Compose file
   ansible.builtin.template:
     src: compose.yml.j2
