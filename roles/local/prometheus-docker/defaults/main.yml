@@ -5,9 +5,8 @@ prometheus_image_tag: v3.15.0
 prometheus_install_dir: /opt/prometheus-docker
 prometheus_data_dir: /var/opt/prometheus-docker/data
 
-# The official image runs as the 'nobody' user
-prometheus_uid: "65534"
-prometheus_gid: "65534"
+prometheus_uid: "595"
+prometheus_gid: "595"
 
 prometheus_web_listen_address: "0.0.0.0:9090"
 prometheus_web_external_url: ""
