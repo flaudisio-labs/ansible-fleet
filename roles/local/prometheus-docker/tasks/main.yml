@@ -12,13 +12,13 @@
       group: root
       mode: "0755"
     - path: "{{ prometheus_install_dir }}/config"
-      owner: "{{ prometheus_uid }}"
+      owner: root
       group: "{{ prometheus_gid }}"
-      mode: "0755"
+      mode: "0750"
     - path: "{{ prometheus_install_dir }}/config/rules"
-      owner: "{{ prometheus_uid }}"
+      owner: root
       group: "{{ prometheus_gid }}"
-      mode: "0755"
+      mode: "0750"
     - path: "{{ prometheus_data_dir }}"
       owner: "{{ prometheus_uid }}"
       group: "{{ prometheus_gid }}"
@@ -31,9 +31,9 @@
   ansible.builtin.template:
     src: prometheus.yml.j2
     dest: "{{ prometheus_install_dir }}/config/prometheus.yml"
-    owner: "{{ prometheus_uid }}"
+    owner: root
     group: "{{ prometheus_gid }}"
-    mode: "0644"
+    mode: "0640"
     lstrip_blocks: true
   notify: prometheus - restart container
   tags: prometheus:config
@@ -42,9 +42,9 @@
   ansible.builtin.template:
     src: ansible-managed.yml.j2
     dest: "{{ prometheus_install_dir }}/config/rules/ansible-managed.yml"
-    owner: "{{ prometheus_uid }}"
+    owner: root
     group: "{{ prometheus_gid }}"
-    mode: "0644"
+    mode: "0640"
     lstrip_blocks: true
   notify: prometheus - restart container
   tags: prometheus:config
@@ -53,9 +53,9 @@
   ansible.builtin.copy:
     src: "{{ item }}"
     dest: "{{ prometheus_install_dir }}/config/rules/"
-    owner: "{{ prometheus_uid }}"
+    owner: root
     group: "{{ prometheus_gid }}"
-    mode: "0644"
+    mode: "0640"
   loop: "{{ prometheus_alert_rules_files | map('ansible.builtin.fileglob') | flatten | map('ansible.builtin.realpath') }}"
   notify: prometheus - restart container
   tags: prometheus:config
