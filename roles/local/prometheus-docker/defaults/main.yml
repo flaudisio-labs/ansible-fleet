@@ -12,7 +12,7 @@ prometheus_gid: "65534"
 prometheus_web_listen_address: "0.0.0.0:9090"
 prometheus_web_external_url: ""
 
-prometheus_storage_retention: "30d"
+prometheus_storage_retention_time: "30d"
 prometheus_storage_retention_size: "0"
 
 prometheus_global:
