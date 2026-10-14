@@ -6,8 +6,8 @@ alertmanager_install_dir: /opt/alertmanager-docker
 alertmanager_config_dir: /etc/alertmanager
 alertmanager_data_dir: /var/lib/alertmanager
 
-alertmanager_uid: "595"
-alertmanager_gid: "595"
+alertmanager_uid: "493"
+alertmanager_gid: "493"
 
 alertmanager_web_listen_address: "0.0.0.0:9093"
 alertmanager_web_external_url: ""
