@@ -1,0 +1,32 @@
+# {{ ansible_managed }}
+
+services:
+  alertmanager:
+    image: {{ alertmanager_image_name }}:{{ alertmanager_image_tag }}
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.listen-address=0.0.0.0:{{ alertmanager_web_listen_address.split(':')[1] }}
+      - --cluster.listen-address={{ alertmanager_cluster_listen_address }}
+      {% if alertmanager_web_external_url %}
+      - --web.external-url={{ alertmanager_web_external_url }}
+      {% endif %}
+      {% for flag, flag_value in alertmanager_config_flags_extra.items() %}
+      {% if not flag_value %}
+      - --{{ flag }}
+      {% elif flag_value is string %}
+      - --{{ flag }}={{ flag_value }}
+      {% elif flag_value is sequence %}
+      {% for flag_value_item in flag_value %}
+      - --{{ flag }}={{ flag_value_item }}
+      {% endfor %}
+      {% endif %}
+      {% endfor %}
+    restart: unless-stopped
+    container_name: alertmanager
+    user: "{{ alertmanager_uid }}:{{ alertmanager_gid }}"
+    ports:
+      - "{{ alertmanager_web_listen_address }}:{{ alertmanager_web_listen_address.split(':')[1] }}"
+    volumes:
+      - {{ alertmanager_config_dir }}:/etc/alertmanager:ro
+      - {{ alertmanager_data_dir }}:/alertmanager
