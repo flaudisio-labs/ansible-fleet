@@ -36,6 +36,7 @@
     mode: "0640"
     lstrip_blocks: true
   notify: alertmanager - restart container
+  no_log: "{{ ansible_verbosity < 3 }}"
   tags: alertmanager:config
 
 - name: Copy custom template files
