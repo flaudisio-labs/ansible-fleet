@@ -1,6 +1,6 @@
-{% if prometheus_alert_rules != [] %}
-{{ ansible_managed | comment }}
+# {{ ansible_managed }}
 
+{% if prometheus_alert_rules != [] %}
 groups:
 - name: ansible managed alert rules
   rules:
