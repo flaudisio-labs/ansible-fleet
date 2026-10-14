@@ -19,7 +19,7 @@
       tags: [resticprofile]
     - role: grafana.grafana.loki
       tags: [monitoring, loki]
-    - role: prometheus.prometheus.alertmanager
+    - role: alertmanager-docker
       tags: [monitoring, alertmanager]
     - role: prometheus-docker
       tags: [monitoring, prometheus]
