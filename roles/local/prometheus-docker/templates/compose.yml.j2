@@ -29,7 +29,7 @@ services:
     ports:
       - "{{ prometheus_web_listen_address }}:{{ prometheus_web_listen_address.split(':')[1] }}"
     volumes:
-      - {{ prometheus_install_dir }}/config:/etc/prometheus:ro
+      - {{ prometheus_config_dir }}:/etc/prometheus:ro
       - {{ prometheus_data_dir }}:/prometheus
     extra_hosts:
       - host.docker.internal:host-gateway

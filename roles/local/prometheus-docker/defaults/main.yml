@@ -3,7 +3,8 @@ prometheus_image_name: prom/prometheus
 prometheus_image_tag: v3.15.0
 
 prometheus_install_dir: /opt/prometheus-docker
-prometheus_data_dir: /var/opt/prometheus-docker/data
+prometheus_config_dir: /etc/prometheus
+prometheus_data_dir: /var/lib/prometheus
 
 prometheus_uid: "595"
 prometheus_gid: "595"
