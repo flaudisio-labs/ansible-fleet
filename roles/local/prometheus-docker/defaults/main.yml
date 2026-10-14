@@ -29,11 +29,12 @@ prometheus_config_flags_extra: {}
 #   web.enable-admin-api:
 #   web.enable-remote-write-receiver:
 
-prometheus_scrape_configs:
-  - job_name: prometheus
-    static_configs:
-      - targets:
-          - localhost:9090
+prometheus_scrape_configs: []
+# prometheus_scrape_configs:
+#   - job_name: prometheus
+#     static_configs:
+#       - targets:
+#           - localhost:9090
 
 prometheus_alertmanager_config: []
 # prometheus_alertmanager_config:
