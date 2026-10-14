@@ -11,6 +11,8 @@
   roles:
     - role: base
       tags: [base]
+    - role: geerlingguy.docker
+      tags: [docker]
     - role: restic
       tags: [restic]
     - role: resticprofile
@@ -19,7 +21,7 @@
       tags: [monitoring, loki]
     - role: prometheus.prometheus.alertmanager
       tags: [monitoring, alertmanager]
-    - role: prometheus.prometheus.prometheus
+    - role: prometheus-docker
       tags: [monitoring, prometheus]
     - role: grafana.grafana.grafana
       tags: [monitoring, grafana]
