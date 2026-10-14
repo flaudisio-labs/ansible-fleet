@@ -1,0 +1,35 @@
+# {{ ansible_managed }}
+
+services:
+  prometheus:
+    image: {{ prometheus_image_name }}:{{ prometheus_image_tag }}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time={{ prometheus_storage_retention_time }}
+      - --storage.tsdb.retention.size={{ prometheus_storage_retention_size }}
+      - --web.listen-address=0.0.0.0:{{ prometheus_web_listen_address.split(':')[1] }}
+      {% if prometheus_web_external_url %}
+      - --web.external-url={{ prometheus_web_external_url }}
+      {% endif %}
+      {% for flag, flag_value in prometheus_config_flags_extra.items() %}
+      {% if not flag_value %}
+      - --{{ flag }}
+      {% elif flag_value is string %}
+      - --{{ flag }}={{ flag_value }}
+      {% elif flag_value is sequence %}
+      {% for flag_value_item in flag_value %}
+      - --{{ flag }}={{ flag_value_item }}
+      {% endfor %}
+      {% endif %}
+      {% endfor %}
+    restart: unless-stopped
+    container_name: prometheus
+    user: "{{ prometheus_uid }}:{{ prometheus_gid }}"
+    ports:
+      - "{{ prometheus_web_listen_address }}:{{ prometheus_web_listen_address.split(':')[1] }}"
+    volumes:
+      - {{ prometheus_config_dir }}:/etc/prometheus:ro
+      - {{ prometheus_data_dir }}:/prometheus
+    extra_hosts:
+      - host.docker.internal:host-gateway

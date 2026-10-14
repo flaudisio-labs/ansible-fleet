@@ -1,0 +1,92 @@
+---
+- name: Ensure required directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - path: "{{ alertmanager_install_dir }}"
+      owner: root
+      group: root
+      mode: "0755"
+    - path: "{{ alertmanager_config_dir }}"
+      owner: root
+      group: "{{ alertmanager_gid }}"
+      mode: "0750"
+    - path: "{{ alertmanager_config_dir }}/templates"
+      owner: root
+      group: "{{ alertmanager_gid }}"
+      mode: "0750"
+    - path: "{{ alertmanager_data_dir }}"
+      owner: "{{ alertmanager_uid }}"
+      group: "{{ alertmanager_gid }}"
+      mode: "0700"
+  loop_control:
+    label: "{{ item.path }}"
+  tags: alertmanager:install
+
+- name: Create Alertmanager configuration
+  ansible.builtin.template:
+    src: alertmanager.yml.j2
+    dest: "{{ alertmanager_config_dir }}/alertmanager.yml"
+    owner: root
+    group: "{{ alertmanager_gid }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: alertmanager - restart container
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: alertmanager:config
+
+- name: Copy custom template files
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ alertmanager_config_dir }}/templates/"
+    owner: root
+    group: "{{ alertmanager_gid }}"
+    mode: "0640"
+  loop: "{{ alertmanager_template_files | map('ansible.builtin.fileglob') | flatten | map('ansible.builtin.realpath') }}"
+  notify: alertmanager - restart container
+  tags: alertmanager:config
+
+- name: Find existing custom template files
+  ansible.builtin.find:
+    paths: "{{ alertmanager_config_dir }}/templates"
+    patterns:
+      - "*.tmpl"
+    file_type: file
+  register: __alertmanager_template_files_present
+  tags: alertmanager:config
+
+- name: Remove custom template files no longer configured
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ __alertmanager_template_files_present.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: (item.path | basename) not in __alertmanager_template_files_desired
+  vars:
+    __alertmanager_template_files_desired: >-
+      {{ alertmanager_template_files
+         | map('ansible.builtin.fileglob') | flatten | map('basename') | list }}
+  notify: alertmanager - restart container
+  tags: alertmanager:config
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ alertmanager_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  tags: alertmanager:config
+
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
+    project_name: alertmanager
+    project_src: "{{ alertmanager_install_dir }}"
+    state: present
+  tags: alertmanager:service

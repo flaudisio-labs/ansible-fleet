@@ -1,0 +1,66 @@
+---
+alertmanager_image_name: prom/alertmanager
+alertmanager_image_tag: v0.34.1
+
+alertmanager_install_dir: /opt/alertmanager-docker
+alertmanager_config_dir: /etc/alertmanager
+alertmanager_data_dir: /var/lib/alertmanager
+
+alertmanager_uid: "493"
+alertmanager_gid: "493"
+
+alertmanager_web_listen_address: "0.0.0.0:9093"
+alertmanager_web_external_url: ""
+
+# Empty disables High Availability clustering (single instance)
+alertmanager_cluster_listen_address: ""
+
+alertmanager_config_flags_extra: {}
+# alertmanager_config_flags_extra:
+#   data.retention: 120h
+
+alertmanager_resolve_timeout: 3m
+
+alertmanager_smtp: {}
+# alertmanager_smtp:
+#   from: ''
+#   smarthost: ''
+#   auth_username: ''
+#   auth_password: ''
+#   require_tls: true
+
+alertmanager_http_config: {}
+
+alertmanager_template_files:
+  - alertmanager/templates/*.tmpl
+
+alertmanager_receivers:
+  - name: default
+# alertmanager_receivers:
+#   - name: slack
+#     slack_configs:
+#       - send_resolved: true
+#         channel: '#alerts'
+
+alertmanager_time_intervals: []
+# alertmanager_time_intervals:
+#   - name: offhours
+#     time_intervals:
+#       - times:
+#           - start_time: "21:00"
+#             end_time: "24:00"
+
+alertmanager_inhibit_rules: []
+# alertmanager_inhibit_rules:
+#   - source_matchers: [severity="critical"]
+#     target_matchers: [severity="warning"]
+#     equal: [alertname]
+
+alertmanager_route:
+  receiver: default
+# alertmanager_route:
+#   group_by: [alertname]
+#   group_wait: 30s
+#   group_interval: 5m
+#   repeat_interval: 4h
+#   receiver: slack
