@@ -3,14 +3,6 @@
 services:
   prometheus:
     image: {{ prometheus_image_name }}:{{ prometheus_image_tag }}
-    restart: unless-stopped
-    container_name: prometheus
-    user: "{{ prometheus_uid }}:{{ prometheus_gid }}"
-    ports:
-      - "{{ prometheus_web_listen_address }}:{{ prometheus_web_listen_address.split(':')[1] }}"
-    volumes:
-      - {{ prometheus_install_dir }}/config:/etc/prometheus:ro
-      - {{ prometheus_data_dir }}:/prometheus
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -31,3 +23,11 @@ services:
       {% endfor %}
       {% endif %}
       {% endfor %}
+    restart: unless-stopped
+    container_name: prometheus
+    user: "{{ prometheus_uid }}:{{ prometheus_gid }}"
+    ports:
+      - "{{ prometheus_web_listen_address }}:{{ prometheus_web_listen_address.split(':')[1] }}"
+    volumes:
+      - {{ prometheus_install_dir }}/config:/etc/prometheus:ro
+      - {{ prometheus_data_dir }}:/prometheus
