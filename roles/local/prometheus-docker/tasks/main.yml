@@ -39,20 +39,11 @@
 
 - name: Create Prometheus alert rules file
   ansible.builtin.template:
-    src: ansible_managed.yml.j2
-    dest: "{{ prometheus_install_dir }}/config/rules/ansible_managed.yml"
+    src: ansible-managed.yml.j2
+    dest: "{{ prometheus_install_dir }}/config/rules/ansible-managed.yml"
     owner: "{{ prometheus_uid }}"
     group: "{{ prometheus_gid }}"
     mode: "0644"
-  when: prometheus_alert_rules != []
-  notify: prometheus - restart container
-  tags: prometheus:config
-
-- name: Remove managed alert rules file when no inline rules are defined
-  ansible.builtin.file:
-    path: "{{ prometheus_install_dir }}/config/rules/ansible_managed.yml"
-    state: absent
-  when: prometheus_alert_rules == []
   notify: prometheus - restart container
   tags: prometheus:config
 
