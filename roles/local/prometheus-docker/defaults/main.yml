@@ -1,0 +1,64 @@
+---
+prometheus_image_name: prom/prometheus
+prometheus_image_tag: v3.15.0
+
+prometheus_install_dir: /opt/prometheus-docker
+prometheus_data_dir: /var/opt/prometheus-docker/data
+
+# The official image runs as the 'nobody' user
+prometheus_uid: "65534"
+prometheus_gid: "65534"
+
+prometheus_web_listen_address: "0.0.0.0:9090"
+prometheus_web_external_url: ""
+
+prometheus_storage_retention: "30d"
+prometheus_storage_retention_size: "0"
+
+prometheus_global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+
+prometheus_external_labels: {}
+# prometheus_external_labels:
+#   environment: homelab
+
+prometheus_config_flags_extra: {}
+# prometheus_config_flags_extra:
+#   web.enable-admin-api:
+#   web.enable-remote-write-receiver:
+
+prometheus_scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+
+prometheus_alertmanager_config: []
+# prometheus_alertmanager_config:
+#   - static_configs:
+#       - targets:
+#           - localhost:9093
+
+prometheus_alert_relabel_configs: []
+# prometheus_alert_relabel_configs:
+#   - action: labeldrop
+#     regex: replica
+
+prometheus_alert_rules: []
+# yamllint disable rule:line-length
+# prometheus_alert_rules:
+#   - alert: InstanceDown
+#     expr: 'up == 0'
+#     for: 5m
+#     labels:
+#       severity: critical
+#     annotations:
+#       summary: '{% raw %}{{ $labels.instance }} down{% endraw %}'
+# yamllint enable rule:line-length
+
+# See the monitoring playbook for the file list
+prometheus_alert_rules_files:
+  - prometheus/rules/*.yml
+  - prometheus/rules/*.yaml

@@ -1,0 +1,7 @@
+---
+- name: Restart container
+  community.docker.docker_compose_v2:
+    project_name: prometheus
+    project_src: "{{ prometheus_install_dir }}"
+    state: restarted
+  listen: prometheus - restart container
