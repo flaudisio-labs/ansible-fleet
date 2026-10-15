@@ -17,6 +17,7 @@ grafana_ini_default:
     http_addr: "0.0.0.0"
     http_port: 3000
     domain: "{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
+    enable_gzip: false
   security:
     admin_user: admin
   users:
