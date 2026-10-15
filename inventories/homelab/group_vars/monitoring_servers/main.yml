@@ -1,29 +1,19 @@
 ---
 # ------------------------------------------------------------------------------
-# base
-# ------------------------------------------------------------------------------
-
-# Ensure consistency of explicit package versions
-base_apt_pin_versions:
-  - package: alloy
-    version: "{{ ft_alloy_alloy_version }}*"
-  - package: grafana
-    version: "{{ grafana_version }}"
-  - package: loki
-    version: "{{ loki_version }}"
-
-# ------------------------------------------------------------------------------
 # resticprofile
 # ------------------------------------------------------------------------------
 
 __rp_extra_includes:
-  - "{{ grafana_ini_default.paths.data }}"
+  - "{{ grafana_data_dir }}"
 
 # ------------------------------------------------------------------------------
 # loki
 # ------------------------------------------------------------------------------
 
-loki_version: 3.7.8
+loki_image_tag: 3.7.8
+
+loki_ruler:
+  alertmanager_url: http://localhost:{{ alertmanager_web_listen_address.split(':')[1] }}
 
 loki_compactor:
   retention_enabled: true
@@ -40,7 +30,7 @@ loki_limits_config:
 alertmanager_image_tag: v0.34.1
 
 alertmanager_config_flags_extra:
-  data.retention: 120h
+  - --data.retention=120h
 
 # See the monitoring playbook for the file list
 # alertmanager_template_files: []
@@ -89,15 +79,15 @@ prometheus_image_tag: v3.15.0
 prometheus_web_external_url: https://prometheus.flaudisio.cloud
 
 prometheus_config_flags_extra:
-  web.enable-admin-api:
-  web.enable-remote-write-receiver:
+  - --web.enable-admin-api
+  - --web.enable-remote-write-receiver
 
 prometheus_external_labels: {}
 
 prometheus_alertmanager_config:
   - static_configs:
       - targets:
-          - host.docker.internal:{{ alertmanager_web_listen_address.split(':')[1] }}
+          - localhost:{{ alertmanager_web_listen_address.split(':')[1] }}
 
 # Metrics will be scraped by Alloy
 prometheus_scrape_configs: []
@@ -109,7 +99,7 @@ prometheus_scrape_configs: []
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 13.2.4
+grafana_image_tag: 13.2.4
 
 grafana_ini:
   server:

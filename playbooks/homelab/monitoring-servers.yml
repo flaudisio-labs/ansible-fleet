@@ -17,13 +17,13 @@
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
-    - role: grafana.grafana.loki
+    - role: loki-docker
       tags: [monitoring, loki]
     - role: alertmanager-docker
       tags: [monitoring, alertmanager]
     - role: prometheus-docker
       tags: [monitoring, prometheus]
-    - role: grafana.grafana.grafana
+    - role: grafana-docker
       tags: [monitoring, grafana]
     - role: ft-alloy
       tags: [monitoring, alloy]

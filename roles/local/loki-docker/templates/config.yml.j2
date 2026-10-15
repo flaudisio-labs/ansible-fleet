@@ -1,0 +1,29 @@
+# {{ ansible_managed }}
+
+target: {{ loki_target }}
+auth_enabled: {{ loki_auth_enabled }}
+ballast_bytes: {{ loki_ballast_bytes }}
+
+server:
+  {{ loki_server | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+query_range:
+  {{ loki_query_range | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+ruler:
+  {{ loki_ruler | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+schema_config:
+  {{ loki_schema_config | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+compactor:
+  {{ loki_compactor | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+limits_config:
+  {{ loki_limits_config | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+analytics:
+  {{ loki_analytics | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
+
+common:
+  {{ loki_common | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}

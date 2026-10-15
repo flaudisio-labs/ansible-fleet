@@ -1,0 +1,75 @@
+---
+- name: Assemble Grafana configuration
+  ansible.builtin.set_fact:
+    grafana_ini: "{{ grafana_ini_default | ansible.builtin.combine(grafana_ini | default({}), recursive=true) }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags:
+    - grafana:install
+    - grafana:config
+
+- name: Ensure required directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.group | default(grafana_gid) }}"
+    mode: "{{ item.mode | default('0750') }}"
+  loop:
+    - path: "{{ grafana_install_dir }}"
+      owner: root
+      group: root
+      mode: "0755"
+    - path: "{{ grafana_config_dir }}"
+    - path: "{{ grafana_config_dir }}/provisioning"
+    - path: "{{ grafana_config_dir }}/provisioning/datasources"
+    - path: "{{ grafana_config_dir }}/provisioning/dashboards"
+    - path: "{{ grafana_config_dir }}/provisioning/alerting"
+    - path: "{{ grafana_config_dir }}/provisioning/plugins"
+    - path: "{{ grafana_data_dir }}"
+      owner: "{{ grafana_uid }}"
+      group: "{{ grafana_gid }}"
+      mode: "0700"
+  loop_control:
+    label: "{{ item.path }}"
+  tags: grafana:install
+
+- name: Create Grafana configuration
+  ansible.builtin.template:
+    src: grafana.ini.j2
+    dest: "{{ grafana_config_dir }}/grafana.ini"
+    owner: root
+    group: "{{ grafana_gid }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: grafana - restart container
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: grafana:config
+
+- name: Create Grafana datasources provisioning file
+  ansible.builtin.template:
+    src: datasources.yml.j2
+    dest: "{{ grafana_config_dir }}/provisioning/datasources/ansible.yml"
+    owner: root
+    group: "{{ grafana_gid }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: grafana - restart container
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: grafana:config
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ grafana_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  tags: grafana:config
+
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
+    project_name: grafana
+    project_src: "{{ grafana_install_dir }}"
+    state: present
+  tags: grafana:service

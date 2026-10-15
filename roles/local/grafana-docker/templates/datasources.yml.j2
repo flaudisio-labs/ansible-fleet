@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+
+apiVersion: 1
+
+deleteDatasources: []
+
+datasources:
+  {{ grafana_datasources | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}

@@ -1,0 +1,7 @@
+---
+- name: Restart container
+  community.docker.docker_compose_v2:
+    project_name: grafana
+    project_src: "{{ grafana_install_dir }}"
+    state: restarted
+  listen: grafana - restart container

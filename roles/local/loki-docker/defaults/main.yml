@@ -1,0 +1,79 @@
+---
+loki_image_name: grafana/loki
+loki_image_tag: 3.7.8
+
+loki_container_network_mode: host
+
+loki_install_dir: /opt/loki-docker
+loki_config_dir: /etc/loki
+loki_working_path: /var/lib/loki
+
+loki_uid: "522"
+loki_gid: "522"
+
+loki_http_listen_address: "0.0.0.0"
+loki_http_listen_port: 3100
+
+loki_target: all
+loki_auth_enabled: false
+loki_ballast_bytes: 0
+
+loki_server_default:
+  http_listen_address: "{{ loki_http_listen_address }}"
+  http_listen_port: "{{ loki_http_listen_port }}"
+  grpc_listen_port: 9096
+
+loki_common_default:
+  instance_addr: 127.0.0.1
+  path_prefix: "{{ loki_working_path }}"
+  storage:
+    filesystem:
+      chunks_directory: "{{ loki_working_path }}/chunks"
+      rules_directory: "{{ loki_working_path }}/rules"
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+loki_query_range_default:
+  results_cache:
+    cache:
+      embedded_cache:
+        enabled: true
+        max_size_mb: 100
+
+loki_schema_config_default:
+  configs:
+    - from: 2020-10-24
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+loki_ruler_default:
+  storage:
+    type: local
+    local:
+      directory: "{{ loki_working_path }}/rules"
+  rule_path: "{{ loki_working_path }}/rules_tmp"
+  ring:
+    kvstore:
+      store: inmemory
+  enable_api: true
+  enable_alertmanager_v2: true
+  alertmanager_url: "http://localhost:9093"
+
+loki_analytics_default:
+  reporting_enabled: false
+
+loki_compactor_default: {}
+# loki_compactor:
+#   retention_enabled: true
+#   delete_request_store: filesystem
+
+loki_limits_config_default: {}
+# loki_limits_config:
+#   retention_period: 30d
+#   deletion_mode: filter-and-delete

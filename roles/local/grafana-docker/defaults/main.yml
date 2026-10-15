@@ -1,0 +1,42 @@
+---
+grafana_image_name: grafana/grafana
+grafana_image_tag: 13.2.4
+
+grafana_container_network_mode: host
+
+grafana_install_dir: /opt/grafana-docker
+grafana_config_dir: /etc/grafana
+grafana_data_dir: /var/lib/grafana
+
+grafana_uid: "655"
+grafana_gid: "655"
+
+grafana_ini_default:
+  instance_name: "{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
+  server:
+    http_addr: "0.0.0.0"
+    http_port: 3000
+    domain: "{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
+    enable_gzip: false
+  security:
+    admin_user: admin
+  users:
+    allow_sign_up: false
+
+grafana_ini: {}
+# grafana_ini:
+#   server:
+#     root_url: https://grafana.example.com
+#   security:
+#     admin_password: change-me
+#   auth.anonymous:
+#     enabled: true
+
+grafana_datasources: []
+# grafana_datasources:
+#   - name: Prometheus
+#     type: prometheus
+#     url: http://localhost:9090
+#     access: proxy
+#     isDefault: true
+#     editable: false
