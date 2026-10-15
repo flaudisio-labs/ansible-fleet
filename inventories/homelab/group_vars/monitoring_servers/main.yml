@@ -7,8 +7,6 @@
 base_apt_pin_versions:
   - package: alloy
     version: "{{ ft_alloy_alloy_version }}*"
-  - package: grafana
-    version: "{{ grafana_version }}"
   - package: loki
     version: "{{ loki_version }}"
 
@@ -109,7 +107,7 @@ prometheus_scrape_configs: []
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_version: 13.2.4
+grafana_image_tag: 13.2.4
 
 grafana_ini:
   server:
@@ -131,14 +129,14 @@ grafana_ini:
 grafana_datasources:
   - name: Prometheus
     type: prometheus
-    url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}
+    url: http://host.docker.internal:{{ prometheus_web_listen_address.split(':')[1] }}
     access: proxy
     basicAuth: false
     isDefault: true
     editable: false
   - name: Loki
     type: loki
-    url: http://localhost:{{ loki_http_listen_port }}
+    url: http://host.docker.internal:{{ loki_http_listen_port }}
     access: proxy
     basicAuth: false
     isDefault: false

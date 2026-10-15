@@ -23,7 +23,7 @@
       tags: [monitoring, alertmanager]
     - role: prometheus-docker
       tags: [monitoring, prometheus]
-    - role: grafana.grafana.grafana
+    - role: grafana-docker
       tags: [monitoring, grafana]
     - role: ft-alloy
       tags: [monitoring, alloy]
