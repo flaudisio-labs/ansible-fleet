@@ -1,0 +1,7 @@
+---
+- name: Restart container
+  community.docker.docker_compose_v2:
+    project_name: loki
+    project_src: "{{ loki_install_dir }}"
+    state: restarted
+  listen: loki - restart container

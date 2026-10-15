@@ -1,0 +1,17 @@
+# {{ ansible_managed }}
+
+services:
+  loki:
+    image: {{ loki_image_name }}:{{ loki_image_tag }}
+    command:
+      - -config.file=/etc/loki/config.yml
+    restart: unless-stopped
+    container_name: loki
+    user: "{{ loki_uid }}:{{ loki_gid }}"
+    ports:
+      - "{{ loki_http_listen_address }}:{{ loki_http_listen_port }}:{{ loki_http_listen_port }}"
+    volumes:
+      - {{ loki_config_dir }}:/etc/loki:ro
+      - {{ loki_working_path }}:{{ loki_working_path }}
+    extra_hosts:
+      - host.docker.internal:host-gateway

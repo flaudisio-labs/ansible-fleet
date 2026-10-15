@@ -1,0 +1,53 @@
+---
+- name: Ensure required directories exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - path: "{{ loki_install_dir }}"
+      owner: root
+      group: root
+      mode: "0755"
+    - path: "{{ loki_config_dir }}"
+      owner: root
+      group: "{{ loki_gid }}"
+      mode: "0750"
+    - path: "{{ loki_working_path }}"
+      owner: "{{ loki_uid }}"
+      group: "{{ loki_gid }}"
+      mode: "0700"
+  loop_control:
+    label: "{{ item.path }}"
+  tags: loki:install
+
+- name: Create Loki configuration
+  ansible.builtin.template:
+    src: config.yml.j2
+    dest: "{{ loki_config_dir }}/config.yml"
+    owner: root
+    group: "{{ loki_gid }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: loki - restart container
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: loki:config
+
+- name: Create Docker Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ loki_install_dir }}/compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  tags: loki:config
+
+- name: Ensure containers are running
+  community.docker.docker_compose_v2:
+    project_name: loki
+    project_src: "{{ loki_install_dir }}"
+    state: present
+  tags: loki:service
