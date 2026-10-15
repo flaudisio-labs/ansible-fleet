@@ -1,0 +1,15 @@
+# {{ ansible_managed }}
+
+services:
+  grafana:
+    image: {{ grafana_image_name }}:{{ grafana_image_tag }}
+    restart: unless-stopped
+    container_name: grafana
+    user: "{{ grafana_uid }}:{{ grafana_gid }}"
+    ports:
+      - "{{ grafana_ini.server.http_port }}:{{ grafana_ini.server.http_port }}"
+    volumes:
+      - {{ grafana_config_dir }}:/etc/grafana:ro
+      - {{ grafana_data_dir }}:/var/lib/grafana
+    extra_hosts:
+      - host.docker.internal:host-gateway

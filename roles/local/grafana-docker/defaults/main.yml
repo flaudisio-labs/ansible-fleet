@@ -1,0 +1,37 @@
+---
+grafana_image_name: grafana/grafana
+grafana_image_tag: 13.2.4
+
+grafana_install_dir: /opt/grafana-docker
+grafana_config_dir: /etc/grafana
+grafana_data_dir: /var/lib/grafana
+
+grafana_uid: "595"
+grafana_gid: "595"
+
+grafana_ini_default:
+  paths:
+    data: "{{ grafana_data_dir }}"
+  server:
+    http_addr: "0.0.0.0"
+    http_port: 3000
+  security:
+    admin_user: admin
+
+grafana_ini: {}
+# grafana_ini:
+#   server:
+#     root_url: https://grafana.example.com
+#   security:
+#     admin_password: change-me
+#   auth.anonymous:
+#     enabled: true
+
+grafana_datasources: []
+# grafana_datasources:
+#   - name: Prometheus
+#     type: prometheus
+#     url: http://localhost:9090
+#     access: proxy
+#     isDefault: true
+#     editable: false
