@@ -6,8 +6,8 @@ loki_install_dir: /opt/loki-docker
 loki_config_dir: /etc/loki
 loki_working_path: /var/lib/loki
 
-loki_uid: "595"
-loki_gid: "595"
+loki_uid: "522"
+loki_gid: "522"
 
 loki_http_listen_address: "0.0.0.0"
 loki_http_listen_port: 3100
