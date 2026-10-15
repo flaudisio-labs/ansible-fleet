@@ -30,7 +30,7 @@ loki_limits_config:
 alertmanager_image_tag: v0.34.1
 
 alertmanager_config_flags_extra:
-  data.retention: 120h
+  - --data.retention=120h
 
 # See the monitoring playbook for the file list
 # alertmanager_template_files: []
@@ -79,8 +79,8 @@ prometheus_image_tag: v3.15.0
 prometheus_web_external_url: https://prometheus.flaudisio.cloud
 
 prometheus_config_flags_extra:
-  web.enable-admin-api:
-  web.enable-remote-write-receiver:
+  - --web.enable-admin-api
+  - --web.enable-remote-write-receiver
 
 prometheus_external_labels: {}
 
