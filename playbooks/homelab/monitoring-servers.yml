@@ -17,7 +17,7 @@
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
-    - role: grafana.grafana.loki
+    - role: loki-docker
       tags: [monitoring, loki]
     - role: alertmanager-docker
       tags: [monitoring, alertmanager]
