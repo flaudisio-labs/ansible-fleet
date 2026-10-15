@@ -8,10 +8,15 @@ services:
     restart: unless-stopped
     container_name: loki
     user: "{{ loki_uid }}:{{ loki_gid }}"
+    network_mode: "{{ loki_container_network_mode }}"
+    {% if loki_container_network_mode != "host" %}
     ports:
       - "{{ loki_http_listen_address }}:{{ loki_http_listen_port }}:{{ loki_http_listen_port }}"
+    {% endif %}
     volumes:
       - {{ loki_config_dir }}:/etc/loki:ro
       - {{ loki_working_path }}:{{ loki_working_path }}
+    {% if loki_container_network_mode != "host" %}
     extra_hosts:
       - host.docker.internal:host-gateway
+    {% endif %}

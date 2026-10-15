@@ -26,10 +26,15 @@ services:
     restart: unless-stopped
     container_name: prometheus
     user: "{{ prometheus_uid }}:{{ prometheus_gid }}"
+    network_mode: "{{ prometheus_container_network_mode }}"
+    {% if prometheus_container_network_mode != "host" %}
     ports:
       - "{{ prometheus_web_listen_address }}:{{ prometheus_web_listen_address.split(':')[1] }}"
+    {% endif %}
     volumes:
       - {{ prometheus_config_dir }}:/etc/prometheus:ro
       - {{ prometheus_data_dir }}:/prometheus
+    {% if prometheus_container_network_mode != "host" %}
     extra_hosts:
       - host.docker.internal:host-gateway
+    {% endif %}

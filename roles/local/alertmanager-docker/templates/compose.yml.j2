@@ -25,10 +25,15 @@ services:
     restart: unless-stopped
     container_name: alertmanager
     user: "{{ alertmanager_uid }}:{{ alertmanager_gid }}"
+    network_mode: "{{ alertmanager_container_network_mode }}"
+    {% if alertmanager_container_network_mode != "host" %}
     ports:
       - "{{ alertmanager_web_listen_address }}:{{ alertmanager_web_listen_address.split(':')[1] }}"
+    {% endif %}
     volumes:
       - {{ alertmanager_config_dir }}:/etc/alertmanager:ro
       - {{ alertmanager_data_dir }}:/alertmanager
+    {% if alertmanager_container_network_mode != "host" %}
     extra_hosts:
       - host.docker.internal:host-gateway
+    {% endif %}

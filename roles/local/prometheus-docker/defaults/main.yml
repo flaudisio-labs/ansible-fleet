@@ -2,6 +2,8 @@
 prometheus_image_name: prom/prometheus
 prometheus_image_tag: v3.15.0
 
+prometheus_container_network_mode: host
+
 prometheus_install_dir: /opt/prometheus-docker
 prometheus_config_dir: /etc/prometheus
 prometheus_data_dir: /var/lib/prometheus

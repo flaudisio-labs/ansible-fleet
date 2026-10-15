@@ -6,10 +6,15 @@ services:
     restart: unless-stopped
     container_name: grafana
     user: "{{ grafana_uid }}:{{ grafana_gid }}"
+    network_mode: "{{ grafana_container_network_mode }}"
+    {% if grafana_container_network_mode != "host" %}
     ports:
       - "{{ grafana_ini.server.http_port }}:{{ grafana_ini.server.http_port }}"
+    {% endif %}
     volumes:
       - {{ grafana_config_dir }}:/etc/grafana:ro
       - {{ grafana_data_dir }}:/var/lib/grafana
+    {% if grafana_container_network_mode != "host" %}
     extra_hosts:
       - host.docker.internal:host-gateway
+    {% endif %}

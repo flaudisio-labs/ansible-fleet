@@ -2,6 +2,8 @@
 grafana_image_name: grafana/grafana
 grafana_image_tag: 13.2.4
 
+grafana_container_network_mode: host
+
 grafana_install_dir: /opt/grafana-docker
 grafana_config_dir: /etc/grafana
 grafana_data_dir: /var/lib/grafana
