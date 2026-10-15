@@ -17,9 +17,9 @@ alertmanager_web_external_url: ""
 # Empty disables High Availability clustering (single instance)
 alertmanager_cluster_listen_address: ""
 
-alertmanager_config_flags_extra: {}
+alertmanager_config_flags_extra: []
 # alertmanager_config_flags_extra:
-#   data.retention: 120h
+#   - --data.retention=120h
 
 alertmanager_resolve_timeout: 3m
 

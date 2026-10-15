@@ -12,16 +12,8 @@ services:
       {% if prometheus_web_external_url %}
       - --web.external-url={{ prometheus_web_external_url }}
       {% endif %}
-      {% for flag, flag_value in prometheus_config_flags_extra.items() %}
-      {% if not flag_value %}
-      - --{{ flag }}
-      {% elif flag_value is string %}
-      - --{{ flag }}={{ flag_value }}
-      {% elif flag_value is sequence %}
-      {% for flag_value_item in flag_value %}
-      - --{{ flag }}={{ flag_value_item }}
-      {% endfor %}
-      {% endif %}
+      {% for flag in prometheus_config_flags_extra %}
+      - {{ flag }}
       {% endfor %}
     restart: unless-stopped
     container_name: prometheus

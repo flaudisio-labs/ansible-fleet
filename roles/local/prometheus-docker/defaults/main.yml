@@ -26,10 +26,10 @@ prometheus_external_labels: {}
 # prometheus_external_labels:
 #   environment: homelab
 
-prometheus_config_flags_extra: {}
+prometheus_config_flags_extra: []
 # prometheus_config_flags_extra:
-#   web.enable-admin-api:
-#   web.enable-remote-write-receiver:
+#   - --web.enable-admin-api
+#   - --web.enable-remote-write-receiver
 
 prometheus_scrape_configs: []
 # prometheus_scrape_configs:
