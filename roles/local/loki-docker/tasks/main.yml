@@ -1,4 +1,19 @@
 ---
+- name: Assemble Loki configuration
+  ansible.builtin.set_fact:
+    loki_server: "{{ loki_server_default | ansible.builtin.combine(loki_server | default({}), recursive=true) }}"
+    loki_common: "{{ loki_common_default | ansible.builtin.combine(loki_common | default({}), recursive=true) }}"
+    loki_query_range: "{{ loki_query_range_default | ansible.builtin.combine(loki_query_range | default({}), recursive=true) }}"
+    loki_ruler: "{{ loki_ruler_default | ansible.builtin.combine(loki_ruler | default({}), recursive=true) }}"
+    loki_schema_config: "{{ loki_schema_config_default | ansible.builtin.combine(loki_schema_config | default({}), recursive=true) }}"
+    loki_analytics: "{{ loki_analytics_default | ansible.builtin.combine(loki_analytics | default({}), recursive=true) }}"
+    loki_compactor: "{{ loki_compactor_default | ansible.builtin.combine(loki_compactor | default({}), recursive=true) }}"
+    loki_limits_config: "{{ loki_limits_config_default | ansible.builtin.combine(loki_limits_config | default({}), recursive=true) }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags:
+    - loki:install
+    - loki:config
+
 - name: Ensure required directories exist
   ansible.builtin.file:
     path: "{{ item.path }}"

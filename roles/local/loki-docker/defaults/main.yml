@@ -12,20 +12,16 @@ loki_gid: "595"
 loki_http_listen_address: "0.0.0.0"
 loki_http_listen_port: 3100
 
-# ------------------------------------------------------------------------------
-# config.yml
-# ------------------------------------------------------------------------------
-
 loki_target: all
 loki_auth_enabled: false
 loki_ballast_bytes: 0
 
-loki_server:
+loki_server_default:
   http_listen_address: "{{ loki_http_listen_address }}"
   http_listen_port: "{{ loki_http_listen_port }}"
   grpc_listen_port: 9096
 
-loki_common:
+loki_common_default:
   instance_addr: 127.0.0.1
   path_prefix: "{{ loki_working_path }}"
   storage:
@@ -37,14 +33,14 @@ loki_common:
     kvstore:
       store: inmemory
 
-loki_query_range:
+loki_query_range_default:
   results_cache:
     cache:
       embedded_cache:
         enabled: true
         max_size_mb: 100
 
-loki_schema_config:
+loki_schema_config_default:
   configs:
     - from: 2020-10-24
       store: tsdb
@@ -54,7 +50,7 @@ loki_schema_config:
         prefix: index_
         period: 24h
 
-loki_ruler:
+loki_ruler_default:
   storage:
     type: local
     local:
@@ -65,17 +61,17 @@ loki_ruler:
       store: inmemory
   enable_api: true
   enable_alertmanager_v2: true
-  alertmanager_url: http://localhost:9093
+  alertmanager_url: "http://localhost:9093"
 
-loki_analytics:
+loki_analytics_default:
   reporting_enabled: false
 
-loki_compactor: {}
+loki_compactor_default: {}
 # loki_compactor:
 #   retention_enabled: true
 #   delete_request_store: filesystem
 
-loki_limits_config: {}
+loki_limits_config_default: {}
 # loki_limits_config:
 #   retention_period: 30d
 #   deletion_mode: filter-and-delete
