@@ -11,8 +11,6 @@ grafana_gid: "655"
 
 grafana_ini_default:
   instance_name: "{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
-  paths:
-    data: "{{ grafana_data_dir }}"
   server:
     http_addr: "0.0.0.0"
     http_port: 3000
