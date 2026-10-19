@@ -1,5 +1,6 @@
 [tools]
 doppler = "3"
+prek = "latest"
 python = "3.14.8"
 shellcheck = "0.11"
 uv = "latest"
@@ -18,6 +19,10 @@ _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 [tasks.lint]
 description = "Run lint"
 run = "prek run --all-files --color always"
+
+[tasks."lint:ansible"]
+description = "Run ansible-lint"
+run = "VAULT_DISABLE_KEYRING=1 VAULT_PASSWORD=dummy ansible-lint"
 
 [tasks.git-push]
 description = "Push the current branch and related tags"

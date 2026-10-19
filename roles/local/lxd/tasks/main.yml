@@ -32,7 +32,7 @@
   when: lxd_config | length > 0
   tags: lxd:config
 
-- name: Apply LXD core config via API
+- name: Apply LXD core config via API  # noqa: command-instead-of-module
   ansible.builtin.command: >
     curl --fail -m 5 -sS --unix-socket /var/snap/lxd/common/lxd/unix.socket
     -X PATCH

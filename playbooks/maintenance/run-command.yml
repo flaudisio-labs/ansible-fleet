@@ -8,7 +8,7 @@
     cmd: ""
 
   tasks:
-    - name: Invoke command
+    - name: Invoke command  # noqa: command-instead-of-shell
       ansible.builtin.shell:
         cmd: "{{ cmd }}"
       register: _output
