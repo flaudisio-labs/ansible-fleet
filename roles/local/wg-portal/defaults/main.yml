@@ -58,7 +58,7 @@ wg_portal_web_csrf_secret: ChangeMe!123
 wg_portal_web_request_logging: false
 wg_portal_web_expose_host_info: false
 wg_portal_web_cert_file: ""
-wg_portal_web_key_File: ""
+wg_portal_web_key_file: ""
 
 # Config: mail
 wg_portal_mail_enabled: false

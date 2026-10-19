@@ -19,6 +19,10 @@ _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
 description = "Run lint"
 run = "prek run --all-files --color always"
 
+[tasks."lint:ansible"]
+description = "Run ansible-lint"
+run = "VAULT_DISABLE_KEYRING=1 VAULT_PASSWORD=dummy ansible-lint"
+
 [tasks.git-push]
 description = "Push the current branch and related tags"
 run = "git push --follow-tags origin HEAD"

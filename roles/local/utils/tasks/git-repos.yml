@@ -1,5 +1,5 @@
 ---
-- name: Initialize Git bare repos
+- name: Initialize Git bare repos  # noqa: command-instead-of-module
   ansible.builtin.command: >
     git init --bare --initial-branch main "{{ item.path | default(item) }}"
   args:

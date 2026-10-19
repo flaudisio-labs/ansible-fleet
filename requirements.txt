@@ -1,5 +1,6 @@
 # Base dependencies
 ansible-core==2.21.*
+ansible-lint==26.10.*
 
 # Required to fetch the Ansible Vault password from keyring
 keyring==25.*
