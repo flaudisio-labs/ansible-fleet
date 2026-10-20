@@ -6,9 +6,9 @@ To make a change, edit the relevant config file, lint it, then rollout via Semap
 ## Setup
 
 ```bash
-mise install                                 # Tools (Python, uv, shellcheck, ...)
+mise install                                 # Tools (Python, uv, shellcheck, sops, ...)
 mise run install                             # Ansible + Galaxy roles/collections
-doppler login && mise run vault:password     # Store Ansible Vault password in keyring
+doppler login && mise run sops:key           # Install the SOPS age key from Doppler
 ```
 
 `roles/public/` and `collections/public/` are git-ignored and created by `mise run install`.
@@ -24,8 +24,8 @@ Ansible lives inside the `mise` environment, so `ansible-playbook` is not on `PA
 ```
 
 `ansible.cfg` sets `roles_path=roles/public:roles/local`,
-`collections_path=collections/public:collections/local`, and
-`vault_password_file=scripts/vault-keyring.sh` (reads the keyring set by `mise run vault:password`).
+`collections_path=collections/public:collections/local`, and enables the `community.sops` vars plugin,
+which decrypts `vault.sops.yml` files with the age key installed by `mise run sops:key`.
 
 ## Repository structure
 
@@ -34,7 +34,7 @@ playbooks/            # Ansible playbooks
   homelab/            # Bare metal + VM deployments
   oci/                # Oracle Cloud deployments
   maintenance/        # Operational tasks (ping, reboot, backup, etc.)
-inventories/          # Hosts + group_vars/host_vars (some vault-encrypted)
+inventories/          # Hosts + group_vars/host_vars (some SOPS-encrypted)
 roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
 config/               # Prometheus alert rules, Alertmanager + resticprofile templates
 collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
@@ -177,7 +177,8 @@ Monitoring depends on the monitoring servers being up for Alloy agents to push t
 
 ## Security
 
-- **Vault**: `ansible-vault` encrypts all `vault.yml` files. Password via Doppler.
-- **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, vault passwords
+- **Secrets**: `sops` encrypts all `vault.sops.yml` files with an age key stored in Doppler.
+- **Editing secrets**: `mise exec -- sops edit inventories/<env>/.../vault.sops.yml`
+- **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, the age private key
 - **Tokens**: passed via env vars, never committed to files
 - **Prek** enforces: yamllint, shellcheck, no private keys, no merge conflicts

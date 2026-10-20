@@ -2,8 +2,7 @@
 extends: default
 
 ignore: |
-  vault.yml
-  *.vault.yml
+  *.sops.yml
 
 rules:
   braces:

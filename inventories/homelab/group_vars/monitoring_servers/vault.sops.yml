@@ -1,0 +1,29 @@
+#ENC[AES256_GCM,data:nqYY3LPNdcUj2p/KIA==,iv:OvlecK5MKDRK7G9TiIri/JzHoedWlg8JJRSrti8MPJw=,tag:tY6Yeg8VHqQffFEhfWShYg==,type:comment]
+vault_alertmanager_telegram_bot_token: ENC[AES256_GCM,data:aotBVMCEEWEHgu+2oHJKu/fmN0S3/pPWkAZY0+m/xyPhEeaXBA30jyZ2CqvZ4w==,iv:c8of9LqUKjIQB+Rz1n9YkbNi79NYIa5q4vrmnqjHuHU=,tag:DF1d8QGZKjXu3GbJTOWnIQ==,type:str]
+vault_alertmanager_telegram_chat_id: ENC[AES256_GCM,data:Xq1N7N5FhgCE/KQ=,iv:VG756/7C2hTOT9USDBc1XG3CR2dsyneObsnVVCk4PhI=,tag:xn/cVZG7qCE3FPWEJNq4oA==,type:int] #ENC[AES256_GCM,data:vrQ4cXHL70pEykNjeu2av8ET,iv:qq3yYJndjdLz/Wpgm/qGBSNjXCSYmz2OoEZKBz3wkGg=,tag:ZIsfuA5FQA4cgVmkwsevOw==,type:comment]
+#ENC[AES256_GCM,data:JpdQF0HATO8=,iv:T4iMZu/ExQcdWdJQaTtbxTinhE8ufKyPnCEBOJOrWDQ=,tag:SNd6ghzxikhGpdRkGdqk+g==,type:comment]
+vault_grafana_ini_security_admin_password: ENC[AES256_GCM,data:BElPcfeBPvSE2Wcvg3wMsetJWrzKADuL9zAHnxYFylI=,iv:8SyvO8nD9B896pQk6hrC/hoYz1aLT8k5P+6hsW/XSX4=,tag:3s9ykaLHhH6rn/ZxL8ohqQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtZXNyTWFPNGgzWEo0QVdj
+            cWZBa2pBd2dkQ2JxOEJGU3VrSjVlS1RIVlZFClVLWEFYTE1wbExUTGNsZUlMV3l2
+            a0JHQVlTSng4N1FzOGxjZTNSY2hRaDgKLS0tIGJEdkFyVmN1NjJnR0xNNEJyS2JV
+            TXVYZmlCVDR5YXE1MGlxb1ZTSmpsMlkK4WNiokgtvjEma1OcDDngu1XEWKPR9fwq
+            1PS4ZBC2mQmE6IiPgKPdqAYIG2himxSvGJfG/VK3NCIz7BVLPU256w==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ga0uy3j9ggp6dnrkd5r2me7acshtnmxta9lptlpjd7rh609ztuzq73h879
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBodDB0Nlh4OHhMYkJJVTl1
+            ZDdRb0xkNGlOOXRXS2JDUDlCZldVVkJ6ampZCjdOa1JkZXljQjNSSzJwREZQbjdn
+            M0djSHZEbG1jTlRmN1pOVHo0VUtOTVEKLS0tIGlGakZ5R0djWjRabW9wTVVOVkRx
+            aFNjOHNDT0dFWmtMdkdUM1Y0ZklNYkEKhUTUIgKbACl6hxuAmc/gyaGX1LyV8aEd
+            yQrSwRk3oxRdKTlHUgl0xunFSlHt1kr05zz0SoljbV6xMRR65JvIDA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ud8s53qssv4a02qazlxqmcd3xssqu0au0t6asc33459n5c36lq6qaltr0u
+    lastmodified: "2026-10-20T21:28:46Z"
+    mac: ENC[AES256_GCM,data:F+Q/JTwVkgwKqHq6F5hsV355WDfN4avAOmxPkZ5g/r0XVspnBfCI9s2eKLtANnZo9S3NcLfxPzyCWJlFj/HsW0HpPXvaBVGSgHqnyi+HWpJD3UmABtSzn27tJeB1g2KcayPTB48UuEW8GXsbzqmZkfGplONNn4Rni8rXk74knt4=,iv:BGOo8RmSrK24dzXDtmFdHLnoqPYuvdHS4ttMRKq+rhs=,tag:lPnekDxeAqVgAMxm8375VQ==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

@@ -1,0 +1,6 @@
+---
+creation_rules:
+  - path_regex: \.sops\.yml$
+    age:
+      - age1ga0uy3j9ggp6dnrkd5r2me7acshtnmxta9lptlpjd7rh609ztuzq73h879
+      - age1ud8s53qssv4a02qazlxqmcd3xssqu0au0t6asc33459n5c36lq6qaltr0u
