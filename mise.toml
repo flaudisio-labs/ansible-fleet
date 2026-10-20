@@ -1,8 +1,10 @@
 [tools]
+age = "1.3.2"
 doppler = "3"
 prek = "latest"
 python = "3.14.8"
 shellcheck = "0.11"
+sops = "3.13.3"
 uv = "latest"
 
 [vars]
@@ -15,6 +17,7 @@ RELEASES_REPO_URL = "ubuntu@git.home.flaudisio.cloud:/storage/git/ansible-playbo
 
 [env]
 _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
+SOPS_DISABLE_VERSION_CHECK = "1"
 
 [tasks.lint]
 description = "Run lint"
