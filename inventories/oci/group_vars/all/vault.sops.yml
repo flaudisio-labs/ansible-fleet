@@ -1,0 +1,23 @@
+#ENC[AES256_GCM,data:iHq4z4HWaTyrFD2sm5g=,iv:DoIQQIEjt5nJPJ71xMpISEM6lPRp9xSJ0hIg6TnH8V0=,tag:wdRhoRb50TLh1ahP2qFWvA==,type:comment]
+vault_rp_telegram_bot_token: ENC[AES256_GCM,data:h3odo0Xf87vzycyDf71EqHaJ1itNOPewEbjKtaWPGH++39C5vllVkX9vAikp7g==,iv:nz/rYTQBt03gnxowHedXgPitgPNlW4z7mFL7gfw1VD8=,tag:3yxKM9pSKwUpfpiVWuDffQ==,type:str]
+vault_rp_telegram_chat_id: ENC[AES256_GCM,data:1X1KqZl9wmyhxbc=,iv:jlJjM+vGS8uYNXxAKtO9d8EzysS8QsMhF+C9arRw0iY=,tag:ly8aue6gOa0ABn98LWVyIA==,type:int] #ENC[AES256_GCM,data:Gux6VWGOVet6QBeGG5WecBUf,iv:it9qoG39qcalFTRUt31TRocN6zGKd5p67oDmue8goOA=,tag:qo/YB9s/iubCKzp7iH+TYg==,type:comment]
+#ENC[AES256_GCM,data:6MdrIv0N,iv:ASF3KxE9gmp6aXpm2AT//OUeSAXbO/jKrtJQ0MT6GmA=,tag:C6EyLyo/+99pxa29imfTKw==,type:comment]
+vault_ft_alloy_common_prometheus_username: ENC[AES256_GCM,data:7GWTndYc5VytR8mnOwj8,iv:xSjClSiEHIshVmuQUzOBVCVQ//TCDyjD7bOZj+aVYxw=,tag:wxjsVjTDXc60ripBp8A2lA==,type:str]
+vault_ft_alloy_common_prometheus_password: ENC[AES256_GCM,data:7McNkadmibzmZdEKPCUs59o2evvkIQuKtca7QmciPb8=,iv:f1cj3B4pfnwExVMK/qZ047B/xYjoeAABLwfIz78304Y=,tag:8/akCQzl+i1bTNbZCIC9bQ==,type:str]
+vault_ft_alloy_common_loki_username: ENC[AES256_GCM,data:FqaICEn7YDE8d5qX7vLK,iv:YjPusH5tV9wJ4uzsCoyylPXEg6VTq2Uy4si0rp3OJig=,tag:xJ2/4+6UXvHZQvEQYEHB4A==,type:str]
+vault_ft_alloy_common_loki_password: ENC[AES256_GCM,data:kgINbuI4aOYnJPAs4O03SS61rG2/TZB24SwgCIyviHs=,iv:/tp2EAKClHcGCT6o9U4m3k3iPXqj3dqPUDkCY7aSCQI=,tag:YZNEWufphCEFMTHxvcSUnw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBaZWZMNTdIVC9zMy9oMlFN
+            anFMWU4zZnhMQXFVQUdENlNuRXErWi9yVVVBClRqdnlzUEJVZFBabm12UXd4RWsx
+            M0p6MnhRcS96R05RemNOVURON0VhSjAKLS0tIDZ0Yjc3NGtYQU03dUZYcXNRcDRu
+            TkptNm15VW51SmZQUEdSY3pkdC9RNmsKm/awkoc08vp5PHEk2cY6rGqZME1UapJi
+            QApmso52ACKMYXw6Bnv2EEfdDnXr4q9sXa5gC7SmvzqLAT3peDAi3g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ga0uy3j9ggp6dnrkd5r2me7acshtnmxta9lptlpjd7rh609ztuzq73h879
+    lastmodified: "2026-10-20T21:28:47Z"
+    mac: ENC[AES256_GCM,data:+oUf+j2JU9rHhe5qgDz5OkgQ/WMXfn7m/R+HmJKGbGbuYBOH6nDnp9q7UxxEt66p630KwpohP+4sPZmEPSdVTDUxGMvhnYgngzraH+zu4UjE7rxNAbC34JWW4skIjE8kBK1zCiIWZMm6GNLvO1Q63QBIMpolQDElPMwn2n+My7I=,iv:wCXtUes4da2DI9ROZuwUaPB66Mi2Dm7+ssbwH9z3iqs=,tag:lX8EwT4eW0eg4Sy9Uvvgvg==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

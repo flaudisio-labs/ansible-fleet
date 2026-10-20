@@ -25,7 +25,7 @@ run = "prek run --all-files --color always"
 
 [tasks."lint:ansible"]
 description = "Run ansible-lint"
-run = "VAULT_DISABLE_KEYRING=1 VAULT_PASSWORD=dummy ansible-lint"
+run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint"
 
 [tasks.git-push]
 description = "Push the current branch and related tags"

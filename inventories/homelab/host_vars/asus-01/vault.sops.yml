@@ -1,0 +1,16 @@
+vault_netplan_br0_macaddress: ENC[AES256_GCM,data:UkT69fwKJ85oP6858Tn1h24=,iv:SBTywxpLeewZCa82FmwIlovuC/ZEo7DkYPArkN27Nz8=,tag:FdLQ4nDflYalDRWjJf4neA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKYUdYTmxVNlo4cnpBMklP
+            T00xR0I2STBMZ0s4MmZvcnBRQTVudVVNNFIwCitVUTNoOUkxdXFJeXZNblIzc3lB
+            UEZHWDkvZ1VlTW8rZzVNVFJRbG4rN28KLS0tIGVYcStwRG0vWU9naWNHSXBkd05y
+            Lzd3T2hCbHhIdTRESFV3cHY4dmcwNzQKe8A3ovnfg0X/krye+09b6hRLe52Rx6tg
+            oBJwz5rWBjhgAfPrwsa2qtF/dKnas/YsqTEksyHzA6pg0XDLA5/cog==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ga0uy3j9ggp6dnrkd5r2me7acshtnmxta9lptlpjd7rh609ztuzq73h879
+    lastmodified: "2026-10-20T21:28:46Z"
+    mac: ENC[AES256_GCM,data:zG8iH8TtFGd2ijTPPXN6pPN9W2B85YzaeohHsA4S9708HafU49wLQt1paAemFT1BStlN3ePLn+aZLpVfQDpQrGEYB2dz9rJLfHhgGlHz5yjH6sjMGtyGSh9a2hxbgCW3jCtlDJfpXspNBsdHseUvi4oZQj/5dnsOnebBqjLG4Ys=,iv:Y/pZ5fEniwff3O/RDNPOesJt6v9VL67AZZTwaVpIxTQ=,tag:s5Tlx8iqc1BqbsPAkNLITw==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

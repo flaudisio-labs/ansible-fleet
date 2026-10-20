@@ -1,0 +1,18 @@
+vault_netplan_wifi_ssid: ENC[AES256_GCM,data:+8NGAkUg,iv:3HSeenPHx/yhZBu8xChl91QGNsP9QUV+C2q//5urA0s=,tag:zzQO4DgfgBUCgnKGwoezvA==,type:str]
+vault_netplan_wifi_password: ENC[AES256_GCM,data:9m0EhahpqTva,iv:CkZkQgDlibHeDqrgLbOikVB+jFxT9Lm0d3gDPg3MSM8=,tag:Zz9UwMIjF0kKMC4EmDjyaA==,type:str]
+vault_ubuntu_pro_token: ENC[AES256_GCM,data:9+W/FsNndKBT9Mk9x9g0QyHuhLw6O8I6HhCENCTi,iv:kFzLHPPxCp2W+nBKl09vAoR1FIZWFKSjf88rP9VHg34=,tag:suLOrW3Yc28UpVEEHfWqbg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqUHN4Rmk5WTNCaUNRRmpO
+            UmIyT0dETFFtSi9LNWtKZUdPeHZjOC90SzFvClRFQUwxaDcrTlhRbk5UN2xzWWJW
+            a01odG1wYWNmSW8xK0M3RWpWVUd3N1kKLS0tIHRXdGc0UnM2M2tFNDcrM3krc1pj
+            NFkxMW00MDVhWGsrS0tMdDdleEt2K2cKSIzRVRxTfh4Fd1bppHZMBmBIh1LkbYvv
+            mT8cZmQXZ445LFx++2YG8ZUIARh21+KT9TJNFlFcqKdjhtfMEaZCQw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ga0uy3j9ggp6dnrkd5r2me7acshtnmxta9lptlpjd7rh609ztuzq73h879
+    lastmodified: "2026-10-20T21:28:45Z"
+    mac: ENC[AES256_GCM,data:nnA5K/grsS0KQjyWmj/MgfbhcfZdvfoj9T3ORJQzjGQACM78BFN/GcfWjOIW/JIfsdudG00F+p4DDdtW/nRgn+tPoUwuyUVZmpPEsFlhdgezEPqUv6bqO/kBweO8o75TDh3X+LqXj3mZzciVB3cWH0RLmH+7rS+ybTnjmoqfNEU=,iv:xdhCQRdgTeMYduuwZeZk/6NVIMZ0UEUOyge4Rbj/R30=,tag:JfHBUQx6X272XqxNv+bjDg==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3
