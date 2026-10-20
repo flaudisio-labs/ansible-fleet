@@ -18,12 +18,12 @@ Playbooks for provisioning servers using Ansible.
     mise run install
     ```
 
-1. Configure the Ansible Vault password:
+1. Configure the SOPS age key:
 
     ```bash
     doppler login
 
-    mise run vault:password
+    mise run sops:key
     ```
 
 ## Running Ansible
@@ -56,7 +56,7 @@ Playbooks for provisioning servers using Ansible.
 
     # Ansible commands are supported as well
     ./run ansible all -i inventories/oci/servers.ini -m ping
-    ./run ansible-vault edit inventories/oci/group_vars/all/vault.yml
+    mise exec -- sops edit inventories/oci/group_vars/all/vault.sops.yml
     ```
 
 ## Lint

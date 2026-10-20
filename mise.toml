@@ -47,10 +47,6 @@ run = [
   "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
 
-[tasks."vault:password"]
-description = "Configure Ansible Vault password"
-run = "doppler secrets get VAULT_PASSWORD --project {{ vars.PROJECT_NAME }} --plain | ./scripts/vault-keyring.sh --debug"
-
 [tasks."sops:key"]
 description = "Install the SOPS age key from Doppler"
 run = [
