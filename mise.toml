@@ -50,3 +50,10 @@ run = [
 [tasks."vault:password"]
 description = "Configure Ansible Vault password"
 run = "doppler secrets get VAULT_PASSWORD --project {{ vars.PROJECT_NAME }} --plain | ./scripts/vault-keyring.sh --debug"
+
+[tasks."sops:key"]
+description = "Install the SOPS age key from Doppler"
+run = [
+  'mkdir -p -m 700 "${HOME}/.config/sops/age"',
+  'doppler secrets get SOPS_AGE_KEY --project {{ vars.PROJECT_NAME }} --plain | install -m 600 /dev/stdin "${HOME}/.config/sops/age/keys.txt"',
+]
