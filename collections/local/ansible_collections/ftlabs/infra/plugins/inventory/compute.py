@@ -51,9 +51,11 @@ options:
 """
 
 EXAMPLES = """
+---
 # Basic usage
 plugin: ftlabs.infra.compute
 
+---
 # Filter instances by tags, then create inventory groups using their tag keys.
 # Also, add all filtered hosts to the 'homelab' group.
 plugin: ftlabs.infra.compute
@@ -66,10 +68,12 @@ group_tags:
 groups:
   - homelab
 
+---
 # Custom API endpoint
 plugin: ftlabs.infra.compute
 api_endpoint: http://api.example.com:8080
 
+---
 # Use local file instead of the API
 plugin: ftlabs.infra.compute
 source_file: /tmp/api-data.json

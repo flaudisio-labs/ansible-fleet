@@ -4,7 +4,7 @@
     name: smartmontools
     state: present
 
-- name: Check if version {{ smartctl_exporter_version }} is installed
+- name: Check installed version {{ smartctl_exporter_version }}
   ansible.builtin.command: >
     {{ smartctl_exporter_bin_path }} --version
   register: _check_version

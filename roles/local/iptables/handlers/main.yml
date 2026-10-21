@@ -2,4 +2,5 @@
 - name: Flush chains
   ansible.builtin.command: >
     iptables -F
+  changed_when: true
   listen: iptables - flush chains

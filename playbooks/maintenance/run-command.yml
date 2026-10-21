@@ -12,6 +12,7 @@
       ansible.builtin.shell:
         cmd: "{{ cmd }}"
       register: _output
+      changed_when: true
       when: cmd != ""
 
     - name: Print output

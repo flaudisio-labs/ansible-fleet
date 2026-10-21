@@ -1,8 +1,13 @@
 ---
 namespace: ftlabs
 name: infra
-version: 0.0.0
+version: 0.1.0
 readme: README.md
 authors:
   - Flaudísio Tolentino <github@flaudisio.com>
 description: Ansible collection to interact with Flaudísio's infrastructure resources.
+license:
+  - MIT
+tags:
+  - infrastructure
+repository: https://github.com/flaudisio-labs/ansible-playbooks

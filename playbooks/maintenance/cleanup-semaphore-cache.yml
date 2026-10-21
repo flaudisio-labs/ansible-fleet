@@ -21,6 +21,7 @@
       vars:
         rm_path: "'{{ target_dir }}'/project_{{ project_id }}/repository_{{ repository_id }}_template_{{ template_id }}*"
       register: _output
+      changed_when: true
 
     - name: Print output
       ansible.builtin.debug:

@@ -27,10 +27,10 @@
   async: 6000
   poll: 0
   register: _utils_get_url
+  changed_when: false
   when:
     - not ansible_check_mode
     - utils_downloads_files | length > 0
-  changed_when: false
 
 - name: Wait for download jobs to finish
   ansible.builtin.async_status:

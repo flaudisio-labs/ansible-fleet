@@ -44,7 +44,7 @@ loki_query_range_default:
 
 loki_schema_config_default:
   configs:
-    - from: 2020-10-24
+    - from: "2020-10-24"
       store: tsdb
       object_store: filesystem
       schema: v13

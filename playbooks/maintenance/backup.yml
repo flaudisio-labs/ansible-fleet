@@ -18,18 +18,21 @@
     - name: Run backup
       ansible.builtin.command: >
         resticprofile backup
+      changed_when: true
       when: _check_cmd.stdout != ""
       tags: run
 
     - name: Apply retention policy
       ansible.builtin.command: >
         resticprofile forget --compact
+      changed_when: true
       when: _check_cmd.stdout != ""
       tags: policy
 
     - name: Prune unreferenced data
       ansible.builtin.command: >
         resticprofile prune
+      changed_when: true
       when:
         - _check_cmd.stdout != ""
         - run_prune | bool

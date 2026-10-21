@@ -7,7 +7,7 @@
     packages: "*"
 
   tasks:
-    - name: Upgrade all packages (APT)
+    - name: Upgrade all packages (APT)  # noqa: package-latest
       ansible.builtin.apt:
         name: "{{ packages.split(',') }}"
         state: latest

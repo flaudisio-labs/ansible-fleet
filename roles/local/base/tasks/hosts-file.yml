@@ -22,3 +22,4 @@
   ansible.builtin.copy:
     dest: /etc/hosts
     content: "{{ hosts_file.content | b64decode | regex_replace('\\n{3,}', '\\n\\n') }}"
+    mode: "0644"

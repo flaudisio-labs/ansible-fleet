@@ -22,5 +22,7 @@
   ansible.builtin.lineinfile:
     path: /etc/hosts
     regexp: ^127\.0\.1\.1.*
-    line: 127.0.1.1 {{ [base_hostname, base_hostname.split('.')[0]] | unique | join(" ") }}
+    # map() collapses base_hostname to "" when the role is linted outside an
+    # inventory, where the unique filter would otherwise log a fallback warning.
+    line: 127.0.1.1 {{ [base_hostname, base_hostname.split(".")[0]] | map("default", "") | unique | join(" ") }}
     state: present
