@@ -31,8 +31,8 @@ utils_create_folders:
 # resticprofile
 # ------------------------------------------------------------------------------
 
-__rp_backblaze_access_key: "{{ sops_rp_backblaze_access_key }}"
-__rp_backblaze_secret_key: "{{ sops_rp_backblaze_secret_key }}"
+__rp_backblaze_access_key: "{{ secret_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ secret_rp_backblaze_secret_key }}"
 
 __rp_extra_includes:
   - "{{ nomad_data_dir }}/server/keystore"
@@ -60,7 +60,7 @@ consul_retry_join_hosts:
 consul_bind_addr: >-
   {{ '{{' }} GetInterfaceIP \"{{ ansible_facts['default_ipv4']['interface'] }}\" {{ '}}' }}
 
-consul_gossip_key: "{{ sops_consul_gossip_key }}"
+consul_gossip_key: "{{ secret_consul_gossip_key }}"
 
 # ------------------------------------------------------------------------------
 # nomad

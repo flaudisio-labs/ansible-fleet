@@ -1,6 +1,6 @@
 # Secrets on Semaphore
 
-How the Ansible runner decrypts `main.sops.yml` files, and how to give it its own age key.
+How the Ansible runner decrypts `secrets.sops.yml` files, and how to give it its own age key.
 
 ## Why a dedicated key
 
@@ -54,7 +54,7 @@ done
 Each file now lists two recipients:
 
 ```bash
-grep -c 'recipient:' inventories/oci/group_vars/all/main.sops.yml   # 2
+grep -c 'recipient:' inventories/oci/group_vars/all/secrets.sops.yml   # 2
 ```
 
 ## 4. Prove the new key works on its own
@@ -67,7 +67,7 @@ your personal key may be the one doing the work. Hide it for the duration of the
 personal="$SOPS_AGE_KEY_FILE"
 mv "$personal" "$personal.off"
 SOPS_AGE_KEY="$( grep '^AGE-SECRET-KEY' "$d/keys.txt" )" \
-  sops decrypt inventories/oci/group_vars/all/main.sops.yml >/dev/null && echo ok
+  sops decrypt inventories/oci/group_vars/all/secrets.sops.yml >/dev/null && echo ok
 mv "$personal.off" "$personal"
 ```
 
@@ -77,7 +77,7 @@ If sops reports "no identity matched any of the recipients", the new public key 
 Then confirm your own key still works:
 
 ```bash
-env -u SOPS_AGE_KEY sops decrypt inventories/oci/group_vars/all/main.sops.yml >/dev/null && echo ok
+env -u SOPS_AGE_KEY sops decrypt inventories/oci/group_vars/all/secrets.sops.yml >/dev/null && echo ok
 ```
 
 ## 5. Configure Semaphore

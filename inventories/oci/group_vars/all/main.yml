@@ -56,9 +56,9 @@ ft_alloy_alloy_custom_args:
   - --disable-reporting
 
 ft_alloy_common_prometheus_endpoint_url: https://prometheus.flaudisio.cloud/api/v1/write
-ft_alloy_common_prometheus_username: "{{ sops_ft_alloy_common_prometheus_username }}"
-ft_alloy_common_prometheus_password: "{{ sops_ft_alloy_common_prometheus_password }}"
+ft_alloy_common_prometheus_username: "{{ secret_ft_alloy_common_prometheus_username }}"
+ft_alloy_common_prometheus_password: "{{ secret_ft_alloy_common_prometheus_password }}"
 
 ft_alloy_common_loki_endpoint_url: https://loki.flaudisio.cloud/loki/api/v1/push
-ft_alloy_common_loki_username: "{{ sops_ft_alloy_common_loki_username }}"
-ft_alloy_common_loki_password: "{{ sops_ft_alloy_common_loki_password }}"
+ft_alloy_common_loki_username: "{{ secret_ft_alloy_common_loki_username }}"
+ft_alloy_common_loki_password: "{{ secret_ft_alloy_common_loki_password }}"
