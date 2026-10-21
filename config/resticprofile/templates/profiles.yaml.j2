@@ -33,10 +33,10 @@ global:
     send-after-fail:
       method: POST
       # TODO: find a way to get the bot token from secret file
-      url: https://api.telegram.org/bot{{ vault_rp_telegram_bot_token }}/sendMessage
+      url: https://api.telegram.org/bot{{ secret_rp_telegram_bot_token }}/sendMessage
       body: >-
         {
-          "chat_id": "{{ vault_rp_telegram_chat_id }}",
+          "chat_id": "{{ secret_rp_telegram_chat_id }}",
           "text": "resticprofile on {{ __rp_hostname }}: ${ERROR}\n\n${ERROR_STDERR}"
         }
       headers:

@@ -25,7 +25,7 @@ Ansible lives inside the `mise` environment, so `ansible-playbook` is not on `PA
 
 `ansible.cfg` sets `roles_path=roles/public:roles/local`,
 `collections_path=collections/public:collections/local`, and enables the `community.sops` vars plugin,
-which decrypts `vault.sops.yml` files with the age key installed by `mise run sops:key`.
+which decrypts `secrets.sops.yml` files with the age key installed by `mise run sops:key`.
 
 ## Repository structure
 
@@ -177,8 +177,8 @@ Monitoring depends on the monitoring servers being up for Alloy agents to push t
 
 ## Security
 
-- **Secrets**: `sops` encrypts all `vault.sops.yml` files with an age key stored in Doppler.
-- **Editing secrets**: `sops edit inventories/<env>/.../vault.sops.yml`
+- **Secrets**: `sops` encrypts all `secrets.sops.yml` files with an age key stored in Doppler.
+- **Editing secrets**: `sops edit inventories/<env>/.../secrets.sops.yml`
 - **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, the age private key
 - **Tokens**: passed via env vars, never committed to files
 - **Prek** enforces: yamllint, shellcheck, no private keys, no merge conflicts

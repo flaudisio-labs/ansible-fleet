@@ -40,7 +40,7 @@ nomad_enable_server: false
 nomad_enable_client: true
 
 nomad_use_consul: true
-nomad_consul_token: "{{ vault_nomad_consul_tokens['clients'] }}"
+nomad_consul_token: "{{ secret_nomad_consul_tokens['clients'] }}"
 
 nomad_plugin_docker_allow_privileged: true
 

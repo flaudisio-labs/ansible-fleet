@@ -20,7 +20,7 @@ ft_alloy_templates:
 ft_alloy_consul_exporter_server: https://consul.home.flaudisio.cloud
 
 ft_alloy_nomad_consul_server: https://consul.home.flaudisio.cloud
-ft_alloy_nomad_consul_token: "{{ vault_ft_alloy_nomad_consul_token }}"
+ft_alloy_nomad_consul_token: "{{ secret_ft_alloy_nomad_consul_token }}"
 
 ft_alloy_speedtest_exporter_address: speedtest-exporter.home.flaudisio.cloud
 ft_alloy_speedtest_exporter_scheme: https
