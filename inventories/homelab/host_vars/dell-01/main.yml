@@ -22,11 +22,11 @@ netplan_configuration: |
       dhcp4: true
       dhcp6: true
       access-points:
-        "{{ vault_netplan_wifi_ssid }}":
-          password: "{{ vault_netplan_wifi_password }}"
+        "{{ sops_netplan_wifi_ssid }}":
+          password: "{{ sops_netplan_wifi_password }}"
   bridges:
     kvmbr0:
-      macaddress: {{ vault_netplan_kvmbr0_macaddress }}
+      macaddress: {{ sops_netplan_kvmbr0_macaddress }}
       interfaces:
         - enp2s0
       dhcp4: true
@@ -40,7 +40,7 @@ netplan_configuration: |
 # ------------------------------------------------------------------------------
 
 ubuntu_pro_enabled: true
-ubuntu_pro_token: "{{ vault_ubuntu_pro_token }}"
+ubuntu_pro_token: "{{ sops_ubuntu_pro_token }}"
 ubuntu_pro_upgrade_all_packages: true
 
 ubuntu_pro_enable_services:
@@ -133,8 +133,8 @@ kvm_libvirt_disable_networks:
 # ------------------------------------------------------------------------------
 
 km2_adguard_host: http://127.0.0.1:8087
-km2_adguard_user: "{{ vault_km2_adguard_user }}"
-km2_adguard_pass: "{{ vault_km2_adguard_pass }}"
+km2_adguard_user: "{{ sops_km2_adguard_user }}"
+km2_adguard_pass: "{{ sops_km2_adguard_pass }}"
 
 km2_rules:
   - name: All VMs
@@ -199,7 +199,7 @@ caddy_dl_url: >-
   https://dl-1.flaudisio.com/caddy/{{ caddy_version }}/caddy-cloudflare_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
 
 caddy_env_vars:
-  CLOUDFLARE_API_TOKEN: "{{ vault_caddy_cloudflare_api_token }}"
+  CLOUDFLARE_API_TOKEN: "{{ sops_caddy_cloudflare_api_token }}"
   MONITORING_ADMIN_USER: "{{ __common_monitoring_admin_user }}"
   MONITORING_ADMIN_PASS: "{{ __common_monitoring_admin_password | password_hash(hashtype='bcrypt', salt='abcdefghijklmnopqrstuv') }}"
   MONITORING_MACHINES_USER: "{{ __common_monitoring_machines_user }}"

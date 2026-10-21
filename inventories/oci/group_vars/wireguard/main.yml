@@ -20,8 +20,8 @@ firewall_additional_rules:
 # resticprofile
 # ------------------------------------------------------------------------------
 
-__rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
-__rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
+__rp_backblaze_access_key: "{{ sops_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ sops_rp_backblaze_secret_key }}"
 
 # ------------------------------------------------------------------------------
 # wireguard
@@ -39,7 +39,7 @@ wg_portal_web_site_company_name: Flaudísio Labs
 wg_portal_web_site_title: Flaudísio Labs VPN - OCI
 
 wg_portal_core_admin_user: flaudisio@flaudisio.com
-wg_portal_core_admin_password: "{{ vault_wg_portal_core_admin_password }}"
+wg_portal_core_admin_password: "{{ sops_wg_portal_core_admin_password }}"
 
 wg_portal_statistics_listening_address: 127.0.0.1:8787
 
@@ -50,8 +50,8 @@ wg_portal_mail_port: 587
 wg_portal_mail_encryption: starttls
 wg_portal_mail_cert_validation: true
 
-wg_portal_mail_username: "{{ vault_wg_portal_mail_username }}"
-wg_portal_mail_password: "{{ vault_wg_portal_mail_password }}"
+wg_portal_mail_username: "{{ sops_wg_portal_mail_username }}"
+wg_portal_mail_password: "{{ sops_wg_portal_mail_password }}"
 
 # ------------------------------------------------------------------------------
 # caddy

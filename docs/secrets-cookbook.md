@@ -5,7 +5,7 @@ How to work with the encrypted variables in `inventories/`. No prior SOPS knowle
 ## How it fits together
 
 - **SOPS** encrypts the *values* of a YAML file and leaves the keys readable. You can grep for
-  `vault_grafana_admin_password`, but not read its value without the key.
+  `sops_grafana_admin_password`, but not read its value without the key.
 - **age** is the key type. One keypair protects every file. The private key lives at
   `~/.config/sops/age/ansible-playbooks.keys.txt` (set through `SOPS_AGE_KEY_FILE` in `mise.toml`,
   so another repository's key file cannot overwrite it) and is fetched from Doppler by
@@ -13,9 +13,9 @@ How to work with the encrypted variables in `inventories/`. No prior SOPS knowle
   still reads every identity source it finds, so this only prevents write collisions between
   repositories; it does not hide keys stored elsewhere.
 - **`.sops.yaml`** (repo root) says which public key to use for files matching `*.sops.yml`.
-- **`vault.sops.yml`** files live in `group_vars/` and `host_vars/` and hold `vault_*` variables.
+- **`main.sops.yml`** files live in `group_vars/` and `host_vars/` and hold `sops_*` variables.
   The plain `main.yml` next to them references those variables, e.g.
-  `grafana_admin_password: "{{ vault_grafana_ini_security_admin_password }}"`.
+  `grafana_admin_password: "{{ sops_grafana_ini_security_admin_password }}"`.
 - **`ansible.cfg`** enables the `community.sops.sops` vars plugin, so Ansible decrypts the files
   transparently at run time. Playbooks never see ciphertext.
 
@@ -42,7 +42,7 @@ The public key must match the `age:` entry in `.sops.yaml`.
 ### Show a whole file
 
 ```bash
-sops decrypt inventories/oci/group_vars/all/vault.sops.yml
+sops decrypt inventories/oci/group_vars/all/main.sops.yml
 ```
 
 Output goes to your terminal. Do not redirect it into a file inside the repository.
@@ -50,8 +50,8 @@ Output goes to your terminal. Do not redirect it into a file inside the reposito
 ### Show a single value
 
 ```bash
-sops decrypt --extract '["vault_caddy_cloudflare_api_token"]' \
-  inventories/homelab/host_vars/dell-01/vault.sops.yml
+sops decrypt --extract '["sops_caddy_cloudflare_api_token"]' \
+  inventories/homelab/host_vars/dell-01/main.sops.yml
 ```
 
 ### Find which file holds a variable
@@ -59,16 +59,16 @@ sops decrypt --extract '["vault_caddy_cloudflare_api_token"]' \
 Variable names are not encrypted, so plain grep is enough:
 
 ```bash
-grep -rn 'vault_ubuntu_pro_token' inventories --include='vault.sops.yml'
+grep -rn 'sops_ubuntu_pro_token' inventories --include='main.sops.yml'
 ```
 
 ### Check that a file is encrypted
 
 ```bash
-sops filestatus inventories/oci/group_vars/all/vault.sops.yml
+sops filestatus inventories/oci/group_vars/all/main.sops.yml
 # {"encrypted":true}
 
-grep -q '^sops:' inventories/oci/group_vars/all/vault.sops.yml && echo encrypted
+grep -q '^sops:' inventories/oci/group_vars/all/main.sops.yml && echo encrypted
 ```
 
 List every encrypted file:
@@ -82,7 +82,7 @@ grep -rl '^sops:' inventories --include='*.sops.yml'
 Recipients are public metadata, not encrypted:
 
 ```bash
-grep 'recipient:' inventories/oci/group_vars/all/vault.sops.yml
+grep 'recipient:' inventories/oci/group_vars/all/main.sops.yml
 ```
 
 ### Compare with an older revision
@@ -90,7 +90,7 @@ grep 'recipient:' inventories/oci/group_vars/all/vault.sops.yml
 `git diff` shows ciphertext only. Decrypt the old revision through a pipe:
 
 ```bash
-git show HEAD~1:inventories/oci/group_vars/all/vault.sops.yml |
+git show HEAD~1:inventories/oci/group_vars/all/main.sops.yml |
   sops decrypt --input-type yaml --output-type yaml /dev/stdin
 ```
 
@@ -99,7 +99,7 @@ git show HEAD~1:inventories/oci/group_vars/all/vault.sops.yml |
 ### Edit an existing file
 
 ```bash
-sops edit inventories/oci/group_vars/all/vault.sops.yml
+sops edit inventories/oci/group_vars/all/main.sops.yml
 ```
 
 SOPS opens the decrypted file in `$EDITOR` (override with `SOPS_EDITOR=nano`), then re-encrypts only
@@ -111,26 +111,26 @@ file while the editor is open.
 Use this when a new group or host needs its own secrets. The filename must end in `.sops.yml`:
 
 ```bash
-sops inventories/homelab/host_vars/newhost/vault.sops.yml
+sops inventories/homelab/host_vars/newhost/main.sops.yml
 ```
 
 The editor opens empty; add at least one key before saving, otherwise SOPS has nothing to encrypt:
 
 ```yaml
-vault_newhost_api_token: "change-me"
+sops_newhost_api_token: "change-me"
 ```
 
 ### Add a variable
 
-Edit the relevant file, add `vault_<something>: <value>`, then reference it from the sibling
+Edit the relevant file, add `sops_<something>: <value>`, then reference it from the sibling
 `main.yml`:
 
 ```yaml
 # main.yml
-newhost_api_token: "{{ vault_newhost_api_token }}"
+newhost_api_token: "{{ sops_newhost_api_token }}"
 ```
 
-Keep the `vault_` prefix. It is the convention that makes secrets greppable and reviewable.
+Keep the `sops_` prefix. It is the convention that makes secrets greppable and reviewable.
 
 ### Set a value without an editor
 
@@ -139,7 +139,7 @@ numbers bare), and `--value-stdin` keeps it out of the process list:
 
 ```bash
 printf '%s' '"new-secret-value"' | sops set \
-  inventories/oci/group_vars/all/vault.sops.yml '["vault_new_token"]' --value-stdin
+  inventories/oci/group_vars/all/main.sops.yml '["sops_new_token"]' --value-stdin
 ```
 
 ### After any edit
@@ -274,7 +274,7 @@ commits, not the past; treating the repository as public requires the separate h
 | `sops: command not found` | Run `mise install` and retry |
 | `Could not unmarshal input data` | Add `--input-type yaml --output-type yaml` |
 | `SOPS vars plugin: file ... is not encrypted` | The file is plaintext; encrypt it |
-| `vault vars must be SOPS-encrypted` on commit | Same cause, caught by prek; encrypt the file |
+| `sops vars must be SOPS-encrypted` on commit | Same cause, caught by prek; encrypt the file |
 | `Value for --set is not valid JSON` | JSON-encode it: `'"value"'`, `true`, `42` |
 | `ansible-inventory` shows a `sops` variable | Expected metadata; ignore it |
 | Huge diff after a change | `rotate` re-encrypts all; `edit` only changes |
@@ -284,6 +284,6 @@ commits, not the past; treating the repository as public requires the separate h
 - Never write plaintext to disk. Decrypt to the terminal or a pipe.
 - Never put secret values in commit messages, issues, chat, or CI logs.
 - Never commit the age key. It lives at `$SOPS_AGE_KEY_FILE`, outside the repository.
-- One file per group or host; `vault_*` names only.
+- One file per group or host; `sops_*` names only.
 - Role defaults (`roles/local/*/defaults/main.yml`) are **not** encrypted yet. Do not add secrets
   there.

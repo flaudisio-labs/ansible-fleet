@@ -1,6 +1,6 @@
 # Secrets on Semaphore
 
-How the Ansible runner decrypts `vault.sops.yml` files, and how to give it its own age key.
+How the Ansible runner decrypts `main.sops.yml` files, and how to give it its own age key.
 
 ## Why a dedicated key
 
@@ -54,7 +54,7 @@ done
 Each file now lists two recipients:
 
 ```bash
-grep -c 'recipient:' inventories/oci/group_vars/all/vault.sops.yml   # 2
+grep -c 'recipient:' inventories/oci/group_vars/all/main.sops.yml   # 2
 ```
 
 ## 4. Prove the new key works on its own
@@ -67,7 +67,7 @@ your personal key may be the one doing the work. Hide it for the duration of the
 personal="$SOPS_AGE_KEY_FILE"
 mv "$personal" "$personal.off"
 SOPS_AGE_KEY="$( grep '^AGE-SECRET-KEY' "$d/keys.txt" )" \
-  sops decrypt inventories/oci/group_vars/all/vault.sops.yml >/dev/null && echo ok
+  sops decrypt inventories/oci/group_vars/all/main.sops.yml >/dev/null && echo ok
 mv "$personal.off" "$personal"
 ```
 
@@ -77,7 +77,7 @@ If sops reports "no identity matched any of the recipients", the new public key 
 Then confirm your own key still works:
 
 ```bash
-env -u SOPS_AGE_KEY sops decrypt inventories/oci/group_vars/all/vault.sops.yml >/dev/null && echo ok
+env -u SOPS_AGE_KEY sops decrypt inventories/oci/group_vars/all/main.sops.yml >/dev/null && echo ok
 ```
 
 ## 5. Configure Semaphore
@@ -86,12 +86,13 @@ In project `Labs` → environment `Labs - default`, add a secret variable:
 
 - **Name**: `SOPS_AGE_KEY` (exact; sops reads this variable itself)
 - **Value**: the single `AGE-SECRET-KEY-1...` line from `$d/keys.txt`
-- **Type**: secret, configured the same way as the old `VAULT_PASSWORD`
+- **Type**: secret (`env`), backed by a Key Store entry
 
 Do not use Semaphore's "Vaults" feature, and do not make it a plain variable.
 
-Keep `VAULT_PASSWORD` and `VAULT_DISABLE_KEYRING` until a deploy has succeeded with the new key.
-Then remove both and run one more task to confirm nothing depended on them.
+When you are done, the environment should hold exactly `SOPS_AGE_KEY` (secret) and
+`SOPS_DISABLE_VERSION_CHECK` (plain). No `VAULT_*` variable remains after the ansible-vault
+migration.
 
 Finally, destroy the local copy:
 
@@ -113,7 +114,7 @@ git push
 
 After the branch is merged and the runner image contains `sops`:
 
-1. `Maint - Ping` on one host. Expect success and no `[vault-keyring]` line.
+1. `Maint - Ping` on one host. Expect success and no SOPS or decryption error.
 2. `Deploy - <host>`. Expect success.
 3. If a template fails with missing collections, run the `Semaphore - Cleanup cache` template and
    retry; each template reinstalls from `requirements.yml` on its next run.

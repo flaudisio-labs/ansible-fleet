@@ -39,15 +39,15 @@ alertmanager_receivers:
   - name: telegram
     telegram_configs:
       - send_resolved: true
-        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
-        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        bot_token: "{{ sops_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ sops_alertmanager_telegram_chat_id }}"
         message: >-
           {% raw %}{{ template "telegram.message" . }}{% endraw %}
   - name: telegram-fire-once
     telegram_configs:
       - send_resolved: false
-        bot_token: "{{ vault_alertmanager_telegram_bot_token }}"
-        chat_id: "{{ vault_alertmanager_telegram_chat_id }}"
+        bot_token: "{{ sops_alertmanager_telegram_bot_token }}"
+        chat_id: "{{ sops_alertmanager_telegram_chat_id }}"
         message: >-
           {% raw %}{{ template "telegram.message" . }}{% endraw %}
   # Empty receiver to drop alerts
@@ -108,7 +108,7 @@ grafana_ini:
     root_url: https://grafana.flaudisio.cloud
   security:
     admin_user: admin
-    admin_password: "{{ vault_grafana_ini_security_admin_password }}"
+    admin_password: "{{ sops_grafana_ini_security_admin_password }}"
   analytics:
     enabled: false
     reporting_enabled: false

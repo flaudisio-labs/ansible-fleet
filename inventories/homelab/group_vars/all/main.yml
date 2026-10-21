@@ -3,11 +3,11 @@
 # Common
 # ------------------------------------------------------------------------------
 
-__common_monitoring_admin_user: "{{ vault_common_monitoring_admin_user }}"
-__common_monitoring_admin_password: "{{ vault_common_monitoring_admin_password }}"
+__common_monitoring_admin_user: "{{ sops_common_monitoring_admin_user }}"
+__common_monitoring_admin_password: "{{ sops_common_monitoring_admin_password }}"
 
-__common_monitoring_machines_user: "{{ vault_common_monitoring_machines_user }}"
-__common_monitoring_machines_password: "{{ vault_common_monitoring_machines_password }}"
+__common_monitoring_machines_user: "{{ sops_common_monitoring_machines_user }}"
+__common_monitoring_machines_password: "{{ sops_common_monitoring_machines_password }}"
 
 # ------------------------------------------------------------------------------
 # Ansible
@@ -33,8 +33,8 @@ __rp_hostname: "{{ ansible_facts['hostname'].split('.')[0] }}"
 
 __rp_backblaze_bucket: fcorp-backups-homelab
 __rp_backblaze_endpoint: s3.us-west-002.backblazeb2.com
-__rp_backblaze_access_key: "{{ vault_rp_backblaze_access_key }}"
-__rp_backblaze_secret_key: "{{ vault_rp_backblaze_secret_key }}"
+__rp_backblaze_access_key: "{{ sops_rp_backblaze_access_key }}"
+__rp_backblaze_secret_key: "{{ sops_rp_backblaze_secret_key }}"
 
 resticprofile_symlink_name: rp
 
@@ -69,14 +69,14 @@ docker_daemon_options:
 
 consul_datacenter: dc1
 
-consul_gossip_key: "{{ vault_consul_gossip_key }}"
+consul_gossip_key: "{{ sops_consul_gossip_key }}"
 
 consul_retry_join_hosts:
   - nomad-servers.home.flaudisio.cloud
 
 consul_acl_enabled: true
-consul_acl_tokens_default: "{{ vault_consul_acl_tokens_default }}"
-consul_acl_tokens_agent: "{{ vault_consul_acl_tokens_agent }}"
+consul_acl_tokens_default: "{{ sops_consul_acl_tokens_default }}"
+consul_acl_tokens_agent: "{{ sops_consul_acl_tokens_agent }}"
 
 consul_telemetry_disable_hostname: true
 consul_telemetry_prometheus_retention_time: 24h
@@ -108,9 +108,9 @@ ft_alloy_alloy_custom_args:
   - --disable-reporting
 
 ft_alloy_common_prometheus_endpoint_url: https://prometheus.flaudisio.cloud/api/v1/write
-ft_alloy_common_prometheus_username: "{{ vault_ft_alloy_common_prometheus_username }}"
-ft_alloy_common_prometheus_password: "{{ vault_ft_alloy_common_prometheus_password }}"
+ft_alloy_common_prometheus_username: "{{ sops_ft_alloy_common_prometheus_username }}"
+ft_alloy_common_prometheus_password: "{{ sops_ft_alloy_common_prometheus_password }}"
 
 ft_alloy_common_loki_endpoint_url: https://loki.flaudisio.cloud/loki/api/v1/push
-ft_alloy_common_loki_username: "{{ vault_ft_alloy_common_loki_username }}"
-ft_alloy_common_loki_password: "{{ vault_ft_alloy_common_loki_password }}"
+ft_alloy_common_loki_username: "{{ sops_ft_alloy_common_loki_username }}"
+ft_alloy_common_loki_password: "{{ sops_ft_alloy_common_loki_password }}"
