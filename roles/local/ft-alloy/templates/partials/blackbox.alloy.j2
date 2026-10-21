@@ -5,10 +5,11 @@ prometheus.exporter.blackbox "default" {
   config_file = "{{ ft_alloy_blackbox_config_file }}"
 
   {% for target in ft_alloy_blackbox_targets %}
+  {% set target_module = target.module if target.regexes is undefined else target.module ~ '_' ~ target.name %}
   target {
     name    = "{{ target.name }}"
     address = "{{ target.address }}"
-    module  = "{{ target.module }}"
+    module  = "{{ target_module }}"
   }
   {% endfor %}
 }

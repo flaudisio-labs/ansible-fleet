@@ -15,6 +15,16 @@ modules:
     http:
       method: POST
       preferred_ip_protocol: ip4
+  {% for target in ft_alloy_blackbox_targets if target.regexes is defined %}
+  {{ target.module }}_{{ target.name }}:
+    prober: http
+    http:
+      preferred_ip_protocol: ip4
+      fail_if_body_not_matches_regexp:
+        {% for regex in target.regexes %}
+        - {{ regex | to_json }}
+        {% endfor %}
+  {% endfor %}
   grpc:
     prober: grpc
     grpc:
