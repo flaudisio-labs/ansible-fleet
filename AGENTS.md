@@ -178,7 +178,7 @@ Monitoring depends on the monitoring servers being up for Alloy agents to push t
 ## Security
 
 - **Secrets**: `sops` encrypts all `vault.sops.yml` files with an age key stored in Doppler.
-- **Editing secrets**: `mise exec -- sops edit inventories/<env>/.../vault.sops.yml`
+- **Editing secrets**: `sops edit inventories/<env>/.../vault.sops.yml`
 - **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, the age private key
 - **Tokens**: passed via env vars, never committed to files
 - **Prek** enforces: yamllint, shellcheck, no private keys, no merge conflicts

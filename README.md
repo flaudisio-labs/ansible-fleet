@@ -56,7 +56,6 @@ Playbooks for provisioning servers using Ansible.
 
     # Ansible commands are supported as well
     ./run ansible all -i inventories/oci/servers.ini -m ping
-    mise exec -- sops edit inventories/oci/group_vars/all/vault.sops.yml
     ```
 
 ## Lint
