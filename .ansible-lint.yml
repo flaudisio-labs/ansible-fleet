@@ -6,6 +6,6 @@ skip_list:
   - var-naming[no-role-prefix]
 
 exclude_paths:
-  - collections/
-  - roles/public/
   - .venv/
+  - collections/public/
+  - roles/public/
