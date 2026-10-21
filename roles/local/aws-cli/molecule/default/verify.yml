@@ -1,0 +1,44 @@
+---
+- name: Verify
+  hosts: all
+
+  vars_files:
+    - ../../defaults/main.yml
+
+  tasks:
+    - name: Stat the aws launcher
+      ansible.builtin.stat:
+        path: "{{ awscli_bin_dir }}/aws"
+      register: _aws_launcher
+
+    - name: Assert the aws launcher is installed and executable
+      ansible.builtin.assert:
+        that:
+          - _aws_launcher.stat.exists
+          - _aws_launcher.stat.executable
+
+    - name: Stat the current installation
+      ansible.builtin.stat:
+        path: "{{ awscli_install_dir }}/v2/current"
+      register: _aws_current
+
+    - name: Assert the current installation is a symlink to a versioned directory
+      ansible.builtin.assert:
+        that:
+          - _aws_current.stat.exists
+          - _aws_current.stat.islnk
+
+    - name: Read the installed version
+      ansible.builtin.command:
+        cmd: "{{ awscli_bin_dir }}/aws --version"
+      register: _aws_version
+      changed_when: false
+
+    - name: Assert the installed version matches awscli_version
+      ansible.builtin.assert:
+        that:
+          - _aws_version.stdout is match('^aws-cli/[0-9]+\.[0-9]+\.[0-9]+ ')
+          - _aws_version.stdout is match('^aws-cli/' ~ (_aws_current.stat.lnk_target | basename) ~ ' ')
+          - awscli_version == 'latest' or _aws_version.stdout is match('^aws-cli/' ~ awscli_version ~ ' ')
+        success_msg: "{{ _aws_version.stdout }}"
+        fail_msg: "Expected aws-cli/{{ awscli_version }}, got {{ _aws_version.stdout }}"
