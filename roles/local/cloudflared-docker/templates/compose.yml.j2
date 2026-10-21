@@ -1,8 +1,0 @@
-# {{ ansible_managed }}
-
-services:
-  cloudflared:
-    image: {{ cloudflared_image_repo }}:{{ cloudflared_image_tag }}
-    command: tunnel --no-autoupdate run
-    restart: on-failure:5
-    container_name: cloudflared

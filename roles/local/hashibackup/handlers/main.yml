@@ -1,5 +1,0 @@
----
-- name: Run systemd daemon-reload
-  ansible.builtin.systemd:
-    daemon_reload: true
-  listen: hashibackup - systemd daemon-reload

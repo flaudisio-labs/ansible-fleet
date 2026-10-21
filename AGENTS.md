@@ -144,26 +144,6 @@ and `inventories/<env>/group_vars/<group>/main.yml` overrides it for specific en
 | AdGuard Home | `roles/local/adguardhome/defaults/main.yml` | `adguardhome_version` |
 | WireGuard Portal | `roles/local/wg-portal/defaults/main.yml` | `wg_portal_version` |
 | AWS CLI | `roles/local/aws-cli/defaults/main.yml` | `awscli_version` |
-| Vigil | `roles/local/vigil/defaults/main.yml` | `vigil_version` |
-
-### Docker-based services (deployed via Nomad jobs, not playbooks)
-
-| Component | Where | Variable |
-|-----------|-------|----------|
-| Semaphore Server | `roles/local/semaphore-docker/defaults/main.yml` | `semaphore_server_image_tag` |
-| Restic Server | `roles/local/restic-server-docker/defaults/main.yml` | `restic_server_image_tag` |
-| Syncthing | `roles/local/syncthing-docker/defaults/main.yml` | `syncthing_image_tag` |
-| Cloudflared | `roles/local/cloudflared-docker/defaults/main.yml` | `cloudflared_image_tag` |
-| Caddy (Docker) | `roles/local/caddy-docker/defaults/main.yml` | `caddy_image_tag` |
-| FRPS | `roles/local/frps-docker/defaults/main.yml` | `frps_version` |
-| Password Pusher | `roles/local/pwpush-docker/defaults/main.yml` | `pwpush_image_tag` |
-| Transfer.sh | `roles/local/transfer-docker/defaults/main.yml` | `transfer_image_tag` |
-| Vigil (Docker) | `roles/local/vigil-docker/defaults/main.yml` | `vigil_image_tag` |
-| Atlantis | `roles/local/atlantis-docker/defaults/main.yml` | `atlantis_image_tag` |
-
-Note: Docker-based service versions only matter if the Nomad job references the role's
-generated docker-compose.yml or if you're rebuilding images locally. Most are managed
-through Nomad job definitions rather than Ansible playbooks.
 
 ## Deployment order
 

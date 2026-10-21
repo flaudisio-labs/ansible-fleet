@@ -1,7 +1,0 @@
----
-- name: Restart container
-  community.docker.docker_compose_v2:
-    project_name: frps
-    project_src: "{{ frps_install_dir }}"
-    state: restarted
-  listen: frps - restart container
