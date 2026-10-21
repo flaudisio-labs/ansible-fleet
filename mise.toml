@@ -12,8 +12,6 @@ PROJECT_NAME = "{{ config_root | basename }}"
 VENV_DIR = ".venv"
 COLLECTIONS_PATH = "collections/public"
 ROLES_PATH = "roles/public"
-RELEASES_SSH_BASE = "ubuntu@releases.home.flaudisio.cloud:/storage/releases"
-RELEASES_REPO_URL = "ubuntu@git.home.flaudisio.cloud:/storage/git/ansible-playbooks.git"
 
 [env]
 _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
