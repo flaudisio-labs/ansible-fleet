@@ -1,5 +1,5 @@
 ---
-- name: Check if version {{ consul_version }} is installed
+- name: Check installed version {{ consul_version }}
   ansible.builtin.command: consul version
   register: _check_version
   changed_when: false

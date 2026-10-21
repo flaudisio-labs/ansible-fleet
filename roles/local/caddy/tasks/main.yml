@@ -1,5 +1,5 @@
 ---
-- name: Check if version {{ caddy_version }} is installed
+- name: Check installed version {{ caddy_version }}
   ansible.builtin.command: >
     {{ caddy_bin_path }} version
   register: _check_version

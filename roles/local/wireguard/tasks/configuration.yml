@@ -5,8 +5,11 @@
   register: _wg_private_key_check
 
 - name: Generate key pair
-  ansible.builtin.shell: >
+  ansible.builtin.shell: |
+    set -o pipefail
     wg genkey | tee '{{ wireguard_private_key_file }}' | wg pubkey > '{{ wireguard_public_key_file }}'
+  args:
+    executable: /bin/bash
   changed_when: false
   when: not _wg_private_key_check.stat.exists
 

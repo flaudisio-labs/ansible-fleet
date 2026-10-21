@@ -3,7 +3,7 @@
   ansible.builtin.import_tasks: disable-systemd-resolved.yml
   when: adguardhome_disable_systemd_resolved | bool
 
-- name: Check if version {{ adguardhome_version }} is installed
+- name: Check installed version {{ adguardhome_version }}
   ansible.builtin.command: >
     {{ adguardhome_bin_path }} --version
   register: _check_version

@@ -1,5 +1,5 @@
 ---
-- name: Check if Nomad {{ nomad_version }} is installed
+- name: Check installed Nomad version {{ nomad_version }}
   ansible.builtin.command: nomad version
   register: _check_version
   changed_when: false

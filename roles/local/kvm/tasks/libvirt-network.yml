@@ -18,18 +18,22 @@
   ansible.builtin.command: >
     virsh net-start '{{ item }}'
   loop: "{{ _libvirt_enable_networks }}"
+  changed_when: true
 
 - name: Enable autostart of selected libvirt networks
   ansible.builtin.command: >
     virsh net-autostart '{{ item }}'
   loop: "{{ _libvirt_enable_networks }}"
+  changed_when: true
 
 - name: Disable selected libvirt networks
   ansible.builtin.command: >
     virsh net-destroy '{{ item }}'
   loop: "{{ _libvirt_disable_networks }}"
+  changed_when: true
 
 - name: Disable autostart of selected libvirt networks
   ansible.builtin.command: >
     virsh net-autostart --disable '{{ item }}'
   loop: "{{ _libvirt_disable_networks }}"
+  changed_when: true

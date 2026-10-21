@@ -11,7 +11,7 @@
     awscli_version: "{{ _fetch_tags.json[0].name }}"
   when: awscli_version == "latest"
 
-- name: Check if version {{ awscli_version }} is installed
+- name: Check installed version {{ awscli_version }}
   ansible.builtin.command: >
     {{ awscli_bin_dir }}/aws --version
   register: _check_version
@@ -37,6 +37,7 @@
     - name: Run installer
       ansible.builtin.command: >
         {{ _temp_dir.path }}/aws/install --bin-dir {{ awscli_bin_dir }} --install-dir {{ awscli_install_dir }} --update
+      changed_when: true
 
     - name: Remove temporary directory
       ansible.builtin.file:

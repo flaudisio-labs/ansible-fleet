@@ -16,6 +16,7 @@
 - name: Initialize LXD
   ansible.builtin.command: >
     lxd init {{ lxd_init_args }}
+  changed_when: true
   when:
     - lxd_run_init | bool
     - not _lxd_default_pool.stat.exists

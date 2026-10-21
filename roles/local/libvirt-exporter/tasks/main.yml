@@ -1,5 +1,5 @@
 ---
-- name: Check if version {{ libvirt_exporter_version }} is installed
+- name: Check installed version {{ libvirt_exporter_version }}
   ansible.builtin.command: >
     {{ libvirt_exporter_bin_path }} --version
   register: _check_version
