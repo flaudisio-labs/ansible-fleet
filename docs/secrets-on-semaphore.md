@@ -64,7 +64,7 @@ sops loads every identity source it finds: `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE` a
 your personal key may be the one doing the work. Hide it for the duration of the test:
 
 ```bash
-personal="$HOME/.config/sops/age/keys.txt"
+personal="$SOPS_AGE_KEY_FILE"
 mv "$personal" "$personal.off"
 SOPS_AGE_KEY="$( grep '^AGE-SECRET-KEY' "$d/keys.txt" )" \
   sops decrypt inventories/oci/group_vars/all/vault.sops.yml >/dev/null && echo ok

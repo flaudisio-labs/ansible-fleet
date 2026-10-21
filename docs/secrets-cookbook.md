@@ -7,8 +7,11 @@ How to work with the encrypted variables in `inventories/`. No prior SOPS knowle
 - **SOPS** encrypts the *values* of a YAML file and leaves the keys readable. You can grep for
   `vault_grafana_admin_password`, but not read its value without the key.
 - **age** is the key type. One keypair protects every file. The private key lives at
-  `~/.config/sops/age/keys.txt` and is fetched from Doppler by `mise run sops:key`. In production
-  the same key reaches Semaphore tasks as `SOPS_AGE_KEY`.
+  `~/.config/sops/age/ansible-playbooks.keys.txt` (set through `SOPS_AGE_KEY_FILE` in `mise.toml`,
+  so another repository's key file cannot overwrite it) and is fetched from Doppler by
+  `mise run sops:key`. In production the same key reaches Semaphore tasks as `SOPS_AGE_KEY`. SOPS
+  still reads every identity source it finds, so this only prevents write collisions between
+  repositories; it does not hide keys stored elsewhere.
 - **`.sops.yaml`** (repo root) says which public key to use for files matching `*.sops.yml`.
 - **`vault.sops.yml`** files live in `group_vars/` and `host_vars/` and hold `vault_*` variables.
   The plain `main.yml` next to them references those variables, e.g.
@@ -22,14 +25,14 @@ How to work with the encrypted variables in `inventories/`. No prior SOPS knowle
 mise install                 # installs sops and age
 mise run install             # Ansible, community.sops collection, roles
 doppler login
-mise run sops:key            # writes ~/.config/sops/age/keys.txt from Doppler
+mise run sops:key            # writes the repo's age key from Doppler
 ```
 
 Verify:
 
 ```bash
-sops --version                        # sops 3.13.3
-age-keygen -y ~/.config/sops/age/keys.txt   # your public key
+sops --version                     # sops 3.13.3
+age-keygen -y "$SOPS_AGE_KEY_FILE" # your public key
 ```
 
 The public key must match the `age:` entry in `.sops.yaml`.
@@ -155,14 +158,14 @@ Semaphore pulls `main`, so the change is live on the next deployed task.
 
 ```bash
 mkdir -p ~/.config/sops/age && chmod 700 ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt   # refuses to overwrite
-age-keygen -y ~/.config/sops/age/keys.txt   # public key
+age-keygen -o "$SOPS_AGE_KEY_FILE"   # refuses to overwrite
+age-keygen -y "$SOPS_AGE_KEY_FILE"   # public key
 ```
 
 Store the private key in Doppler without exposing it in your shell history or process list:
 
 ```bash
-grep '^AGE-SECRET-KEY' ~/.config/sops/age/keys.txt |
+grep '^AGE-SECRET-KEY' "$SOPS_AGE_KEY_FILE" |
   doppler secrets set SOPS_AGE_KEY --project ansible-playbooks --no-interactive
 ```
 
@@ -234,8 +237,8 @@ done
 1. Install the new key and update Doppler:
 
 ```bash
-mv /tmp/age-new-keys.txt ~/.config/sops/age/keys.txt
-grep '^AGE-SECRET-KEY' ~/.config/sops/age/keys.txt |
+mv /tmp/age-new-keys.txt "$SOPS_AGE_KEY_FILE"
+grep '^AGE-SECRET-KEY' "$SOPS_AGE_KEY_FILE" |
   doppler secrets set SOPS_AGE_KEY --project ansible-playbooks --no-interactive
 ```
 
@@ -280,7 +283,7 @@ commits, not the past; treating the repository as public requires the separate h
 
 - Never write plaintext to disk. Decrypt to the terminal or a pipe.
 - Never put secret values in commit messages, issues, chat, or CI logs.
-- Never commit `keys.txt`. It lives outside the repository.
+- Never commit the age key. It lives at `$SOPS_AGE_KEY_FILE`, outside the repository.
 - One file per group or host; `vault_*` names only.
 - Role defaults (`roles/local/*/defaults/main.yml`) are **not** encrypted yet. Do not add secrets
   there.
