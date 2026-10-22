@@ -16,6 +16,10 @@ playbooks/
     └── wireguard.yml
 ```
 
+The tree above is illustrative, not exhaustive. Directory layout is a fact worth stating because it
+changes rarely; the individual filenames are not, because they change often. See
+[Finding a playbook](#finding-a-playbook) for the commands that list them.
+
 ## Playbook naming
 
 Filenames describe what the playbook acts on, or the operation it performs. There is no enforced prefix
@@ -32,46 +36,38 @@ scheme; a consistent, descriptive name is the only requirement. In practice:
 Per-host playbooks exist because each machine has a different role list. When a host's role list can be
 expressed as a group membership instead, prefer a group-targeted playbook so the two do not drift.
 
-## Playbook inventory
+## Finding a playbook
 
-### `homelab/`
+This README deliberately does not list every playbook. Such a list rots the moment a file is renamed
+or removed, and `git log` shows this directory has been reshuffled many times. The files are the source
+of truth, so query them instead:
 
-| Playbook | Target | Purpose |
-| -------- | ------ | ------- |
-| `asus-01.yml` | `asus-01` | Base, netplan, lxd, monitoring exporters |
-| `dell-01.yml` | `dell-01` | Base, netplan, KVM/km2, AdGuard, Caddy, NFS, backups, exporters |
-| `hp-01.yml` | `hp-01` | Base, netplan, docker, Consul, Nomad, backups, exporters |
-| `monitoring-agents.yml` | `monitoring_agents` | Alloy log/metric shipping |
-| `monitoring-servers.yml` | `monitoring_servers` | Loki, Alertmanager, Prometheus, Grafana |
-| `nomad-clients.yml` | `nomad_clients` | Nomad client agents |
-| `nomad-servers.yml` | `nomad_servers` | Nomad server agents |
-| `nomad-stack.yml` | — | Imports `nomad-servers.yml` then `nomad-clients.yml` |
+```bash
+# Which group does each playbook target?
+grep -rn '^  hosts:' playbooks/ | sed 's|playbooks/||;s|:  hosts: | |'
 
-### `oci/`
+# Same, but with each play's name
+awk '/^- name:/{n=substr($0,9)} /^  hosts:/{printf "%-42s %-22s %s\n", FILENAME, $2, n}' \
+  playbooks/*/*.yml | sed 's|playbooks/||'
 
-| Playbook | Target | Purpose |
-| -------- | ------ | ------- |
-| `fleet.yml` | `fleet` | Base, iptables, docker, Consul, Nomad, backups, Alloy |
-| `wireguard.yml` | `wireguard` | WireGuard server |
+# What roles does a playbook apply?
+grep 'role:' playbooks/oci/fleet.yml
 
-### `maintenance/`
+# Which playbooks honour the rolling-update `run_serial` variable?
+grep -rln run_serial playbooks/
 
-| Playbook | Target | Purpose |
-| -------- | ------ | ------- |
-| `backup.yml` | `all` | Run restic backup tasks |
-| `cleanup-semaphore-cache.yml` | `all` | Clear the Semaphore working-directory cache |
-| `debug-local-facts.yml` | `all` | Dump facts gathered with `ansible.builtin.setup` |
-| `debug-vars.yml` | `all` | Dump the `vars` and `environment` dictionaries |
-| `fix-nomad-server-peers.yml` | `nomad_servers` | Repair the Nomad server peer set (prompts for confirmation) |
-| `perf-tests.yml` | `all` | Ad-hoc performance checks on file operations |
-| `ping.yml` | `all` | Connectivity check, with an optional delay between hosts |
-| `run-command.yml` | `all` | Run an arbitrary command on a host group |
-| `system-reboot.yml` | `all` | Reboot nodes, one at a time (prompts for confirmation) |
-| `system-update.yml` | `all` | Upgrade all system packages, one host at a time |
+# Which maintenance playbooks prompt before running?
+grep -rln vars_prompt playbooks/
+```
 
-The rolling-update playbooks — `backup.yml`, `perf-tests.yml`, `ping.yml`, `run-command.yml`,
-`system-reboot.yml`, `system-update.yml` and `oci/fleet.yml` — accept an optional `run_serial`
-variable that controls batching via `serial: "{{ run_serial | default(...) }}"`.
+Directories are the only structural fact that needs stating:
+
+- `homelab/` -- bare metal and VM deployments.
+- `oci/` -- Oracle Cloud deployments.
+- `maintenance/` -- operational tasks, safe to run against `all`.
+
+To add a playbook, create the file in the directory matching its target and follow the naming patterns
+above. No edit to this README is required.
 
 ## Running a playbook
 
