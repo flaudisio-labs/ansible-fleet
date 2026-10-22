@@ -1,24 +1,25 @@
-# Ansible Role: aws-cli
+# Ansible Role: AWS CLI
 
-Installs the [AWS CLI](https://aws.amazon.com/cli/) v2 from the official release archive into
-`/opt/aws-cli` and exposes the `aws` launcher through `/usr/local/bin`.
+Ansible role that installs the
+[AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html) on Linux.
 
 ## Requirements
 
-- Ubuntu 24.04 (noble) or a compatible Debian-based distribution.
-- `unzip` on the target host: the role unpacks the upstream `.zip` archive.
-- Outbound HTTPS access to `api.github.com` when `awscli_version` is `latest`, and to
-  `awscli.amazonaws.com` for the archive itself.
+None.
 
 ## Role Variables
 
-The role only installs the CLI; credentials, profiles and configuration are out of its scope.
+Available variables are listed below, along with default values (see `defaults/main.yml`):
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `awscli_version` | `latest` | Version to install, such as `2.34.34`. `latest` resolves the newest upstream tag on every run. |
-| `awscli_bin_dir` | `/usr/local/bin` | Directory the `aws` launcher is linked into. |
-| `awscli_install_dir` | `/opt/aws-cli` | Root of the versioned installation, `<install_dir>/v2/current`. |
+```yaml
+# Version to install. Set to "latest" to resolve the newest upstream tag at runtime, which calls
+# the unauthenticated GitHub tags API (60 requests/hour per source IP address).
+awscli_version: latest
+
+# Directory the aws launcher is linked into, and root of the versioned installation.
+awscli_bin_dir: /usr/local/bin
+awscli_install_dir: /opt/aws-cli
+```
 
 ## Dependencies
 
@@ -27,7 +28,7 @@ None.
 ## Example Playbook
 
 ```yaml
-- hosts: servers
+- hosts: all
   roles:
     - role: aws-cli
       vars:
