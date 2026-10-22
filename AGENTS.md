@@ -35,10 +35,14 @@ playbooks/            # Ansible playbooks
   oci/                # Oracle Cloud deployments
   maintenance/        # Operational tasks (ping, reboot, backup, etc.)
 inventories/          # Hosts + group_vars/host_vars (some SOPS-encrypted)
+  homelab/            # bare-metal.ini + dynamic compute inventory (vms.ftlabs.yml)
+  oci/                # servers.ini
+  localhost/          # Single-host inventory for local-only runs
 roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
-config/               # Prometheus alert rules, Alertmanager + resticprofile templates
 collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
-scripts/              # Helper scripts
+config/               # Prometheus alert rules, Alertmanager + resticprofile templates
+docs/                 # Secrets cookbook and Semaphore secrets guide
+run                   # Wrapper that runs Ansible inside the mise environment
 ```
 
 ## Commit conventions
