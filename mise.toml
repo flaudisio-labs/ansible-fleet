@@ -26,6 +26,10 @@ run = "prek run --all-files --color always"
 description = "Run ansible-lint"
 run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint"
 
+[tasks."lint:docs"]
+description = "Fail if a markdown doc references a path that does not exist"
+run = "./scripts/check-doc-paths.py"
+
 [tasks.git-push]
 description = "Push the current branch and related tags"
 run = "git push --follow-tags origin HEAD"

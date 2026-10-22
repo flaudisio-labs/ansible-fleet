@@ -35,11 +35,26 @@ playbooks/            # Ansible playbooks
   oci/                # Oracle Cloud deployments
   maintenance/        # Operational tasks (ping, reboot, backup, etc.)
 inventories/          # Hosts + group_vars/host_vars (some SOPS-encrypted)
+  homelab/            # bare-metal.ini + dynamic compute inventory (vms.ftlabs.yml)
+  oci/                # servers.ini
+  localhost/          # Single-host inventory for local-only runs
 roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
-config/               # Prometheus alert rules, Alertmanager + resticprofile templates
 collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
-scripts/              # Helper scripts
+config/               # Prometheus alert rules, Alertmanager + resticprofile templates
+docs/                 # Secrets cookbook and Semaphore secrets guide
+scripts/              # Repo tooling (check-doc-paths.py)
+run                   # Wrapper that runs Ansible inside the mise environment
 ```
+
+## Documentation rules
+
+Docs describe structure and conventions; they must not cache lists of files. A list of playbooks or
+versions goes stale the first time a file is renamed, and this repository has been reshuffled many
+times. Prefer a command the reader can run over a table someone has to maintain.
+
+Path references in markdown are enforced by `scripts/check-doc-paths.py`, which runs in CI via
+`mise run lint:docs`. It fails when a backticked path (`` `roles/local/foo/defaults/main.yml` ``) does
+not exist. If you rename or delete a file, update the docs that mention it -- CI will tell you which.
 
 ## Commit conventions
 
@@ -114,36 +129,28 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 Versions follow a consistent pattern: `roles/local/<component>/defaults/main.yml` holds the default,
 and `inventories/<env>/group_vars/<group>/main.yml` overrides it for specific environments.
 
-### Core infrastructure (HashiCorp)
+Two naming conventions are in use, so do not guess which applies:
 
-| Component | Where | Variable |
-|-----------|-------|----------|
-| Consul | `roles/local/consul/defaults/main.yml` | `consul_version` |
-| Nomad | `roles/local/nomad/defaults/main.yml` | `nomad_version` |
-| Nomad CNI | `roles/local/nomad/defaults/main.yml` | `nomad_cni_plugins_version` |
+- **Binary roles** (Consul, Nomad, restic, Caddy, AdGuard, ...) use `<component>_version`.
+- **Container roles** (Loki, Prometheus, Grafana, Alertmanager) use `<component>_image_tag`, because
+they pin a Docker image tag rather than a release.
 
-### Monitoring stack
+Rather than a table that goes stale when a variable is renamed, query the tree:
 
-| Component | Where | Variable |
-|-----------|-------|----------|
-| Loki | `inventories/homelab/group_vars/monitoring_servers/main.yml` | `loki_version` |
-| Prometheus | same file | `prometheus_version` |
-| Grafana | same file | `grafana_version` |
-| Alertmanager | same file | `alertmanager_version` |
-| Alloy (agent) | `roles/local/ft-alloy/defaults/main.yml` | `ft_alloy_alloy_version` |
-| SMART exporter | `roles/local/smartctl-exporter/defaults/main.yml` | `smartctl_exporter_version` |
-| Libvirt exporter | `roles/local/libvirt-exporter/defaults/main.yml` | `libvirt_exporter_version` |
+```bash
+# Every version-like variable in a role's defaults
+grep -rnE '^[a-z0-9_]+_(version|image_tag):' roles/local/*/defaults/main.yml
 
-### Host-level services
+# Where a specific component pins its version (default, then env overrides)
+grep -rn 'grafana_image_tag' roles/local inventories
 
-| Component | Where | Variable |
-|-----------|-------|----------|
-| Restic (CLI) | `roles/local/restic/defaults/main.yml` | `restic_version` |
-| Resticprofile | `roles/local/resticprofile/defaults/main.yml` | `resticprofile_version` |
-| Caddy | `roles/local/caddy/defaults/main.yml` | `caddy_version` |
-| AdGuard Home | `roles/local/adguardhome/defaults/main.yml` | `adguardhome_version` |
-| WireGuard Portal | `roles/local/wg-portal/defaults/main.yml` | `wg_portal_version` |
-| AWS CLI | `roles/local/aws-cli/defaults/main.yml` | `awscli_version` |
+# Every version-like override in the inventories
+grep -rnE '^[a-z0-9_]+_(version|image_tag):' inventories
+```
+
+The defaults directory is always the first place to look; inventory `group_vars`/`host_vars` only hold
+overrides. `grep -rn 'grafana_image_tag' roles/local inventories` answers "what is it and who overrides
+it" in one command, with no file to update afterwards.
 
 ## Deployment order
 
