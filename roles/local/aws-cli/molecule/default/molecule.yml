@@ -26,5 +26,3 @@ provisioner:
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..
   options:
     diff: true
-  playbooks:
-    converge: ${MOLECULE_PLAYBOOK:-converge.yml}
