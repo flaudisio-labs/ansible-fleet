@@ -6,7 +6,10 @@
 
 - name: Include hosts file tasks
   ansible.builtin.import_tasks: hosts-file.yml
-  tags: base:hosts
+  # /etc/hosts is a bind mount inside containers, where the atomic rewrite fails.
+  tags:
+    - base:hosts
+    - molecule-notest
 
 - name: Set system timezone
   community.general.timezone:
