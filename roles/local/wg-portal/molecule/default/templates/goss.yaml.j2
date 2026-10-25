@@ -1,0 +1,34 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ wg_portal_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  {{ wg_portal_config_dir }}:
+    exists: true
+    filetype: directory
+    mode: "0700"
+  {{ wg_portal_config_file }}:
+    exists: true
+    mode: "0600"
+    contains:
+      - 'admin_user: "{{ wg_portal_core_admin_user }}"'
+      - "dsn: {{ wg_portal_database_dsn }}"
+  {{ wg_portal_service_file }}:
+    exists: true
+  {{ wg_portal_database_dsn }}:
+    exists: true
+    mode: "0600"
+
+service:
+  wg-portal:
+    enabled: true
+    running: true
+
+port:
+  # The web UI and the metrics endpoint both bind dual-stack.
+  tcp6:8888:
+    listening: true
+  tcp6:8787:
+    listening: true
