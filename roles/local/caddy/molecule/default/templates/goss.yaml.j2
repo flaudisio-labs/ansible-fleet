@@ -1,0 +1,57 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ caddy_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+    group: root
+  {{ caddy_config_file }}:
+    exists: true
+    mode: "0640"
+    owner: root
+    group: {{ caddy_group }}
+  {{ caddy_env_file }}:
+    exists: true
+    mode: "0640"
+  {{ caddy_log_dir }}:
+    exists: true
+    filetype: directory
+    owner: {{ caddy_user }}
+  /etc/systemd/system/caddy.service:
+    exists: true
+    contains:
+      - "ExecStart={{ caddy_bin_path }} run"
+
+group:
+  {{ caddy_group }}:
+    exists: true
+
+user:
+  {{ caddy_user }}:
+    exists: true
+    groups:
+      - {{ caddy_group }}
+    shell: /usr/sbin/nologin
+
+service:
+  caddy:
+    enabled: true
+    running: true
+
+port:
+  # Caddy binds :80 dual-stack; goss reports the socket from the tcp6 table.
+  tcp6:80:
+    listening: true
+
+http:
+  "http://localhost:80":
+    status: 200
+    body:
+      - It works!
+
+command:
+  "{{ caddy_bin_path }} version":
+    exit-status: 0
+    stdout:
+      - /^v{{ caddy_version }} /

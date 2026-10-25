@@ -1,0 +1,19 @@
+---
+dependencies: []
+
+galaxy_info:
+  role_name: caddy
+  author: flaudisio
+  description: Ansible role that installs Caddy and runs it as a systemd service
+  license: MIT
+  min_ansible_version: "2.20.0"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+  galaxy_tags:
+    - caddy
+    - https
+    - proxy
+    - server
+    - web
