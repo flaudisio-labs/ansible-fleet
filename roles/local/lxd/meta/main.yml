@@ -1,0 +1,20 @@
+---
+dependencies: []
+
+collections:
+  - community.general
+
+galaxy_info:
+  author: flaudisio
+  description: Ansible role that installs LXD from snap and applies its configuration
+  license: MIT
+  min_ansible_version: "2.20.0"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+        - resolute
+  galaxy_tags:
+    - containers
+    - lxd
+    - system
