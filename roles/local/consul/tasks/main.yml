@@ -6,6 +6,12 @@
   failed_when: false
   tags: consul:install
 
+- name: Ensure unzip is installed
+  ansible.builtin.package:
+    name: unzip
+    state: present
+  tags: consul:install
+
 - name: Install binary
   ansible.builtin.unarchive:
     remote_src: true
