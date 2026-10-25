@@ -1,4 +1,4 @@
-# Ansible Role: ubuntu-pro
+# Ansible Role: Ubuntu Pro
 
 Ansible role that attaches a host to Ubuntu Pro with a token and enables or disables its services.
 

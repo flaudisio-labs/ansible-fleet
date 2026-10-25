@@ -1,4 +1,4 @@
-# Ansible Role: alertmanager-docker
+# Ansible Role: Alertmanager
 
 Ansible role that runs [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) in a
 container with Docker Compose.

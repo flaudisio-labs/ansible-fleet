@@ -1,4 +1,4 @@
-# Ansible Role: libvirt-exporter
+# Ansible Role: Libvirt Exporter
 
 Ansible role that installs the [Prometheus libvirt exporter](https://github.com/inovex/prometheus-libvirt-exporter)
 and runs it as a systemd service.

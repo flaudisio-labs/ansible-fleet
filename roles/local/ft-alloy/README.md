@@ -1,4 +1,4 @@
-# Ansible Role: ft-alloy
+# Ansible Role: Grafana Alloy
 
 Ansible role that installs [Grafana Alloy](https://grafana.com/docs/alloy/) and renders its
 pipelines: node exporter, process exporter, journal and custom logs.

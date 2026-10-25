@@ -1,4 +1,4 @@
-# Ansible Role: nomad
+# Ansible Role: Nomad
 
 Ansible role that installs HashiCorp [Nomad](https://developer.hashicorp.com/nomad) and runs it as a
 systemd service.

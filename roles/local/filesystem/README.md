@@ -1,4 +1,4 @@
-# Ansible Role: filesystem
+# Ansible Role: Filesystem
 
 Ansible role that partitions a device, creates a filesystem on it and mounts it by UUID.
 

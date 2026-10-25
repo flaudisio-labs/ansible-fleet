@@ -1,4 +1,4 @@
-# Ansible Role: km2
+# Ansible Role: KM2
 
 Ansible role that syncs KVM/QEMU addresses to
 [AdGuard Home](https://adguard.com/adguard-home/overview.html) on a systemd timer, with an optional

@@ -1,4 +1,4 @@
-# Ansible Role: smartctl-exporter
+# Ansible Role: Smartctl Exporter
 
 Ansible role that installs the [Prometheus smartctl exporter](https://github.com/prometheus-community/smartctl_exporter),
 which exposes S.M.A.R.T. disk metrics.

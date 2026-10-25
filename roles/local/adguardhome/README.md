@@ -1,4 +1,4 @@
-# Ansible Role: adguardhome
+# Ansible Role: AdGuard Home
 
 Ansible role that installs [AdGuard Home](https://adguard.com/adguard-home/overview.html) and runs it
 as a systemd service.

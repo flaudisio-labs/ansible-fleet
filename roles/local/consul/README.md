@@ -1,4 +1,4 @@
-# Ansible Role: consul
+# Ansible Role: Consul
 
 Ansible role that installs HashiCorp [Consul](https://developer.hashicorp.com/consul) and runs it as
 a systemd service.

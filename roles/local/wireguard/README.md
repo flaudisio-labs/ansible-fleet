@@ -1,4 +1,4 @@
-# Ansible Role: wireguard
+# Ansible Role: WireGuard
 
 Ansible role that installs WireGuard, generates the interface keys, renders its configuration and
 runs it as a systemd service.

@@ -1,4 +1,4 @@
-# Ansible Role: lxd
+# Ansible Role: LXD
 
 Ansible role that installs LXD from snap, optionally initialises it and applies configuration through
 its API.

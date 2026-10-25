@@ -1,4 +1,4 @@
-# Ansible Role: netplan
+# Ansible Role: Netplan
 
 Ansible role that renders a [Netplan](https://netplan.readthedocs.io/) configuration and applies it,
 with a rollback-safe try mode.

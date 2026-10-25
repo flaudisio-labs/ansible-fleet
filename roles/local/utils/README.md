@@ -1,4 +1,4 @@
-# Ansible Role: utils
+# Ansible Role: Utilities
 
 Ansible role that handles host-level utilities: LUKS-encrypted disks with their mounts, directories,
 bare Git repositories and checksum-verified downloads.

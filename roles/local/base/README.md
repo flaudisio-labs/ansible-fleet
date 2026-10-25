@@ -1,4 +1,4 @@
-# Ansible Role: base
+# Ansible Role: Base
 
 Ansible role that applies a baseline configuration to Ubuntu hosts: packages, timezone, shell
 defaults, unattended upgrades, sudoers, MOTD and an optional docker-prune timer.

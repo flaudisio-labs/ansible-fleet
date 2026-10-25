@@ -1,4 +1,4 @@
-# Ansible Role: wg-portal
+# Ansible Role: WireGuard Portal
 
 Ansible role that installs [WireGuard Portal](https://github.com/h44z/wg-portal) and runs it as a
 systemd service.

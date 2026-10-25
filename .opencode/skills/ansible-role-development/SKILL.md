@@ -80,6 +80,9 @@ on. Tags describe the component, never the skeleton's original role.
 Order: `# Ansible Role: <Component>`, one-sentence description, `## Requirements`,
 `## Role Variables`, `## Dependencies`, `## Example Playbook`, `## Testing`, `## License`.
 
+The H1 uses the product's display name, not the directory: `# Ansible Role: AWS CLI`,
+`# Ansible Role: AdGuard Home`, `# Ansible Role: Grafana Alloy`.
+
 - Description: "Ansible role that installs the X on Linux." Say "and configures" only if it
   really configures something; installing a binary is not configuring it.
 - Requirements: `None.` unless there is a non-obvious prerequisite, such as a collection the role

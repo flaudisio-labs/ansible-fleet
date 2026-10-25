@@ -1,4 +1,4 @@
-# Ansible Role: kvm
+# Ansible Role: KVM
 
 Ansible role that installs KVM/QEMU and libvirt, adds users to the virtualization groups and manages
 libvirt networks.

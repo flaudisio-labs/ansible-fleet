@@ -1,4 +1,4 @@
-# Ansible Role: apt-metrics
+# Ansible Role: APT Metrics
 
 Ansible role that exports APT package metrics for Prometheus, on a systemd timer and after every APT
 transaction.
