@@ -2,7 +2,6 @@
 dependencies: []
 
 galaxy_info:
-  role_name: aws_cli
   author: flaudisio
   description: Ansible role for installing and configuring the AWS CLI
   license: MIT
