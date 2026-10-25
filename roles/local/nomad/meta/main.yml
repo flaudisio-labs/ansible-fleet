@@ -1,0 +1,21 @@
+---
+dependencies: []
+
+collections:
+  - ansible.posix
+  - community.general
+
+galaxy_info:
+  author: flaudisio
+  description: Ansible role that installs HashiCorp Nomad and runs it as a systemd service
+  license: MIT
+  min_ansible_version: "2.20.0"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+        - resolute
+  galaxy_tags:
+    - hashicorp
+    - nomad
+    - system
