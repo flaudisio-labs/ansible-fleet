@@ -5,7 +5,7 @@ Ansible role that installs the
 
 ## Requirements
 
-None.
+- `x86_64` or `aarch64`: AWS publishes the v2 archive for those architectures only.
 
 ## Role Variables
 

@@ -4,7 +4,7 @@ Ansible role that installs [Caddy](https://caddyserver.com) and runs it as a sys
 
 ## Requirements
 
-None. The role ships a systemd unit, so the target host must boot with systemd.
+None.
 
 ## Role Variables
 
