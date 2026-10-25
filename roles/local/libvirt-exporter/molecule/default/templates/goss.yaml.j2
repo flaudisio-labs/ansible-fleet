@@ -1,0 +1,25 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ libvirt_exporter_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  /etc/systemd/system/prometheus-libvirt-exporter.service:
+    exists: true
+
+service:
+  prometheus-libvirt-exporter:
+    enabled: true
+    running: true
+
+port:
+  # The exporter listens on 127.0.0.1, so the socket is in the IPv4 table.
+  tcp:9177:
+    listening: true
+
+command:
+  "{{ libvirt_exporter_bin_path }} --version":
+    exit-status: 0
+    stderr:
+      - "version {{ libvirt_exporter_version }}"
