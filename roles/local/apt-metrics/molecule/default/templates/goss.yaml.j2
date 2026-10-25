@@ -1,0 +1,22 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ apt_metrics_script_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  /etc/apt/apt.conf.d/60apt-metrics:
+    exists: true
+    contains:
+      - "APT::Update::Post-Invoke-Success"
+  {{ apt_metrics_output_file }}:
+    exists: true
+    contains:
+      - 'pkg_upgrades_available{type="total"}'
+      - pkg_last_run_timestamp_seconds
+      - pkg_reboot_required
+
+service:
+  {{ apt_metrics_timer_name }}.timer:
+    enabled: true
+    running: true
