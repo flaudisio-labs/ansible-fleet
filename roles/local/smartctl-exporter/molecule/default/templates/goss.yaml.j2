@@ -1,0 +1,28 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ smartctl_exporter_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  /etc/systemd/system/smartctl-exporter.service:
+    exists: true
+
+package:
+  smartmontools:
+    installed: true
+
+service:
+  smartctl-exporter:
+    enabled: true
+    running: true
+
+http:
+  "http://{{ smartctl_exporter_web_listen_address }}{{ smartctl_exporter_web_telemetry_path }}":
+    status: 200
+
+command:
+  "{{ smartctl_exporter_bin_path }} --version":
+    exit-status: 0
+    stderr:
+      - "version {{ smartctl_exporter_version }}"
