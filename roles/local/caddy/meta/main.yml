@@ -2,7 +2,6 @@
 dependencies: []
 
 galaxy_info:
-  role_name: caddy
   author: flaudisio
   description: Ansible role that installs Caddy and runs it as a systemd service
   license: MIT
