@@ -1,4 +1,4 @@
-# Ansible Role: Loki
+# Ansible Role: Loki on Docker
 
 Ansible role that runs [Loki](https://grafana.com/oss/loki/) in a container with Docker Compose.
 

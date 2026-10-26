@@ -1,4 +1,4 @@
-# Ansible Role: Prometheus
+# Ansible Role: Prometheus on Docker
 
 Ansible role that runs [Prometheus](https://prometheus.io) in a container with Docker Compose.
 

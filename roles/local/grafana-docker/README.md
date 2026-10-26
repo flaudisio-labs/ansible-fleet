@@ -1,4 +1,4 @@
-# Ansible Role: Grafana
+# Ansible Role: Grafana on Docker
 
 Ansible role that runs [Grafana](https://grafana.com) in a container with Docker Compose and
 provisions its datasources.
