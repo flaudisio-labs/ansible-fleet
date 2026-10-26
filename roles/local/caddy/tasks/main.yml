@@ -71,22 +71,6 @@
     mode: "0755"
   tags: caddy:config
 
-- name: Find existing log files
-  ansible.builtin.find:
-    paths: "{{ caddy_log_dir }}"
-    patterns: "*.log"
-  register: _found_log_files
-  tags: caddy:config
-
-- name: Ensure correct permissions for log files
-  ansible.builtin.file:
-    path: "{{ item }}"
-    owner: "{{ caddy_user }}"
-    group: "{{ caddy_group }}"
-    state: file
-  loop: "{{ _found_log_files.files | map(attribute='path') }}"
-  tags: caddy:config
-
 - name: Create environment file
   ansible.builtin.template:
     src: caddy.env.j2
@@ -109,6 +93,24 @@
     lstrip_blocks: true
     validate: "{{ caddy_bin_path }} validate --adapter {{ caddy_config_adapter }} --config %s --envfile {{ caddy_env_file }}"
   notify: caddy - restart service
+  tags: caddy:config
+
+# The validate command above runs as root and creates the log file root-owned,
+# which the service (running as caddy_user) cannot write. Fix it before starting.
+- name: Find existing log files
+  ansible.builtin.find:
+    paths: "{{ caddy_log_dir }}"
+    patterns: "*.log"
+  register: _found_log_files
+  tags: caddy:config
+
+- name: Ensure correct permissions for log files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: "{{ caddy_user }}"
+    group: "{{ caddy_group }}"
+    state: file
+  loop: "{{ _found_log_files.files | map(attribute='path') }}"
   tags: caddy:config
 
 - name: Configure systemd service

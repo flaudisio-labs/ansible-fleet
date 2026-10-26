@@ -1,0 +1,21 @@
+---
+dependencies: []
+
+collections:
+  - ansible.posix
+  - community.general
+
+galaxy_info:
+  author: flaudisio
+  description: Ansible role that manages LUKS disks, folders, bare Git repositories and downloads
+  license: MIT
+  min_ansible_version: "2.20.0"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+        - resolute
+  galaxy_tags:
+    - filesystem
+    - git
+    - system

@@ -6,6 +6,12 @@
   failed_when: false
   tags: nomad:install
 
+- name: Ensure unzip is installed
+  ansible.builtin.package:
+    name: unzip
+    state: present
+  tags: nomad:install
+
 - name: Install binary
   ansible.builtin.unarchive:
     remote_src: true

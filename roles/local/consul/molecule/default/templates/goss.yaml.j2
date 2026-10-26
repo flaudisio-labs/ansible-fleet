@@ -1,0 +1,32 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ consul_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  {{ consul_config_file }}:
+    exists: true
+    mode: "0600"
+    contains:
+      - 'datacenter = "{{ consul_datacenter }}"'
+  {{ consul_data_dir }}:
+    exists: true
+    filetype: directory
+    mode: "0700"
+    owner: "{{ consul_user }}"
+
+service:
+  consul:
+    enabled: true
+    running: true
+
+http:
+  http://localhost:8500/v1/status/leader:
+    status: 200
+
+command:
+  "{{ consul_bin_path }} version":
+    exit-status: 0
+    stdout:
+      - "Consul v{{ consul_version }}"

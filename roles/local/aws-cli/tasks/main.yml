@@ -22,6 +22,11 @@
   when:
     - ("aws-cli/" ~ awscli_version ~ " ") not in _check_version.stdout
   block:
+    - name: Ensure unzip is installed
+      ansible.builtin.package:
+        name: unzip
+        state: present
+
     - name: Create temporary directory
       ansible.builtin.tempfile:
         state: directory

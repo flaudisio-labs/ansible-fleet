@@ -1,0 +1,42 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ adguardhome_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  {{ adguardhome_config_dir }}:
+    exists: true
+    filetype: directory
+    mode: "0700"
+    owner: "{{ adguardhome_user }}"
+  {{ adguardhome_work_dir }}:
+    exists: true
+    filetype: directory
+    mode: "0700"
+    owner: "{{ adguardhome_user }}"
+  /etc/systemd/system/adguardhome.service:
+    exists: true
+
+user:
+  {{ adguardhome_user }}:
+    exists: true
+    groups:
+      - {{ adguardhome_group }}
+    shell: /usr/sbin/nologin
+
+service:
+  adguardhome:
+    enabled: true
+    running: true
+
+port:
+  # The unconfigured instance serves its setup UI on 3000, bound dual-stack.
+  tcp6:3000:
+    listening: true
+
+command:
+  "{{ adguardhome_bin_path }} --version":
+    exit-status: 0
+    stdout:
+      - "AdGuard Home, version v{{ adguardhome_version }}"

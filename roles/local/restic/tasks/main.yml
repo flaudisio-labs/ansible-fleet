@@ -10,6 +10,11 @@
   when:
     - "('restic ' ~ restic_version ~ ' compiled') not in _check_version.stdout"
   block:
+    - name: Ensure bzip2 is installed
+      ansible.builtin.package:
+        name: bzip2
+        state: present
+
     - name: Create temporary directory
       ansible.builtin.tempfile:
         state: directory
@@ -55,6 +60,20 @@
   # Module is not idempotent, ignore changes for now
   # Ref: https://github.com/ansible-collections/community.general/issues/4067
   changed_when: false
+
+- name: Ensure bash-completion is installed
+  ansible.builtin.package:
+    name: bash-completion
+    state: present
+  when: restic_configure_bash_completion | bool
+
+# bash-completion sources this directory (BASH_COMPLETION_COMPAT_DIR) but no longer ships it. Leave
+# mode and ownership alone in case another role manages it.
+- name: Ensure bash completion directory exists  # noqa: risky-file-permissions
+  ansible.builtin.file:
+    path: /etc/bash_completion.d
+    state: directory
+  when: restic_configure_bash_completion | bool
 
 - name: Configure Bash completion
   ansible.builtin.command: >

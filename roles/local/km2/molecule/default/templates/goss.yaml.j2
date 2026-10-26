@@ -1,0 +1,26 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ km2_script_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  {{ km2_config_file }}:
+    exists: true
+    mode: "0600"
+    contains:
+      - "{{ km2_adguard_host }}"
+      - "${name}.vm.example.com"
+  {{ km2_log_dir }}:
+    exists: true
+    filetype: directory
+  /etc/logrotate.d/{{ km2_timer_name }}:
+    exists: true
+  {{ km2_libvirt_hook_dir }}/km2:
+    exists: true
+    mode: "0755"
+
+service:
+  {{ km2_timer_name }}.timer:
+    enabled: true
+    running: true

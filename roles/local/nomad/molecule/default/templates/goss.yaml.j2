@@ -1,0 +1,30 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  {{ nomad_bin_path }}:
+    exists: true
+    mode: "0755"
+    owner: root
+  {{ nomad_config_file }}:
+    exists: true
+    mode: "0600"
+    contains:
+      - 'datacenter = "{{ nomad_datacenter }}"'
+  {{ nomad_data_dir }}:
+    exists: true
+    filetype: directory
+
+service:
+  nomad:
+    enabled: true
+    running: true
+
+http:
+  http://localhost:4646/v1/status/leader:
+    status: 200
+
+command:
+  "{{ nomad_bin_path }} version":
+    exit-status: 0
+    stdout:
+      - "Nomad v{{ nomad_version }}"

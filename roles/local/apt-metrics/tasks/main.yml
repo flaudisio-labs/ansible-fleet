@@ -12,6 +12,13 @@
     group: root
     mode: "0755"
 
+# The unit writes to this path with mv, which fails when the directory is missing. Leave mode and
+# ownership alone: another role may manage this directory.
+- name: Ensure the metrics output directory exists  # noqa: risky-file-permissions
+  ansible.builtin.file:
+    path: "{{ apt_metrics_output_file | dirname }}"
+    state: directory
+
 - name: Create APT configuration
   ansible.builtin.template:
     src: apt/60apt-metrics.j2

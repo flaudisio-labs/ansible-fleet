@@ -1,7 +1,8 @@
 ---
-# Ref: https://github.com/aws/aws-cli/tags
-awscli_version: latest  # or specific version, e.g. '2.23.2'
+# Version to install. Set to "latest" to resolve the newest upstream tag at runtime, which calls
+# the unauthenticated GitHub tags API (60 requests/hour per source IP address).
+awscli_version: latest
 
+# Directory the aws launcher is linked into, and root of the versioned installation.
 awscli_bin_dir: /usr/local/bin
-
 awscli_install_dir: /opt/aws-cli

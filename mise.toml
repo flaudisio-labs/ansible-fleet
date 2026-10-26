@@ -30,6 +30,14 @@ run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint"
 description = "Fail if a markdown doc references a path that does not exist"
 run = "./scripts/check-doc-paths.py"
 
+[tasks."test:role"]
+description = "Run the molecule scenario of the role in the current directory"
+run = [
+  "test -f molecule/default/molecule.yml || { echo 'no molecule scenario in {{ cwd }}'; exit 1; }",
+  "molecule test",
+]
+dir = "{{ cwd }}"
+
 [tasks.git-push]
 description = "Push the current branch and related tags"
 run = "git push --follow-tags origin HEAD"
