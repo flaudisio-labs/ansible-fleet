@@ -99,7 +99,7 @@ prometheus_scrape_configs: []
 # grafana
 # ------------------------------------------------------------------------------
 
-grafana_image_tag: 13.2.4
+grafana_image_tag: 13.2.5
 
 grafana_ini:
   server:
