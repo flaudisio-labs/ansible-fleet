@@ -72,7 +72,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 
 | Good | Bad |
 |------|-----|
-| `chore(homelab/monitoring): bump Grafana to 13.0.3` | `bump Grafana to v13.0.3` |
+| `chore(roles/grafana-docker): bump Grafana to 13.2.5` | `bump Grafana to v13.2.5` |
 | `chore(roles/ft-alloy): bump Alloy to 1.17.0` | `bump Alloy to v1.17.0` |
 
 **Other examples:**
@@ -133,7 +133,9 @@ Two naming conventions are in use, so do not guess which applies:
 
 - **Binary roles** (Consul, Nomad, restic, Caddy, AdGuard, ...) use `<component>_version`.
 - **Container roles** (Loki, Prometheus, Grafana, Alertmanager) use `<component>_image_tag`, because
-they pin a Docker image tag rather than a release.
+they pin a Docker image tag rather than a release. Their directories carry a `-docker` suffix
+(`roles/local/grafana-docker/defaults/main.yml`), and the monitoring stack pins its versions only
+there -- no inventory override.
 
 Rather than a table that goes stale when a variable is renamed, query the tree:
 
