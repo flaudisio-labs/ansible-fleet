@@ -10,8 +10,6 @@ __rp_extra_includes:
 # loki
 # ------------------------------------------------------------------------------
 
-loki_image_tag: 3.7.9
-
 loki_ruler:
   alertmanager_url: http://localhost:{{ alertmanager_web_listen_address.split(':')[1] }}
 
@@ -26,8 +24,6 @@ loki_limits_config:
 # ------------------------------------------------------------------------------
 # alertmanager
 # ------------------------------------------------------------------------------
-
-alertmanager_image_tag: v0.34.1
 
 alertmanager_config_flags_extra:
   - --data.retention=120h
@@ -74,8 +70,6 @@ alertmanager_route:
 # prometheus
 # ------------------------------------------------------------------------------
 
-prometheus_image_tag: v3.15.1
-
 prometheus_web_external_url: https://prometheus.flaudisio.cloud
 
 prometheus_config_flags_extra:
@@ -98,8 +92,6 @@ prometheus_scrape_configs: []
 # ------------------------------------------------------------------------------
 # grafana
 # ------------------------------------------------------------------------------
-
-grafana_image_tag: 13.2.5
 
 grafana_ini:
   server:

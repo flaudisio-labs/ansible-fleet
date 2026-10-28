@@ -1,6 +1,6 @@
 ---
 grafana_image_name: grafana/grafana
-grafana_image_tag: 13.2.4
+grafana_image_tag: 13.2.5
 
 grafana_container_network_mode: host
 
