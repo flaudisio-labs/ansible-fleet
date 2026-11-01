@@ -50,12 +50,12 @@
   changed_when: false
   failed_when: false
 
-- name: Install Alloy from the release package
+- name: Install package
   ansible.builtin.apt:
     deb: "{{ alloy_package_url }}"
   when: alloy_version not in _alloy_installed.stdout
 
-- name: Create Alloy environment file
+- name: Create environment file
   ansible.builtin.template:
     src: service/default.j2
     dest: /etc/default/alloy
@@ -65,7 +65,7 @@
     lstrip_blocks: true
   notify: alloy - restart service
 
-- name: Create Alloy configuration
+- name: Create configuration
   ansible.builtin.template:
     src: config/config.alloy.j2
     dest: /etc/alloy/config.alloy
@@ -76,7 +76,7 @@
   notify: alloy - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
 
-- name: Ensure Alloy systemd override directory exists
+- name: Ensure systemd override directory exists
   ansible.builtin.file:
     path: /etc/systemd/system/alloy.service.d
     state: directory
@@ -85,7 +85,7 @@
     mode: "0750"
   when: alloy_systemd_override | length > 0
 
-- name: Create Alloy systemd override
+- name: Create systemd override
   ansible.builtin.template:
     src: service/override.conf.j2
     dest: /etc/systemd/system/alloy.service.d/override.conf
@@ -98,7 +98,7 @@
     - alloy - systemd daemon-reload
     - alloy - restart service
 
-- name: Ensure Alloy is running
+- name: Ensure service is running
   ansible.builtin.service:
     name: alloy
     state: started
