@@ -54,6 +54,37 @@ roles/local/<component>/
 5. `molecule/default/*` — see Molecule.
 6. Lint and run the scenario (commands under This Repository).
 
+## Templates
+
+Every template file starts with `{{ ansible_managed }}`, commented in the target format's syntax: first
+line, or the second one after a shebang or a YAML `---` document marker.
+
+| Target | Header |
+|--------|--------|
+| YAML, INI, systemd units, HCL, sudoers, shell, `.env` | `# {{ ansible_managed }}` |
+| APT configuration | `// {{ ansible_managed }}` |
+| XML, HTML | `<!-- {{ ansible_managed }} -->` |
+| Go template (`.tmpl` files) | `{{ '{{/* ' ~ ansible_managed ~ ' */}}' }}` |
+
+The Go template row exists because `{% raw %}` cannot interpolate: the marker is emitted before the
+block, and Go reads the result as a comment rather than as text of the template body.
+
+Every `ansible.builtin.template` task sets `lstrip_blocks: true`, so the indentation in front of
+`{% if %}` and `{% for %}` tags never reaches the rendered file. Without it the target keeps that
+indentation as stray whitespace, and the config the user reads no longer matches the one written by
+hand.
+
+```yaml
+- name: Create Prometheus configuration
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: "{{ prometheus_config_dir }}/prometheus.yml"
+    owner: root
+    group: "{{ prometheus_gid }}"
+    mode: "0640"
+    lstrip_blocks: true
+```
+
 ## Metadata
 
 ```yaml
