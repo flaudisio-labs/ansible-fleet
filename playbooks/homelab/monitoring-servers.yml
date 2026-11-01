@@ -2,10 +2,6 @@
 - name: Deploy monitoring servers
   hosts: monitoring_servers
 
-  vars:
-    alertmanager_template_files:
-      - "{{ playbook_dir }}/../../config/alertmanager/templates/*.tmpl"
-
   roles:
     - role: base
       tags: [base]

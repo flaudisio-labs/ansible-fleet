@@ -28,8 +28,8 @@ loki_limits_config:
 alertmanager_config_flags_extra:
   - --data.retention=120h
 
-# See the monitoring playbook for the file list
-# alertmanager_template_files: []
+alertmanager_enabled_templates:
+  - telegram
 
 alertmanager_receivers:
   - name: telegram
