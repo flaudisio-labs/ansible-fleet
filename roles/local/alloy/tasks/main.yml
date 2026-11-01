@@ -54,7 +54,6 @@
   ansible.builtin.apt:
     deb: "{{ alloy_package_url }}"
   when: alloy_version not in _alloy_installed.stdout
-  notify: alloy - restart service
 
 - name: Create Alloy environment file
   ansible.builtin.template:
