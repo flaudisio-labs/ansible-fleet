@@ -6,7 +6,7 @@ under `templates/config/partials/`.
 
 ## Requirements
 
-None. The release `.deb` is downloaded from GitHub and installed with `apt`.
+None.
 
 ## Role Variables
 
