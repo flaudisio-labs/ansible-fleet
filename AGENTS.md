@@ -1,173 +1,133 @@
 # AGENTS.md
 
-For AI agents: this repository manages infrastructure via Ansible + Semaphore.
-To make a change, edit the relevant config file, lint it, then rollout via Semaphore.
+Ansible roles and playbooks for homelab and Oracle Cloud hosts, rolled out through Semaphore. A
+change is live only after it is committed, pushed to `main`, and rolled out -- Semaphore deploys
+from `main`, not from your working tree.
 
 ## Setup
 
 ```bash
-mise install                                 # Tools (Python, uv, shellcheck, sops, ...)
-mise run install                             # Ansible + Galaxy roles/collections
-doppler login && mise run sops:key           # Install the SOPS age key from Doppler
+mise install                         # tools (Python, uv, shellcheck, sops, ...)
+mise run install                     # venv deps + Galaxy roles/collections
+doppler login && mise run sops:key   # age key from Doppler into the SOPS_AGE_KEY_FILE path
 ```
 
-`roles/public/` and `collections/public/` are git-ignored and created by `mise run install`.
+`roles/public/` and `collections/public/` are git-ignored, filled by `mise run install`, wiped by
+`mise run clean`. `ansible.cfg` enables the `community.sops.sops` vars plugin, so playbooks that
+touch `secrets.sops.yml` fail to decrypt without the age key -- run `mise run sops:key` before
+debugging those failures.
 
-## Running Ansible
+## Nothing is on PATH outside mise
 
-Ansible lives inside the `mise` environment, so `ansible-playbook` is not on `PATH` by default:
+`ansible-playbook`, `ansible-lint` and `molecule` live in the mise environment. Use `./run`, which
+prepends `ansible-playbook` unless the first argument starts with `ansible`, or `mise exec --`:
 
 ```bash
-./run shell                                            # shell with the mise env loaded
-./run -i inventories/oci/servers.ini playbooks/oci/fleet.yml   # wraps ansible-playbook
-./run ansible all -i ... -m ping                       # wrap any other ansible binary
+./run shell                                                    # shell with the env loaded
+./run -i inventories/oci/servers.ini playbooks/oci/fleet.yml
+./run ansible all -i inventories/homelab/bare-metal.ini -m ping
+mise exec -- molecule test                                     # anything else
 ```
 
-`ansible.cfg` sets `roles_path=roles/public:roles/local`,
-`collections_path=collections/public:collections/local`, and enables the `community.sops` vars plugin,
-which decrypts `secrets.sops.yml` files with the age key installed by `mise run sops:key`.
+## Checks
+
+| Command | Runs |
+| --- | --- |
+| `mise run lint` | prek hooks: yamllint, markdownlint, shellcheck, secret/merge guards |
+| `mise run lint:ansible` | ansible-lint over the tree, with `SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1` |
+| `mise run lint:docs` | fails when a backticked markdown path does not exist (`scripts/check-doc-paths.py`) |
+| `mise run test:role` | `molecule test` for the role in the current directory |
+
+CI runs install and the three lint tasks; molecule runs only locally. `mise run lint` does **not**
+run ansible-lint, so a role change needs both.
 
 ## Repository structure
 
 ```text
-playbooks/            # Ansible playbooks
-  homelab/            # Bare metal + VM deployments
-  oci/                # Oracle Cloud deployments
-  maintenance/        # Operational tasks (ping, reboot, backup, etc.)
-inventories/          # Hosts + group_vars/host_vars (some SOPS-encrypted)
-  homelab/            # bare-metal.ini + dynamic compute inventory (vms.ftlabs.yml)
-  oci/                # servers.ini
-  localhost/          # Single-host inventory for local-only runs
-roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
+playbooks/            # homelab (bare metal + VMs), oci, maintenance
+inventories/          # homelab (bare-metal.ini + dynamic vms.ftlabs.yml), oci, localhost
+roles/local/          # roles maintained here (roles/public/ is Galaxy and git-ignored)
 collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
 config/               # resticprofile templates
-docs/                 # Secrets cookbook and Semaphore secrets guide
-scripts/              # Repo tooling (check-doc-paths.py)
-run                   # Wrapper that runs Ansible inside the mise environment
+docs/                 # secrets cookbook, Semaphore secrets guide
+scripts/              # repo tooling
+run                   # wrapper that runs Ansible inside the mise environment
+```
+
+## Role tests (molecule, docker driver)
+
+Run from the role directory: `cd roles/local/<role> && mise run test:role`. Every scenario tests
+Ubuntu 24.04 and 26.04 and copies the same conventions from the `ansible-role-development` skill --
+read it before writing a new role.
+
+- Molecule 26 uses the platform `name` verbatim as the container and inventory host name; it no
+  longer appends the scenario name. Keep the role inside it (`name: kvm-ubuntu2404`): a bare
+  `ubuntu2404` collides with every other role and with a second run of the same role, which shows up
+  as `Module result deserialization failed` or a container vanishing mid-run.
+- `MOLECULE_PLATFORM_PREFIX` overrides that prefix (`${MOLECULE_PLATFORM_PREFIX:-kvm-}ubuntu2404`)
+  when two runs of the same role must overlap, and
+  `MOLECULE_EPHEMERAL_DIRECTORY=/tmp/<unique>` stops them sharing `~/.ansible/tmp/molecule.*` state.
+- A scenario needs `ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..` (roles sit one level below
+  the repo root) and `role_name_check: 2` (directories like `aws-cli` break Galaxy's name pattern).
+
+## Making a change
+
+1. Find the value: role default in `roles/local/<component>/defaults/main.yml`, environment override
+   in `inventories/<env>/group_vars/<group>/main.yml`, host override in
+   `inventories/<env>/host_vars/<host>/main.yml`.
+2. For a version bump, take `tag_name` from
+   `https://api.github.com/repos/<org>/<repo>/releases/latest` and drop the `v` prefix.
+3. Lint, and for role changes run the scenario: `mise run lint && mise run lint:ansible`, then
+   `mise run test:role` from the role directory.
+4. Commit and push (see Commit conventions); prek hooks run on commit and fix some issues for you.
+5. Roll out with the `semaphore-operations` skill (`.opencode/skills/semaphore-operations/`): it
+   discovers templates and inventories dynamically, so never hardcode template IDs.
+
+## Where versions live
+
+Defaults first, inventory overrides second. Two naming conventions, so do not guess:
+
+- Binary roles (Consul, Nomad, restic, Caddy, AdGuard): `<component>_version`.
+- Container roles (Loki, Prometheus, Grafana, Alertmanager): `<component>_image_tag`, directories
+  with a `-docker` suffix; the monitoring stack pins versions only there, no inventory override.
+
+```bash
+grep -rn 'grafana_image_tag' roles/local inventories   # value and every override, in one shot
 ```
 
 ## Documentation rules
 
-Docs describe structure and conventions; they must not cache lists of files. A list of playbooks or
-versions goes stale the first time a file is renamed, and this repository has been reshuffled many
-times. Prefer a command the reader can run over a table someone has to maintain.
+Docs describe structure and conventions; they must not cache lists of playbooks or versions, which
+go stale on the first rename. Prefer a command the reader can run over a table someone maintains.
 
-Path references in markdown are enforced by `scripts/check-doc-paths.py`, which runs in CI via
-`mise run lint:docs`. It fails when a backticked path (`` `roles/local/foo/defaults/main.yml` ``) does
-not exist. If you rename or delete a file, update the docs that mention it -- CI will tell you which.
+`mise run lint:docs` fails when a backticked path does not exist (placeholders and `*` match as
+patterns). Rename or delete a file and it names the docs to update.
 
 ## Commit conventions
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`
+[Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, subject up
+to 60 characters.
 
 **Types:** `chore`, `fix`, `feat`, `docs`, `refactor`, `revert`
 
-**Scope rules:**
+**Scopes:** `roles/<component>`, `homelab`, `homelab/<host>`, `oci`, `mise`, `prek`, `requirements`
 
-- Role changes: `roles/<component>` (e.g., `roles/km2`, `roles/nomad`)
-- Inventory/group changes: `homelab`, `homelab/<host>`, `homelab/monitoring`, `oci`
-- Config/tooling: `mise`, `prek`, `requirements`
-
-**Version bumps** use `chore` and must NOT include the `v` prefix:
-
-| Good | Bad |
-|------|-----|
-| `chore(roles/grafana-docker): bump Grafana to 13.2.5` | `bump Grafana to v13.2.5` |
-| `chore(roles/alloy): bump Alloy to 1.17.0` | `bump Alloy to v1.17.0` |
-
-**Other examples:**
-
-- `fix(roles/km2): hook mode rule missing nested dns.record path`
-- `refactor(roles/alloy): move livedebugging config to variable`
-- `revert: bump loki back to 3.7.2`
-
-## Making infrastructure changes
-
-1. **Find the variable** -- versions and config live in:
-   - **Role defaults**: `roles/local/<component>/defaults/main.yml`
-   - **Inventory overrides**: `inventories/<env>/group_vars/<group>/main.yml`
-   - **Host overrides**: `inventories/<env>/host_vars/<host>/main.yml`
-
-2. **Discover the latest version** -- for version bumps, check the upstream GitHub releases API:
-
-   ```python
-   # Use webfetch to get the latest release
-   webfetch("https://api.github.com/repos/<org>/<repo>/releases/latest")
-   # The tag_name field (e.g. "v3.7.3") contains the latest version
-   ```
-
-3. **Edit the file**:
-
-   ```bash
-   # Edit the relevant main.yml to set the new version
-   ```
-
-4. **Lint**:
-
-   ```bash
-   mise run lint
-   ```
-
-   Pre-existing lint failures in unrelated files do not block deployment; focus on yamllint passing.
-
-5. **Commit and push** -- Semaphore pulls from the `main` branch, so changes must be committed and pushed before rollout:
-
-   ```bash
-   git add <path-to-edited-file>
-   git commit -m "type(scope): description"  # see Commit conventions above
-   git push
-   ```
-
-   Prek hooks run automatically on `git commit`. If they fail, fix the issues and retry.
-
-6. **Rollout via Semaphore** -- load the `semaphore-operations` skill
-   (`.opencode/skills/semaphore-operations/`) and follow it. It discovers templates and
-   inventories dynamically; never hardcode template IDs. Changes must be pushed first (step 5).
-
-## Version location reference
-
-Versions follow a consistent pattern: `roles/local/<component>/defaults/main.yml` holds the default,
-and `inventories/<env>/group_vars/<group>/main.yml` overrides it for specific environments.
-
-Two naming conventions are in use, so do not guess which applies:
-
-- **Binary roles** (Consul, Nomad, restic, Caddy, AdGuard, ...) use `<component>_version`.
-- **Container roles** (Loki, Prometheus, Grafana, Alertmanager) use `<component>_image_tag`, because
-they pin a Docker image tag rather than a release. Their directories carry a `-docker` suffix
-(`roles/local/grafana-docker/defaults/main.yml`), and the monitoring stack pins its versions only
-there -- no inventory override.
-
-Rather than a table that goes stale when a variable is renamed, query the tree:
-
-```bash
-# Every version-like variable in a role's defaults
-grep -rnE '^[a-z0-9_]+_(version|image_tag):' roles/local/*/defaults/main.yml
-
-# Where a specific component pins its version (default, then env overrides)
-grep -rn 'grafana_image_tag' roles/local inventories
-
-# Every version-like override in the inventories
-grep -rnE '^[a-z0-9_]+_(version|image_tag):' inventories
-```
-
-The defaults directory is always the first place to look; inventory `group_vars`/`host_vars` only hold
-overrides. `grep -rn 'grafana_image_tag' roles/local inventories` answers "what is it and who overrides
-it" in one command, with no file to update afterwards.
+Version bumps use `chore` without the `v` prefix: `chore(roles/alloy): bump Alloy to 1.17.0`.
 
 ## Deployment order
 
-Some components depend on others. When deploying a host from scratch:
+Components depend on each other; deploying a host from scratch:
 
 ```text
 base -> netplan/filesystem -> docker -> consul -> nomad -> alloy
 ```
 
-Monitoring depends on the monitoring servers being up for Alloy agents to push to.
+Monitoring needs the monitoring servers up before Alloy agents can push to them.
 
 ## Security
 
-- **Secrets**: `sops` encrypts all `secrets.sops.yml` files with an age key stored in Doppler.
-- **Editing secrets**: `sops edit inventories/<env>/.../secrets.sops.yml`
-- **Never commit**: plaintext secrets, `.pem`, `.key`, `.crt` files, the age private key
-- **Tokens**: passed via env vars, never committed to files
-- **Prek** enforces: yamllint, shellcheck, no private keys, no merge conflicts
+- `sops` encrypts every `secrets.sops.yml` with an age key kept in Doppler; edit with
+  `sops edit inventories/<env>/host_vars/<host>/secrets.sops.yml`.
+- Never commit plaintext secrets, `*.pem`, `*.key`, `*.crt`, or the age private key. Tokens arrive
+  as env vars.
+- prek rejects a `*.sops.yml` file that lost its `sops:` marker, private keys, and merge conflicts.
