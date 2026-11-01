@@ -5,5 +5,5 @@
   roles:
     - role: base
       tags: [base]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

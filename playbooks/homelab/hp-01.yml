@@ -21,5 +21,5 @@
       tags: [resticprofile]
     - role: smartctl-exporter
       tags: [monitoring, smartctl-exporter]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

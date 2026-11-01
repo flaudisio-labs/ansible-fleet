@@ -19,5 +19,5 @@
       tags: [wg-portal]
     - role: caddy
       tags: [caddy]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

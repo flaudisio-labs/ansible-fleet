@@ -1,0 +1,46 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+prometheus.exporter.unix "node_exporter" {
+  disable_collectors = ["btrfs", "infiniband", "ipvs", "xfs", "zfs"]
+  enable_collectors  = ["processes", "systemd"]
+
+  // Ref: https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.unix/#filesystem
+  filesystem {
+    mount_points_exclude = "^/(dev|proc|run/credentials/.+|sys|var/lib/docker/.+|(var/)?opt/nomad/.+)($|/)"
+  }
+
+  netclass {
+    ignored_devices = "^(veth.*|cali.*|[a-f0-9]{15})$"
+  }
+
+  netdev {
+    device_exclude = "^(veth.*|cali.*|[a-f0-9]{15})$"
+  }
+
+  {% if alloy_node_exporter_enable_textfile | bool %}
+  textfile {
+    directory = "{{ alloy_node_exporter_textfile_directory_path }}"
+  }
+  {% endif %}
+}
+
+discovery.relabel "node_exporter" {
+  targets = prometheus.exporter.unix.node_exporter.targets
+
+  rule {
+    target_label = "instance"
+    replacement  = constants.hostname
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "node-exporter"
+  }
+}
+
+prometheus.scrape "node_exporter" {
+  targets    = discovery.relabel.node_exporter.output
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "15s"
+}

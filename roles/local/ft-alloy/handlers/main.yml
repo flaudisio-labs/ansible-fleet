@@ -1,6 +1,0 @@
----
-- name: Restart Alloy
-  ansible.builtin.service:
-    name: alloy
-    state: restarted
-  listen: ft-alloy - restart alloy

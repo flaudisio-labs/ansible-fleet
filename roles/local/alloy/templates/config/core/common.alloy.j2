@@ -1,0 +1,38 @@
+#jinja2: lstrip_blocks: True, trim_blocks: True
+
+// PROMETHEUS RECEIVER
+prometheus.remote_write "common" {
+  endpoint {
+    url = "{{ alloy_common_prometheus_endpoint_url }}"
+
+    {% if alloy_common_prometheus_username != "" and alloy_common_prometheus_password != "" %}
+    basic_auth {
+      username = "{{ alloy_common_prometheus_username }}"
+      password = "{{ alloy_common_prometheus_password }}"
+    }
+    {% endif %}
+  }
+}
+
+// LOKI RECEIVER
+loki.process "common_sanitizer" {
+  // Drop empty lines
+  stage.drop {
+    expression = "^\\s*$"
+  }
+
+  forward_to = [loki.write.common.receiver]
+}
+
+loki.write "common" {
+  endpoint {
+    url = "{{ alloy_common_loki_endpoint_url }}"
+
+    {% if alloy_common_loki_username != "" and alloy_common_loki_password != "" %}
+    basic_auth {
+      username = "{{ alloy_common_loki_username }}"
+      password = "{{ alloy_common_loki_password }}"
+    }
+    {% endif %}
+  }
+}

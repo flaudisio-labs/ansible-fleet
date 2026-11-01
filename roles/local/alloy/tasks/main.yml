@@ -1,0 +1,114 @@
+---
+- name: Ensure all custom log targets are properly defined
+  ansible.builtin.assert:
+    that:
+      - item.path is defined
+      - item.app is defined
+    fail_msg: |
+      Validation failed: item '{{ item }}' is missing a required 'app' or 'path' attribute.
+    quiet: true
+  loop: "{{ alloy_custom_logs_targets }}"
+  loop_control:
+    label: "{{ item.path | default('Undefined path') }}"
+
+- name: Ensure blackbox config directory exists
+  ansible.builtin.file:
+    path: "{{ alloy_blackbox_config_file | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: "'blackbox' in alloy_templates"
+
+- name: Create blackbox config file
+  ansible.builtin.template:
+    src: config/extra/blackbox.yml.j2
+    dest: "{{ alloy_blackbox_config_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  when: "'blackbox' in alloy_templates"
+  notify: alloy - restart service
+
+- name: Ensure textfile directory exists
+  ansible.builtin.file:
+    path: "{{ alloy_node_exporter_textfile_directory_path }}"
+    state: directory
+    owner: "{{ alloy_node_exporter_textfile_directory_owner }}"
+    group: "{{ alloy_node_exporter_textfile_directory_group }}"
+    mode: "{{ alloy_node_exporter_textfile_directory_mode }}"
+  when: alloy_node_exporter_enable_textfile | bool
+
+- name: Include add-ons tasks
+  ansible.builtin.import_tasks: add-ons.yml
+
+- name: Check the installed Alloy version
+  ansible.builtin.command: >
+    alloy --version
+  register: _alloy_installed
+  changed_when: false
+  failed_when: false
+
+- name: Install package
+  ansible.builtin.apt:
+    deb: "{{ alloy_package_url }}"
+  when: alloy_version not in _alloy_installed.stdout
+
+- name: Create environment file
+  ansible.builtin.template:
+    src: service/default.j2
+    dest: /etc/default/alloy
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify: alloy - restart service
+
+- name: Create configuration
+  ansible.builtin.template:
+    src: config/config.alloy.j2
+    dest: /etc/alloy/config.alloy
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify: alloy - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
+
+- name: Ensure systemd override directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/alloy.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  when: alloy_systemd_override | length > 0
+
+- name: Create systemd override
+  ansible.builtin.template:
+    src: service/override.conf.j2
+    dest: /etc/systemd/system/alloy.service.d/override.conf
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  when: alloy_systemd_override | length > 0
+  notify:
+    - alloy - systemd daemon-reload
+    - alloy - restart service
+
+- name: Remove systemd override
+  ansible.builtin.file:
+    path: /etc/systemd/system/alloy.service.d
+    state: absent
+  when: alloy_systemd_override | length == 0
+  notify:
+    - alloy - systemd daemon-reload
+    - alloy - restart service
+
+- name: Ensure service is running
+  ansible.builtin.service:
+    name: alloy
+    state: started
+    enabled: true

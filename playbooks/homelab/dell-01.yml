@@ -33,5 +33,5 @@
       tags: [monitoring, libvirt-exporter]
     - role: smartctl-exporter
       tags: [monitoring, smartctl-exporter]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

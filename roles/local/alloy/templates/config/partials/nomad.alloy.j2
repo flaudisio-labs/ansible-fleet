@@ -1,0 +1,51 @@
+// METRICS
+// Ref: https://developer.hashicorp.com/nomad/tutorials/manage-clusters/prometheus-metrics#create-and-run-a-prometheus-job
+discovery.consul "nomad_services" {
+  server = "{{ alloy_nomad_consul_server }}"
+  token  = "{{ alloy_nomad_consul_token }}"
+
+  services = ["nomad", "nomad-client"]
+}
+
+discovery.relabel "nomad_services" {
+  targets = discovery.consul.nomad_services.targets
+
+  rule {
+    source_labels = ["__meta_consul_service"]
+    target_label  = "app"
+  }
+
+  rule {
+    source_labels = ["__meta_consul_tags"]
+    regex         = ".*http.*"
+    action        = "keep"
+  }
+
+  rule {
+    source_labels = ["__meta_consul_tags"]
+    regex         = ".*,datacenter=([^,]+),.*"
+    target_label  = "datacenter"
+  }
+
+  rule {
+    source_labels = ["__meta_consul_node"]
+    // Used in Grafana dashboards and Prometheus alerts
+    target_label = "host"
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "nomad"
+  }
+}
+
+prometheus.scrape "nomad" {
+  targets      = discovery.relabel.nomad_services.output
+  metrics_path = "/v1/metrics"
+  params       = { format = ["prometheus"] }
+
+  forward_to = [prometheus.remote_write.common.receiver]
+
+  scrape_interval = "10s"
+  scrape_timeout  = "2s"
+}

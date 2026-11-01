@@ -54,7 +54,7 @@ alloy_systemd_override: |
   [Service]
   User=root
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal

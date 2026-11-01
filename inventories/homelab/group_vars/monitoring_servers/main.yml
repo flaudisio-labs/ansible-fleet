@@ -145,7 +145,7 @@ alloy_systemd_override: |
   [Service]
   User=root
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
@@ -153,7 +153,7 @@ ft_alloy_templates:
   - loki
   - docker
 
-ft_alloy_common_prometheus_endpoint_url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}/api/v1/write
-ft_alloy_common_loki_endpoint_url: http://localhost:{{ loki_http_listen_port }}/loki/api/v1/push
+alloy_common_prometheus_endpoint_url: http://localhost:{{ prometheus_web_listen_address.split(':')[1] }}/api/v1/write
+alloy_common_loki_endpoint_url: http://localhost:{{ loki_http_listen_port }}/loki/api/v1/push
 
-ft_alloy_loki_address: localhost:{{ loki_http_listen_port }}
+alloy_loki_address: localhost:{{ loki_http_listen_port }}

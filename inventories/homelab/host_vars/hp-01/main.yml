@@ -155,7 +155,7 @@ alloy_systemd_override: |
   [Service]
   User=root
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
@@ -163,7 +163,7 @@ ft_alloy_templates:
   - docker
   - custom-scrapes
 
-ft_alloy_custom_scrapes:
+alloy_custom_scrapes:
   # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
   - name: smartctl
     target: "{{ smartctl_exporter_web_listen_address }}"

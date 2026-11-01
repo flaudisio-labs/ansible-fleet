@@ -67,16 +67,16 @@ caddy_sites:
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_enable_livedebugging: true
+alloy_enable_livedebugging: true
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
   - custom-logs
   - custom-scrapes
 
-ft_alloy_custom_scrapes:
+alloy_custom_scrapes:
   # Ref: https://wgportal.org/master/documentation/monitoring/prometheus/
   - name: wireguard-portal
     target: "{{ wg_portal_statistics_listening_address }}"
