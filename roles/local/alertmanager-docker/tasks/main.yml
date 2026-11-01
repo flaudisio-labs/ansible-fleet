@@ -39,6 +39,17 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: alertmanager:config
 
+- name: Copy built-in template files
+  ansible.builtin.copy:
+    src: "templates/{{ item }}.tmpl"
+    dest: "{{ alertmanager_config_dir }}/templates/"
+    owner: root
+    group: "{{ alertmanager_gid }}"
+    mode: "0640"
+  loop: "{{ alertmanager_enabled_templates }}"
+  notify: alertmanager - restart container
+  tags: alertmanager:config
+
 - name: Copy custom template files
   ansible.builtin.copy:
     src: "{{ item }}"
@@ -59,7 +70,7 @@
   register: __alertmanager_template_files_present
   tags: alertmanager:config
 
-- name: Remove custom template files no longer configured
+- name: Remove template files no longer configured
   ansible.builtin.file:
     path: "{{ item.path }}"
     state: absent
@@ -69,8 +80,9 @@
   when: (item.path | basename) not in __alertmanager_template_files_desired
   vars:
     __alertmanager_template_files_desired: >-
-      {{ alertmanager_template_files
-         | map('ansible.builtin.fileglob') | flatten | map('basename') | list }}
+      {{ alertmanager_enabled_templates | map('regex_replace', '$', '.tmpl') | list
+         + alertmanager_template_files
+           | map('ansible.builtin.fileglob') | flatten | map('basename') | list }}
   notify: alertmanager - restart container
   tags: alertmanager:config
 

@@ -40,7 +40,7 @@ inventories/          # Hosts + group_vars/host_vars (some SOPS-encrypted)
   localhost/          # Single-host inventory for local-only runs
 roles/local/          # Custom roles maintained here (roles/public/ is Galaxy, git-ignored)
 collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
-config/               # Alertmanager + resticprofile templates
+config/               # resticprofile templates
 docs/                 # Secrets cookbook and Semaphore secrets guide
 scripts/              # Repo tooling (check-doc-paths.py)
 run                   # Wrapper that runs Ansible inside the mise environment
