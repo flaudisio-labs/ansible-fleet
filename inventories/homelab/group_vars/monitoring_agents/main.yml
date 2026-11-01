@@ -3,9 +3,9 @@
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_enable_livedebugging: true
+alloy_enable_livedebugging: true
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
@@ -17,17 +17,17 @@ ft_alloy_templates:
   - openmeteo
   - custom-scrapes
 
-ft_alloy_consul_exporter_server: https://consul.home.flaudisio.cloud
+alloy_consul_exporter_server: https://consul.home.flaudisio.cloud
 
-ft_alloy_nomad_consul_server: https://consul.home.flaudisio.cloud
-ft_alloy_nomad_consul_token: "{{ secret_ft_alloy_nomad_consul_token }}"
+alloy_nomad_consul_server: https://consul.home.flaudisio.cloud
+alloy_nomad_consul_token: "{{ secret_alloy_nomad_consul_token }}"
 
-ft_alloy_speedtest_exporter_address: speedtest-exporter.home.flaudisio.cloud
-ft_alloy_speedtest_exporter_scheme: https
-ft_alloy_speedtest_speed_scrape_interval: 60m
-ft_alloy_speedtest_speed_scrape_timeout: 90s
+alloy_speedtest_exporter_address: speedtest-exporter.home.flaudisio.cloud
+alloy_speedtest_exporter_scheme: https
+alloy_speedtest_speed_scrape_interval: 60m
+alloy_speedtest_speed_scrape_timeout: 90s
 
-ft_alloy_blackbox_targets:
+alloy_blackbox_targets:
   # FTLabs - homelab
   - name: huawei-wifi-be3-02
     address: 192.168.3.2:80
@@ -131,11 +131,11 @@ ft_alloy_blackbox_targets:
     address: security.ubuntu.com:80
     module: tcp
 
-ft_alloy_openmeteo_exporter_address: openmeteo-exporter.home.flaudisio.cloud
-ft_alloy_openmeteo_exporter_scheme: https
+alloy_openmeteo_exporter_address: openmeteo-exporter.home.flaudisio.cloud
+alloy_openmeteo_exporter_scheme: https
 
 # Ref: https://open-meteo.com/en/docs
-ft_alloy_openmeteo_cities:
+alloy_openmeteo_cities:
   - name: Curitiba
     latitude: "-25.4278"
     longitude: "-49.2731"
@@ -146,7 +146,7 @@ ft_alloy_openmeteo_cities:
     latitude: "-23.1975"
     longitude: "-51.9386"
 
-ft_alloy_custom_scrapes:
+alloy_custom_scrapes:
   # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
   - name: adguard
     target: adguard-exporter.home.flaudisio.cloud

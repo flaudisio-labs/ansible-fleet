@@ -1,0 +1,11 @@
+---
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: alloy - systemd daemon-reload
+
+- name: Restart Alloy
+  ansible.builtin.service:
+    name: alloy
+    state: restarted
+  listen: alloy - restart service

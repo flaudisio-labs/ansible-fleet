@@ -2,8 +2,6 @@
 collections:
   - name: ansible.posix
     version: 2.2.2
-  - name: ansible.utils
-    version: 6.1.1
   - name: community.crypto
     version: 3.5.0
   - name: community.docker
@@ -12,8 +10,6 @@ collections:
     version: 13.5.0
   - name: community.sops
     version: 2.5.0
-  - name: grafana.grafana
-    version: 6.1.0
 
 roles:
   - src: geerlingguy.docker

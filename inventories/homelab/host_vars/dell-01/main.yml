@@ -369,11 +369,11 @@ __rp_extra_includes:
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_caddy_log_dir: "{{ caddy_log_dir }}"
+alloy_caddy_log_dir: "{{ caddy_log_dir }}"
 
-ft_alloy_libvirt_exporter_address: "{{ libvirt_exporter_web_listen_address }}"
+alloy_libvirt_exporter_address: "{{ libvirt_exporter_web_listen_address }}"
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
@@ -382,7 +382,7 @@ ft_alloy_templates:
   - libvirt
   - custom-scrapes
 
-ft_alloy_custom_scrapes:
+alloy_custom_scrapes:
   # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
   - name: smartctl
     target: "{{ smartctl_exporter_web_listen_address }}"

@@ -11,5 +11,5 @@
       tags: [consul]
     - role: nomad
       tags: [nomad]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

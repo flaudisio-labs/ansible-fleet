@@ -1,0 +1,23 @@
+// {{ ansible_managed }}
+
+livedebugging {
+  enabled = {{ alloy_enable_livedebugging | bool | string | lower }}
+}
+
+// BEGIN common
+{{ lookup('ansible.builtin.template', 'core/common.alloy.j2') | trim }}
+// END common
+
+{% for tpl in alloy_templates %}
+// BEGIN {{ tpl }}
+{{ lookup('ansible.builtin.template', 'partials/' + tpl + '.alloy.j2') | trim }}
+// END {{ tpl }}
+{# Empty line for better readability #}
+
+{% endfor %}
+
+{% if alloy_template_custom != "" %}
+// BEGIN custom
+{{ alloy_template_custom | trim }}
+// END custom
+{% endif %}

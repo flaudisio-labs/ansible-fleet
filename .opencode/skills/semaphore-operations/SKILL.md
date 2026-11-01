@@ -83,7 +83,7 @@ These thoughts mean STOP — you are about to violate Semaphore-First:
 ## Deployment Order (from scratch)
 
 ```text
-base → netplan/filesystem → docker → consul → nomad → ft-alloy
+base → netplan/filesystem → docker → consul → nomad → alloy
 ```
 
 ## Common Rollout Sequences

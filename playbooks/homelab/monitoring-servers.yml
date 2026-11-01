@@ -19,5 +19,5 @@
       tags: [monitoring, prometheus]
     - role: grafana-docker
       tags: [monitoring, grafana]
-    - role: ft-alloy
+    - role: alloy
       tags: [monitoring, alloy]

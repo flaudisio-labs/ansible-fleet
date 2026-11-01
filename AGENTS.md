@@ -73,12 +73,12 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope
 | Good | Bad |
 |------|-----|
 | `chore(roles/grafana-docker): bump Grafana to 13.2.5` | `bump Grafana to v13.2.5` |
-| `chore(roles/ft-alloy): bump Alloy to 1.17.0` | `bump Alloy to v1.17.0` |
+| `chore(roles/alloy): bump Alloy to 1.17.0` | `bump Alloy to v1.17.0` |
 
 **Other examples:**
 
 - `fix(roles/km2): hook mode rule missing nested dns.record path`
-- `refactor(roles/ft-alloy): move livedebugging config to variable`
+- `refactor(roles/alloy): move livedebugging config to variable`
 - `revert: bump loki back to 3.7.2`
 
 ## Making infrastructure changes
@@ -159,7 +159,7 @@ it" in one command, with no file to update afterwards.
 Some components depend on others. When deploying a host from scratch:
 
 ```text
-base -> netplan/filesystem -> docker -> consul -> nomad -> ft-alloy
+base -> netplan/filesystem -> docker -> consul -> nomad -> alloy
 ```
 
 Monitoring depends on the monitoring servers being up for Alloy agents to push to.

@@ -58,14 +58,14 @@ lxd_users:
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal
   - custom-logs
   - custom-scrapes
 
-ft_alloy_custom_scrapes:
+alloy_custom_scrapes:
   # Ref: https://github.com/prometheus-community/smartctl_exporter#smartctl-output-vs-smartctl_exporter-output
   - name: smartctl
     target: "{{ smartctl_exporter_web_listen_address }}"

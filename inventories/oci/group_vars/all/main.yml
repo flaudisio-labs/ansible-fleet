@@ -37,7 +37,7 @@ resticprofile_enable_schedules:
   - default
 
 # Metrics
-__rp_prometheus_node_exporter_textfile_dir: "{{ ft_alloy_node_exporter_textfile_directory_path }}"
+__rp_prometheus_node_exporter_textfile_dir: "{{ alloy_node_exporter_textfile_directory_path }}"
 
 # ------------------------------------------------------------------------------
 # docker
@@ -50,15 +50,15 @@ docker_install_compose: false
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_alloy_custom_args:
+alloy_custom_args:
   # Allow remote live debugging & disable data collection
   - --server.http.listen-addr=0.0.0.0:12345
   - --disable-reporting
 
-ft_alloy_common_prometheus_endpoint_url: https://prometheus.flaudisio.cloud/api/v1/write
-ft_alloy_common_prometheus_username: "{{ secret_ft_alloy_common_prometheus_username }}"
-ft_alloy_common_prometheus_password: "{{ secret_ft_alloy_common_prometheus_password }}"
+alloy_common_prometheus_endpoint_url: https://prometheus.flaudisio.cloud/api/v1/write
+alloy_common_prometheus_username: "{{ secret_alloy_common_prometheus_username }}"
+alloy_common_prometheus_password: "{{ secret_alloy_common_prometheus_password }}"
 
-ft_alloy_common_loki_endpoint_url: https://loki.flaudisio.cloud/loki/api/v1/push
-ft_alloy_common_loki_username: "{{ secret_ft_alloy_common_loki_username }}"
-ft_alloy_common_loki_password: "{{ secret_ft_alloy_common_loki_password }}"
+alloy_common_loki_endpoint_url: https://loki.flaudisio.cloud/loki/api/v1/push
+alloy_common_loki_username: "{{ secret_alloy_common_loki_username }}"
+alloy_common_loki_password: "{{ secret_alloy_common_loki_password }}"

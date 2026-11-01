@@ -29,7 +29,7 @@ nomad_server_job_gc_threshold: 14h
 # alloy
 # ------------------------------------------------------------------------------
 
-ft_alloy_templates:
+alloy_templates:
   - node-exporter
   - process-exporter
   - journal

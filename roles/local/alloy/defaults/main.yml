@@ -1,0 +1,189 @@
+---
+alloy_version: 1.21.3
+
+alloy_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+
+alloy_package_url: >-
+  https://github.com/grafana/alloy/releases/download/v{{ alloy_version }}/alloy-{{ alloy_version }}-1.{{ alloy_package_arch }}.deb
+
+alloy_custom_args:
+  # Disable data collection
+  - --disable-reporting
+
+# Extra systemd unit settings, e.g. a [Service] block.
+alloy_systemd_override: ""
+
+# Apply the apt-metrics role, which writes its output to the node-exporter textfile directory.
+alloy_install_apt_metrics: true
+
+alloy_enable_livedebugging: false
+
+alloy_templates:
+  - node-exporter
+  - process-exporter
+  - journal
+  - custom-logs
+
+alloy_template_custom: ""
+
+# common
+alloy_common_prometheus_endpoint_url: http://prometheus.example.com:9090/api/v1/write
+alloy_common_prometheus_username: ""
+alloy_common_prometheus_password: ""
+alloy_common_loki_endpoint_url: http://loki.example.com:3100/loki/api/v1/push
+alloy_common_loki_username: ""
+alloy_common_loki_password: ""
+
+# alloy
+# Scrape cadence for Alloy's own metrics.
+alloy_scrape_interval: 20s
+alloy_scrape_timeout: 5s
+
+# blackbox
+alloy_blackbox_targets: []
+alloy_blackbox_config_file: /etc/blackbox-exporter/blackbox.yml
+alloy_blackbox_scrape_interval: 30s
+alloy_blackbox_scrape_timeout: 5s
+alloy_blackbox_tcp_timeout: "{{ alloy_blackbox_scrape_timeout }}"
+alloy_blackbox_tcp_tls_timeout: "{{ alloy_blackbox_scrape_timeout }}"
+
+# caddy
+alloy_caddy_address: localhost:2019
+alloy_caddy_log_dir: /var/log/caddy
+
+# consul-exporter
+alloy_consul_exporter_server: http://localhost:2500
+
+# consul-services
+alloy_consul_services: []
+alloy_consul_services_consul_server: localhost:8500
+alloy_consul_services_consul_token: ""
+
+# custom-logs
+alloy_custom_logs_targets:
+  - path: /var/log/apt/*.log
+    job_name: varlogs
+    app: apt
+  - path: /var/log/unattended-upgrades/*.log
+    job_name: varlogs
+    app: unattended-upgrades
+  - path: /var/log/alternatives.log
+    job_name: varlogs
+    app: alternatives
+  - path: /var/log/auth.log
+    job_name: varlogs
+    app: auth
+  - path: /var/log/{dmesg,kern}.log
+    job_name: varlogs
+    app: kernel
+
+alloy_custom_logs_sync_period: 10s
+
+# custom-scrapes
+alloy_custom_scrapes: []
+# alloy_custom_scrapes:
+#   - name: my-app
+#     target: my-app.example.com
+#     scheme: https        # Optional, defaults to http
+#     scrape_interval: 20s # Optional
+#     scrape_timeout: 3s   # Optional
+#     job_name: my-app     # Optional
+
+# docker
+alloy_docker_host: unix:///var/run/docker.sock
+
+# journal
+alloy_journal_default_unit_types:
+  - automount
+  - device
+  - mount
+  - path
+  - scope
+  - service
+  - slice
+  - socket
+  - swap
+  - target
+  - timer
+
+alloy_journal_exclude_unit_types:
+  - scope
+
+# libvirt
+alloy_libvirt_exporter_address: localhost:9177
+alloy_libvirt_scrape_interval: 10s
+alloy_libvirt_scrape_timeout: 2s
+
+# loki
+alloy_loki_address: localhost:3100
+alloy_loki_scrape_interval: 20s
+alloy_loki_scrape_timeout: 5s
+
+# node-exporter
+alloy_node_exporter_enable_textfile: true
+alloy_node_exporter_textfile_directory_path: /var/opt/node-exporter/textfile-collector
+alloy_node_exporter_textfile_directory_owner: root
+alloy_node_exporter_textfile_directory_group: "{{ alloy_node_exporter_textfile_directory_owner }}"
+alloy_node_exporter_textfile_directory_mode: "0755"
+
+# nomad
+alloy_nomad_consul_server: localhost:8500
+alloy_nomad_consul_token: ""
+
+# openmeteo
+# Ref: https://open-meteo.com/en/docs
+alloy_openmeteo_cities: []
+# alloy_openmeteo_cities:
+#   - name: Curitiba
+#     latitude: "-25.4278"
+#     longitude: "-49.2731"
+
+alloy_openmeteo_exporter_address: localhost:7979
+alloy_openmeteo_exporter_scheme: http
+alloy_openmeteo_weather_base_url: https://api.open-meteo.com/v1/forecast
+alloy_openmeteo_airquality_base_url: https://air-quality-api.open-meteo.com/v1/air-quality
+alloy_openmeteo_timezone: America/Sao_Paulo
+
+alloy_openmeteo_weather_vars:
+  - apparent_temperature
+  - cloud_cover
+  - dew_point_2m
+  - is_day
+  - precipitation
+  - precipitation_probability
+  - pressure_msl
+  - rain
+  - relative_humidity_2m
+  - showers
+  - snowfall
+  - surface_pressure
+  - temperature_2m
+  - weather_code
+  - wind_direction_10m
+  - wind_gusts_10m
+  - wind_speed_10m
+
+alloy_openmeteo_airquality_vars:
+  - carbon_monoxide
+  - european_aqi
+  - nitrogen_dioxide
+  - ozone
+  - pm10
+  - pm2_5
+  - sulphur_dioxide
+  - uv_index
+
+alloy_openmeteo_scrape_interval: 1m
+alloy_openmeteo_scrape_timeout: 15s
+
+# process-exporter
+alloy_process_exporter_scrape_interval: 10s
+alloy_process_exporter_scrape_timeout: 2s
+
+# speedtest
+alloy_speedtest_exporter_address: 10.0.0.1:9469
+alloy_speedtest_exporter_scheme: http
+alloy_speedtest_speed_scrape_interval: 30m
+alloy_speedtest_speed_scrape_timeout: 90s
+alloy_speedtest_script_scrape_interval: 20s
+alloy_speedtest_script_scrape_timeout: 5s

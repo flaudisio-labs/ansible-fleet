@@ -1,0 +1,25 @@
+# Rendered by molecule's verify playbook; goss validates the converged container.
+
+file:
+  /etc/alloy/config.alloy:
+    exists: true
+    contains:
+      - "livedebugging {"
+      - "prometheus.remote_write"
+  /etc/default/alloy:
+    exists: true
+    contains:
+      - "CUSTOM_ARGS=\"--disable-reporting\""
+  {{ alloy_node_exporter_textfile_directory_path }}:
+    exists: true
+    filetype: directory
+
+service:
+  alloy.service:
+    enabled: true
+    running: true
+
+port:
+  # Alloy listens on 127.0.0.1:12345 by default.
+  tcp:12345:
+    listening: true
