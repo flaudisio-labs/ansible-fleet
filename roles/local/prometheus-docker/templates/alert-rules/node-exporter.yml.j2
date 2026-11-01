@@ -17,9 +17,9 @@ groups:
           severity: info
           fire-once: "true"
         annotations:
-          summary: Node has rebooted
+          summary: Host {{ $labels.instance }} has rebooted
           description: |
-            Host {{ $labels.instance }} has rebooted in the last 10 minutes.
+            The host rebooted in the last 10 minutes.
 
       - alert: HostOutOfMemory
         expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < .15
@@ -29,7 +29,7 @@ groups:
         annotations:
           summary: Available memory is low on host {{ $labels.instance }}
           description: |
-            The available memory on host {{ $labels.instance }} is below the defined threshold.
+            Available memory is below the defined threshold.
 
             - Available memory: {{ $value | humanizePercentage }}
             - Threshold: 15%
@@ -42,8 +42,8 @@ groups:
         annotations:
           summary: Memory pressure on host {{ $labels.instance }}
           description: |
-            Host {{ $labels.instance }} is under heavy memory pressure. This means that there's a
-            high rate of loading memory pages from disk.
+            The host is under heavy memory pressure: memory pages are being loaded from disk at a
+            high rate.
 
       - alert: HostUnusualNetworkThroughputIn
         expr: (rate(node_network_receive_bytes_total[5m]) / node_network_speed_bytes) > .80
@@ -51,9 +51,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Unusual inbound throughput on host {{ $labels.instance }}
+          summary: Unusual inbound throughput on host {{ $labels.instance }} (interface {{ $labels.device }})
           description: |
-            Receive bandwidth on host {{ $labels.instance }} is above the threshold for more than 5 minutes.
+            Receive bandwidth is above the threshold for more than 5 minutes.
 
             - Current value: {{ $value | humanizePercentage }}
             - Threshold: 80%
@@ -64,9 +64,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Unusual outbound throughput on host {{ $labels.instance }}
+          summary: Unusual outbound throughput on host {{ $labels.instance }} (interface {{ $labels.device }})
           description: |
-            Transmit bandwidth on host {{ $labels.instance }} is above the threshold for more than 5 minutes.
+            Transmit bandwidth is above the threshold for more than 5 minutes.
 
             - Current value: {{ $value | humanizePercentage }}
             - Threshold: 80%
@@ -77,15 +77,14 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: High disk I/O rate on host {{ $labels.instance }}
+          summary: High disk I/O rate on host {{ $labels.instance }} (device {{ $labels.device }})
           description: |
-            Disk I/O rate is high on host {{ $labels.instance }} for more than 2 minutes.
+            Disk I/O rate is high for more than 2 minutes.
 
-            - Device: {{ $labels.device }}
             - Current rate: {{ $value | humanizePercentage }}
             - Threshold: 80%
 
-      - alert: HostLowDiskSpacePercentage
+      - alert: HostLowDiskSpacePercentage10
         expr: |
           (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .10
           and node_filesystem_size_bytes <= 53687091200
@@ -94,15 +93,14 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Low available disk space on host {{ $labels.instance }}
+          summary: Less than 10% of space left on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            10% of available space and disk size is < 50 GiB.
+            Less than 10% of available space on a disk smaller than 50 GiB.
 
             - Available space: {{ $value | humanizePercentage }}
             - Threshold: 10%
 
-      - alert: HostLowDiskSpacePercentage
+      - alert: HostLowDiskSpacePercentage5
         expr: |
           (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .05
           and node_filesystem_size_bytes > 53687091200
@@ -111,15 +109,14 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Low available disk space on host {{ $labels.instance }}
+          summary: Less than 5% of space left on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            5% of available space and disk size is > 50 GiB.
+            Less than 5% of available space on a disk larger than 50 GiB.
 
             - Available space: {{ $value | humanizePercentage }}
             - Threshold: 5%
 
-      - alert: HostLowDiskSpacePercentage
+      - alert: HostLowDiskSpacePercentage2
         expr: |
           (node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} / node_filesystem_size_bytes) < .02
           and node_filesystem_size_bytes > 53687091200
@@ -128,15 +125,14 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Low available disk space on host {{ $labels.instance }}
+          summary: Less than 2% of space left on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            2% of available space and disk size is > 50 GiB.
+            Less than 2% of available space on a disk larger than 50 GiB.
 
             - Available space: {{ $value | humanizePercentage }}
             - Threshold: 2%
 
-      - alert: HostLowDiskSpaceAbsolute
+      - alert: HostLowDiskSpaceAbsolute3GiB
         expr: |
           node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} < 3221225472
           and node_filesystem_size_bytes > 3221225472
@@ -146,15 +142,14 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Low available disk space on host {{ $labels.instance }}
+          summary: Less than 3 GiB left on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            3 GiB of available space and disk size is < 20 GiB.
+            Less than 3 GiB of available space on a disk smaller than 20 GiB.
 
             - Available space: {{ $value | humanize1024 }}
             - Threshold: 3 GiB
 
-      - alert: HostLowDiskSpaceAbsolute
+      - alert: HostLowDiskSpaceAbsolute5GiB
         expr: |
           node_filesystem_avail_bytes{fstype!~"^(fuse.*|tmpfs|cifs|nfs)"} < 5368709120
           and node_filesystem_size_bytes >= 21474836480
@@ -163,10 +158,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Low available disk space on host {{ $labels.instance }}
+          summary: Less than 5 GiB left on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            5 GiB of available space and disk size is >= 20 GiB.
+            Less than 5 GiB of available space on a disk 20 GiB or larger.
 
             - Available space: {{ $value | humanize1024 }}
             - Threshold: 5 GiB
@@ -179,11 +173,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Disk may fill in 24 hours on host {{ $labels.instance }}
+          summary: Disk may fill in 24 hours on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} will likely
-            run out of space within
-            the next 24 hours.
+            The disk will likely run out of space within the next 24 hours at the current write rate.
 
             Available space: {{ $value | humanize1024 }}B
 
@@ -195,10 +187,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Low number of available inodes on host {{ $labels.instance }}
+          summary: Low number of available inodes on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Disk {{ $labels.device }} (mounted on {{ $labels.mountpoint }}) on host {{ $labels.instance }} has less than
-            10% of available inodes.
+            Less than 10% of inodes are available.
 
             - Available: {{ $value | humanizePercentage }}
             - Threshold: 10%
@@ -209,9 +200,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Filesystem device error on host {{ $labels.instance }}
+          summary: Filesystem device error on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
-            Error stat-ing filesystem {{ $labels.mountpoint }} (device {{ $labels.device }}) on host {{ $labels.instance }}.
+            The kernel returned an error when the filesystem was stat-ed.
 
       - alert: HostInodesMayFillIn24Hours
         expr: |
@@ -221,7 +212,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Inodes may fill in 24 hours on host {{ $labels.instance }}
+          summary: Inodes may fill in 24 hours on host {{ $labels.instance }} ({{ $labels.device }} on {{ $labels.mountpoint }})
           description: |
             Filesystem will likely run out of inodes within the next 24 hours at current write rate.
 
@@ -237,7 +228,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Unusual disk read latency on host {{ $labels.instance }}
+          summary: Unusual disk read latency on host {{ $labels.instance }} (device {{ $labels.device }})
           description: |
             Disk latency is increasing (read operations > 100ms).
 
@@ -251,7 +242,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Unusual disk write latency on host {{ $labels.instance }}
+          summary: Unusual disk write latency on host {{ $labels.instance }} (device {{ $labels.device }})
           description: |
             Disk latency is increasing (write operations > 100ms).
 
@@ -265,7 +256,7 @@ groups:
         annotations:
           summary: High CPU load on host {{ $labels.instance }}
           description: |
-            The CPU usage on host {{ $labels.instance }} has exceeded the defined threshold.
+            CPU usage has exceeded the defined threshold.
 
             - Current usage: {{ $value | humanizePercentage }}
             - Threshold: 80%
@@ -278,8 +269,7 @@ groups:
         annotations:
           summary: High CPU I/O wait on host {{ $labels.instance }}
           description: |
-            CPU I/O wait on host {{ $labels.instance }} has exceeded the defined threshold. The CPU is idling waiting for
-            storage to respond.
+            CPU I/O wait has exceeded the defined threshold: the CPU idles while storage responds.
 
             - Current I/O wait: {{ $value | humanizePercentage }}
             - Threshold: 10%
@@ -304,7 +294,7 @@ groups:
         annotations:
           summary: High swap usage on host {{ $labels.instance }}
           description: |
-            The swap usage on host {{ $labels.instance }} has exceeded the defined threshold.
+            Swap usage has exceeded the defined threshold.
 
             - Current usage: {{ $value | humanizePercentage }}
             - Threshold: 80%
@@ -315,9 +305,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: systemd unit crashed on host {{ $labels.instance }}
+          summary: systemd unit {{ $labels.name }} crashed on host {{ $labels.instance }}
           description: |
-            systemd unit {{ $labels.name }} is on failed state on host {{ $labels.instance }}.
+            The unit is in the failed state.
 
       - alert: HostPhysicalComponentTooHot
         expr: node_hwmon_temp_celsius > node_hwmon_temp_max_celsius
@@ -325,12 +315,10 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Physical component too hot on host {{ $labels.instance }}
+          summary: Physical component too hot on host {{ $labels.instance }} ({{ $labels.chip }} {{ $labels.sensor }})
           description: |
-            Physical hardware component is too hot on host {{ $labels.instance }}.
+            The component is above its maximum temperature.
 
-            - Chip: {{ $labels.chip }}
-            - Sensor: {{ $labels.sensor }}
             - Temperature: {{ $value }}ºC
 
       - alert: HostNodeOvertemperatureAlarm
@@ -339,9 +327,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Node overtemperature alarm on host {{ $labels.instance }}
+          summary: Node overtemperature alarm on host {{ $labels.instance }} ({{ $labels.chip }} {{ $labels.sensor }})
           description: |
-            Physical node temperature alarm triggered on host {{ $labels.instance }}.
+            The hardware temperature alarm triggered.
 
       - alert: HostSoftwareRaidInsufficientDrives
         expr: (node_md_disks_required - on(device, instance) node_md_disks{state="active"}) > 0
@@ -349,9 +337,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Software RAID insufficient drives on host {{ $labels.instance }}
+          summary: Software RAID insufficient drives on host {{ $labels.instance }} (array {{ $labels.device }})
           description: |
-            MD RAID array {{ $labels.device }} on host {{ $labels.instance }} has insufficient drives remaining.
+            The array has insufficient drives remaining.
 
             Current value: {{ $value }}
 
@@ -361,9 +349,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Software RAID disk failure on host {{ $labels.instance }}
+          summary: Software RAID disk failure on host {{ $labels.instance }} (array {{ $labels.device }})
           description: |
-            MD RAID array {{ $labels.device }} on host {{ $labels.instance }} needs attention.
+            The array has failed drives.
 
             Current value: {{ $value }}
 
@@ -375,7 +363,7 @@ groups:
         annotations:
           summary: Kernel version deviations on host {{ $labels.instance }}
           description: |
-            Kernel version for {{ $labels.instance }} has changed.
+            The kernel version changed within the last hour.
 
             Current value: {{ $value }}
 
@@ -390,7 +378,7 @@ groups:
         annotations:
           summary: OOM kill detected on host {{ $labels.instance }}
           description: |
-            An OOM kill was detected on host {{ $labels.instance }}.
+            The host ran out of memory: {{ printf "%.0f" $value }} process(es) were killed in the last 30 minutes.
 
       - alert: HostEDACCorrectableErrorsDetected
         expr: increase(node_edac_correctable_errors_total[1m]) > 0
@@ -401,8 +389,7 @@ groups:
         annotations:
           summary: EDAC Correctable Errors detected on host {{ $labels.instance }}
           description: |
-            Host {{ $labels.instance }} has had {{ printf "%.0f" $value }} correctable memory errors reported by EDAC in
-            the last 5 minutes.
+            EDAC reported {{ printf "%.0f" $value }} correctable memory errors in the last 5 minutes.
 
       - alert: HostEDACUncorrectableErrorsDetected
         expr: node_edac_uncorrectable_errors_total > 0
@@ -412,8 +399,7 @@ groups:
         annotations:
           summary: EDAC Uncorrectable Errors detected on host {{ $labels.instance }}
           description: |
-            Host {{ $labels.instance }} has had {{ printf "%.0f" $value }} uncorrectable memory errors reported by EDAC
-            in the last 5 minutes.
+            EDAC reported {{ printf "%.0f" $value }} uncorrectable memory errors in the last 5 minutes.
 
       - alert: HostNetworkReceiveErrors
         expr: rate(node_network_receive_errs_total[2m]) / rate(node_network_receive_packets_total[2m]) > 0.01
@@ -421,10 +407,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Network Receive Errors on host {{ $labels.instance }}
+          summary: Network Receive Errors on host {{ $labels.instance }} (interface {{ $labels.device }})
           description: |
-            Interface {{ $labels.device }} on host {{ $labels.instance }} has encountered {{ printf "%.0f" $value }}
-            receive errors in the last two minutes.
+            {{ printf "%.0f" $value }} receive errors in the last two minutes.
 
       - alert: HostNetworkTransmitErrors
         expr: |
@@ -437,10 +422,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Network Transmit Errors on host {{ $labels.instance }}
+          summary: Network Transmit Errors on host {{ $labels.instance }} (interface {{ $labels.device }})
           description: |
-            Interface {{ $labels.device }} on host {{ $labels.instance }} has encountered {{ printf "%.0f" $value }}
-            transmit errors in the last two minutes.
+            {{ printf "%.0f" $value }} transmit errors in the last two minutes.
 
       - alert: HostNetworkBondDegraded
         expr: (node_bonding_active - node_bonding_slaves) != 0
@@ -448,9 +432,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Network Bond Degraded on host {{ $labels.instance }}
+          summary: Network Bond Degraded on host {{ $labels.instance }} (bond {{ $labels.device }})
           description: |
-            Bond {{ $labels.device }} is degraded on host {{ $labels.instance }}.
+            The bond has fewer active members than configured.
 
       - alert: HostConntrackLimit
         expr: (node_nf_conntrack_entries / node_nf_conntrack_entries_limit) > 0.8
@@ -460,7 +444,7 @@ groups:
         annotations:
           summary: Conntrack limit on host {{ $labels.instance }}
           description: |
-            The number of conntrack entries is above 80% on host {{ $labels.instance }} in the last 5 minutes.
+            The number of conntrack entries is above 80% for the last 5 minutes.
 
             - Usage: {{ $value | humanizePercentage }}
             - Threshold: 80%
@@ -475,7 +459,7 @@ groups:
         annotations:
           summary: Clock skew on host {{ $labels.instance }}
           description: |
-            Clock is out of sync on host {{ $labels.instance }}. Ensure NTP is configured correctly on this host.
+            The clock is out of sync. Ensure NTP is configured correctly on this host.
 
       - alert: HostClockNotSynchronizing
         expr: (min_over_time(node_timex_sync_status[1m]) == 0) and (node_timex_maxerror_seconds >= 16)
@@ -485,5 +469,5 @@ groups:
         annotations:
           summary: Clock not synchronizing on host {{ $labels.instance }}
           description: |
-            Clock is not synchronizing on host {{ $labels.instance }}. Ensure NTP is configured correctly on this host.
+            The clock is not synchronizing. Ensure NTP is configured correctly on this host.
 {% endraw %}

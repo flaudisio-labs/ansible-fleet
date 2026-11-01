@@ -14,9 +14,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Consul agent is down
+          summary: Consul agent is down on {{ $labels.instance }}
           description: |
-            Consul agent on instance {{ $labels.instance }} has been down for more than 1 minute.
+            The agent has been down for more than 1 minute.
 
       - alert: ConsulServiceDown
         expr: consul_catalog_service_node_healthy == 0
@@ -24,12 +24,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Consul service is down
+          summary: Consul service {{ $labels.service_name }} is down on {{ $labels.instance }} (ID {{ $labels.service_id }})
           description: |
-            Service {{ $labels.service_name }} on {{ $labels.instance }} has been down for more than 5 minutes.
-
-            - Service name: {{ $labels.service_name }}
-            - Service ID: {{ $labels.service_id }}
+            The service has been down for more than 5 minutes.
 
       - alert: ConsulServiceStatusCritical
         expr: consul_health_service_status{status="critical"} == 1
@@ -37,12 +34,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Consul service status is critical
+          summary: Consul service {{ $labels.service_name }} is critical on {{ $labels.instance }} (ID {{ $labels.service_id }})
           description: |
-            Service {{ $labels.service_name }} on {{ $labels.instance }} has been in CRITICAL state for more than 5 minutes.
-
-            - Service name: {{ $labels.service_name }}
-            - Service ID: {{ $labels.service_id }}
+            The service has been in CRITICAL state for more than 5 minutes.
 
       # - alert: ConsulInsufficientRaftPeers
       #   expr: consul_raft_peers < 3

@@ -15,10 +15,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Process stuck in D-state on host {{ $labels.instance }}
+          summary: Process stuck in D-state on host {{ $labels.instance }} (process group {{ $labels.groupname }})
           description: |
-            Process group "{{ $labels.groupname }}" on host {{ $labels.instance }} has had
-            process(es) stuck in uninterruptible sleep (D-state) for more than 10 minutes.
+            Processes have been stuck in uninterruptible sleep (D-state) for more than 10 minutes.
             Check for hung storage or kernel-level stalls.
 
             Current stuck process(es): {{ $value }}
@@ -29,9 +28,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Zombie processes detected on host {{ $labels.instance }}
+          summary: Zombie processes on host {{ $labels.instance }} (process group {{ $labels.groupname }})
           description: |
-            Process group "{{ $labels.groupname }}" on host {{ $labels.instance }} has
             {{ $value }} zombie process(es). A zombie is a child whose parent failed to reap it;
             if they accumulate they can exhaust the PID table.
 {% endraw %}
