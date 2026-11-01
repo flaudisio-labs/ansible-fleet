@@ -22,7 +22,7 @@
 
 - name: Create blackbox config file
   ansible.builtin.template:
-    src: extra/blackbox.yml.j2
+    src: config/extra/blackbox.yml.j2
     dest: "{{ alloy_blackbox_config_file }}"
     owner: root
     group: root
@@ -57,7 +57,7 @@
 
 - name: Create Alloy environment file
   ansible.builtin.template:
-    src: default.j2
+    src: service/default.j2
     dest: /etc/default/alloy
     owner: root
     group: root
@@ -67,13 +67,14 @@
 
 - name: Create Alloy configuration
   ansible.builtin.template:
-    src: config.alloy.j2
+    src: config/config.alloy.j2
     dest: /etc/alloy/config.alloy
     owner: root
     group: root
     mode: "0644"
     lstrip_blocks: true
   notify: alloy - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Ensure Alloy systemd override directory exists
   ansible.builtin.file:
@@ -86,7 +87,7 @@
 
 - name: Create Alloy systemd override
   ansible.builtin.template:
-    src: override.conf.j2
+    src: service/override.conf.j2
     dest: /etc/systemd/system/alloy.service.d/override.conf
     owner: root
     group: root

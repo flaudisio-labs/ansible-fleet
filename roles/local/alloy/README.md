@@ -2,7 +2,7 @@
 
 Ansible role that installs Grafana Alloy from the upstream release package and renders its
 pipelines: node exporter, process exporter, journal, custom logs and the other blocks available
-under `templates/partials/`.
+under `templates/config/partials/`.
 
 ## Requirements
 
