@@ -40,12 +40,8 @@
     mode: "{{ alloy_node_exporter_textfile_directory_mode }}"
   when: alloy_node_exporter_enable_textfile | bool
 
-- name: Include the apt-metrics role
-  ansible.builtin.include_role:
-    name: apt-metrics
-  vars:
-    apt_metrics_node_exporter_textfile_dir: "{{ alloy_node_exporter_textfile_directory_path }}"
-  when: alloy_install_apt_metrics | bool
+- name: Include add-ons tasks
+  ansible.builtin.import_tasks: add-ons.yml
 
 - name: Check the installed Alloy version
   ansible.builtin.command: >

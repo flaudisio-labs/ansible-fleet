@@ -1,0 +1,7 @@
+---
+- name: Include the apt-metrics role
+  ansible.builtin.include_role:
+    name: apt-metrics
+  vars:
+    apt_metrics_node_exporter_textfile_dir: "{{ alloy_node_exporter_textfile_directory_path }}"
+  when: alloy_install_apt_metrics | bool
