@@ -46,8 +46,8 @@ kvm_system_groups:
 
 kvm_users: []
 
-# libvirt tuning and networks.
 kvm_disable_libvirt_qemu_security_driver: false
+
 kvm_libvirt_manage_networks: false
 kvm_libvirt_enable_networks: []
 kvm_libvirt_disable_networks: []
@@ -57,6 +57,11 @@ kvm_libvirt_disable_networks: []
 already belong to. Turning on `kvm_disable_libvirt_qemu_security_driver` sets
 `security_driver = "none"` in `/etc/libvirt/qemu.conf` and restarts libvirtd, which avoids
 permission errors on `/var/lib/libvirt/images` for the Terraform libvirt provider.
+
+With `kvm_libvirt_manage_networks` on, the role starts and autostarts the networks listed in
+`kvm_libvirt_enable_networks`, and destroys and disables autostart for the ones in
+`kvm_libvirt_disable_networks`. Both lists are diffed against `virsh net-list`, so a second run
+changes nothing, and a network listed in both is left disabled.
 
 ## Dependencies
 
