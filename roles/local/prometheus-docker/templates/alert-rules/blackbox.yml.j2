@@ -13,9 +13,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Probe failed
+          summary: Probe failed for {{ $labels.instance }} ({{ $labels.module }})
           description: |
-            {{ $labels.module | toUpper }} probes are failing for target {{ $labels.instance }}
+            The probe has been failing for more than 5 minutes.
 
       - alert: BlackboxHTTPStatusError
         expr: probe_http_status_code <= 199 OR probe_http_status_code >= 400
@@ -23,9 +23,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: HTTP status error
+          summary: HTTP status error for {{ $labels.instance }}
           description: |
-            HTTP requests to {{ $labels.instance }} returned status code {{ $value }}
+            HTTP requests returned status code {{ $value }}.
 
       - alert: BlackboxSlowProbe
         expr: avg_over_time(probe_duration_seconds[1m]) > 1
@@ -33,32 +33,32 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Slow probes
+          summary: Slow probes for {{ $labels.instance }} ({{ $labels.module }})
           description: |
-            {{ $labels.module | toUpper }} probes are tooking more than 1s to complete for target {{ $labels.instance }}.
+            Probes take more than 1s to complete.
 
             - Current average duration: {{ $value | humanizeDuration }}
             - Threshold: 1s
 
-      - alert: BlackboxSSLCertificateWillExpireSoon
+      - alert: BlackboxSSLCertificateExpiresWithin20Days
         expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) <= 20
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: SSL certificate expiring soon
+          summary: SSL certificate for {{ $labels.instance }} expires within 20 days
           description: |
-            The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
+            The certificate expires in {{ $value | printf "%.0f" }} days.
 
-      - alert: BlackboxSSLCertificateWillExpireSoon
+      - alert: BlackboxSSLCertificateExpiresWithin3Days
         expr: 0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) <= 3
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: SSL certificate expiring VERY soon
+          summary: SSL certificate for {{ $labels.instance }} expires within 3 days
           description: |
-            The SSL certificate of {{ $labels.instance }} will expire in {{ $value | printf "%.0f" }} days.
+            The certificate expires in {{ $value | printf "%.0f" }} days.
 
       # Note: for `probe_ssl_earliest_cert_expiry` to be exposed after expiration, you need to
       # enable `insecure_skip_verify`. Note that this will disable certificate validation.
@@ -69,7 +69,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SSL certificate expired
+          summary: SSL certificate expired for {{ $labels.instance }}
           description: |
-            The SSL certificate of {{ $labels.instance }} has expired.
+            The certificate has expired.
 {% endraw %}

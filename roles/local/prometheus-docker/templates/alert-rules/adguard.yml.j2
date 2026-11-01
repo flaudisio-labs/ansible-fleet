@@ -12,9 +12,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: AdGuard is down
+          summary: AdGuard is down on {{ $labels.instance }}
           description: |
-            AdGuard is not responding - the DNS server is down!
+            The DNS server is not responding.
 
       - alert: AdGuardHighUpstreamLatency
         expr: |
@@ -26,8 +26,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: High DNS upstream latency
+          summary: High DNS upstream latency for {{ $labels.upstream }} on {{ $labels.instance }}
           description: |
-            Latency of DNS upstream {{ $labels.upstream }} is higher than {{ "0.1" | humanizeDuration }}
-            for the last 20 minutes
+            Latency is higher than {{ "0.1" | humanizeDuration }} for the last 20 minutes.
 {% endraw %}

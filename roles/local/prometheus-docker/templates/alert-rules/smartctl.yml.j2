@@ -15,9 +15,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: SMART device temperature warning
+          summary: SMART device {{ $labels.device }} temperature warning on {{ $labels.instance }}
           description: |
-            Device temperature warning on {{ $labels.instance }} - device {{ $labels.device }} is over 60°C.
+            The temperature is above 60°C.
 
             Current temperature: {{ $value }}°C
 
@@ -30,9 +30,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART device temperature is critical
+          summary: SMART device {{ $labels.device }} temperature critical on {{ $labels.instance }}
           description: |
-            Device temperature critical on {{ $labels.instance }} - device {{ $labels.device }} is over 70°C.
+            The temperature is above 70°C.
 
             Current temperature: {{ $value }}°C
 
@@ -44,9 +44,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART device temperature over trip value
+          summary: SMART device {{ $labels.device }} temperature over trip value on {{ $labels.instance }}
           description: |
-            Device temperature over trip value on {{ $labels.instance }}, device {{ $labels.device }}.
+            The temperature is at or above the drive's trip value.
 
             Current temperature: {{ $value }}
 
@@ -58,9 +58,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: SMART device temperature nearing trip value
+          summary: SMART device {{ $labels.device }} temperature nearing trip value on {{ $labels.instance }}
           description: |
-            Device temperature at 80% of trip value on {{ $labels.instance }}, device {{ $labels.device }}.
+            The temperature is at or above 80% of the drive's trip value.
 
             Current value: {{ $value }}
 
@@ -69,9 +69,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART device is unhealthy
+          summary: SMART device {{ $labels.device }} is unhealthy on {{ $labels.instance }}
           description: |
-            Device has a SMART status failure on {{ $labels.instance }}, device {{ $labels.device }}.
+            The drive reports a SMART status failure.
 
             Current value: {{ $value }}
 
@@ -80,9 +80,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART device critical warning
+          summary: SMART device {{ $labels.device }} critical warning on {{ $labels.instance }}
           description: |
-            Disk controller has critical warning on {{ $labels.instance }}, device {{ $labels.device }}.
+            The disk controller reports a critical warning.
 
             Current value: {{ $value }}
 
@@ -91,9 +91,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART media errors
+          summary: SMART device {{ $labels.device }} has media errors on {{ $labels.instance }}
           description: |
-            Disk controller detected media errors on {{ $labels.instance }}, device {{ $labels.device }}.
+            The disk controller reports media errors.
 
             Detected errors: {{ $value }}
 
@@ -102,7 +102,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: SMART device is wearing out
+          summary: SMART device {{ $labels.device }} is wearing out on {{ $labels.instance }}
           description: |
-            Device is wearing out on {{ $labels.instance }}, device {{ $labels.device }}.
+            The available spare is below its threshold.
 {% endraw %}

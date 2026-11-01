@@ -13,9 +13,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Caddy is down
+          summary: Caddy is down on {{ $labels.instance }}
           description: |
-            Caddy has been down for more than 1 minute on instance {{ $labels.instance }}.
+            Caddy has been down for more than 1 minute.
 
       - alert: CaddyUpstreamDown
         expr: caddy_reverse_proxy_upstreams_healthy == 0
@@ -23,9 +23,9 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: Caddy upstream is down
+          summary: Caddy upstream {{ $labels.upstream }} is down on {{ $labels.instance }}
           description: |
-            Caddy reverse proxy upstream {{ $labels.upstream }} is unhealthy for more than 1 minute.
+            The upstream has been unhealthy for more than 1 minute.
 
       - alert: CaddyHighHTTP4xxErrorRate
         expr: |
@@ -40,7 +40,7 @@ groups:
         annotations:
           summary: High HTTP 4xx error rate on {{ $labels.instance }}
           description: |
-            Caddy instance {{ $labels.instance }} has been experiencing a high rate of 4xx errors for more than 3 minutes.
+            Caddy has been serving a high rate of 4xx errors for more than 3 minutes.
             This may indicate broken clients or configuration issues.
 
             - Current rate: {{ $value | humanizePercentage }}
@@ -59,7 +59,7 @@ groups:
         annotations:
           summary: High HTTP 5xx error rate on {{ $labels.instance }}
           description: |
-            Caddy instance {{ $labels.instance }} has been experiencing a high rate of 4xx errors for more than 3 minutes.
+            Caddy has been serving a high rate of 5xx errors for more than 3 minutes.
             This may indicate a backend outage.
 
             - Current rate: {{ $value | humanizePercentage }}

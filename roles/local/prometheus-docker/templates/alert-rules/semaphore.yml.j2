@@ -12,9 +12,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Semaphore task is not starting
+          summary: Semaphore task {{ $labels.task_id }} is not starting on {{ $labels.instance }}
           description: |
-            Semaphore task {{ $labels.task_id }} is in 'starting' status for more than 2 minutes on instance '{{ $labels.instance }}'.
+            The task has been in 'starting' status for more than 2 minutes.
 
             Task message: {{ or $labels.message "(Undefined)" }}
 
@@ -26,9 +26,9 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Semaphore task waiting for too long
+          summary: Semaphore task {{ $labels.task_id }} waits too long on {{ $labels.instance }}
           description: |
-            Semaphore task {{ $labels.task_id }} is in 'waiting' status for more than 2 minutes on instance '{{ $labels.instance }}'.
+            The task has been in 'waiting' status for more than 10 minutes.
 
             Task message: {{ or $labels.message "(Undefined)" }}
 

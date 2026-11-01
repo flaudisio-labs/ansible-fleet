@@ -13,9 +13,9 @@ groups:
           severity: warning
           fire-once: "true"
         annotations:
-          summary: Nomad job failed
+          summary: Nomad job {{ $labels.exported_job }} failed on {{ $labels.instance }}
           description: |
-            Nomad job {{ $labels.exported_job }} has failed on instance {{ $labels.instance }}.
+            The job reported failed allocations in the last 5 minutes.
 
       - alert: NomadJobLost
         expr: increase(nomad_nomad_job_summary_lost[5m]) > 0
@@ -23,9 +23,9 @@ groups:
           severity: warning
           fire-once: "true"
         annotations:
-          summary: Nomad job lost
+          summary: Nomad job {{ $labels.exported_job }} lost allocations on {{ $labels.instance }}
           description: |
-            Nomad job {{ $labels.exported_job }} has {{ $value }} lost allocations on instance {{ $labels.instance }}.
+            {{ $value }} allocations were lost in the last 5 minutes.
 
       - alert: NomadJobQueued
         expr: nomad_nomad_job_summary_queued > 0
@@ -33,12 +33,11 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Nomad job queued
+          summary: Nomad job {{ $labels.exported_job }} is queued on {{ $labels.instance }}
           description: |
-            Nomad job {{ $labels.exported_job }} is queued for more than 2 minutes on instance {{ $labels.instance }}.
+            The job has been queued for more than 2 minutes.
 
             - Namespace: {{ $labels.namespace }}
-            - Job: {{ $labels.exported_job }}
             - Task group: {{ $labels.task_group }}
 
       - alert: NomadBlockedEvaluation
@@ -47,7 +46,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: Nomad has blocked evaluations
+          summary: Nomad has blocked evaluations on {{ $labels.instance }}
           description: |
-            Nomad has blocked evaluations on instance {{ $labels.instance }} for more than 2 minutes.
+            Evaluations have been blocked for more than 2 minutes.
 {% endraw %}
