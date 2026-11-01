@@ -26,5 +26,5 @@
   roles:
     - role: alloy
       vars:
-        # apt-metrics lives in a sibling role; the scenario tests this role alone.
-        alloy_install_apt_metrics: false
+        # The add-ons pull in sibling roles; the scenario tests this role alone.
+        alloy_addons: []

@@ -27,8 +27,8 @@ alloy_custom_args:
 # Extra systemd unit settings, e.g. a [Service] block.
 alloy_systemd_override: ""
 
-# Apply the apt-metrics role, which writes its output to the node-exporter textfile directory.
-alloy_install_apt_metrics: true
+alloy_addons:
+  - apt-metrics
 
 alloy_enable_livedebugging: false
 
