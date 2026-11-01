@@ -10,6 +10,8 @@ file:
     exists: true
     contains:
       - "CUSTOM_ARGS=\"--disable-reporting\""
+  /etc/systemd/system/alloy.service.d:
+    exists: false
   {{ alloy_node_exporter_textfile_directory_path }}:
     exists: true
     filetype: directory

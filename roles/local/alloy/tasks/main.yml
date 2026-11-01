@@ -98,6 +98,15 @@
     - alloy - systemd daemon-reload
     - alloy - restart service
 
+- name: Remove systemd override
+  ansible.builtin.file:
+    path: /etc/systemd/system/alloy.service.d
+    state: absent
+  when: alloy_systemd_override | length == 0
+  notify:
+    - alloy - systemd daemon-reload
+    - alloy - restart service
+
 - name: Ensure service is running
   ansible.builtin.service:
     name: alloy
