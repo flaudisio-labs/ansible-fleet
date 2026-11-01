@@ -33,7 +33,7 @@ alertmanager_smtp: {}
 
 alertmanager_http_config: {}
 
-# Built-in notification templates to install, by file name in files/templates/
+# Built-in notification templates to install, by file name in templates/
 alertmanager_enabled_templates: []
 # alertmanager_enabled_templates:
 #   - telegram

@@ -48,10 +48,12 @@ alertmanager_route:
 ```
 
 `alertmanager_enabled_templates` selects notification templates shipped with the role. Each name is a
-file in `roles/local/alertmanager-docker/files/templates/`; list the available ones with:
+Jinja template in `roles/local/alertmanager-docker/templates/` (the `.tmpl.j2` suffix is dropped in the
+list) rendered into the container's templates directory as a `.tmpl` file. List the available ones
+with:
 
 ```bash
-ls roles/local/alertmanager-docker/files/templates
+ls roles/local/alertmanager-docker/templates
 ```
 
 `alertmanager_template_files` copies extra `.tmpl` files from a glob, so templates living outside the

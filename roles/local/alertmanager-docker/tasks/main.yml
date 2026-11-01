@@ -39,13 +39,14 @@
   no_log: "{{ ansible_verbosity < 3 }}"
   tags: alertmanager:config
 
-- name: Copy built-in template files
-  ansible.builtin.copy:
-    src: "templates/{{ item }}.tmpl"
-    dest: "{{ alertmanager_config_dir }}/templates/"
+- name: Create built-in template files
+  ansible.builtin.template:
+    src: "{{ item }}.tmpl.j2"
+    dest: "{{ alertmanager_config_dir }}/templates/{{ item }}.tmpl"
     owner: root
     group: "{{ alertmanager_gid }}"
     mode: "0640"
+    lstrip_blocks: true
   loop: "{{ alertmanager_enabled_templates }}"
   notify: alertmanager - restart container
   tags: alertmanager:config
