@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://github.com/vremenar/semaphore-prometheus-exporter/#exposed-metrics
 groups:
@@ -31,3 +33,4 @@ groups:
             Task message: {{ or $labels.message "(Undefined)" }}
 
             URL: {{ $labels.base_url }}/project/{{ $labels.project_id }}/templates/{{ $labels.template_id }}/tasks?t={{ $labels.task_id }}
+{% endraw %}

@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://samber.github.io/awesome-prometheus-alerts/rules/basic-resource-monitoring/host-and-hardware/
 groups:
@@ -484,3 +486,4 @@ groups:
           summary: Clock not synchronizing on host {{ $labels.instance }}
           description: |
             Clock is not synchronizing on host {{ $labels.instance }}. Ensure NTP is configured correctly on this host.
+{% endraw %}

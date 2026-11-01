@@ -28,8 +28,8 @@ loki_limits_config:
 alertmanager_config_flags_extra:
   - --data.retention=120h
 
-# See the monitoring playbook for the file list
-# alertmanager_template_files: []
+alertmanager_enabled_templates:
+  - telegram
 
 alertmanager_receivers:
   - name: telegram
@@ -86,8 +86,18 @@ prometheus_alertmanager_config:
 # Metrics will be scraped by Alloy
 prometheus_scrape_configs: []
 
-# See the monitoring playbook for the file list
-# prometheus_alert_rules_files: []
+prometheus_enabled_alert_rules:
+  - adguard
+  - blackbox
+  - caddy
+  - consul
+  - node-exporter
+  - nomad
+  - process-exporter
+  - restic-backups
+  - semaphore
+  - smartctl
+  - system-packages
 
 # ------------------------------------------------------------------------------
 # grafana

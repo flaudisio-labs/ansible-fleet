@@ -1,3 +1,5 @@
+{{ '{{/* ' ~ ansible_managed ~ ' */}}' }}
+{%- raw %}
 {{- define "alert_list" }}
 {{- range $idx, $alert := . }}
 {{- "\n" }}
@@ -27,3 +29,4 @@
 {{- template "alert_list" .Alerts.Resolved }}
 {{- end }}
 {{- end }}
+{% endraw %}

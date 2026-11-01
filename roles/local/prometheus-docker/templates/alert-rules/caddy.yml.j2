@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://caddyserver.com/docs/metrics
 # - https://samber.github.io/awesome-prometheus-alerts/rules/proxies-load-balancers-and-service-meshes/caddy/
@@ -62,3 +64,4 @@ groups:
 
             - Current rate: {{ $value | humanizePercentage }}
             - Threshold: 5%
+{% endraw %}

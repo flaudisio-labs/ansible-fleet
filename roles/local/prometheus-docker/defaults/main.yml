@@ -49,9 +49,8 @@ prometheus_alert_relabel_configs: []
 #   - action: labeldrop
 #     regex: replica
 
-prometheus_alert_rules: []
-# yamllint disable rule:line-length
-# prometheus_alert_rules:
+prometheus_inline_alert_rules: []
+# prometheus_inline_alert_rules:
 #   - alert: InstanceDown
 #     expr: 'up == 0'
 #     for: 5m
@@ -59,9 +58,14 @@ prometheus_alert_rules: []
 #       severity: critical
 #     annotations:
 #       summary: '{% raw %}{{ $labels.instance }} down{% endraw %}'
-# yamllint enable rule:line-length
 
-# See the monitoring playbook for the file list
+# Built-in rule sets to install, by file name in templates/alert-rules/
+prometheus_enabled_alert_rules: []
+# prometheus_enabled_alert_rules:
+#   - node-exporter
+#   - system-packages
+
+# Custom rule files, by glob
 prometheus_alert_rules_files:
   - prometheus/rules/*.yml
   - prometheus/rules/*.yaml

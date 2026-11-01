@@ -36,6 +36,7 @@ alertmanager_smtp: {}
 alertmanager_http_config: {}
 
 # Routing configuration rendered into alertmanager.yml.
+alertmanager_enabled_templates: []
 alertmanager_template_files:
   - alertmanager/templates/*.tmpl
 alertmanager_receivers:
@@ -45,6 +46,18 @@ alertmanager_inhibit_rules: []
 alertmanager_route:
   receiver: default
 ```
+
+`alertmanager_enabled_templates` selects notification templates shipped with the role. Each name is a
+Jinja template in `roles/local/alertmanager-docker/templates/` (the `.tmpl.j2` suffix is dropped in the
+list) rendered into the container's templates directory as a `.tmpl` file. List the available ones
+with:
+
+```bash
+ls roles/local/alertmanager-docker/templates
+```
+
+`alertmanager_template_files` copies extra `.tmpl` files from a glob, so templates living outside the
+role still work.
 
 ## Dependencies
 

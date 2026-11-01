@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://github.com/ncabatoff/process-exporter/blob/master/README.md#group-metrics
 groups:
@@ -32,3 +34,4 @@ groups:
             Process group "{{ $labels.groupname }}" on host {{ $labels.instance }} has
             {{ $value }} zombie process(es). A zombie is a child whose parent failed to reap it;
             if they accumulate they can exhaust the PID table.
+{% endraw %}

@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://samber.github.io/awesome-prometheus-alerts/blackbox-exporter/
 # - https://samber.github.io/awesome-prometheus-alerts/rules/basic-resource-monitoring/blackbox/
@@ -70,3 +72,4 @@ groups:
           summary: SSL certificate expired
           description: |
             The SSL certificate of {{ $labels.instance }} has expired.
+{% endraw %}

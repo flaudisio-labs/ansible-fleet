@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://creativeprojects.github.io/resticprofile/monitoring/prometheus/index.html
 groups:
@@ -31,3 +33,4 @@ groups:
           description: |
             Profile '{{ $labels.profile }}' on host '{{ $labels.instance }}' has not run any backups in the last 3 hours.
             The last run was {{ $value }} hours ago.
+{% endraw %}

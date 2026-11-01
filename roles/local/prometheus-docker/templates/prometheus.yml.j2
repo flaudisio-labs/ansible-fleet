@@ -6,7 +6,7 @@ global:
   external_labels:
     {{ prometheus_external_labels | to_nice_yaml(indent=2, sort_keys=False) | indent(4) }}
 
-{% if prometheus_alert_rules != [] or prometheus_alert_rules_files != [] %}
+{% if prometheus_enabled_alert_rules != [] or prometheus_inline_alert_rules != [] or prometheus_alert_rules_files != [] %}
 rule_files:
   - /etc/prometheus/rules/*.yml
   - /etc/prometheus/rules/*.yaml
