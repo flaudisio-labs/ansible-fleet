@@ -38,7 +38,9 @@ mise exec -- molecule test                                     # anything else
 | `mise run lint:docs` | fails when a backticked markdown path does not exist (`scripts/check-doc-paths.py`) |
 | `mise run test:role` | `molecule test` for the role in the current directory |
 
-CI runs install and the three lint tasks; molecule runs only locally. `mise run lint` does **not**
+CI runs install, the three lint tasks, and the molecule scenario of every changed role
+(`.github/workflows/molecule.yml`, matrix over `roles/local/*`); a change to `requirements.txt`,
+`requirements.yml`, `ansible.cfg` or `mise.toml` runs every scenario. `mise run lint` does **not**
 run ansible-lint, so a role change needs both.
 
 ## Repository structure
