@@ -49,13 +49,14 @@
   notify: prometheus - restart container
   tags: prometheus:config
 
-- name: Copy built-in alert rule files
-  ansible.builtin.copy:
-    src: alert-rules/{{ item }}.yml
-    dest: "{{ prometheus_config_dir }}/rules/"
+- name: Create built-in alert rule files
+  ansible.builtin.template:
+    src: alert-rules/{{ item }}.yml.j2
+    dest: "{{ prometheus_config_dir }}/rules/{{ item }}.yml"
     owner: root
     group: "{{ prometheus_gid }}"
     mode: "0640"
+    lstrip_blocks: true
   loop: "{{ prometheus_enabled_alert_rules }}"
   notify: prometheus - restart container
   tags: prometheus:config

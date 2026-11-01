@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://samber.github.io/awesome-prometheus-alerts/rules/orchestrators/consul/
 # - https://developer.hashicorp.com/consul/docs/reference/agent/telemetry
@@ -52,3 +54,4 @@ groups:
       #     description: |
       #       Consul cluster {{ $labels.instance }} has {{ $value }} peer(s). Make sure the cluster
       #       has 3 peers to ensure the required quorum.
+{% endraw %}

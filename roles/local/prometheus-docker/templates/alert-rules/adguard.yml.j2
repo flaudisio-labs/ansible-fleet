@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
 groups:
@@ -28,3 +30,4 @@ groups:
           description: |
             Latency of DNS upstream {{ $labels.upstream }} is higher than {{ "0.1" | humanizeDuration }}
             for the last 20 minutes
+{% endraw %}

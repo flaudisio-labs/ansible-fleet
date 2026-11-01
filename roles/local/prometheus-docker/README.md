@@ -50,11 +50,12 @@ prometheus_alert_rules_files:
 prometheus_config_flags_extra: []
 ```
 
-`prometheus_enabled_alert_rules` selects rule sets shipped with the role. Each name is a file in
-`roles/local/prometheus-docker/files/alert-rules/`; list the available ones with:
+`prometheus_enabled_alert_rules` selects rule sets shipped with the role. Each name is a Jinja
+template in `roles/local/prometheus-docker/templates/alert-rules/` (the `.yml.j2` suffix is dropped in
+the list) rendered to `rules/<name>.yml`. List the available ones with:
 
 ```bash
-ls roles/local/prometheus-docker/files/alert-rules
+ls roles/local/prometheus-docker/templates/alert-rules
 ```
 
 `prometheus_inline_alert_rules` writes rule entries into `rules/ansible-managed.yml`.

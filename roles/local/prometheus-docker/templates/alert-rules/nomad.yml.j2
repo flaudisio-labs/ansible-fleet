@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://samber.github.io/awesome-prometheus-alerts/rules/orchestrators/nomad/
 # - https://developer.hashicorp.com/nomad/docs/reference/metrics
@@ -48,3 +50,4 @@ groups:
           summary: Nomad has blocked evaluations
           description: |
             Nomad has blocked evaluations on instance {{ $labels.instance }} for more than 2 minutes.
+{% endraw %}

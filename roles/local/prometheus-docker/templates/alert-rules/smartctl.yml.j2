@@ -1,4 +1,6 @@
 ---
+# {{ ansible_managed }}
+{% raw %}
 # Refs:
 # - https://samber.github.io/awesome-prometheus-alerts/rules/basic-resource-monitoring/s-m-a-r-t-device-monitoring/
 groups:
@@ -103,3 +105,4 @@ groups:
           summary: SMART device is wearing out
           description: |
             Device is wearing out on {{ $labels.instance }}, device {{ $labels.device }}.
+{% endraw %}

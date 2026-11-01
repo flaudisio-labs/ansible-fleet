@@ -59,7 +59,7 @@ prometheus_inline_alert_rules: []
 #     annotations:
 #       summary: '{% raw %}{{ $labels.instance }} down{% endraw %}'
 
-# Built-in rule sets to install, by file name in files/alert-rules/
+# Built-in rule sets to install, by file name in templates/alert-rules/
 prometheus_enabled_alert_rules: []
 # prometheus_enabled_alert_rules:
 #   - node-exporter
