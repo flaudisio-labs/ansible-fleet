@@ -12,7 +12,7 @@ Available variables are listed below, along with default values (see `defaults/m
 
 ```yaml
 # Version to install, and the release archive it is downloaded from.
-caddy_version: 2.11.7
+caddy_version: 2.11.8
 caddy_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 caddy_dl_url: >-
   https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
