@@ -61,10 +61,6 @@ alloy_blackbox_targets:
   - name: sync
     address: https://sync.flaudisio.com/rest/noauth/health
     module: http_2xx
-  - name: transfer
-    address: https://transfer.flaudisio.com
-    module: http_2xx
-
   # Internet - HTTP
   - name: g1
     address: https://g1.globo.com
