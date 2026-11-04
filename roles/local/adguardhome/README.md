@@ -13,7 +13,7 @@ Available variables are listed below, along with default values (see `defaults/m
 
 ```yaml
 # Version to install.
-adguardhome_version: 0.107.79
+adguardhome_version: 0.107.80
 adguardhome_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
 # Binary location.
