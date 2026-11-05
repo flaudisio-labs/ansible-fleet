@@ -1,6 +1,6 @@
 ---
 prometheus_image_name: prom/prometheus
-prometheus_image_tag: v3.15.1
+prometheus_image_tag: v3.16.0
 
 prometheus_container_network_mode: host
 
