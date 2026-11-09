@@ -1,0 +1,16 @@
+---
+cloudflared_version: 2026.10.7
+
+cloudflared_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+
+cloudflared_dl_url: >-
+  https://github.com/cloudflare/cloudflared/releases/download/{{ cloudflared_version }}/cloudflared-linux-{{ cloudflared_dl_arch }}
+
+cloudflared_bin_path: /usr/local/bin/cloudflared
+cloudflared_env_file: /etc/cloudflared/tunnel.env
+
+cloudflared_token: ""
+
+cloudflared_metrics: ""
+
+cloudflared_service_state: started

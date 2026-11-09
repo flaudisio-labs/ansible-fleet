@@ -1,0 +1,47 @@
+---
+- name: Verify
+  hosts: all
+
+  vars_files:
+    - ../../defaults/main.yml
+
+  tasks:
+    - name: Read the installed version
+      ansible.builtin.command: >
+        {{ cloudflared_bin_path }} --version
+      register: _version
+      changed_when: false
+
+    - name: Assert the reported version matches cloudflared_version
+      ansible.builtin.assert:
+        that:
+          - _version.stdout is match('^cloudflared version ' ~ cloudflared_version ~ ' ')
+        success_msg: "{{ _version.stdout }}"
+        fail_msg: "Expected cloudflared {{ cloudflared_version }}, got {{ _version.stdout }}"
+
+    - name: Stat the tunnel environment file
+      ansible.builtin.stat:
+        path: "{{ cloudflared_env_file }}"
+      register: _env
+
+    - name: Stat the systemd unit
+      ansible.builtin.stat:
+        path: /etc/systemd/system/cloudflared.service
+      register: _unit
+
+    - name: Assert the token file is private and the unit is world-readable
+      ansible.builtin.assert:
+        that:
+          - _env.stat.exists
+          - _env.stat.mode == '0600'
+          - _unit.stat.exists
+          - _unit.stat.mode == '0644'
+
+    - name: Collect the service state
+      ansible.builtin.service_facts:
+      register: _services
+
+    - name: Assert the service starts at boot
+      ansible.builtin.assert:
+        that:
+          - _services.ansible_facts.services['cloudflared.service'].status == 'enabled'

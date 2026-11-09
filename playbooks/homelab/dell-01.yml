@@ -21,6 +21,8 @@
       tags: [km2]
     - role: adguardhome
       tags: [adguardhome]
+    - role: cloudflared
+      tags: [cloudflared]
     - role: caddy
       tags: [caddy]
     - role: aws-cli

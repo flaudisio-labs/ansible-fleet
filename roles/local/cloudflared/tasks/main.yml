@@ -1,0 +1,66 @@
+---
+- name: Ensure cloudflared_token is defined
+  ansible.builtin.assert:
+    that:
+      - cloudflared_token != ""
+    fail_msg: cloudflared_token must be defined
+  tags: cloudflared:install
+
+- name: Check installed version
+  ansible.builtin.command: >
+    {{ cloudflared_bin_path }} --version
+  register: _check_version
+  changed_when: false
+  failed_when: false
+  tags: cloudflared:install
+
+- name: Install binary
+  ansible.builtin.get_url:
+    url: "{{ cloudflared_dl_url }}"
+    dest: "{{ cloudflared_bin_path }}"
+    owner: root
+    group: root
+    mode: "0755"
+  when: cloudflared_version not in _check_version.stdout
+  tags: cloudflared:install
+
+- name: Ensure config directory exists
+  ansible.builtin.file:
+    path: "{{ cloudflared_env_file | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  tags: cloudflared:config
+
+- name: Create tunnel environment file
+  ansible.builtin.template:
+    src: tunnel.env.j2
+    dest: "{{ cloudflared_env_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    lstrip_blocks: true
+  no_log: "{{ ansible_verbosity < 3 }}"
+  notify: cloudflared - restart service
+  tags: cloudflared:config
+
+- name: Create systemd service
+  ansible.builtin.template:
+    src: cloudflared.service.j2
+    dest: /etc/systemd/system/cloudflared.service
+    owner: root
+    group: root
+    mode: "0644"
+    lstrip_blocks: true
+  notify:
+    - cloudflared - systemd daemon-reload
+    - cloudflared - restart service
+  tags: cloudflared:config
+
+- name: Set service state to {{ cloudflared_service_state }}
+  ansible.builtin.service:
+    name: cloudflared
+    state: "{{ cloudflared_service_state }}"
+    enabled: true
+  tags: cloudflared:service

@@ -190,6 +190,13 @@ km2_json_out: "{{ __infra_api_base_dir }}/v1/instances.json"
 adguardhome_disable_systemd_resolved: true
 
 # ------------------------------------------------------------------------------
+# cloudflared
+# ------------------------------------------------------------------------------
+
+cloudflared_token: "{{ secret_cloudflared_token }}"
+cloudflared_metrics: 127.0.0.1:9650
+
+# ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
 
@@ -388,4 +395,8 @@ alloy_custom_scrapes:
     target: "{{ smartctl_exporter_web_listen_address }}"
     scrape_interval: 70s
     scrape_timeout: 5s
+    instance: "{{ inventory_hostname }}"
+  # Ref: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/metrics/#prometheus-metrics
+  - name: cloudflared
+    target: 127.0.0.1:9650
     instance: "{{ inventory_hostname }}"

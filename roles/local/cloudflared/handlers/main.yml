@@ -1,0 +1,12 @@
+---
+- name: Run systemd daemon-reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: cloudflared - systemd daemon-reload
+
+- name: Restart cloudflared
+  ansible.builtin.service:
+    name: cloudflared
+    state: restarted
+  when: cloudflared_service_state == "started"
+  listen: cloudflared - restart service
