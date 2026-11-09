@@ -1,6 +1,6 @@
 ---
 alertmanager_image_name: prom/alertmanager
-alertmanager_image_tag: v0.34.2
+alertmanager_image_tag: v0.35.0
 
 alertmanager_container_network_mode: host
 
