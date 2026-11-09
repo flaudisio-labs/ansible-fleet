@@ -90,6 +90,7 @@ prometheus_enabled_alert_rules:
   - adguard
   - blackbox
   - caddy
+  - cloudflared
   - consul
   - node-exporter
   - nomad

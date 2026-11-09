@@ -1,0 +1,87 @@
+---
+# {{ ansible_managed }}
+{% raw %}
+# Refs:
+# - https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/metrics/
+# - https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/health-checks/
+groups:
+  - name: Cloudflared
+    rules:
+      - alert: CloudflaredDown
+        expr: up{job="cloudflared"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: cloudflared is not scrapeable on {{ $labels.instance }}
+          description: |
+            The metrics endpoint has been unreachable for more than 2 minutes, so the tunnel
+            state is unknown.
+
+      - alert: CloudflaredTunnelDisconnected
+        expr: cloudflared_tunnel_ha_connections == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: The tunnel has no edge connections on {{ $labels.instance }}
+          description: |
+            Traffic through the tunnel is failing: cloudflared has no active connection to
+            Cloudflare.
+
+      - alert: CloudflaredTunnelDegraded
+        expr: cloudflared_tunnel_ha_connections <= 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: The tunnel is running on {{ $value }} edge connections on {{ $labels.instance }}
+          description: |
+            A healthy connector keeps 4 edge connections. The host has stayed at or below 2
+            for 10 minutes, so a single edge failure now removes the tunnel.
+
+      - alert: CloudflaredHighOriginErrorRate
+        expr: |
+          (
+            sum by (instance) (rate(cloudflared_tunnel_request_errors[5m]))
+            /
+            clamp_min(sum by (instance) (rate(cloudflared_tunnel_total_requests[5m])), 0.01)
+          ) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Origin errors through the tunnel on {{ $labels.instance }}
+          description: |
+            More than 5% of proxied requests failed to reach their origin for 10 minutes.
+
+            - Error rate: {{ $value | humanizePercentage }}
+            - Threshold: 5%
+
+      - alert: CloudflaredHigh5xxRate
+        expr: |
+          sum by (instance) (rate(cloudflared_tunnel_response_by_code{status_code=~"5.."}[5m])) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 5xx responses through the tunnel on {{ $labels.instance }}
+          description: |
+            Origins behind the tunnel are returning server errors.
+
+            - Rate: {{ $value }} responses/s
+            - Threshold: 0.05/s
+
+      - alert: CloudflaredHighQUICRTT
+        expr: max by (instance) (max_over_time(quic_client_smoothed_rtt[5m])) > 200
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: High QUIC round-trip time to Cloudflare from {{ $labels.instance }}
+          description: |
+            The tunnel path is degraded. Baseline here is 6 to 29 ms.
+
+            - Current RTT: {{ $value }} ms
+            - Threshold: 200 ms
+{% endraw %}
