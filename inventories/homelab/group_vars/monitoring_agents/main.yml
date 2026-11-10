@@ -132,6 +132,9 @@ alloy_openmeteo_exporter_scheme: https
 
 # Ref: https://open-meteo.com/en/docs
 alloy_openmeteo_cities:
+  - name: Campina Grande
+    latitude: "-7.2306"
+    longitude: "-35.8811"
   - name: Curitiba
     latitude: "-25.4278"
     longitude: "-49.2731"
@@ -140,7 +143,7 @@ alloy_openmeteo_cities:
     longitude: "-51.9386"
   - name: Uraí
     latitude: "-23.1975"
-    longitude: "-51.9386"
+    longitude: "-50.7958"
 
 alloy_custom_scrapes:
   # Ref: https://github.com/znandev/adguardexporter/blob/main/README.md#available-prometheus-metrics
