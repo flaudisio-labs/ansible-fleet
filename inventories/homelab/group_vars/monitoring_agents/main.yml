@@ -46,6 +46,9 @@ alloy_blackbox_targets:
     module: http_2xx
 
   # FTLabs - external
+  - name: claude-proxy
+    address: https://cldproxy.flaudisio.com/health
+    module: http_2xx
   - name: claude-proxy-1
     address: https://cldproxy-1.flaudisio.com/health
     module: http_2xx
