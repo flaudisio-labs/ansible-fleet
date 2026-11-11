@@ -22,6 +22,9 @@ ansible_become: true
 
 base_hostname: "{{ inventory_hostname }}"
 
+base_docker_prune_enabled: true
+base_docker_prune_timer_schedule: "03:15"
+
 # ------------------------------------------------------------------------------
 # resticprofile
 # ------------------------------------------------------------------------------
