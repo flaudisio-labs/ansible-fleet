@@ -14,7 +14,7 @@ The complete list, with defaults and comments, lives in `defaults/main.yml`. The
 
 ```yaml
 # Version to install.
-consul_version: 2.0.4
+consul_version: 2.1.0
 consul_bin_path: /usr/local/bin/consul
 
 # Configuration file, data directory and datacenter.
