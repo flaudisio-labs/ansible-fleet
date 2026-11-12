@@ -6,7 +6,7 @@ passlib>=1.7,<2
 bcrypt==4.0.1 # Can't be upgraded to v4.1+ to prevent incompatibility with passlib
 
 # Required by 'ftlabs.infra' collection
-requests>=2.29,<3
+httpx>=0.28,<1
 
 # Development
 ansible-lint==26.*
