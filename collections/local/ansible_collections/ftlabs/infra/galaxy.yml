@@ -10,4 +10,4 @@ license:
   - MIT
 tags:
   - infrastructure
-repository: https://github.com/flaudisio-labs/ansible-playbooks
+repository: https://github.com/flaudisio-labs/ansible-fleet

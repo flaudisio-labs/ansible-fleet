@@ -7,7 +7,7 @@ How to work with the encrypted variables in `inventories/`. No prior SOPS knowle
 - **SOPS** encrypts the *values* of a YAML file and leaves the keys readable. You can grep for
   `secret_grafana_admin_password`, but not read its value without the key.
 - **age** is the key type. One keypair protects every file. The private key lives at
-  `~/.config/sops/age/ansible-playbooks.keys.txt` (set through `SOPS_AGE_KEY_FILE` in `mise.toml`,
+  `~/.config/sops/age/ansible-fleet.keys.txt` (set through `SOPS_AGE_KEY_FILE` in `mise.toml`,
   so another repository's key file cannot overwrite it) and is fetched from Doppler by
   `mise run sops:key`. In production the same key reaches Semaphore tasks as `SOPS_AGE_KEY`. SOPS
   still reads every identity source it finds, so this only prevents write collisions between
@@ -166,7 +166,7 @@ Store the private key in Doppler without exposing it in your shell history or pr
 
 ```bash
 grep '^AGE-SECRET-KEY' "$SOPS_AGE_KEY_FILE" |
-  doppler secrets set SOPS_AGE_KEY --project ansible-playbooks --no-interactive
+  doppler secrets set SOPS_AGE_KEY --project ansible-fleet --no-interactive
 ```
 
 Refresh the local copy from Doppler at any time with `mise run sops:key`.
@@ -239,7 +239,7 @@ done
 ```bash
 mv /tmp/age-new-keys.txt "$SOPS_AGE_KEY_FILE"
 grep '^AGE-SECRET-KEY' "$SOPS_AGE_KEY_FILE" |
-  doppler secrets set SOPS_AGE_KEY --project ansible-playbooks --no-interactive
+  doppler secrets set SOPS_AGE_KEY --project ansible-fleet --no-interactive
 ```
 
 1. Rotate every file so the old key cannot read the ciphertext it already copied:

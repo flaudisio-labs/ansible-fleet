@@ -1,6 +1,6 @@
-# Ansible Playbooks
+# Ansible Fleet
 
-Playbooks for provisioning servers using Ansible.
+Ansible code for deploying my lab fleet.
 
 ## Setup
 
