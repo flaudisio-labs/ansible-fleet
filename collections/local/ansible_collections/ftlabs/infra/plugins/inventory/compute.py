@@ -2,8 +2,9 @@
 
 import json
 
-import requests
+import httpx
 
+from ansible.errors import AnsibleError
 from ansible.plugins.inventory import BaseInventoryPlugin
 
 DOCUMENTATION = """
@@ -13,7 +14,7 @@ short_description: FTLabs' Compute inventory source
 description:
   - Uses a YAML configuration file with a valid YAML extension.
 requirements:
-  - requests
+  - httpx
 options:
   plugin:
     description: Token to ensure this is a source file for the `compute` plugin
@@ -85,6 +86,11 @@ class InventoryModule(BaseInventoryPlugin):
     INVENTORY_FILE_SUFFIXES = ("ftlabs.yml", "ftlabs.yaml", "compute.yml",
                                "compute.yaml")
 
+    # httpx enforces a timeout and does not follow redirects by default; keep
+    # the redirect behaviour the plugin had with `requests`, and cap the wait.
+    API_TIMEOUT = 10.0
+    API_FOLLOW_REDIRECTS = True
+
     def parse(self, inventory, loader, path, cache=False):
         # Ensure properties are available for use with other helper methods
         super().parse(inventory, loader, path, cache)
@@ -151,9 +157,29 @@ class InventoryModule(BaseInventoryPlugin):
         return data
 
     def _load_data_from_api(self, url: str) -> dict:
-        response = requests.get(url)
+        try:
+            response = httpx.get(
+                url,
+                timeout=self.API_TIMEOUT,
+                follow_redirects=self.API_FOLLOW_REDIRECTS,
+            )
+            response.raise_for_status()
+        except httpx.HTTPStatusError as exc:
+            raise AnsibleError(
+                f"Failed to fetch inventory data from {url}: "
+                f"HTTP {exc.response.status_code}"
+            ) from exc
+        except httpx.HTTPError as exc:
+            raise AnsibleError(
+                f"Failed to reach the API at {url}: {exc}"
+            ) from exc
 
-        return response.json()
+        try:
+            return response.json()
+        except ValueError as exc:
+            raise AnsibleError(
+                f"Invalid JSON payload returned by {url}: {exc}"
+            ) from exc
 
     def _filter_by_tags(self, instance: dict, filter_tags: dict) -> bool:
         tags = instance.get("tags", {})
