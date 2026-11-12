@@ -29,13 +29,19 @@
         path: /etc/systemd/system/cloudflared.service
       register: _unit
 
-    - name: Assert the token file is private and the unit is world-readable
+    - name: Read the systemd unit
+      ansible.builtin.slurp:
+        src: /etc/systemd/system/cloudflared.service
+      register: _unit_content
+
+    - name: Assert the token file is private and the service drops privileges
       ansible.builtin.assert:
         that:
           - _env.stat.exists
           - _env.stat.mode == '0600'
           - _unit.stat.exists
           - _unit.stat.mode == '0644'
+          - "'DynamicUser=yes' in (_unit_content.content | b64decode)"
 
     - name: Collect the service state
       ansible.builtin.service_facts:

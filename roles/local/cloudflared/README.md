@@ -33,6 +33,10 @@ The role installs the release binary and writes its own unit at
 reads the run parameters from `cloudflared_env_file` as environment variables (`TUNNEL_TOKEN`,
 `TUNNEL_METRICS`). Nothing sensitive reaches the unit's `ExecStart` line.
 
+The unit sets `DynamicUser=yes`: systemd allocates an ephemeral unprivileged user on every start and
+applies its default sandboxing (`ProtectSystem=strict`, `PrivateTmp`, ...). The token file stays
+`0600 root:root` because PID 1 reads `EnvironmentFile=` before dropping privileges.
+
 `cloudflared_token` is required and the role asserts it up front.
 
 ## Dependencies
@@ -54,10 +58,10 @@ None.
 ## Testing
 
 The role ships a molecule scenario using the Docker driver on Ubuntu 24.04 and 26.04. It installs
-the pinned release and checks the binary version, the token file mode and that the service is
-enabled. The unit is `Type=notify`, so a start waits for the first tunnel connection; without a real
-token it would never report readiness, and the scenario runs with
-`cloudflared_service_state: stopped` instead.
+the pinned release and checks the binary version, the token file mode, that the unit drops
+privileges and that the service is enabled. The unit is `Type=notify`, so a start waits for the
+first tunnel connection; without a real token it would never report readiness, and the scenario
+runs with `cloudflared_service_state: stopped` instead.
 
 ```bash
 molecule test

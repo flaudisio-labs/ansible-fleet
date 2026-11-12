@@ -8,6 +8,8 @@ Wants=network-online.target
 [Service]
 Type=notify
 TimeoutStartSec=15
+# PID 1 reads the root-only EnvironmentFile before dropping to the ephemeral user.
+DynamicUser=yes
 EnvironmentFile={{ cloudflared_env_file }}
 ExecStart={{ cloudflared_bin_path }} --no-autoupdate tunnel run
 Restart=on-failure
