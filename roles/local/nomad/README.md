@@ -16,7 +16,7 @@ The complete list, with defaults and comments, lives in `defaults/main.yml`. The
 
 ```yaml
 # Version to install, and the binary location.
-nomad_version: 2.0.7
+nomad_version: 2.1.1
 nomad_bin_path: /usr/local/bin/nomad
 
 # Node role: at least one of them must be enabled.
