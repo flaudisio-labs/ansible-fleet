@@ -52,9 +52,9 @@ consul_server_bootstrap_expect: 3
 
 # consul_retry_join_hosts: "{{ groups['all'] | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) }}"
 consul_retry_join_hosts:
-  - 10.110.9.142
-  - 10.110.28.24
-  - 10.110.35.111
+  - fleet-01.prd.oci.flaudisio.cloud
+  - fleet-02.prd.oci.flaudisio.cloud
+  - fleet-03.prd.oci.flaudisio.cloud
 
 # Avoid errors with multiple private IPs (e.g. when Docker is installed)
 consul_bind_addr: >-
