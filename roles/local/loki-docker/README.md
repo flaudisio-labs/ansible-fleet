@@ -13,7 +13,7 @@ Available variables are listed below, along with default values (see `defaults/m
 ```yaml
 # Image, network mode, and the directories holding config, data and the compose file.
 loki_image_name: grafana/loki
-loki_image_tag: 3.7.8
+loki_image_tag: 3.7.10
 loki_container_network_mode: host
 loki_install_dir: /opt/loki-docker
 loki_config_dir: /etc/loki
