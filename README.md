@@ -76,4 +76,4 @@ mise run clean
 
 ## License
 
-© 2023 Flaudísio Tolentino
+[MIT](LICENSE)
