@@ -82,7 +82,7 @@ read it before writing a new role.
 3. Lint, and for role changes run the scenario: `mise run lint && mise run lint:ansible`, then
    `mise run test:role` from the role directory.
 4. Commit and push (see Commit conventions); prek hooks run on commit and fix some issues for you.
-5. Roll out with the `semaphore-operations` skill (`.opencode/skills/semaphore-operations/`): it
+5. Roll out with the `semaphore-operations` skill (`.agents/skills/semaphore-operations/`): it
    discovers templates and inventories dynamically, so never hardcode template IDs.
 
 ## Where versions live

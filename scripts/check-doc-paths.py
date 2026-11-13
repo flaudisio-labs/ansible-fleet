@@ -36,8 +36,8 @@ import subprocess
 import sys
 
 TOP_LEVEL = (
+    ".agents",
     ".github",
-    ".opencode",
     "collections",
     "config",
     "docs",
