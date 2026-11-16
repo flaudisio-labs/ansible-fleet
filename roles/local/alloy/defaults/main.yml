@@ -1,5 +1,5 @@
 ---
-alloy_version: 1.21.3
+alloy_version: 1.22.0
 
 alloy_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
