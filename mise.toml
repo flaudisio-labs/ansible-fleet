@@ -15,6 +15,9 @@ ROLES_PATH = "roles/public"
 
 [env]
 _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
+ANSIBLE_GALAXY_SERVER_LIST = "local,upstream"
+ANSIBLE_GALAXY_SERVER_LOCAL_URL = "https://galaxy-proxy.home.flaudisio.cloud"
+ANSIBLE_GALAXY_SERVER_UPSTREAM_URL = "https://galaxy.ansible.com"
 SOPS_DISABLE_VERSION_CHECK = "1"
 SOPS_AGE_KEY_FILE = "{{ env.HOME }}/.config/sops/age/{{ vars.PROJECT_NAME }}.keys.txt"
 
