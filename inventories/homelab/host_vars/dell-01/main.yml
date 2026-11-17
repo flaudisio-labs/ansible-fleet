@@ -71,6 +71,10 @@ utils_create_folders:
     owner: "800"
     group: "800"
     mode: "0700"
+  - path: "{{ __nfs_base_dir }}/ansible-galaxy-proxy/cache"
+    owner: "873"
+    group: "873"
+    mode: "0755"
   - path: "{{ filesystem_mountpoint }}/downloads"
     owner: "1000"
     group: "1000"
@@ -104,6 +108,7 @@ utils_create_folders:
 
 nfs_exports:
   - "{{ __nfs_base_dir }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/ansible-galaxy-proxy/cache 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ __nfs_base_dir }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ __nfs_base_dir }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
   - "{{ __nfs_base_dir }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
