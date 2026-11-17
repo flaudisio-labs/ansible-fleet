@@ -31,7 +31,7 @@ retry_interval = "{{ consul_retry_join_retry_interval }}"
 
 acl = {
   enabled                  = {{ consul_acl_enabled | bool | string | lower }}
-  default_policy           = "deny"
+  default_policy           = "{{ consul_acl_default_policy }}"
   enable_token_persistence = true
 
   tokens {
