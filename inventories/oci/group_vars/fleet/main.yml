@@ -62,6 +62,10 @@ consul_bind_addr: >-
 
 consul_gossip_key: "{{ secret_consul_gossip_key }}"
 
+consul_acl_enabled: true
+consul_acl_tokens_default: "{{ secret_consul_acl_tokens_default }}"
+consul_acl_tokens_agent: "{{ secret_consul_acl_tokens_agent }}"
+
 # ------------------------------------------------------------------------------
 # nomad
 # ------------------------------------------------------------------------------
@@ -77,6 +81,7 @@ nomad_enable_server: true
 nomad_enable_client: true
 
 nomad_use_consul: true
+nomad_consul_token: "{{ secret_nomad_consul_tokens['servers'] }}"
 
 nomad_client_use_client_consul_token: true
 
