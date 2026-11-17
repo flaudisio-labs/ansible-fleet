@@ -71,6 +71,8 @@ nomad_version: 2.1.1
 nomad_region: sp1
 nomad_datacenter: dc1
 
+nomad_acl_enabled: true
+
 nomad_enable_server: true
 nomad_enable_client: true
 
