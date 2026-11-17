@@ -3,17 +3,17 @@ collections:
   - name: ansible.posix
     version: 2.2.2
   - name: community.crypto
-    version: 3.5.0
+    version: 3.5.1
   - name: community.docker
     version: 5.4.0
   - name: community.general
-    version: 13.5.0
+    version: 14.0.1
   - name: community.sops
-    version: 2.5.0
+    version: 2.5.1
 
 roles:
   - src: geerlingguy.docker
-    version: 8.0.0
+    version: 8.0.1
   - src: geerlingguy.firewall
     version: 2.7.0
   - src: geerlingguy.nfs
