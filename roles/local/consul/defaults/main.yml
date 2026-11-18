@@ -37,8 +37,14 @@ consul_retry_join_retry_interval: 15s
 
 consul_acl_enabled: false
 consul_acl_default_policy: deny
+consul_acl_enable_token_persistence: true
+consul_acl_tokens_initial_management: ""
 consul_acl_tokens_default: ""
 consul_acl_tokens_agent: ""
+consul_acl_tokens_agent_recovery: ""
+consul_acl_tokens_config_file_service_registration: ""
+consul_acl_tokens_dns: ""
+consul_acl_tokens_replication: ""
 
 consul_telemetry_disable_hostname: false
 consul_telemetry_enable_host_metrics: false
