@@ -78,7 +78,6 @@ consul_retry_join_hosts:
   - nomad-servers.home.flaudisio.cloud
 
 consul_acl_enabled: true
-consul_acl_tokens_default: "{{ secret_consul_acl_tokens_default }}"
 consul_acl_tokens_agent: "{{ secret_consul_acl_tokens_agent }}"
 
 consul_telemetry_disable_hostname: true

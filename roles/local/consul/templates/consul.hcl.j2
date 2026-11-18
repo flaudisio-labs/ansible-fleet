@@ -32,14 +32,29 @@ retry_interval = "{{ consul_retry_join_retry_interval }}"
 acl = {
   enabled                  = {{ consul_acl_enabled | bool | string | lower }}
   default_policy           = "{{ consul_acl_default_policy }}"
-  enable_token_persistence = true
+  enable_token_persistence = {{ consul_acl_enable_token_persistence | bool | string | lower }}
 
   tokens {
+    {% if consul_acl_tokens_initial_management != "" %}
+    initial_management = "{{ consul_acl_tokens_initial_management }}"
+    {% endif %}
     {% if consul_acl_tokens_default != "" %}
     default = "{{ consul_acl_tokens_default }}"
     {% endif %}
     {% if consul_acl_tokens_agent != "" %}
     agent = "{{ consul_acl_tokens_agent }}"
+    {% endif %}
+    {% if consul_acl_tokens_agent_recovery != "" %}
+    agent_recovery = "{{ consul_acl_tokens_agent_recovery }}"
+    {% endif %}
+    {% if consul_acl_tokens_config_file_service_registration != "" %}
+    config_file_service_registration = "{{ consul_acl_tokens_config_file_service_registration }}"
+    {% endif %}
+    {% if consul_acl_tokens_dns != "" %}
+    dns = "{{ consul_acl_tokens_dns }}"
+    {% endif %}
+    {% if consul_acl_tokens_replication != "" %}
+    replication = "{{ consul_acl_tokens_replication }}"
     {% endif %}
   }
 }
