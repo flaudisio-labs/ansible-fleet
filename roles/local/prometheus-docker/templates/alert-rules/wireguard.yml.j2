@@ -1,0 +1,30 @@
+---
+# {{ ansible_managed }}
+{% raw %}
+# Refs:
+# - https://wgportal.org/master/documentation/monitoring/prometheus/
+groups:
+  - name: WireGuard
+    rules:
+      - alert: WireGuardPortalDown
+        expr: up{job="wireguard-portal"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: wg-portal is not scrapeable on {{ $labels.instance }}
+          description: |
+            The wg-portal metrics endpoint has been unreachable for more than 2 minutes, so
+            the VPN server state is unknown.
+
+      - alert: WireGuardInterfaceMissing
+        expr: absent(wireguard_interface_received_bytes_total) == 1
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: wg-portal reports no WireGuard interface
+          description: |
+            wg-portal is up but has exported no interface statistics for more than 10 minutes,
+            so the WireGuard interface is probably down or not managed by wg-portal.
+{% endraw %}

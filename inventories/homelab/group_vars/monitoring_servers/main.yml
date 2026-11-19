@@ -99,6 +99,7 @@ prometheus_enabled_alert_rules:
   - semaphore
   - smartctl
   - system-packages
+  - wireguard
 
 # ------------------------------------------------------------------------------
 # grafana
