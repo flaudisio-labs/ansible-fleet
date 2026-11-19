@@ -18,10 +18,12 @@
   ansible.builtin.get_url:
     url: "{{ cloudflared_dl_url }}"
     dest: "{{ cloudflared_bin_path }}"
+    force: true
     owner: root
     group: root
     mode: "0755"
   when: cloudflared_version not in _check_version.stdout
+  notify: cloudflared - restart service
   tags: cloudflared:install
 
 - name: Ensure config directory exists
