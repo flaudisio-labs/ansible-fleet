@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
+set -o pipefail
+
 function _msg()
 {
-    echo -e "[$( date --utc +'%Y-%m-%d %H:%M:%S' )] $*" >&2
+    echo "[$( date --utc +'%Y-%m-%d %H:%M:%S' )] $*" >&2
 }
 
 # 'docker system prune --volumes' leaves NFS volumes behind; remove the unused ones.
