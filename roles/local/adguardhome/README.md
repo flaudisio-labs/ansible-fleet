@@ -12,7 +12,7 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-# Version to install.
+# Version to install, and the checksums file the archive is verified against.
 adguardhome_version: 0.107.80
 adguardhome_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 

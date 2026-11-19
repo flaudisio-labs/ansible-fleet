@@ -6,6 +6,9 @@ adguardhome_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' e
 adguardhome_dl_url: >-
   https://github.com/AdguardTeam/AdGuardHome/releases/download/v{{ adguardhome_version }}/AdGuardHome_linux_{{ adguardhome_dl_arch }}.tar.gz
 
+adguardhome_sha256sums_url: >-
+  https://github.com/AdguardTeam/AdGuardHome/releases/download/v{{ adguardhome_version }}/checksums.txt
+
 adguardhome_bin_path: /usr/local/bin/AdGuardHome
 
 adguardhome_user: adguardhome

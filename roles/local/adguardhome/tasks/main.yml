@@ -10,22 +10,42 @@
   changed_when: false
   failed_when: false
 
-- name: Install binary
-  ansible.builtin.unarchive:
-    remote_src: true
-    src: "{{ adguardhome_dl_url }}"
-    dest: "{{ adguardhome_bin_path | dirname }}"
-    extra_opts:
-      - --transform
-      - s/.*\///
-    include:
-      - ./AdGuardHome/AdGuardHome
-    owner: root
-    group: root
-    mode: "0755"
+- name: Run installation tasks
   when:
     - ("version v" ~ adguardhome_version) not in _check_version.stdout
-  notify: adguardhome - restart service
+  block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-adguardhome-
+      register: _temp_dir
+
+    - name: Download archive
+      ansible.builtin.get_url:
+        url: "{{ adguardhome_dl_url }}"
+        dest: "{{ _temp_dir.path }}/{{ adguardhome_dl_url | basename }}"
+        checksum: sha256:{{ adguardhome_sha256sums_url }}
+        mode: "0600"
+
+    - name: Install binary
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ _temp_dir.path }}/{{ adguardhome_dl_url | basename }}"
+        dest: "{{ adguardhome_bin_path | dirname }}"
+        extra_opts:
+          - --transform
+          - s/.*\///
+        include:
+          - ./AdGuardHome/AdGuardHome
+        owner: root
+        group: root
+        mode: "0755"
+      notify: adguardhome - restart service
+
+    - name: Remove temporary directory
+      ansible.builtin.file:
+        path: "{{ _temp_dir.path }}"
+        state: absent
 
 - name: Ensure system group exists
   ansible.builtin.group:
