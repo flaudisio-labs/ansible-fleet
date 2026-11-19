@@ -12,6 +12,7 @@
 
 - name: Run installation tasks
   when:
+    - not ansible_check_mode
     - ("version v" ~ adguardhome_version) not in _check_version.stdout
   block:
     - name: Create temporary directory
