@@ -13,9 +13,11 @@ and runs it as a systemd service.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-# Version to install, and the binary location.
+# Version to install, the checksums file the archive is verified against, and the binary location.
 libvirt_exporter_version: 2.4.0
 libvirt_exporter_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+libvirt_exporter_sha256sums_url: >-
+  https://github.com/inovex/prometheus-libvirt-exporter/releases/download/v{{ libvirt_exporter_version }}/prometheus-libvirt-exporter-{{libvirt_exporter_version}}_checksums.txt
 libvirt_exporter_bin_path: /usr/local/bin/prometheus-libvirt-exporter
 
 # Metrics endpoint.

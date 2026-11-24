@@ -13,8 +13,10 @@ a systemd service.
 The complete list, with defaults and comments, lives in `defaults/main.yml`. The most used ones:
 
 ```yaml
-# Version to install.
+# Version to install, and the checksums file the archive is verified against.
 consul_version: 2.1.0
+consul_sha256sums_url: >-
+  https://releases.hashicorp.com/consul/{{ consul_version }}/consul_{{ consul_version }}_SHA256SUMS
 consul_bin_path: /usr/local/bin/consul
 
 # Configuration file, data directory and datacenter.

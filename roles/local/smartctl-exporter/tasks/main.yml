@@ -11,23 +11,44 @@
   changed_when: false
   failed_when: false
 
-- name: Install binary
-  ansible.builtin.unarchive:
-    remote_src: true
-    src: "{{ smartctl_exporter_dl_url }}"
-    dest: "{{ smartctl_exporter_bin_path | dirname }}"
-    extra_opts:
-      - --transform
-      - s/.*_exporter$/{{ smartctl_exporter_bin_path | basename }}/
-      - --wildcards
-    include:
-      - "*/smartctl_exporter"
-    owner: root
-    group: root
-    mode: "0755"
+- name: Install version {{ smartctl_exporter_version }}
   when:
+    - not ansible_check_mode
     - ("version " ~ smartctl_exporter_version ~ " ") not in _check_version.stderr
-  notify: smartctl-exporter - restart service
+  block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-smartctl-exporter-
+      register: _temp_dir
+
+    - name: Download archive
+      ansible.builtin.get_url:
+        url: "{{ smartctl_exporter_dl_url }}"
+        dest: "{{ _temp_dir.path }}/{{ smartctl_exporter_dl_url | basename }}"
+        checksum: sha256:{{ smartctl_exporter_sha256sums_url }}
+        mode: "0600"
+
+    - name: Install binary
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ _temp_dir.path }}/{{ smartctl_exporter_dl_url | basename }}"
+        dest: "{{ smartctl_exporter_bin_path | dirname }}"
+        extra_opts:
+          - --transform
+          - s/.*_exporter$/{{ smartctl_exporter_bin_path | basename }}/
+          - --wildcards
+        include:
+          - "*/smartctl_exporter"
+        owner: root
+        group: root
+        mode: "0755"
+      notify: smartctl-exporter - restart service
+
+    - name: Remove temporary directory
+      ansible.builtin.file:
+        path: "{{ _temp_dir.path }}"
+        state: absent
 
 - name: Create service file
   ansible.builtin.template:

@@ -6,6 +6,9 @@ smartctl_exporter_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarc
 smartctl_exporter_dl_url: >-
   https://github.com/prometheus-community/smartctl_exporter/releases/download/v{{ smartctl_exporter_version }}/smartctl_exporter-{{ smartctl_exporter_version }}.linux-{{ smartctl_exporter_dl_arch }}.tar.gz
 
+smartctl_exporter_sha256sums_url: >-
+  https://github.com/prometheus-community/smartctl_exporter/releases/download/v{{ smartctl_exporter_version }}/sha256sums.txt
+
 smartctl_exporter_bin_path: /usr/local/bin/smartctl-exporter
 
 smartctl_exporter_web_listen_address: 127.0.0.1:9633

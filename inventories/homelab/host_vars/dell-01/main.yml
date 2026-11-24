@@ -210,6 +210,9 @@ caddy_version: 2.11.9
 caddy_dl_url: >-
   https://dl-1.flaudisio.com/caddy/{{ caddy_version }}/caddy-cloudflare_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
 
+caddy_sha512sums_url: >-
+  https://dl-1.flaudisio.com/caddy/{{ caddy_version }}/caddy-cloudflare_{{ caddy_version }}_checksums.txt
+
 caddy_env_vars:
   CLOUDFLARE_API_TOKEN: "{{ secret_caddy_cloudflare_api_token }}"
   MONITORING_ADMIN_USER: "{{ __common_monitoring_admin_user }}"

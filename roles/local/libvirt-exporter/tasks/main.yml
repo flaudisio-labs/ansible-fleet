@@ -6,23 +6,44 @@
   changed_when: false
   failed_when: false
 
-- name: Install binary
-  ansible.builtin.unarchive:
-    remote_src: true
-    src: "{{ libvirt_exporter_dl_url }}"
-    dest: "{{ libvirt_exporter_bin_path | dirname }}"
-    extra_opts:
-      - --transform
-      - s/.*\///
-      - --wildcards
-    include:
-      - "*/prometheus-libvirt-exporter"
-    owner: root
-    group: root
-    mode: "0755"
+- name: Install version {{ libvirt_exporter_version }}
   when:
+    - not ansible_check_mode
     - ("version " ~ libvirt_exporter_version ~ " ") not in _check_version.stderr
-  notify: libvirt-exporter - restart service
+  block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-libvirt-exporter-
+      register: _temp_dir
+
+    - name: Download archive
+      ansible.builtin.get_url:
+        url: "{{ libvirt_exporter_dl_url }}"
+        dest: "{{ _temp_dir.path }}/{{ libvirt_exporter_dl_url | basename }}"
+        checksum: sha256:{{ libvirt_exporter_sha256sums_url }}
+        mode: "0600"
+
+    - name: Install binary
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ _temp_dir.path }}/{{ libvirt_exporter_dl_url | basename }}"
+        dest: "{{ libvirt_exporter_bin_path | dirname }}"
+        extra_opts:
+          - --transform
+          - s/.*\///
+          - --wildcards
+        include:
+          - "*/prometheus-libvirt-exporter"
+        owner: root
+        group: root
+        mode: "0755"
+      notify: libvirt-exporter - restart service
+
+    - name: Remove temporary directory
+      ansible.builtin.file:
+        path: "{{ _temp_dir.path }}"
+        state: absent
 
 - name: Create service file
   ansible.builtin.template:
