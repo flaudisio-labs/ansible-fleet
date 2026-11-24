@@ -23,7 +23,7 @@
       ansible.builtin.get_url:
         url: "{{ caddy_dl_url }}"
         dest: "{{ _temp_dir.path }}/{{ caddy_dl_url | basename }}"
-        checksum: sha512:{{ caddy_checksums_url }}
+        checksum: sha512:{{ caddy_sha512sums_url }}
         mode: "0600"
 
     - name: Install binary

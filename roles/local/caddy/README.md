@@ -16,7 +16,7 @@ caddy_version: 2.11.9
 caddy_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 caddy_dl_url: >-
   https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
-caddy_checksums_url: >-
+caddy_sha512sums_url: >-
   https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_checksums.txt
 
 # Binary, log directory, and the user and group the service runs as.
