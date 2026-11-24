@@ -43,16 +43,6 @@ wg_portal_core_admin_password: "{{ secret_wg_portal_core_admin_password }}"
 
 wg_portal_statistics_listening_address: 127.0.0.1:8787
 
-wg_portal_mail_enabled: true
-wg_portal_mail_from: FTLabs VPN <vpn@prd.oci.flaudisio.cloud>
-wg_portal_mail_host: smtp.email.sa-saopaulo-1.oci.oraclecloud.com
-wg_portal_mail_port: 587
-wg_portal_mail_encryption: starttls
-wg_portal_mail_cert_validation: true
-
-wg_portal_mail_username: "{{ secret_wg_portal_mail_username }}"
-wg_portal_mail_password: "{{ secret_wg_portal_mail_password }}"
-
 # ------------------------------------------------------------------------------
 # caddy
 # ------------------------------------------------------------------------------
