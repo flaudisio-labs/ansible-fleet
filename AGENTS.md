@@ -92,6 +92,8 @@ Defaults first, inventory overrides second. Two naming conventions, so do not gu
 - Binary roles (Consul, Nomad, restic, Caddy, AdGuard): `<component>_version`.
 - Container roles (Loki, Prometheus, Grafana, Alertmanager): `<component>_image_tag`, directories
   with a `-docker` suffix; the monitoring stack pins versions only there, no inventory override.
+  The tag carries a digest (`v3.16.0@sha256:...`), so bump both together, reading the digest with
+  `docker buildx imagetools inspect <image>:<tag>`.
 
 ```bash
 grep -rn 'grafana_image_tag' roles/local inventories   # value and every override, in one shot

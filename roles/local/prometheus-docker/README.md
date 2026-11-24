@@ -13,7 +13,7 @@ Available variables are listed below, along with default values (see `defaults/m
 ```yaml
 # Image, network mode, and the directories holding config, data and the compose file.
 prometheus_image_name: prom/prometheus
-prometheus_image_tag: v3.16.0
+prometheus_image_tag: v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
 prometheus_container_network_mode: host
 prometheus_install_dir: /opt/prometheus-docker
 prometheus_config_dir: /etc/prometheus
