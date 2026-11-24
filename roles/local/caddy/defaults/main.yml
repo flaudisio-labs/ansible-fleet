@@ -6,6 +6,9 @@ caddy_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'a
 caddy_dl_url: >-
   https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_linux_{{ caddy_dl_arch }}.tar.gz
 
+caddy_checksums_url: >-
+  https://github.com/caddyserver/caddy/releases/download/v{{ caddy_version }}/caddy_{{ caddy_version }}_checksums.txt
+
 caddy_bin_path: /usr/local/bin/caddy
 
 caddy_user: caddy

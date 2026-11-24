@@ -7,20 +7,41 @@
   failed_when: false
   tags: caddy:install
 
-- name: Install binary
-  ansible.builtin.unarchive:
-    remote_src: true
-    src: "{{ caddy_dl_url }}"
-    dest: "{{ caddy_bin_path | dirname }}"
-    include:
-      - caddy
-    owner: root
-    group: root
-    mode: "0755"
+- name: Install version {{ caddy_version }}
   when:
+    - not ansible_check_mode
     - ("v" ~ caddy_version ~ " ") not in _check_version.stdout
-  notify: caddy - restart service
   tags: caddy:install
+  block:
+    - name: Create temporary directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-caddy-
+      register: _temp_dir
+
+    - name: Download archive
+      ansible.builtin.get_url:
+        url: "{{ caddy_dl_url }}"
+        dest: "{{ _temp_dir.path }}/{{ caddy_dl_url | basename }}"
+        checksum: sha512:{{ caddy_checksums_url }}
+        mode: "0600"
+
+    - name: Install binary
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: "{{ _temp_dir.path }}/{{ caddy_dl_url | basename }}"
+        dest: "{{ caddy_bin_path | dirname }}"
+        include:
+          - caddy
+        owner: root
+        group: root
+        mode: "0755"
+      notify: caddy - restart service
+
+    - name: Remove temporary directory
+      ansible.builtin.file:
+        path: "{{ _temp_dir.path }}"
+        state: absent
 
 - name: Ensure Caddy system group exists
   ansible.builtin.group:
