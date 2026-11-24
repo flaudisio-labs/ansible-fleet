@@ -11,7 +11,7 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-cloudflared_version: 2026.11.1
+cloudflared_version: 2026.11.2
 
 cloudflared_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
@@ -50,7 +50,7 @@ None.
   roles:
     - role: cloudflared
       vars:
-        cloudflared_version: 2026.11.1
+        cloudflared_version: 2026.11.2
         cloudflared_token: "{{ secret_cloudflared_token }}"
         cloudflared_metrics: 127.0.0.1:20241
 ```
