@@ -12,9 +12,11 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-# Version to install, and the binary location.
+# Version to install, the checksums file the archive is verified against, and the binary location.
 smartctl_exporter_version: 0.14.0
 smartctl_exporter_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+smartctl_exporter_sha256sums_url: >-
+  https://github.com/prometheus-community/smartctl_exporter/releases/download/v{{ smartctl_exporter_version }}/sha256sums.txt
 smartctl_exporter_bin_path: /usr/local/bin/smartctl-exporter
 
 # Metrics endpoint.
