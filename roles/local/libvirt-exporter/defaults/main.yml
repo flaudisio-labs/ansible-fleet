@@ -6,6 +6,9 @@ libvirt_exporter_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch
 libvirt_exporter_dl_url: >-
   https://github.com/inovex/prometheus-libvirt-exporter/releases/download/v{{ libvirt_exporter_version }}/prometheus-libvirt-exporter-{{ libvirt_exporter_version }}.linux-{{ libvirt_exporter_dl_arch }}.tar.gz
 
+libvirt_exporter_sha256sums_url: >-
+  https://github.com/inovex/prometheus-libvirt-exporter/releases/download/v{{ libvirt_exporter_version }}/prometheus-libvirt-exporter-{{ libvirt_exporter_version }}_checksums.txt
+
 libvirt_exporter_bin_path: /usr/local/bin/prometheus-libvirt-exporter
 
 libvirt_exporter_web_listen_address: 127.0.0.1:9177
