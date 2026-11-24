@@ -6,6 +6,9 @@ nomad_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'a
 nomad_dl_url: >-
   https://releases.hashicorp.com/nomad/{{ nomad_version }}/nomad_{{ nomad_version }}_linux_{{ nomad_dl_arch }}.zip
 
+nomad_sha256sums_url: >-
+  https://releases.hashicorp.com/nomad/{{ nomad_version }}/nomad_{{ nomad_version }}_SHA256SUMS
+
 nomad_bin_path: /usr/local/bin/nomad
 
 nomad_user: nomad

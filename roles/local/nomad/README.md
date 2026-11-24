@@ -15,8 +15,10 @@ systemd service.
 The complete list, with defaults and comments, lives in `defaults/main.yml`. The most used ones:
 
 ```yaml
-# Version to install, and the binary location.
+# Version to install, and the checksums file the archive is verified against.
 nomad_version: 2.1.1
+nomad_sha256sums_url: >-
+  https://releases.hashicorp.com/nomad/{{ nomad_version }}/nomad_{{ nomad_version }}_SHA256SUMS
 nomad_bin_path: /usr/local/bin/nomad
 
 # Node role: at least one of them must be enabled.
