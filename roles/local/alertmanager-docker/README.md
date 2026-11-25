@@ -14,7 +14,7 @@ Available variables are listed below, along with default values (see `defaults/m
 ```yaml
 # Image, network mode, and the directories holding config, data and the compose file.
 alertmanager_image_name: prom/alertmanager
-alertmanager_image_tag: v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+alertmanager_image_tag: v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
 alertmanager_container_network_mode: host
 alertmanager_install_dir: /opt/alertmanager-docker
 alertmanager_config_dir: /etc/alertmanager
