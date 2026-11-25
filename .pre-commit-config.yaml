@@ -26,14 +26,12 @@ repos:
     hooks:
       - id: shellcheck
         exclude: \.j2$
-  - repo: https://github.com/betterleaks/betterleaks
-    rev: 39d5bdcf34db54e944facac5cf6e8b03db5e2b99  # frozen: v1.10.1
-    hooks:
-      - id: betterleaks-system
-        entry: betterleaks dir --redact --no-banner -c .betterleaks.toml
-        pass_filenames: true
   - repo: local
     hooks:
+      - id: betterleaks
+        name: detect hardcoded secrets
+        entry: betterleaks dir --redact --no-banner -c .betterleaks.toml
+        language: system
       - id: sops-encrypted
         name: secret vars must be SOPS-encrypted
         language: system
