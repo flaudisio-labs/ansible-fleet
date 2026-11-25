@@ -33,7 +33,7 @@ mise exec -- molecule test                                     # anything else
 
 | Command | Runs |
 | --- | --- |
-| `mise run lint` | prek hooks: yamllint, markdownlint, shellcheck, secret/merge guards |
+| `mise run lint` | prek hooks: yamllint, markdownlint, shellcheck, betterleaks, merge guards |
 | `mise run lint:ansible` | ansible-lint over the tree, with `SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1` |
 | `mise run lint:docs` | fails when a backticked markdown path does not exist (`scripts/check-doc-paths.py`) |
 | `mise run test:role` | `molecule test` for the role in the current directory |
@@ -134,4 +134,6 @@ Monitoring needs the monitoring servers up before Alloy agents can push to them.
   `sops edit inventories/<env>/host_vars/<host>/secrets.sops.yml`.
 - Never commit plaintext secrets, `*.pem`, `*.key`, `*.crt`, or the age private key. Tokens arrive
   as env vars.
+- betterleaks scans staged files on commit and every tracked file in `mise run lint`; allow the
+  placeholder values it flags in `.betterleaks.toml`, which extends the default rules.
 - prek rejects a `*.sops.yml` file that lost its `sops:` marker, private keys, and merge conflicts.
