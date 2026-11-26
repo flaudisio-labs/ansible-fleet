@@ -10,7 +10,7 @@
 - name: Create systemd-resolved config file
   ansible.builtin.copy:
     content: |
-      # Managed by Ansible
+      # Ansible managed
       [Resolve]
       DNS=127.0.0.1
       DNSStubListener=no
