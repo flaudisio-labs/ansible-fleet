@@ -37,3 +37,27 @@
       tags: [monitoring, smartctl-exporter]
     - role: alloy
       tags: [monitoring, alloy]
+
+  post_tasks:
+    - name: NFSd - Configure mitigation for CVE-2026-99362
+      ansible.builtin.copy:
+        content: |
+          # Ansible managed
+          # Disable NFS 4.1 and 4.2 until a kernel fix is released
+          # - https://opensec.in/blog/nfs2root-cve-2026-99362#or-turn-off-nfsv4-1-and-4-2
+          # - https://ubuntu.com/security/CVE-2026-99362
+          [nfsd]
+          vers4.1=n
+          vers4.2=n
+        dest: /etc/nfs.conf.d/cve-2026-99362.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart nfs-server
+      tags: nfs
+
+  handlers:
+    - name: Restart nfs-server
+      ansible.builtin.service:
+        name: nfs-server
+        state: restarted
