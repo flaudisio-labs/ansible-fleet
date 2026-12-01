@@ -11,7 +11,7 @@ firewall_allowed_tcp_ports:
   - 443
 
 firewall_allowed_udp_ports:
-  - "{{ wireguard_port }}"
+  - 51820 # WG Portal - wg0
 
 firewall_additional_rules:
   - iptables -t nat -A POSTROUTING -o {{ ansible_facts['default_ipv4']['interface'] }} -j MASQUERADE
@@ -22,12 +22,6 @@ firewall_additional_rules:
 
 __rp_backblaze_access_key: "{{ secret_rp_backblaze_access_key }}"
 __rp_backblaze_secret_key: "{{ secret_rp_backblaze_secret_key }}"
-
-# ------------------------------------------------------------------------------
-# wireguard
-# ------------------------------------------------------------------------------
-
-wireguard_address: 10.5.0.1/24
 
 # ------------------------------------------------------------------------------
 # wg-portal

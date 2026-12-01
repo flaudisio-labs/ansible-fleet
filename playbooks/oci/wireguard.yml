@@ -13,8 +13,6 @@
       tags: [restic]
     - role: resticprofile
       tags: [resticprofile]
-    - role: wireguard
-      tags: [wireguard]
     - role: wg-portal
       tags: [wg-portal]
     - role: caddy
