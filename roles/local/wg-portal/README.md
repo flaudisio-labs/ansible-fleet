@@ -5,9 +5,8 @@ systemd service.
 
 ## Requirements
 
-- The `ansible.posix` collection, for the sysctl module.
-- WireGuard on the host for the portal to manage interfaces; set `wg_portal_install_wireguard` to
-  install the package, and the kernel module must be loadable.
+- The `ansible.posix` collection.
+- A kernel able to load the WireGuard module.
 
 ## Role Variables
 

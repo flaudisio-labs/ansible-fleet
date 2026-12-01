@@ -5,7 +5,7 @@ defaults, unattended upgrades, sudoers, MOTD and an optional docker-prune timer.
 
 ## Requirements
 
-- The `community.general` collection, for the timezone module.
+- The `community.general` collection.
 
 ## Role Variables
 

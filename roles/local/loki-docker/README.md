@@ -4,7 +4,7 @@ Ansible role that runs [Loki](https://grafana.com/oss/loki/) in a container with
 
 ## Requirements
 
-- The `community.docker` collection, for `docker_compose_v2`.
+- The `community.docker` collection.
 
 ## Role Variables
 

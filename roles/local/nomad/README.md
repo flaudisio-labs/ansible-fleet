@@ -5,10 +5,8 @@ systemd service.
 
 ## Requirements
 
-- The `ansible.posix` and `community.general` collections: the CNI tasks are parsed even when the
-  client is disabled.
-- Set `nomad_enable_server` or `nomad_enable_client`, since Nomad rejects a configuration with
-  neither.
+- The `ansible.posix` and `community.general` collections.
+- Set `nomad_enable_server` or `nomad_enable_client`; Nomad rejects a configuration with neither.
 
 ## Role Variables
 

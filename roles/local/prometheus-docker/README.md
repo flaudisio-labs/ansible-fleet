@@ -4,7 +4,7 @@ Ansible role that runs [Prometheus](https://prometheus.io) in a container with D
 
 ## Requirements
 
-- The `community.docker` collection, for `docker_compose_v2`.
+- The `community.docker` collection.
 
 ## Role Variables
 

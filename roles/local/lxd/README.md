@@ -5,7 +5,7 @@ its API.
 
 ## Requirements
 
-- The `community.general` collection, for the snap module.
+- The `community.general` collection.
 
 ## Role Variables
 

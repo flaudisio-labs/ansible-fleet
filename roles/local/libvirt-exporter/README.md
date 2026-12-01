@@ -5,8 +5,7 @@ and runs it as a systemd service.
 
 ## Requirements
 
-- A libvirt daemon reachable at `libvirt_exporter_libvirt_uri`: the exporter starts without it but
-  has nothing to scrape.
+- A libvirt daemon reachable at `libvirt_exporter_libvirt_uri`.
 
 ## Role Variables
 

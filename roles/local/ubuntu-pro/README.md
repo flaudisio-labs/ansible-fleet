@@ -4,7 +4,7 @@ Ansible role that attaches a host to Ubuntu Pro with a token and enables or disa
 
 ## Requirements
 
-- An Ubuntu Pro subscription token, passed as `ubuntu_pro_token`, and an Ubuntu LTS host.
+- An Ubuntu Pro subscription token, passed as `ubuntu_pro_token`.
 
 ## Role Variables
 

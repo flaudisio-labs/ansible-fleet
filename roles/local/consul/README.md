@@ -5,8 +5,7 @@ a systemd service.
 
 ## Requirements
 
-- The `community.crypto` collection: the TLS tasks are parsed even when `consul_enable_tls` is
-  false.
+- The `community.crypto` collection.
 
 ## Role Variables
 
