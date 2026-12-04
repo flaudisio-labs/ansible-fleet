@@ -21,7 +21,7 @@ docker_users:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 2.1.0
+consul_version: 2.1.1
 
 consul_node_type: client
 consul_client_addr: 127.0.0.1

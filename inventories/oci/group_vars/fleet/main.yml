@@ -43,7 +43,7 @@ __rp_extra_includes:
 # consul
 # ------------------------------------------------------------------------------
 
-consul_version: 2.1.0
+consul_version: 2.1.1
 
 consul_node_type: server
 consul_server_ui_enabled: true
