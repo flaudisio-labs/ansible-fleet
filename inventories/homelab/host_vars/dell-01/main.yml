@@ -303,14 +303,12 @@ caddy_sites:
     }
   monitoring: |
     alertmanager.flaudisio.cloud,
-    alloy.flaudisio.cloud,
     grafana.flaudisio.cloud,
     loki.flaudisio.cloud,
     prometheus.flaudisio.cloud
     {
       map {host}       {upstream_port} {upstream_pool} {needs_auth} {
         ~^alertmanager 9093            servers         0
-        ~^alloy        12345           agents          0
         ~^grafana      3000            servers         0
         ~^loki         3100            servers         1
         ~^prometheus   9090            servers         1
