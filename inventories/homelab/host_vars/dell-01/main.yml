@@ -238,7 +238,10 @@ caddy_global_config: |
 
   email fcorp+letsencrypt@flaudisio.com
 
-  log {
+  # Request logs go to access.log; service logs stay on stderr (journald).
+  # Each site enables request logging with a bare 'log' directive.
+  log default {
+    include http.log.access
     output file {{ caddy_log_dir }}/access.log {
       mode      0644  # Must be readable for the Alloy user
       roll_size 50MiB
@@ -246,19 +249,26 @@ caddy_global_config: |
     }
   }
 
+  log service {
+    exclude http.log.access
+  }
+
 caddy_sites:
   # https://caddyserver.com/docs/caddyfile/directives/metrics
   metrics: |
     :2019 {
+      log
       metrics /metrics
     }
   downloads: |
     downloads.home.flaudisio.cloud {
+      log
       root * {{ filesystem_mountpoint }}/downloads
       file_server browse
     }
   infra-api: |
     infra-api.home.flaudisio.cloud {
+      log
       root * {{ __infra_api_base_dir }}
       file_server browse
 
@@ -274,6 +284,8 @@ caddy_sites:
     consul.home.flaudisio.cloud,
     nomad.home.flaudisio.cloud
     {
+      log
+
       map {host} {upstream_port} {
         ~^consul 8500
         ~^nomad  4646
@@ -292,11 +304,13 @@ caddy_sites:
     }
   cinder-oc: |
     cinder-oc.home.flaudisio.cloud {
+      log
       reverse_proxy cinder.home.flaudisio.cloud:4096
     }
   semaphore: |
     # https://semaphoreui.com/docs/admin-guide/reverse-proxy/caddy
     semaphore.home.flaudisio.cloud {
+      log
       reverse_proxy cinder.home.flaudisio.cloud:17300 {
         header_up X-Real-IP {client_ip}
       }
@@ -307,6 +321,8 @@ caddy_sites:
     loki.flaudisio.cloud,
     prometheus.flaudisio.cloud
     {
+      log
+
       map {host}       {upstream_port} {upstream_pool} {needs_auth} {
         ~^alertmanager 9093            servers         0
         ~^grafana      3000            servers         0
@@ -346,6 +362,7 @@ caddy_sites:
     }
 
     traefik.home.flaudisio.cloud {
+      log
       reverse_proxy {
         import nomad_clients_upstream 8090 # Traefik API entrypoint
       }
@@ -356,6 +373,7 @@ caddy_sites:
     *.flaudisio.cloud,
     *.home.flaudisio.cloud
     {
+      log
       reverse_proxy {
         import nomad_clients_upstream 80 # Traefik web entrypoint
       }
