@@ -3,8 +3,6 @@
 # alloy
 # ------------------------------------------------------------------------------
 
-alloy_enable_livedebugging: true
-
 alloy_templates:
   - node-exporter
   - process-exporter
