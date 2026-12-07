@@ -42,6 +42,7 @@
       ansible.builtin.file:
         path: "{{ _temp_dir.path }}"
         state: absent
+      diff: false
 
 - name: Ensure Caddy system group exists
   ansible.builtin.group:

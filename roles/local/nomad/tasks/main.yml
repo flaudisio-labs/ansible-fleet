@@ -47,6 +47,7 @@
       ansible.builtin.file:
         path: "{{ _temp_dir.path }}"
         state: absent
+      diff: false
 
 - name: Define nomad_user var according to the node type
   ansible.builtin.set_fact:
