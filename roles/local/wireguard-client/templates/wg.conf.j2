@@ -1,0 +1,23 @@
+# {{ ansible_managed }}
+
+[Interface]
+PrivateKey = {{ item.private_key }}
+Address = {{ item.address }}
+{% if item.mtu is defined %}
+MTU = {{ item.mtu }}
+{% endif %}
+
+{% for peer in item.peers %}
+[Peer]
+PublicKey = {{ peer.public_key }}
+{% if peer.preshared_key is defined %}
+PresharedKey = {{ peer.preshared_key }}
+{% endif %}
+{% if peer.endpoint is defined %}
+Endpoint = {{ peer.endpoint }}
+{% endif %}
+AllowedIPs = {{ peer.allowed_ips | join(",") }}
+{% if peer.persistent_keepalive is defined %}
+PersistentKeepalive = {{ peer.persistent_keepalive }}
+{% endif %}
+{% endfor %}

@@ -1,0 +1,52 @@
+---
+- name: Verify
+  hosts: all
+
+  vars_files:
+    - ../../defaults/main.yml
+
+  tasks:
+    - name: Check the tunnel reports its peer
+      ansible.builtin.command: wg show wg0
+      register: _wg_show
+      changed_when: false
+      failed_when: false
+
+    - name: Check the interface address
+      ansible.builtin.command: ip -4 -o addr show dev wg0
+      register: _wg_addr
+      changed_when: false
+      failed_when: false
+
+    - name: Check the interface MTU
+      ansible.builtin.command: ip -o link show dev wg0
+      register: _wg_link
+      changed_when: false
+      failed_when: false
+
+    - name: Check the unit is enabled and active
+      ansible.builtin.systemd_service:
+        name: wg-quick@wg0
+      register: _wg_unit
+
+    - name: Stat the configuration file
+      ansible.builtin.stat:
+        path: "{{ wireguard_client_config_dir }}/wg0.conf"
+      register: _wg_conf
+
+    - name: Assert the link, its peer, the routes and the file permissions
+      ansible.builtin.assert:
+        that:
+          - _wg_show.rc == 0
+          - "'peer: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' in _wg_show.stdout"
+          - "'endpoint: 192.0.2.1:51820' in _wg_show.stdout"
+          - "'allowed ips: 10.10.0.0/24, 10.50.0.0/16' in _wg_show.stdout"
+          - "'persistent keepalive: every 16 seconds' in _wg_show.stdout"
+          - _wg_addr.rc == 0
+          - "'10.10.0.7/32' in _wg_addr.stdout"
+          - _wg_link.rc == 0
+          - "'mtu 1420' in _wg_link.stdout"
+          - _wg_unit.status.UnitFileState == 'enabled'
+          - _wg_unit.status.ActiveState == 'active'
+          - _wg_conf.stat.mode == '0600'
+          - _wg_conf.stat.pw_name == 'root'
