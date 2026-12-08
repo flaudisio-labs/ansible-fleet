@@ -7,6 +7,8 @@
       tags: [base]
     - role: netplan
       tags: [netplan]
+    - role: wireguard-client
+      tags: [wireguard-client]
     - role: utils
       tags: [utils]
     - role: geerlingguy.docker
