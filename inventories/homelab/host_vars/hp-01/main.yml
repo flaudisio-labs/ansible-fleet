@@ -11,7 +11,7 @@ netplan_remove_existing_config: true
 
 # Note: setting 'optional: true' in interfaces that are part of a bridge may cause
 # the 'systemd-networkd-wait-online' service to fail
-netplan_configuration: |
+netplan_configuration:
   renderer: networkd
   ethernets:
     enp1s0:

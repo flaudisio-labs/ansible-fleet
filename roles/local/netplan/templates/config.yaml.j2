@@ -7,4 +7,4 @@
 network:
   version: {{ netplan_version }}
 
-  {{ netplan_configuration | from_yaml | to_nice_yaml(indent=2, sort_keys=False) | trim | indent(2) }}
+  {{ netplan_configuration | to_nice_yaml(indent=2, sort_keys=False) | trim | indent(2) }}

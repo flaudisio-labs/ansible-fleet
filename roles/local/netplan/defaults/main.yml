@@ -12,7 +12,8 @@ netplan_remove_existing_config: false
 netplan_version: 2
 
 # Ref: https://netplan.readthedocs.io/en/stable/netplan-yaml/
-# netplan_configuration: |
+netplan_configuration: {}
+# netplan_configuration:
 #   ethernets:
 #     eth0:
 #       dhcp4: true
@@ -24,4 +25,3 @@ netplan_version: 2
 #       access-points:
 #         "Example SSID":
 #           password: "abcd1234-"
-netplan_configuration: ""

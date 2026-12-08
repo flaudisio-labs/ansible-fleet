@@ -1,4 +1,13 @@
 ---
+- name: Make sure the configuration is a mapping
+  ansible.builtin.assert:
+    that:
+      - netplan_configuration is mapping
+    fail_msg: >-
+      netplan_configuration must be a mapping: drop the '|' block scalar and write the Netplan
+      keys directly below it.
+  when: netplan_configuration | length > 0
+
 - name: Find existing configuration files
   ansible.builtin.find:
     paths: "{{ netplan_config_dir }}"
@@ -15,7 +24,7 @@
   when:
     - not ansible_check_mode
     - netplan_remove_existing_config | bool
-    - netplan_configuration != ""
+    - netplan_configuration | length > 0
     - item != netplan_config_file
   notify: netplan - apply config
 
@@ -27,7 +36,7 @@
     group: root
     mode: "0600"
     lstrip_blocks: true
-  when: netplan_configuration != ""
+  when: netplan_configuration | length > 0
   notify: netplan - apply config
   no_log: "{{ ansible_verbosity < 3 }}"
 

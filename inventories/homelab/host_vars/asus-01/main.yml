@@ -20,7 +20,7 @@ netplan_remove_existing_config: true
 
 # Note: setting 'optional: true' in interfaces that are part of a bridge may cause
 # the 'systemd-networkd-wait-online' service to fail
-netplan_configuration: |
+netplan_configuration:
   renderer: networkd
   ethernets:
     enp2s0:
@@ -30,14 +30,12 @@ netplan_configuration: |
     wlp3s0:
       dhcp4: true
       dhcp6: true
-      access-points:
-        "{{ secret_netplan_wifi_ssid }}":
-          password: "{{ secret_netplan_wifi_password }}"
+      access-points: "{{ {secret_netplan_wifi_ssid: {'password': secret_netplan_wifi_password}} }}"
   bridges:
     br0:
-      macaddress: {{ secret_netplan_br0_macaddress }}
+      macaddress: "{{ secret_netplan_br0_macaddress }}"
       interfaces:
-      - enp2s0
+        - enp2s0
       dhcp4: true
       dhcp6: true
       parameters:
