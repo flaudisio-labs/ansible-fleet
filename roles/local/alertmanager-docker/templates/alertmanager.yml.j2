@@ -5,7 +5,7 @@ global:
   {% for key, value in alertmanager_smtp.items() %}
   smtp_{{ key }}: {{ value | quote }}
   {% endfor %}
-  {% if alertmanager_http_config | length %}
+  {% if alertmanager_http_config | length > 0 %}
   http_config:
     {{ alertmanager_http_config | to_nice_yaml(indent=2, sort_keys=False) | indent(4) }}
   {% endif %}
@@ -13,17 +13,17 @@ global:
 templates:
   - '{{ alertmanager_config_dir }}/templates/*.tmpl'
 
-{% if alertmanager_receivers | length %}
+{% if alertmanager_receivers | length > 0 %}
 receivers:
   {{ alertmanager_receivers | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
 {% endif %}
 
-{% if alertmanager_inhibit_rules | length %}
+{% if alertmanager_inhibit_rules | length > 0 %}
 inhibit_rules:
   {{ alertmanager_inhibit_rules | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
 {% endif %}
 
-{% if alertmanager_time_intervals | length %}
+{% if alertmanager_time_intervals | length > 0 %}
 time_intervals:
   {{ alertmanager_time_intervals | to_nice_yaml(indent=2, sort_keys=False) | indent(2) }}
 {% endif %}
