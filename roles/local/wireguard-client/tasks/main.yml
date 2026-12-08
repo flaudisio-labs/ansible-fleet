@@ -1,0 +1,42 @@
+---
+- name: Install WireGuard
+  ansible.builtin.package:
+    name: wireguard-tools
+    state: present
+  tags: wireguard-client:install
+
+- name: Create the WireGuard configuration directory
+  ansible.builtin.file:
+    path: "{{ wireguard_client_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  when: wireguard_client_interfaces | length > 0
+  tags: wireguard-client:config
+
+- name: Render the client configuration
+  ansible.builtin.template:
+    src: wg.conf.j2
+    dest: "{{ wireguard_client_config_dir }}/{{ item.name }}.conf"
+    owner: root
+    group: root
+    mode: "0600"
+    lstrip_blocks: true
+  loop: "{{ wireguard_client_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  notify: wireguard-client - restart service
+  tags: wireguard-client:config
+
+- name: Enable and start the interfaces
+  ansible.builtin.systemd_service:
+    name: wg-quick@{{ item.name }}
+    state: started
+    enabled: true
+  loop: "{{ wireguard_client_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  tags: wireguard-client:service

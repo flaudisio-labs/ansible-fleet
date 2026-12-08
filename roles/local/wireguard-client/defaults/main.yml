@@ -1,0 +1,19 @@
+---
+wireguard_client_config_dir: /etc/wireguard
+
+# One wg-quick client configuration file and service per interface. Keys are base64 curve25519
+# keys: the private key belongs to the peer created for this host, its public key is registered
+# where the server lives.
+wireguard_client_interfaces: []
+# wireguard_client_interfaces:
+#   - name: wg0
+#     address: 10.10.0.7/32
+#     private_key: <base64 private key>
+#     mtu: 1420
+#     peers:
+#       - public_key: <base64 public key>
+#         preshared_key: <base64 preshared key>
+#         endpoint: vpn.example.com:51820
+#         allowed_ips:
+#           - 10.10.0.0/24
+#         persistent_keepalive: 16

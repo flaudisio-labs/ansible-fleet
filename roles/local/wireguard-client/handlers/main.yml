@@ -1,0 +1,10 @@
+---
+- name: Restart the WireGuard interfaces
+  ansible.builtin.systemd_service:
+    name: wg-quick@{{ item.name }}
+    state: restarted
+  loop: "{{ wireguard_client_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  listen: wireguard-client - restart service

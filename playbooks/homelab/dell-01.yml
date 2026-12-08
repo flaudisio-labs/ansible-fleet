@@ -23,6 +23,8 @@
       tags: [adguardhome]
     - role: cloudflared
       tags: [cloudflared]
+    - role: wireguard-client
+      tags: [wireguard-client]
     - role: caddy
       tags: [caddy]
     - role: aws-cli
