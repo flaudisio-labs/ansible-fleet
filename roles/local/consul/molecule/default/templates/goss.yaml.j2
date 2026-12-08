@@ -10,6 +10,15 @@ file:
     mode: "0600"
     contains:
       - 'datacenter = "{{ consul_datacenter }}"'
+      - 'verify_server_hostname = true'
+  {{ consul_certs_dir }}/ca-cert.pem:
+    exists: true
+    mode: "0600"
+    owner: "{{ consul_user }}"
+  {{ consul_tls_server_cert_file }}:
+    exists: true
+    mode: "0600"
+    owner: "{{ consul_user }}"
   {{ consul_data_dir }}:
     exists: true
     filetype: directory
@@ -30,3 +39,7 @@ command:
     exit-status: 0
     stdout:
       - "Consul v{{ consul_version }}"
+  "openssl verify -CAfile {{ consul_tls_cluster_ca_cert_file }} {{ consul_tls_server_cert_file }}":
+    exit-status: 0
+    stdout:
+      - "OK"

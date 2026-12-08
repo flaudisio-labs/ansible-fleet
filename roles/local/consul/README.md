@@ -32,8 +32,13 @@ consul_node_type: server
 consul_server_bootstrap_expect: 1
 consul_server_rejoin_age_max: 168h
 consul_server_ui_enabled: true
-consul_enable_tls: false
+consul_tls_enabled: false
 ```
+
+With `consul_tls_enabled: true`, the role writes `consul_tls_cluster_ca_cert_material` on every node; on servers
+it also writes the CA private key and generates a per-node server certificate signed by that CA.
+Clients request their certificate from a server through `auto_encrypt`, so the CA private key never
+reaches them. The HTTP API stays on plain HTTP, and internal RPC requires mutual TLS.
 
 ## Dependencies
 

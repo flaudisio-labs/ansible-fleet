@@ -7,20 +7,26 @@
     group: "{{ consul_user }}"
     mode: "0700"
 
-- name: Create cluster CA certificate files
+- name: Create cluster CA certificate file
   ansible.builtin.copy:
-    content: "{{ item.data }}"
-    dest: "{{ item.dest }}"
+    content: "{{ consul_tls_cluster_ca_cert_material }}"
+    dest: "{{ consul_tls_cluster_ca_cert_file }}"
     owner: "{{ consul_user }}"
     group: "{{ consul_user }}"
     mode: "0600"
-  loop:
-    - data: "{{ consul_tls_ca_cert_material }}"
-      dest: "{{ consul_tls_ca_cert_file }}"
-    - data: "{{ consul_tls_ca_key_material }}"
-      dest: "{{ consul_tls_ca_key_file }}"
-  loop_control:
-    label: "{{ item.dest }}"
+  notify: consul - restart service
+  no_log: "{{ ansible_verbosity < 3 }}"
+
+# Clients get their certificate from a server through auto_encrypt, so the CA
+# private key never leaves the servers.
+- name: Create cluster CA private key file
+  ansible.builtin.copy:
+    content: "{{ consul_tls_cluster_ca_key_material }}"
+    dest: "{{ consul_tls_cluster_ca_key_file }}"
+    owner: "{{ consul_user }}"
+    group: "{{ consul_user }}"
+    mode: "0600"
+  when: consul_node_type == "server"
   notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
 
@@ -33,16 +39,20 @@
     group: "{{ consul_user }}"
     mode: "0600"
     state: present
+  when: consul_node_type == "server"
   notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
 
+# verify_server_hostname compares the certificate to this name, so a client
+# certificate cannot impersonate a server.
 - name: Generate server certificate signing request (CSR)
   community.crypto.openssl_csr:
     path: "{{ consul_tls_server_csr_file }}"
     privatekey_path: "{{ consul_tls_server_key_file }}"
-    common_name: server.dc1.consul
+    common_name: server.{{ consul_datacenter }}.{{ consul_domain }}
+    subject_alt_name:
+      - "DNS:server.{{ consul_datacenter }}.{{ consul_domain }}"
     key_usage:
-      - keyCertSign
       - digitalSignature
       - keyEncipherment
     extended_key_usage:
@@ -52,6 +62,7 @@
     group: "{{ consul_user }}"
     mode: "0600"
     state: present
+  when: consul_node_type == "server"
   no_log: "{{ ansible_verbosity < 3 }}"
 
 - name: Generate server certificate
@@ -59,12 +70,13 @@
     path: "{{ consul_tls_server_cert_file }}"
     csr_path: "{{ consul_tls_server_csr_file }}"
     provider: ownca
-    ownca_path: "{{ consul_tls_ca_cert_file }}"
-    ownca_privatekey_path: "{{ consul_tls_ca_key_file }}"
+    ownca_path: "{{ consul_tls_cluster_ca_cert_file }}"
+    ownca_privatekey_path: "{{ consul_tls_cluster_ca_key_file }}"
     ownca_not_after: +3650d
     owner: "{{ consul_user }}"
     group: "{{ consul_user }}"
     mode: "0600"
     state: present
+  when: consul_node_type == "server"
   notify: consul - restart service
   no_log: "{{ ansible_verbosity < 3 }}"
