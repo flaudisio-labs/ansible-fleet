@@ -14,7 +14,7 @@ Available variables are listed below, along with default values (see `defaults/m
 ```yaml
 # Image, network mode, and the directories holding config, data and the compose file.
 grafana_image_name: grafana/grafana
-grafana_image_tag: 13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+grafana_image_tag: 13.3.3@sha256:0446304a3080a17bd1a795e37471547791d04ca3a72f40279013202e04a61e64
 grafana_container_network_mode: host
 grafana_install_dir: /opt/grafana-docker
 grafana_config_dir: /etc/grafana
