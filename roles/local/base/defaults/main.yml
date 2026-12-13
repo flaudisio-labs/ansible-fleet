@@ -13,6 +13,8 @@ base_hosts_file_remove: []
 
 base_timezone: America/Sao_Paulo
 
+base_vm_swappiness: 10
+
 base_bashrc_system_config: |
   HISTCONTROL=ignoredups:ignorespace
   HISTSIZE=8000

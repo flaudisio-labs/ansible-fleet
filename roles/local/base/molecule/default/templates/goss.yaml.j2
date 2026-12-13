@@ -44,6 +44,10 @@ service:
     enabled: true
     running: true
 
+kernel-param:
+  vm.swappiness:
+    value: "{{ base_vm_swappiness }}"
+
 command:
   "timedatectl show -p Timezone --value":
     exit-status: 0

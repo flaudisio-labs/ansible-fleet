@@ -17,6 +17,15 @@
   notify: base - restart cron
   tags: base:timezone
 
+- name: Configure swappiness
+  ansible.posix.sysctl:
+    name: vm.swappiness
+    value: "{{ base_vm_swappiness }}"
+    sysctl_file: /etc/sysctl.d/90-base.conf
+    state: present
+    reload: true
+  tags: base:swappiness
+
 - name: Include bashrc tasks
   ansible.builtin.import_tasks: bashrc.yml
   tags: base:bashrc
