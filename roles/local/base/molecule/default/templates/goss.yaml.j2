@@ -38,6 +38,8 @@ file:
     mode: "0755"
   /etc/systemd/system/{{ base_docker_prune_timer_name }}.timer:
     exists: true
+  /etc/sysctl.d/90-ansible-base.conf:
+    exists: true
 
 service:
   {{ base_docker_prune_timer_name }}.timer:
@@ -46,7 +48,7 @@ service:
 
 kernel-param:
   vm.swappiness:
-    value: "{{ base_vm_swappiness }}"
+    value: "{{ base_sysctl_params['vm.swappiness'] }}"
 
 command:
   "timedatectl show -p Timezone --value":

@@ -5,7 +5,7 @@ defaults, unattended upgrades, sudoers, MOTD and an optional docker-prune timer.
 
 ## Requirements
 
-- The `ansible.posix` and `community.general` collections.
+- The `community.general` collection.
 
 ## Role Variables
 
@@ -21,7 +21,8 @@ base_hosts_file_remove: []
 
 base_timezone: America/Sao_Paulo
 
-base_vm_swappiness: 10
+base_sysctl_params:
+  vm.swappiness: 10
 
 # Block appended to /etc/bash.bashrc, and the pattern used to drop the same settings from
 # user-level bashrc files so they do not override the system defaults.

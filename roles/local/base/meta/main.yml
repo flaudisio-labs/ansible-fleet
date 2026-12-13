@@ -2,7 +2,6 @@
 dependencies: []
 
 collections:
-  - ansible.posix
   - community.general
 
 galaxy_info:

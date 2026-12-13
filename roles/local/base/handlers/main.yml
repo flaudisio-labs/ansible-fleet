@@ -11,6 +11,11 @@
   listen: base - restart cron
   when: "'cron.service' in ansible_facts['services']"
 
+- name: Apply sysctl settings
+  ansible.builtin.command: sysctl --system
+  changed_when: true
+  listen: base - apply sysctl
+
 - name: Restart systemd-logind
   ansible.builtin.service:
     name: systemd-logind
