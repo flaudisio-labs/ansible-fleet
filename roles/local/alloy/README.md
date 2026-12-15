@@ -13,7 +13,7 @@ None.
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-alloy_version: 1.22.1
+alloy_version: 1.23.0
 
 alloy_package_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
@@ -63,7 +63,7 @@ None.
   roles:
     - role: alloy
       vars:
-        alloy_version: 1.22.1
+        alloy_version: 1.23.0
         alloy_common_loki_endpoint_url: http://loki.internal:3100/loki/api/v1/push
         alloy_systemd_override: |
           [Service]
