@@ -1,5 +1,5 @@
 ---
-cloudflared_version: 2026.12.0
+cloudflared_version: 2026.12.1
 
 cloudflared_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
