@@ -23,5 +23,32 @@
       failed_when: systemctl_status.rc > 1
       when: ansible_facts["service_mgr"] == "systemd"
 
+    # The scenario runs with TLS enabled, so it needs a throwaway CA. A real
+    # deployment gets the CA from the inventory's SOPS secrets instead.
+    - name: Generate a throwaway CA for the TLS scenario
+      ansible.builtin.command:
+        cmd: >-
+          openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1
+          -subj /CN=molecule-consul-ca
+          -addext basicConstraints=critical,CA:TRUE
+          -addext keyUsage=critical,keyCertSign,cRLSign
+          -keyout /tmp/molecule-ca-key.pem -out /tmp/molecule-ca-cert.pem
+        creates: /tmp/molecule-ca-cert.pem
+      changed_when: false
+
+    - name: Load the throwaway CA
+      ansible.builtin.slurp:
+        src: "{{ item }}"
+      loop:
+        - /tmp/molecule-ca-cert.pem
+        - /tmp/molecule-ca-key.pem
+      register: _molecule_ca
+
+    - name: Enable TLS with the throwaway CA
+      ansible.builtin.set_fact:
+        consul_tls_enabled: true
+        consul_tls_cluster_ca_cert_material: "{{ _molecule_ca.results[0].content | b64decode }}"
+        consul_tls_cluster_ca_key_material: "{{ _molecule_ca.results[1].content | b64decode }}"
+
   roles:
     - role: consul

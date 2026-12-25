@@ -80,6 +80,10 @@ consul_retry_join_hosts:
 consul_acl_enabled: true
 consul_acl_tokens_agent: "{{ secret_consul_acl_tokens_agent }}"
 
+consul_tls_enabled: true
+consul_tls_cluster_ca_cert_material: "{{ secret_consul_tls_cluster_ca_cert_material }}"
+consul_tls_cluster_ca_key_material: "{{ secret_consul_tls_cluster_ca_key_material }}"
+
 consul_telemetry_disable_hostname: true
 consul_telemetry_prometheus_retention_time: 24h
 

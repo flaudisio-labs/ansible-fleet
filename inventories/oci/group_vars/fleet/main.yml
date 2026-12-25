@@ -65,6 +65,10 @@ consul_gossip_key: "{{ secret_consul_gossip_key }}"
 consul_acl_enabled: true
 consul_acl_tokens_agent: "{{ secret_consul_acl_tokens_agent }}"
 
+consul_tls_enabled: true
+consul_tls_cluster_ca_cert_material: "{{ secret_consul_tls_cluster_ca_cert_material }}"
+consul_tls_cluster_ca_key_material: "{{ secret_consul_tls_cluster_ca_key_material }}"
+
 # ------------------------------------------------------------------------------
 # nomad
 # ------------------------------------------------------------------------------

@@ -86,9 +86,8 @@
 - name: Include TLS-related tasks
   ansible.builtin.import_tasks: tls.yml
   when:
-    - consul_enable_tls | bool
-    - consul_tls_ca_cert_material != ""
-    - consul_tls_ca_key_material != ""
+    - consul_tls_enabled | bool
+    - consul_tls_cluster_ca_cert_material != ""
   tags:
     - consul:config
     - consul:tls
