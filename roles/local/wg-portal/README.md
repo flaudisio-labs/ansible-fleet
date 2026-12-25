@@ -14,7 +14,7 @@ The complete list, with defaults and comments, lives in `defaults/main.yml`. The
 
 ```yaml
 # Version to install.
-wg_portal_version: 2.3.1
+wg_portal_version: 2.4.0
 wg_portal_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
 # Binary, working directory and configuration.

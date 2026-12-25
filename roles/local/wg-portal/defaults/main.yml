@@ -1,5 +1,5 @@
 ---
-wg_portal_version: 2.3.1
+wg_portal_version: 2.4.0
 
 wg_portal_dl_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
