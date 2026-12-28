@@ -8,7 +8,7 @@ from `main`, not from your working tree.
 
 ```bash
 mise install                         # tools (Python, uv, shellcheck, sops, ...)
-mise run install                     # venv deps + Galaxy roles/collections
+mise run install                     # hashed venv deps + git-pinned roles/collections
 doppler login && mise run sops:key   # age key from Doppler into the SOPS_AGE_KEY_FILE path
 ```
 
@@ -16,6 +16,37 @@ doppler login && mise run sops:key   # age key from Doppler into the SOPS_AGE_KE
 `mise run clean`. `ansible.cfg` enables the `community.sops.sops` vars plugin, so playbooks that
 touch `secrets.sops.yml` fail to decrypt without the age key -- run `mise run sops:key` before
 debugging those failures.
+
+## Python dependencies
+
+`requirements.in` declares top-level Python dependencies and their rationale; `requirements.txt` is
+the generated lockfile with every transitive package pinned and hashed. Never edit
+`requirements.txt` by hand: change `requirements.in` and run `mise run requirements:lock` (pass
+`--upgrade` to re-resolve versions). Resolution uses the Python version pinned in `mise.toml`.
+`mise run install` uses `uv pip install --require-hashes`, so every artifact is verified against the
+recorded SHA-256 hash.
+
+## External dependencies
+
+`requirements.yml` installs every external collection and role directly from its GitHub repository,
+not from Galaxy. Pin `version` to the release commit hash and keep the tag in a trailing comment:
+
+```yaml
+- name: ansible.posix
+  source: https://github.com/ansible-collections/ansible.posix.git
+  type: git
+  version: e98d9a0756458be1ac710988498000973889075c  # tag 2.2.2
+```
+
+Resolve tags with `git ls-remote --tags <repo>` (use the peeled `^{}` commit for annotated tags) and
+bump the hash and tag comment together. Roles also need `name` and `scm: git`. List transitive
+collections explicitly as well: `ansible-galaxy` otherwise resolves collection dependencies from
+Galaxy. `mise run install` passes `--offline` to collection install and `--no-deps` to role install,
+so a missing pinned transitive collection or role fails instead of silently coming from Galaxy. Do
+not configure Galaxy server variables; `ANSIBLE_CONFIG` in `mise.toml` points every Ansible and
+molecule subprocess at `ansible.cfg`, so collection lookups stay in `collections/` and never fall
+back to Galaxy. `ansible-lint` runs with `--offline` because reinstalling commit-pinned git
+collections trips its semver check, while `mise run install` already installs them.
 
 ## Nothing is on PATH outside mise
 
@@ -34,7 +65,7 @@ mise exec -- molecule test                                     # anything else
 | Command | Runs |
 | --- | --- |
 | `mise run lint` | prek hooks: yamllint, markdownlint, shellcheck, betterleaks, merge guards |
-| `mise run lint:ansible` | ansible-lint over the tree, with `SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1` |
+| `mise run lint:ansible` | ansible-lint over the tree with SOPS vars plugin disabled and `--offline` |
 | `mise run lint:docs` | fails when a backticked markdown path does not exist (`scripts/check-doc-paths.py`) |
 | `mise run test:role` | `molecule test` for the role in the current directory |
 
@@ -48,8 +79,8 @@ run ansible-lint, so a role change needs both.
 ```text
 playbooks/            # homelab (bare metal + VMs), oci, maintenance
 inventories/          # homelab (bare-metal.ini + dynamic vms.ftlabs.yml), oci, localhost
-roles/local/          # roles maintained here (roles/public/ is Galaxy and git-ignored)
-collections/          # public/ from Galaxy (git-ignored) + local/ maintained here
+roles/local/          # roles maintained here (roles/public/ is external and git-ignored)
+collections/          # public/ external (git-ignored) + local/ maintained here
 config/               # resticprofile templates
 docs/                 # secrets cookbook, Semaphore secrets guide
 scripts/              # repo tooling

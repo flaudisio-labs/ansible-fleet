@@ -16,9 +16,7 @@ ROLES_PATH = "roles/public"
 
 [env]
 _.python.venv = { path = "{{ vars.VENV_DIR }}", create = true }
-ANSIBLE_GALAXY_SERVER_LIST = "local,upstream"
-ANSIBLE_GALAXY_SERVER_LOCAL_URL = "https://galaxy-proxy.home.flaudisio.cloud"
-ANSIBLE_GALAXY_SERVER_UPSTREAM_URL = "https://galaxy.ansible.com"
+ANSIBLE_CONFIG = "{{ config_root }}/ansible.cfg"
 SOPS_DISABLE_VERSION_CHECK = "1"
 SOPS_AGE_KEY_FILE = "{{ env.HOME }}/.config/sops/age/{{ vars.PROJECT_NAME }}.keys.txt"
 
@@ -28,7 +26,9 @@ run = "prek run --all-files --color always"
 
 [tasks."lint:ansible"]
 description = "Run ansible-lint"
-run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint"
+# --offline: commit-pinned git collections break ansible-galaxy's semver check when ansible-lint
+# reinstalls requirements; mise run install already installs them from requirements.yml.
+run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint --offline"
 
 [tasks."lint:docs"]
 description = "Fail if a markdown doc references a path that does not exist"
@@ -55,13 +55,17 @@ run = [
   "find . -type d -name __pycache__ -prune -print -exec rm -rf -- {} +",
 ]
 
+[tasks."requirements:lock"]
+description = "Regenerate hashed requirements.txt from requirements.in"
+run = "uv pip compile requirements.in --generate-hashes --universal --custom-compile-command 'mise run requirements:lock' -o requirements.txt"
+
 [tasks.install]
 description = "Install dependencies"
 alias = "i"
 run = [
-  "uv pip install -r requirements.txt",
-  "ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
-  "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
+  "uv pip install --require-hashes -r requirements.txt",
+  "ansible-galaxy collection install --offline --force --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
+  "ansible-galaxy role install --no-deps --force --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
 
 [tasks."sops:key"]
