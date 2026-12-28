@@ -12,7 +12,7 @@ Ansible code for deploying my lab fleet.
     mise install
     ```
 
-1. Install Ansible and Galaxy dependencies:
+1. Install Ansible and Python dependencies:
 
     ```bash
     mise run install

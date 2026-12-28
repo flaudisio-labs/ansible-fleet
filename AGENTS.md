@@ -8,7 +8,7 @@ from `main`, not from your working tree.
 
 ```bash
 mise install                         # tools (Python, uv, shellcheck, sops, ...)
-mise run install                     # venv deps + git-pinned roles/collections
+mise run install                     # hashed venv deps + git-pinned roles/collections
 doppler login && mise run sops:key   # age key from Doppler into the SOPS_AGE_KEY_FILE path
 ```
 
@@ -16,6 +16,14 @@ doppler login && mise run sops:key   # age key from Doppler into the SOPS_AGE_KE
 `mise run clean`. `ansible.cfg` enables the `community.sops.sops` vars plugin, so playbooks that
 touch `secrets.sops.yml` fail to decrypt without the age key -- run `mise run sops:key` before
 debugging those failures.
+
+## Python dependencies
+
+`requirements.in` declares top-level Python dependencies and their rationale; `requirements.txt` is
+the generated lockfile with every transitive package pinned and hashed. Never edit
+`requirements.txt` by hand: change `requirements.in` and run `mise run requirements:lock` (pass
+`--upgrade` to re-resolve versions). `mise run install` uses `uv pip install --require-hashes`, so
+every artifact is verified against the recorded SHA-256 hash.
 
 ## External dependencies
 

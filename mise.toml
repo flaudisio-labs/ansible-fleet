@@ -54,11 +54,15 @@ run = [
   "find . -type d -name __pycache__ -prune -print -exec rm -rf -- {} +",
 ]
 
+[tasks."requirements:lock"]
+description = "Regenerate hashed requirements.txt from requirements.in"
+run = "uv pip compile requirements.in --generate-hashes --universal --python-version 3.14 --custom-compile-command 'mise run requirements:lock' -o requirements.txt"
+
 [tasks.install]
 description = "Install dependencies"
 alias = "i"
 run = [
-  "uv pip install -r requirements.txt",
+  "uv pip install --require-hashes -r requirements.txt",
   "ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
   "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
