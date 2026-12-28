@@ -28,7 +28,9 @@ run = "prek run --all-files --color always"
 
 [tasks."lint:ansible"]
 description = "Run ansible-lint"
-run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint"
+# --offline: commit-pinned git collections break ansible-galaxy's semver check when ansible-lint
+# reinstalls requirements; mise run install already installs them from requirements.yml.
+run = "SOPS_ANSIBLE_AWX_DISABLE_VARS_PLUGIN_TEMPORARILY=1 ansible-lint --offline"
 
 [tasks."lint:docs"]
 description = "Fail if a markdown doc references a path that does not exist"
