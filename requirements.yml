@@ -16,6 +16,10 @@ collections:
     source: https://github.com/ansible-collections/community.general.git
     type: git
     version: bfe334c57c3962b6660bfdad1b589cc04223e58a  # tag 14.0.1
+  - name: community.library_inventory_filtering_v1
+    source: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 5f70dd8678885157cb186e8b64382a30cab3e12f  # tag 1.1.5
   - name: community.sops
     source: https://github.com/ansible-collections/community.sops.git
     type: git

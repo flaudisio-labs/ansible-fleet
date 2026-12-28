@@ -39,9 +39,11 @@ not from Galaxy. Pin `version` to the release commit hash and keep the tag in a 
 ```
 
 Resolve tags with `git ls-remote --tags <repo>` (use the peeled `^{}` commit for annotated tags) and
-bump the hash and tag comment together. Roles also need `name` and `scm: git`. Do not configure
-Galaxy server variables; `ansible-lint` runs with `--offline` because reinstalling commit-pinned git
-collections trips its semver check, while `mise run install` already installs them.
+bump the hash and tag comment together. Roles also need `name` and `scm: git`. List transitive
+collections explicitly as well: `ansible-galaxy` otherwise resolves collection dependencies from
+Galaxy. Do not configure Galaxy server variables; `ansible-lint` runs with `--offline` because
+reinstalling commit-pinned git collections trips its semver check, while `mise run install` already
+installs them.
 
 ## Nothing is on PATH outside mise
 
