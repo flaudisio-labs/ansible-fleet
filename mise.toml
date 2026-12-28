@@ -56,7 +56,7 @@ run = [
 
 [tasks."requirements:lock"]
 description = "Regenerate hashed requirements.txt from requirements.in"
-run = "uv pip compile requirements.in --generate-hashes --universal --python-version 3.14 --custom-compile-command 'mise run requirements:lock' -o requirements.txt"
+run = "uv pip compile requirements.in --generate-hashes --universal --custom-compile-command 'mise run requirements:lock' -o requirements.txt"
 
 [tasks.install]
 description = "Install dependencies"

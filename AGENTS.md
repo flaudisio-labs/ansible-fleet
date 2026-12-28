@@ -22,8 +22,9 @@ debugging those failures.
 `requirements.in` declares top-level Python dependencies and their rationale; `requirements.txt` is
 the generated lockfile with every transitive package pinned and hashed. Never edit
 `requirements.txt` by hand: change `requirements.in` and run `mise run requirements:lock` (pass
-`--upgrade` to re-resolve versions). `mise run install` uses `uv pip install --require-hashes`, so
-every artifact is verified against the recorded SHA-256 hash.
+`--upgrade` to re-resolve versions). Resolution uses the Python version pinned in `mise.toml`.
+`mise run install` uses `uv pip install --require-hashes`, so every artifact is verified against the
+recorded SHA-256 hash.
 
 ## External dependencies
 
