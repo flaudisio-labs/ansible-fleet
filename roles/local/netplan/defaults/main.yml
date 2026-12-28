@@ -9,11 +9,10 @@ netplan_config_file: "{{ netplan_config_dir }}/99-ansible-managed.yaml"
 
 netplan_remove_existing_config: false
 
-netplan_version: 2
-
 # Ref: https://netplan.readthedocs.io/en/stable/netplan-yaml/
 netplan_configuration: {}
 # netplan_configuration:
+#   version: 2
 #   ethernets:
 #     eth0:
 #       dhcp4: true

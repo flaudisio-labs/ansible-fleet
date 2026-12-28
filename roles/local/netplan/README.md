@@ -22,8 +22,7 @@ netplan_config_dir: /etc/netplan
 netplan_config_file: "{{ netplan_config_dir }}/99-ansible-managed.yaml"
 netplan_remove_existing_config: false
 
-# Netplan format version, and the configuration itself.
-netplan_version: 2
+# The configuration itself, including the Netplan format version.
 netplan_configuration: {}
 ```
 
@@ -31,6 +30,7 @@ netplan_configuration: {}
 
 ```yaml
 netplan_configuration:
+  version: 2
   ethernets:
     eth0:
       dhcp4: true
@@ -52,6 +52,7 @@ None.
     - role: netplan
       vars:
         netplan_configuration:
+          version: 2
           ethernets:
             eth0:
               addresses:
