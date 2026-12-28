@@ -64,8 +64,8 @@ description = "Install dependencies"
 alias = "i"
 run = [
   "uv pip install --require-hashes -r requirements.txt",
-  "ansible-galaxy collection install --upgrade --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
-  "ansible-galaxy role install --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
+  "ansible-galaxy collection install --offline --force --requirements-file requirements.yml --collections-path '{{ vars.COLLECTIONS_PATH }}'",
+  "ansible-galaxy role install --no-deps --force --role-file requirements.yml --roles-path '{{ vars.ROLES_PATH }}'",
 ]
 
 [tasks."sops:key"]
