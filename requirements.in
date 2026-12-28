@@ -3,7 +3,7 @@ ansible-core==2.21.*
 
 # Required by 'caddy_config' variable (from 'inventories/homelab/host_vars/dell-01/main.yml')
 passlib>=1.7,<2
-bcrypt==4.0.1 # Can't be upgraded to v4.1+ to prevent incompatibility with passlib
+bcrypt==5.1.0 # Can't be upgraded to v4.1+ to prevent incompatibility with passlib
 
 # Required by 'ftlabs.infra' collection
 httpx>=0.28,<1
