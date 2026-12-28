@@ -4,7 +4,7 @@ betterleaks = "1"
 doppler = "3"
 prek = "latest"
 python = "3.14.11"
-shellcheck = "0.11"
+shellcheck = "0.12"
 sops = "3.13"
 uv = "latest"
 
