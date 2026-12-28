@@ -6,8 +6,9 @@ useDefault = true
 description = "Placeholder secrets in role defaults and docs"
 regexTarget = "line"
 regexes = [
-  '''consul_gossip_key: kZfMuTi5Kn9hV53JQ8EtjbNjPnmPGM2rMhd5fo\+BM3Y=''',
   '''admin_password: change-me''',
+  '''consul_gossip_key: kZfMuTi5Kn9hV53JQ8EtjbNjPnmPGM2rMhd5fo\+BM3Y=''',
   '''password: "abcd1234-"''',
+  '''password': secret_netplan_wifi_password''',
   '''wg_portal_core_admin_password: ChangeMe!ChangeMe!123''',
 ]
