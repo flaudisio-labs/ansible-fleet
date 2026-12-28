@@ -6,9 +6,11 @@
   register: _fetch_tags
   when: awscli_version == "latest"
 
-- name: Update variables according to the latest version
+- name: Update variables according to the latest stable version
   ansible.builtin.set_fact:
-    awscli_version: "{{ _fetch_tags.json[0].name }}"
+    awscli_version: >-
+      {{ _fetch_tags.json | map(attribute='name')
+         | select('match', '^[0-9]+[.][0-9]+[.][0-9]+$') | first }}
   when: awscli_version == "latest"
 
 - name: Check installed version {{ awscli_version }}

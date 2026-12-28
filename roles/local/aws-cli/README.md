@@ -12,8 +12,8 @@ Ansible role that installs the
 Available variables are listed below, along with default values (see `defaults/main.yml`):
 
 ```yaml
-# Version to install. Set to "latest" to resolve the newest upstream tag at runtime, which calls
-# the unauthenticated GitHub tags API (60 requests/hour per source IP address).
+# Version to install. Set to "latest" to resolve the newest stable upstream tag at runtime, which
+# calls the unauthenticated GitHub tags API (60 requests/hour per source IP address).
 awscli_version: latest
 
 # Directory the aws launcher is linked into, and root of the versioned installation.
