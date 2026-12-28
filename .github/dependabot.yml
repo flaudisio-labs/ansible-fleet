@@ -10,3 +10,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Ansible 2.22 needs manual testing before adoption.
+      - dependency-name: ansible-core
+        versions: ["2.22.*"]
+      # passlib is incompatible with bcrypt >= 4.1.
+      - dependency-name: bcrypt
+        versions: [">=4.1.0"]
