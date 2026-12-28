@@ -1,5 +1,5 @@
 # Base dependencies
-ansible-core==2.21.*
+ansible-core==2.22.*
 
 # Required by 'caddy_config' variable (from 'inventories/homelab/host_vars/dell-01/main.yml')
 passlib>=1.7,<2
