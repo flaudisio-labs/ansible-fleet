@@ -1,20 +1,36 @@
 ---
 collections:
   - name: ansible.posix
-    version: 2.2.2
+    source: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: 2.2.2  # commit e98d9a0756458be1ac710988498000973889075c
   - name: community.crypto
-    version: 3.5.1
+    source: https://github.com/ansible-collections/community.crypto.git
+    type: git
+    version: 3.5.1  # commit 6a39540b661690a8a986499045fbe9ffab29ad21
   - name: community.docker
-    version: 5.4.0
+    source: https://github.com/ansible-collections/community.docker.git
+    type: git
+    version: 5.4.0  # commit 6be1a09bebd60cb5d07e4f4753b2f393e44fe0e2
   - name: community.general
-    version: 14.0.1
+    source: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: 14.0.1  # commit bfe334c57c3962b6660bfdad1b589cc04223e58a
   - name: community.sops
-    version: 2.5.1
+    source: https://github.com/ansible-collections/community.sops.git
+    type: git
+    version: 2.5.1  # commit 8762b3e3622adbcebd6dee8c6e20da15c93a27e7
 
 roles:
-  - src: geerlingguy.docker
-    version: 8.0.1
-  - src: geerlingguy.firewall
-    version: 2.7.0
-  - src: geerlingguy.nfs
-    version: 2.1.1
+  - name: geerlingguy.docker
+    src: https://github.com/geerlingguy/ansible-role-docker.git
+    scm: git
+    version: 8.0.1  # commit 5daab495728fb2b6fa35613039bd26b4034cf414
+  - name: geerlingguy.firewall
+    src: https://github.com/geerlingguy/ansible-role-firewall.git
+    scm: git
+    version: 2.7.0  # commit 404faf0f87d673161544baa0d2623295d33737be
+  - name: geerlingguy.nfs
+    src: https://github.com/geerlingguy/ansible-role-nfs.git
+    scm: git
+    version: 2.1.1  # commit 69d065f5503082991a00d7b28d3e362923981d8c
