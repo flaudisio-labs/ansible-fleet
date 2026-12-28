@@ -104,13 +104,13 @@ utils_create_folders:
 # ------------------------------------------------------------------------------
 
 nfs_exports:
-  - "{{ __nfs_base_dir }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/restic-server/repos 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
-  - "{{ __nfs_base_dir }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,no_root_squash)"
+  - "{{ __nfs_base_dir }}/acme-oci/workspace 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/hashibackup 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/n8n/n8n-data 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/n8n/pg-backups 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/restic-server/repos 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/semaphore-exporter 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
+  - "{{ __nfs_base_dir }}/syncthing 192.168.0.0/16(rw,sync,no_subtree_check,root_squash)"
 
 # ------------------------------------------------------------------------------
 # kvm
